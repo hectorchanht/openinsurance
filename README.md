@@ -3,4 +3,30 @@
 OpenInsurance opens insurance with real data and truth: the only aim is your family's stability. Dawn sells no insurance and takes no commission — education, never advice, never sales.
 
 Live: https://openinsurance.dawnstudio.app/
-Status: Founding — initialized, first release in preparation.
+
+Status: the live page's STATUS section is the single public status. As of 2026-12-06: roadmap step 1 (seed content pack — the eight dissections) is done; next is step 2 (Space prototype), then step 3 (grilling: course form, calculator depth, the two jurisdictions' product lines).
+
+Founding brief: `openinsurance-idea-2026-11-21.md` in the Dawn workspace. Single static page, EN / 繁中 toggle, no build, no deps.
+
+## Files
+- `index.html` — the page. URL = state: `?lang=zh`, `#dissections`, `#d-<id>` deep links (scrolled to after render).
+- `dissections.js` — the seed content pack: the one source of the published dissections, plus its rules and renderer.
+- `test.js` — `node test.js` (offline) / `node test.js --live` (also checks the deployed files match the repo by MD5). CI runs it on every push and weekly.
+
+## Pack rules (test.js fails if any breaks)
+- Every number wears one truth label: **official / primary** (government, law text, or the body itself stating its own rules), **market example** (a real product or quote; never a recommendation), **reported** (a primary figure read second-hand), **teaching example** (made-up numbers showing a method), **not verified** (common saying, no primary source).
+- Prose carries no `%` / `HK$` / `US$` / `C$`; numbers live only in labelled figures.
+- Official figures cite an official source; sources are https on an allow-listed host for their kind; no tracking or affiliate params; no sales language.
+- Every dissection is in EN and 繁中 with the same number of points, is jurisdiction-labelled (General / Hong Kong / Alberta), and carries a `checked` date. Past 365 days it is not rendered and CI turns red.
+- Every "not verified" figure is also listed, whole, in the page's "Not verified" block.
+
+## Provenance and corrections
+Drafted from OpenTeacher content pack v1 (`openteacher/source/content-packs/openinsurance/content-pack-v1.md`, md5 615b23a87e6d438bf674a304e23dcd0f), then re-checked against the live sources on 2026-12-06. Corrections:
+- Whole vs term premium ratio: the draft's "6 to 18 times" (source LSM Insurance, which refuses automated reading) is replaced by Policygenius US quotes, rates as of 2024-10-01 — about 8 to 22 times for 20-year term, US$500,000.
+- Insurance Complaints Bureau limit: HK$1,500,000 (ICB FAQ), plus the 6-month deadline and personal-policies-only scope.
+- Alberta: creditor protection now cites Insurance Act s. 666 (designated beneficiary → not part of the estate, not subject to creditors; family-class designation → exempt from seizure). The draft's "irrevocable designation" route is not in s. 666 and was dropped. Two-year incontestability cites ss. 652–653. The Canada Life advisor blog source was replaced with the Act and FCAC.
+- VHIS: renewal to 100, no lifetime limit, and the 0 / 25 / 50 / 100 phase-in for unknown pre-existing conditions are cited from the Standard Plan policy template.
+- Medical inflation (10.3% 2024, 9.8% 2025 forecast) is labelled **reported**: WTW's own page refused automated reading, so it is cited via Alea.
+- Hong Kong "two-year incontestable" and "beneficiary payout outside the estate" claims could not be cited from an HK statute or regulator page here, so they are labelled not verified.
+
+No licensed professional has reviewed the pack yet.
