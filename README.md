@@ -4,7 +4,7 @@ OpenInsurance opens insurance with real data and truth: the only aim is your fam
 
 Live: https://openinsurance.dawnstudio.app/
 
-Status: the live page's STATUS section is the single public status. As of 2026-12-06: roadmap step 1 (seed content pack — the eight dissections) is done; step 2 (Space prototype) is live at `#space`; next is step 3 (grilling: course form, calculator depth, the two jurisdictions' product lines, licensed-professional review route).
+Status: the live page's STATUS section is the single public status. As of 2026-12-07: roadmap step 1 (seed content pack — the eight dissections) is done; step 2 (Space prototype) is live at `#space`; step 3 (grilling) is done — the record is `GRILLING.md` (live at `/GRILLING.md`); next is step 4 (the teaching calculator).
 
 Founding brief: `openinsurance-idea-2026-11-21.md` in the Dawn workspace. Single static page, EN / 繁中 toggle, no build, no deps.
 
@@ -12,6 +12,7 @@ Founding brief: `openinsurance-idea-2026-11-21.md` in the Dawn workspace. Single
 - `index.html` — the page. URL = state: `?lang=zh`, `#dissections`, `#d-<id>` deep links (scrolled to after render).
 - `dissections.js` — the seed content pack: the one source of the published dissections, plus its rules and renderer.
 - `space.js` — the Space's config: a family ticks off each dissection, keeps notes and its own numbers. The Space itself is the shared Dawn Space module (`https://dawnstudio.app/lib/dawn-space/v1/dawn-space.js`, repo dawn-studio, its rules owned by `lib/dawn-space/v1/dawn-space.test.js`); this file holds only OpenInsurance's storage key (`openinsurance-space-v1`, unchanged), number fields, bridges and strings. Rows come from `dissections.js` (no second copy); no network call, no analytics; download / load a JSON copy; forget wipes it. Bridges: OpenLaw wills (`#hk-will`, `#ab-will`), OpenHealth 死 hall (`#hall-si`).
+- `GRILLING.md` — roadmap step 3: facts, decisions (AUTO / OPEN / SETTLED), what step 4 builds. test.js checks every decision carries a state and every OPEN a recommendation.
 - `test.js` — `node test.js` (fetches the shared Dawn Space module and fails unless its MD5 equals the pin in `SHARED_MD5`; `DAWN_SPACE_FILE=<path>` uses a local copy instead) / `node test.js --live` (also checks the deployed files match the repo by MD5, and that the Space's bridge anchors exist on the live OpenLaw / OpenHealth sites). CI runs it on every push and weekly.
 
 ## Pack rules (test.js fails if any breaks)

@@ -180,6 +180,27 @@ ok(/k10/.test(page) && /continuity triad/.test(page), 'founding END GOAL kept');
 ok(/property="og:image" content="https:\/\/openinsurance\.dawnstudio\.app\/og\.png"/.test(page) && fs.existsSync(path.join(__dirname, 'og.png')), 'media card (og.png) linked and present');
 ok(/rel="canonical"/.test(page), 'canonical link present');
 
+// --- roadmap step 3: the grilling record (GRILLING.md) ------------------------------------------
+const grillPath = path.join(__dirname, 'GRILLING.md');
+const grill = fs.existsSync(grillPath) ? fs.readFileSync(grillPath, 'utf8') : '';
+ok(!!grill, 'GRILLING.md exists (ROADMAP says step 3 is done)');
+ok(/<a href="\/GRILLING\.md">Done 2026-12-07/.test(page), 'ROADMAP marks step 3 done and links the record');
+const decisions = [...grill.matchAll(/^- \*\*(Q\d[a-z]) — [^*]+\*\* \*\*(AUTO|OPEN|SETTLED)\b[^*]*\*\*(.*)$/gm)];
+const dLines = grill.split('\n').filter(x => /^- \*\*Q\d[a-z] — /.test(x));
+ok(dLines.length > 0 && decisions.length === dLines.length, 'every GRILLING decision carries a state (AUTO / OPEN / SETTLED): ' + decisions.length + '/' + dLines.length);
+ok(['Q1', 'Q2', 'Q3', 'Q4', 'Q5'].every(q => decisions.some(d => d[1].startsWith(q))), 'GRILLING.md answers all five questions from the ticket');
+decisions.filter(d => d[2] === 'OPEN').forEach(d => ok(/Recommended:/.test(d[3]), 'OPEN ' + d[1] + ' states a recommendation'));
+decisions.filter(d => d[2] === 'SETTLED').forEach(d => ok(/by the page/.test(d[3]) && /\(F\d+\)/.test(d[3]), 'SETTLED ' + d[1] + ' cites the page fact it rests on'));
+ok(/Step 4 = \*\*the teaching calculator\*\*/.test(grill) && /<div class="n">Step 4<\/div><h3>Teaching calculator<\/h3>/.test(page), 'GRILLING step 4 == ROADMAP step 4 (the teaching calculator)');
+ok(/step 3 done \(2026-12-07\)/.test(L.k13[0]) && /第三步已完成/.test(L.k13[1]) && /step 4, the teaching calculator/.test(L.k13[0]), 'STATUS records step 3 and names step 4');
+ok(/step 3 \(grilling\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 3 done)');
+ok(!/[0-9a-f]{40}|password|api[_-]?key|secret[_-]?key/i.test(grill), 'GRILLING.md carries no secret-shaped string');
+// Q2b: never claim a licensed review that does not exist. A review needs a REVIEWS.md record (reviewer, licence, place, date).
+const readme = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8');
+const claimsReview = t => /\b(reviewed|checked|approved) by (a |an )?(licensed|qualified|registered)\b|經持牌[^，。]*審閱/i.test(t.replace(/(No|not|未經|亦未經)[^.。]{0,60}(licensed|持牌)[^.。]*[.。]/gi, ''));
+ok(!claimsReview(readme) && !claimsReview(L.k13[0]) && !claimsReview(L.k13[1]) || fs.existsSync(path.join(__dirname, 'REVIEWS.md')), 'no licensed-review claim without a REVIEWS.md record (GRILLING Q2b)');
+ok(claimsReview('Reviewed by a licensed adviser in Hong Kong.') && claimsReview('內容經持牌顧問審閱。') && !claimsReview('No licensed professional has reviewed the pack yet.') && !claimsReview('亦未經持牌專業人士審閱。'), 'review-claim guard bites on a claim and passes the honest negative');
+
 // --- coverage burn 2026-12-07: guard edges, render escaping, the page's own script -------------------
 // known(): a guard gap this suite found. It prints KNOWN BUG and does not turn CI red; when the product
 // code is fixed it prints FIXED, and the line should then move to ok(). See .planning/audits/coverage-2026-12-07.md.
@@ -301,7 +322,7 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
 async function live() {
   const md5 = b => crypto.createHash('md5').update(b).digest('hex');
   const base = 'https://openinsurance.dawnstudio.app/';
-  for (const f of ['index.html', 'dissections.js', 'space.js']) {
+  for (const f of ['index.html', 'dissections.js', 'space.js', 'GRILLING.md']) {
     const r = await fetch(base + (f === 'index.html' ? '' : f) + '?v=' + Date.now(), { cache: 'no-store' });
     const body = Buffer.from(await r.arrayBuffer());
     ok(r.status === 200, 'live ' + f + ' 200: ' + r.status);
