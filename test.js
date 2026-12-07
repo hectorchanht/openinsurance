@@ -38,8 +38,8 @@ ok(mut(d => { d.figures.push({ label: 'market', src: 'icb', en: 'a', zh: 'b' });
 ok(D.hostAllowed('https://www.vhis.gov.hk/x', 'official') && !D.hostAllowed('https://vhis.gov.hk.example/x', 'official') && !D.hostAllowed('https://www.bowtie.com.hk/x', 'official'), 'host allow-list match');
 
 // --- the shipped pack ------------------------------------------------------------
-const PACK = 10; // eight seed dissections (step 1) + two real-data dissections (step 5); STATUS and the index heading say ten
-ok(D.DISSECTIONS.length === PACK, 'pack has the ten dissections (STATUS says ten): ' + D.DISSECTIONS.length);
+const PACK = 11; // eight seed dissections (step 1) + two real-data dissections (step 5) + one (step 6); STATUS and the index heading say eleven
+ok(D.DISSECTIONS.length === PACK, 'pack has the eleven dissections (STATUS says eleven): ' + D.DISSECTIONS.length);
 D.DISSECTIONS.forEach(d => ok(D.dissectionProblems(d, NOW).length === 0, 'dissection ' + d.id + ' valid: ' + D.dissectionProblems(d, NOW).join('; ')));
 const ids = D.DISSECTIONS.map(d => d.id);
 ok(new Set(ids).size === ids.length, 'dissection ids unique');
@@ -199,6 +199,48 @@ global.DawnSpace = loadShared();
   ok(D.hostAllowed('https://olhi-oap.ca/x', 'official') && !D.hostAllowed('https://olhi-oap.ca.example/x', 'official') && !D.hostAllowed('https://olhi-oap.ca/x', 'market'), 'step 6 host: OLHI official only');
 }
 
+// --- roadmap step 6, part 2: how fast medical costs rise — three measures, each from its owner, one block ----------
+{
+  const R = D.REAL_DATA, d = D.DISSECTIONS.find(x => x.id === 'how-fast-medical-costs-rise'), p = D.pctChange;
+  ok(!!d && ['hk', 'ab'].every(j => d.jur.includes(j)) && d.checked === R.read, 'step 6 ships how-fast-medical-costs-rise, Hong Kong + Alberta, checked the day the tables were read');
+  const fig = s => d.figures.find(f => f.src === s), n = (x, dp = 0) => x.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  ['csdCpi', 'dha', 'scCpi', 'cihi'].forEach(s => { const f = fig(s), src = d.sources.find(x => x.id === s);
+    ok(f && f.label === 'official' && src.kind === 'official' && D.hostAllowed(src.url, 'official'), 'medical-cost figure ' + s + ' is official, on an official host'); });
+  ok(D.pctChange(100, 103.04, 1) === 3 && D.pctChange(84, 105.7) === 26 && D.pctChange(1058, 1153.6, 1) === 9, 'pctChange arithmetic pinned');
+  // Hong Kong CPI: index values, the table's own year-on-year, and the 10-year change computed from the block
+  { const f = fig('csdCpi'), c = R.hkCpi;
+    [2015, 2024, 2025].forEach(y => ok(f.en.includes(n(c.health[y], 1) + ' in ' + y) && f.zh.includes(y + ' 年 ' + n(c.health[y], 1)), 'HK CPI health ' + y + ' = ' + c.health[y] + ' shown EN + 繁中'));
+    [2024, 2025].forEach(y => ok(f.en.includes(c.yoy[y] + '% in ' + y) && f.zh.includes(y + ' 年升 ' + c.yoy[y] + '%'), 'HK CPI health year-on-year ' + y + ' ' + c.yoy[y] + '% shown'));
+    ok(Math.abs(p(c.health[2024], c.health[2025], 1) - c.yoy[2025]) <= 0.15, 'HK CPI: the published 2025 change agrees with the index values (within rounding: C&SD computes it from the unrounded index)');
+    const h10 = p(c.health[2015], c.health[2025]), a10 = p(c.all[2015], c.all[2025]);
+    ok(f.en.includes('health prices rose about ' + h10 + '%') && f.en.includes('all consumer prices rose about ' + a10 + '%') && f.zh.includes('醫療價錢升約 ' + h10 + '%') && f.zh.includes('整體消費物價升約 ' + a10 + '%') && f.en.includes(n(c.all[2015], 1) + ' to ' + n(c.all[2025], 1)), 'HK 10-year changes (' + h10 + '%, ' + a10 + '%) are computed from the block');
+    ok(f.en.includes(c.table) && f.zh.includes(c.table), 'HK CPI figure names table ' + c.table); }
+  // Hong Kong health accounts
+  { const f = fig('dha'), h = R.hkDha;
+    ok([h.che.prev, h.che.last, h.perHead, h.privIns.first, h.privIns.last].every(v => f.en.includes('HK$' + n(v)) && f.zh.includes('HK$' + n(v))), 'HK DHA values shown EN + 繁中');
+    ok(f.en.includes('up ' + p(h.che.prev, h.che.last, 1).toFixed(1) + '%') && f.zh.includes('升 ' + p(h.che.prev, h.che.last, 1).toFixed(1) + '%'), 'HK DHA year change computed from the block');
+    ok(f.en.includes('about ' + (h.privIns.last / h.privIns.first).toFixed(1) + ' times') && f.zh.includes('約 ' + (h.privIns.last / h.privIns.first).toFixed(1) + ' 倍') && /number of people insured/.test(f.en), 'HK spending through private insurance: ratio from the block, and says it grows with the number insured'); }
+  // Alberta CPI: index values and changes computed from the block
+  { const f = fig('scCpi'), c = R.abCpi;
+    [2015, 2023, 2024, 2025].forEach(y => ok(f.en.includes(n(c.health[y], 1) + ' in ' + y) && f.zh.includes(y + ' 年 ' + n(c.health[y], 1)), 'Alberta CPI health care ' + y + ' = ' + c.health[y] + ' shown'));
+    [[2023, 2024], [2024, 2025]].forEach(([a, b]) => { const v = p(c.health[a], c.health[b], 1).toFixed(1); ok(f.en.includes(v + '% in ' + b) && f.zh.includes(b + ' 年升 ' + v + '%'), 'Alberta CPI ' + b + ' change ' + v + '% computed from the block'); });
+    const h10 = p(c.health[2015], c.health[2025]), a10 = p(c.all[2015], c.all[2025]);
+    ok(f.en.includes('health care prices rose about ' + h10 + '%') && f.en.includes('rose about ' + a10 + '%') && f.zh.includes('升約 ' + h10 + '%') && f.zh.includes('升約 ' + a10 + '%'), 'Alberta 10-year changes (' + h10 + '%, ' + a10 + '%) are computed from the block');
+    ok(f.en.includes(c.table) && f.zh.includes(c.table), 'Alberta CPI figure names table ' + c.table); }
+  // CIHI: values, and the published % agrees with the values
+  { const f = fig('cihi'), c = R.cihi;
+    ok([c.abPerHead[2025], c.abPerHead[2026]].every(v => f.en.includes('C$' + n(v)) && f.zh.includes('C$' + n(v))) && [c.caPrivInsPerHead[2023], c.caPrivInsPerHead[2024]].every(v => f.en.includes('C$' + n(v, 1)) && f.zh.includes('C$' + n(v, 1))), 'CIHI values shown EN + 繁中');
+    ok(p(c.abPerHead[2025], c.abPerHead[2026], 1) === c.abPct && p(c.caPrivInsPerHead[2023], c.caPrivInsPerHead[2024], 1) === c.caPrivPct && f.en.includes('up ' + c.abPct + '%') && f.en.includes('up ' + c.caPrivPct.toFixed(1) + '%') && f.zh.includes('升 ' + c.abPct + '%') && f.zh.includes('升 ' + c.caPrivPct.toFixed(1) + '%'), 'CIHI published changes (4.4%, 9.0%) agree with the values');
+    ok(/forecasts/.test(f.en) && /Canada-wide, not Alberta-only/.test(f.en), 'CIHI: forecasts said, Canada-wide said'); }
+  // the survey rate: kept, labelled reported, and the reason is said wherever it appears
+  const wtw = D.DISSECTIONS.reduce((a, x) => a.concat(x.figures.filter(f => /10\.3%/.test(f.en)).map(f => ({ id: x.id, f }))), []);
+  ok(wtw.length === 3 && wtw.every(w => w.f.label === 'reported' && w.f.src === 'alea'), 'the WTW 10.3% figure appears 3 times, each labelled reported (no official series to replace it)');
+  ok(wtw.every(w => /claim cost per insured person/.test(w.f.en) && /(no Hong Kong government body publishes|no official series)/.test(w.f.en) && /賠款成本/.test(w.f.zh)), 'each reported WTW figure says what it measures and why it stays reported');
+  ok(wtw.filter(w => w.id !== d.id).every(w => w.f.en.includes('“' + d.en.title + '”') && w.f.zh.includes('「' + d.zh.title + '」')), 'the seed dissections point to the official series by the new dissection’s own title');
+  ok(d.figures.some(f => f.label === 'unverified' && /claim-cost/.test(f.en) && !/\d+(\.\d+)?%/.test(f.en)), 'no official insurer claim-cost rate: said plainly, labelled not verified, no number');
+  ok(['https://www.healthbureau.gov.hk/x', 'https://www.cihi.ca/x'].every(u => D.hostAllowed(u, 'official')) && !D.hostAllowed('https://www.cihi.ca/x', 'market') && !D.hostAllowed('https://cihi.ca.example/x', 'official'), 'step 6 hosts: Health Bureau, CIHI official only');
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
@@ -344,7 +386,7 @@ const lMatch = /const L=(\{.*?\});function setLang/s.exec(page);
 ok(!!lMatch, 'i18n block found');
 const L = lMatch ? JSON.parse(lMatch[1]) : {};
 ok(Object.values(L).every(v => Array.isArray(v) && v.length === 2 && v[0] && v[1]), 'every i18n key has EN and 繁中');
-ok(/ten dissections/.test(L.k7[0]) && /十篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === 10, 'STATUS pill matches the shipped pack (ten)');
+ok(/eleven dissections/.test(L.k7[0]) && /十一篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK, 'STATUS pill matches the shipped pack (eleven)');
 ok(/step 1 done \(2026-12-06\)/.test(L.k13[0]) && /第一步已完成/.test(L.k13[1]), 'STATUS body records step 1 done');
 ok(!/first release in preparation/.test(page) && !/No features are live yet/.test(page), 'STATUS no longer claims nothing is live');
 ok(/Done 2026-12-06/.test(page), 'ROADMAP marks step 1 done');
@@ -484,14 +526,14 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
     return { els, texts, mounts, replaced, calcs, doc: ctx.document };
   };
   const en = boot('', '', {});
-  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The ten dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
+  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The eleven dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
   ok(en.els['b-en'].attrs['aria-pressed'] === 'true' && en.els['b-zh'].attrs['aria-pressed'] === 'false', 'language buttons report aria-pressed');
   ok(en.els.dx.innerHTML === D.renderHTML('en', NOW), 'page renders the pack into #dx');
   ok(en.mounts.length === 1 && en.mounts[0].l === 'en' && en.mounts[0].rows.length === PACK && en.mounts[0].rows[0].title === D.live(NOW)[0].en.title && Object.keys(en.mounts[0].rows[0]).join() === 'id,title', 'Space mounts with id + title rows from the live pack');
   ok(en.replaced.length === 0, 'boot does not rewrite the URL');
   ok(en.calcs.length === 1 && en.calcs[0].node === en.els.calc && en.calcs[0].spNode === en.els.sp && en.calcs[0].l === 'en' && en.calcs[0].deps.D === D && en.calcs[0].deps.SP === en.calcs[0].deps.SP && en.calcs[0].deps.SP.mount, 'page mounts the calculator into #calc, reading #sp, with the pack\'s method');
   const zh = boot('?lang=zh', '#d-term-vs-whole', {});
-  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '十篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
+  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '十一篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
   ok(zh.els['d-term-vs-whole'].scrolled, '#d-<id> deep link scrolls into view');
   ok(boot('?lang=fr', '', {}).doc.documentElement.lang === 'en', 'unknown ?lang= falls back to English');
   ok(!boot('', '#d-missing', {}).els['d-term-vs-whole'].scrolled, 'a deep link to a missing id does not throw or scroll elsewhere');
@@ -545,6 +587,40 @@ async function live() {
       let st = 0; for (let i = 0; i < 3 && st !== 200; i++) { try { st = (await fetch(s.url, { headers: { 'User-Agent': 'Mozilla/5.0' } })).status; } catch (e) {} }
       ok(st === 200, 'live step-5 source ' + s.id + ' answers 200: ' + st);
     }
+  }
+  // step 6: re-read the medical-cost tables (C&SD API, Statistics Canada WDS, Health Bureau CSV) and pin the reports'
+  // PDFs by MD5 — a revised table or a re-issued report turns this red until the pack is re-checked.
+  {
+    const R = D.REAL_DATA;
+    const r = await fetch('https://www.censtatd.gov.hk/api/get.php?id=510-60003&lang=en&full_series=1', { cache: 'no-store' });
+    const ds = r.ok ? (await r.json()).dataSet || [] : [];
+    const g = (div, y, sv) => (ds.find(x => x.freq === 'Y' && x.period === String(y) && x.sv === 'CC_CM_1920' && x.COICOPDesc === div && x.svDesc === sv) || {}).figure;
+    ok([2015, 2024, 2025].every(y => g('Health', y, 'Index') === R.hkCpi.health[y]) && [2024, 2025].every(y => g('Health', y, 'Year-on-year % change') === R.hkCpi.yoy[y]) && [2015, 2025].every(y => g('Total', y, 'Index') === R.hkCpi.all[y]),
+      'live C&SD 510-60003 health / total index == pack: ' + [2015, 2024, 2025].map(y => g('Health', y, 'Index')).join(','));
+    const vecs = [R.abCpi.vectors.health, R.abCpi.vectors.all];
+    const w = await fetch('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(vecs.map(v => ({ vectorId: v, latestN: 20 }))) });
+    const wj = w.ok ? await w.json() : [];
+    const val = (v, y) => { const o = wj.find(x => x.object && x.object.vectorId === v); const pt = o && o.object.vectorDataPoint.find(q => q.refPer === y + '-01-01'); return pt ? pt.value : undefined; };
+    ok(wj.length === 2 && wj.every(x => x.status === 'SUCCESS'), 'live step-6 source scCpi: table viewer refuses bots; its data answered through the WDS API');
+    ok([2015, 2023, 2024, 2025].every(y => val(R.abCpi.vectors.health, y) === R.abCpi.health[y]) && [2015, 2025].every(y => val(R.abCpi.vectors.all, y) === R.abCpi.all[y]),
+      'live Statistics Canada 18-10-0005-01 Alberta health care / all-items == pack: ' + [2015, 2023, 2024, 2025].map(y => val(R.abCpi.vectors.health, y)).join(','));
+    // Health Bureau DHA CSVs are UTF-16, tab-separated; the 2024/25 row and the privately purchased insurance row must still read the same
+    const csv = async n => { const x = await fetch('https://www.healthbureau.gov.hk/statistics/download/dha/en/Table_' + n + '.csv', { cache: 'no-store' }); return x.ok ? new TextDecoder('utf-16le').decode(await x.arrayBuffer()) : ''; };
+    const m = s => n(s) + ' Mn', n = v => v.toLocaleString('en-US');
+    const t1 = (await csv(1)).split(/\r?\n/), row = t1.find(l => l.startsWith('2024/25')) || '', prev = t1.find(l => l.startsWith('2023/24')) || '';
+    ok(row.includes(m(R.hkDha.che.last)) && row.includes('"' + n(R.hkDha.perHead) + '"') && prev.includes(m(R.hkDha.che.prev)), 'live Health Bureau DHA Table 1: 2024/25 CHE ' + m(R.hkDha.che.last) + ', per head ' + n(R.hkDha.perHead) + ', 2023/24 ' + m(R.hkDha.che.prev));
+    const t2 = (await csv(2)).split(/\r?\n/), ins = t2.find(l => /Privately purchased insurance schemes/.test(l)) || '', cells = ins.split('\t');
+    const i = cells.findIndex(c => /Privately purchased/.test(c));
+    ok(cells[i + 1] === '"' + m(R.hkDha.privIns.last) + '"' && cells[i + 11] === '"' + m(R.hkDha.privIns.first) + '"', 'live Health Bureau DHA Table 2: privately purchased insurance 2024/25 ' + cells[i + 1] + ', 2014/15 ' + cells[i + 11]);
+    // the PDFs: ICB annual report, OLHI annual report, CIHI data in brief — pinned as read on 2026-12-07
+    for (const [id, want] of [['icbAr', 'd39994bd76eee475397cb0caa233f262'], ['olhiAr', '3aca62502a903d29b1c2d5a89366a291'], ['cihi', 'fa3261d1e99e684f0fee8f811dfc12ab']]) {
+      const s = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []).find(x => x.id === id);
+      let st = 0, h = ''; for (let k = 0; k < 3 && st !== 200; k++) { try { const x = await fetch(s.url, { cache: 'no-store' }); st = x.status; if (x.ok) h = md5(Buffer.from(await x.arrayBuffer())); } catch (e) {} }
+      ok(st === 200 && h === want, 'live step-6 report ' + id + ' answers 200 (' + st + ') and is the copy read 2026-12-07 (md5 ' + h + ')');
+    }
+    for (const id of ['csdCpi', 'dha']) { const s = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []).find(x => x.id === id);
+      let st = 0; for (let k = 0; k < 3 && st !== 200; k++) { try { st = (await fetch(s.url)).status; } catch (e) {} }
+      ok(st === 200, 'live step-6 source ' + id + ' answers 200: ' + st); }
   }
   // bridges: the sibling anchors the Space links to must exist on the live sibling sites
   const get = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' }); if (r.ok) return await r.text(); } catch (e) {} } return ''; };

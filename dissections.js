@@ -1,4 +1,4 @@
-/* OpenInsurance content pack — the eight seed dissections (step 1) and two real-data dissections (step 5).
+/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5) and one (step 6).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -39,7 +39,8 @@
   // Allowed hosts per source kind (subdomains count).
   var SOURCE_HOSTS = {
     official: ['ird.gov.hk', 'vhis.gov.hk', 'canada.ca', 'kings-printer.alberta.ca', 'icb.org.hk',
-               'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca'],
+               'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
+               'healthbureau.gov.hk', 'cihi.ca'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com'],
     reported: ['alea.care']
   };
@@ -66,7 +67,11 @@
     policyme: { url: 'https://www.policyme.com/term-life-insurance/age', kind: 'market', title: 'PolicyMe — term life insurance rates by age (Canada; page updated 3 Dec 2026)' },
     // roadmap step 6: real data, part 2 (read 2026-12-07)
     icbAr:    { url: 'https://www.icb.org.hk/files/ar_2025_26.pdf', kind: 'official', title: 'Insurance Complaints Bureau (Hong Kong) — Annual Report 2025-2026: statistics for 1 Jan to 31 Dec 2025 (Tables 1–3) and its 2025 survey of member insurers' },
-    olhiAr:   { url: 'https://olhi-oap.ca/wp-content/uploads/2026/09/OLHI-2026-Annual-Report.pdf', kind: 'official', title: 'OmbudService for Life and Health Insurance (OLHI, Canada) — 2026 Annual Report, year ended 31 Mar 2026: complaints by product and by company function' }
+    olhiAr:   { url: 'https://olhi-oap.ca/wp-content/uploads/2026/09/OLHI-2026-Annual-Report.pdf', kind: 'official', title: 'OmbudService for Life and Health Insurance (OLHI, Canada) — 2026 Annual Report, year ended 31 Mar 2026: complaints by product and by company function' },
+    csdCpi:   { url: 'https://www.censtatd.gov.hk/en/web_table.html?id=510-60003', kind: 'official', title: 'Census and Statistics Department (Hong Kong) — table 510-60003, Consumer Price Indices at COICOP division level (Oct 2019 – Sep 2020 = 100)' },
+    dha:      { url: 'https://www.healthbureau.gov.hk/statistics/en/dha.htm', kind: 'official', title: 'Health Bureau (Hong Kong) — Domestic Health Accounts, Tables 1 and 2 (2024/25 provisional; released 13 Nov 2026)' },
+    scCpi:    { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501', kind: 'official', title: 'Statistics Canada — table 18-10-0005-01, Consumer Price Index, annual average (Alberta, health care and all-items, 2002 = 100)' },
+    cihi:     { url: 'https://www.cihi.ca/sites/default/files/document/health-expenditure-data-in-brief-2026-en.pdf', kind: 'official', title: 'Canadian Institute for Health Information (set up and funded by Canada’s federal, provincial and territorial governments) — Health Expenditure Data in Brief, November 2026' }
   };
 
   // ---- Roadmap step 5: the real-data block. ONE owner of every table value the two real-data dissections quote,
@@ -105,8 +110,18 @@
     // OLHI, Canada-wide, year ended 31 Mar 2026 (2026 Annual Report, pp. 14, 17, 19)
     olhi: { src: 'olhiAr', period: '2025-2026', complaints: 486, claim: 317,
             product: { disability: 124, life: 113, ehcDental: 98, travel: 67, accidentSickness: 48, retirement: 17, investment: 10, other: 9 },
-            inquiries: 6813, abInquiries: 565 }
+            inquiries: 6813, abInquiries: 565 },
+    // How fast medical costs rise. Three different measures, each from its owner:
+    // price of care (consumer price index, health), total health spending (health accounts), spending through insurance.
+    hkCpi: { src: 'csdCpi', table: '510-60003', health: { 2015: 84.0, 2024: 104.1, 2025: 105.7 }, yoy: { 2024: 2.7, 2025: 1.6 }, all: { 2015: 91.0, 2025: 108.9 } },
+    // HK$ million (che, privIns) and HK$ per head; che prev = 2023/24, last = 2024/25; privIns first = 2014/15, last = 2024/25
+    hkDha: { src: 'dha', period: '2024/25', che: { prev: 250022, last: 262513 }, perHead: 34890, privIns: { first: 10491, last: 26399 } },
+    abCpi: { src: 'scCpi', table: '18-10-0005-01', vectors: { health: 41694710, all: 41694625 },
+             health: { 2015: 139.8, 2023: 154.8, 2024: 159.5, 2025: 162.9 }, all: { 2015: 133.7, 2025: 172.2 } },
+    cihi: { src: 'cihi', abPerHead: { 2025: 9986, 2026: 10426 }, abPct: 4.4, caPrivInsPerHead: { 2023: 1058.0, 2024: 1153.6 }, caPrivPct: 9.0 }
   };
+  // Percentage change from a to b, rounded to dp decimals. Computed by OpenInsurance from the block.
+  function pctChange(a, b, dp) { var f = Math.pow(10, dp || 0); return Math.round((b / a - 1) * 100 * f) / f; }
   // Of 100,000 alive at each age, how many die before the next birthday (rounded, as the figures quote it).
   function per100k(qx) { return qx.map(function (q) { return Math.round(q * 1e5); }); }
   // Of 100 alive at 40, how many die before 65: 1 − l(65)/l(40), rounded. Computed by OpenInsurance from the table.
@@ -313,8 +328,8 @@
           en: 'VHIS: if medical expenses exceed the “reasonable and customary” level, the insured person pays the excess.',
           zh: '自願醫保：醫療費用超出「合理及慣常」水平，超出部分由受保人自付。' },
         { label: 'reported', src: 'alea',
-          en: 'Hong Kong medical inflation, from the WTW Global Medical Trends Survey as reported by Alea: 10.3% in 2024, 9.8% forecast for 2025. WTW’s own page refused automated reading on 2026-12-06, so this is second-hand.',
-          zh: '香港醫療通脹（WTW 全球醫療趨勢調查，經 Alea 轉述）：2024 年 10.3%，2025 年預測 9.8%。WTW 原頁 2026-12-06 拒絕自動讀取，所以屬第二手。' },
+          en: 'Hong Kong medical inflation, from the WTW Global Medical Trends Survey as reported by Alea: 10.3% in 2024, 9.8% forecast for 2025. WTW’s own page refused automated reading on 2026-12-06, so this is second-hand. It is insurers’ claim cost per insured person; no Hong Kong government body publishes that rate — the official price and spending series are in “How fast do medical costs rise?”.',
+          zh: '香港醫療通脹（WTW 全球醫療趨勢調查，經 Alea 轉述）：2024 年 10.3%，2025 年預測 9.8%。WTW 原頁 2026-12-06 拒絕自動讀取，所以屬第二手。佢係保險公司每位受保人嘅賠款成本；香港冇政府機構公開呢個升幅——官方價錢同開支數列見「醫療費升得幾快？」。' },
         { label: 'unverified',
           en: 'A “typical” 30-day waiting period for general illness: commonly quoted, varies by product — read your own policy.',
           zh: '一般疾病「通常」30 日等候期：坊間常見講法，逐個產品唔同——以你份保單為準。' }
@@ -479,8 +494,8 @@
           en: 'VHIS Standard Plan terms: at renewal the insurer may adjust the standard premium according to its premium schedule on an overall portfolio basis — not individually because your health changed.',
           zh: '自願醫保標準計劃條款：續保時保險公司可按其保費表、以整體組合為基礎調整標準保費——唔可以因你健康轉變而單獨調整。' },
         { label: 'reported', src: 'alea',
-          en: 'Hong Kong medical inflation (WTW survey, as reported by Alea): 10.3% in 2024, 9.8% forecast for 2025.',
-          zh: '香港醫療通脹（WTW 調查，經 Alea 轉述）：2024 年 10.3%，2025 年預測 9.8%。' },
+          en: 'Hong Kong medical inflation (WTW survey, as reported by Alea): 10.3% in 2024, 9.8% forecast for 2025. This is insurers’ claim cost per insured person, not the price of care; no official series measures it (see “How fast do medical costs rise?”).',
+          zh: '香港醫療通脹（WTW 調查，經 Alea 轉述）：2024 年 10.3%，2025 年預測 9.8%。呢個係保險公司每位受保人嘅賠款成本，唔係醫療價錢；冇官方數列量度佢（見「醫療費升得幾快？」）。' },
         { label: 'illustrative',
           en: 'Compounding arithmetic, not a forecast: a cost rising 10% a year reaches about 2.6 times in ten years (1.1 to the power 10 ≈ 2.59). Premiums do not track medical inflation one-for-one, but this is why a “doubled premium” stress test is not far-fetched.',
           zh: '複利算術，唔係預測：每年升 10%，十年後約係 2.6 倍（1.1 嘅 10 次方 ≈ 2.59）。保費唔會同醫療通脹一比一咁升，但呢條數解釋咗點解「保費翻倍」嘅試壓唔算誇張。' }
@@ -649,6 +664,67 @@
           en: 'Whole life and savings-plan premiums by age, for Hong Kong or Alberta: no seller we checked publishes a readable price table without a quote request, so none is shown.',
           zh: '香港或 Alberta 終身人壽及儲蓄計劃按年齡嘅保費：我哋查過嘅公司，冇一間唔使申請報價就公開可讀嘅價目表，所以唔顯示任何數字。' }
       ]
+    },
+
+    {
+      id: 'how-fast-medical-costs-rise', jur: ['hk', 'ab'], checked: '2026-12-07',
+      sources: [src('csdCpi'), src('dha'), src('scCpi'), src('cihi'), src('alea')],
+      en: {
+        title: 'How fast do medical costs rise?',
+        q: 'An agent says “medical inflation” runs at double digits, so your premium must too. Is that the price of a doctor’s visit, the hospital bill, or something else — and what do the official numbers say?',
+        gist: 'Three different numbers all get called “medical inflation”. The price of care rises slowly in both places. Total health spending rises faster, because people use more care. What insurers pay out per insured person rises fastest — and that is the number that moves your premium, yet no government in either place publishes it.',
+        body: [
+          'The price of care: the government’s consumer price index has a health part — the price of the same basket of visits, medicines and services, year after year. In both places it has moved close to prices in general: a little faster in Hong Kong, slower in Alberta (see figures).',
+          'Health spending: the health accounts add up everything a place spends on care, public and private. It grows faster than prices, because people are older, use more care, and new treatments cost more.',
+          'Insurers’ claim cost: what an insurer pays out per insured person each year — price times use, including new drugs and the private hospitals insured patients choose. Consultancies survey insurers for this “medical trend”; it is the rate behind premium rises (see “Why premiums rise every year”).',
+          'In Alberta the province pays for most hospital and doctor care, so private plans mostly pay for what public cover leaves out — drugs, dental, vision, travel. In Hong Kong insured patients usually choose private hospitals, where the bill grows with both price and how much care is given.',
+          'So when someone quotes one rate, ask which one: the price of care, total spending, or an insurer’s claim cost. Each can be true; they answer different questions.'
+        ],
+        deeper: [
+          'The Hong Kong survey rate is labelled reported: the survey firm’s own page refused automated reading, and no Hong Kong government body publishes an insurer claim-cost rate, so there is no official number to put in its place.',
+          'Spending through privately bought insurance growing faster than prices does not mean each policy grew that much: more people hold cover (the Voluntary Health Insurance Scheme began in 2019), so the total grows with the number insured too.',
+          'The latest Canadian spending figures are forecasts, and Hong Kong’s latest health accounts are provisional; both are revised as real data arrives, and the pack is re-checked when they move.',
+          'A few points a year compound over a policy’s life — see the compounding arithmetic in “Why premiums rise every year”.'
+        ]
+      },
+      zh: {
+        title: '醫療費升得幾快？',
+        q: 'Agent 話「醫療通脹」年年雙位數，所以你保費一定要跟住升。佢講緊嘅係睇醫生嘅價錢、醫院賬單，定係其他嘢？官方數字又點講？',
+        gist: '三個唔同嘅數字，都會俾人叫做「醫療通脹」。醫療服務嘅價錢，兩地都升得慢。整體醫療開支升得快啲，因為大家用多咗醫療。保險公司每位受保人嘅賠款升得最快——呢個先係推高你保費嘅數字，但兩地政府都冇公開。',
+        body: [
+          '醫療價錢：政府嘅消費物價指數有醫療部分——同一籃子求診、藥物同服務，逐年嘅價錢。兩地都同整體物價差唔多：香港快少少，Alberta 慢啲（見下面數據）。',
+          '醫療開支：醫療衞生總開支帳目將一個地方喺醫療上嘅所有開支加埋，公營私營都計。佢升得快過價錢，因為人口老咗、用多咗醫療、新療法更貴。',
+          '保險公司嘅賠款成本：保險公司每年為每位受保人賠出幾多——價錢乘用量，包括新藥，同受保病人揀嘅私家醫院。顧問公司向保險公司調查呢個「醫療趨勢」；保費加價就係跟佢（見「保費點解年年加？」）。',
+          '喺 Alberta，大部分醫院同醫生開支由省政府畀，所以私人計劃主要畀公營保障唔包嘅嘢——藥物、牙科、視力、旅遊。喺香港，受保病人通常揀私家醫院，賬單會隨價錢同治療用量一齊升。',
+          '所以有人講一個數，要問清楚係邊個：醫療價錢、整體開支，定係保險公司賠款成本。每個都可以係真；佢哋答緊唔同嘅問題。'
+        ],
+        deeper: [
+          '香港嗰個調查數字標「轉述」：調查公司原頁拒絕自動讀取，而香港冇政府機構公開保險公司賠款成本升幅，所以冇官方數字可以取代。',
+          '經私人購買保險嘅開支升得快過價錢，唔代表每份保單都升咁多：多咗人買保險（自願醫保 2019 年開始），總數亦隨受保人數上升。',
+          '加拿大最新開支數字係預測，香港最新醫療衞生總開支帳目係臨時數字；有實際數據就會修訂，數字一郁內容包就重新核實。',
+          '每年幾個百分點，喺保單成世複利起嚟唔細——見「保費點解年年加？」嘅複利算術。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'csdCpi',
+          en: 'Hong Kong Composite Consumer Price Index, health (Census and Statistics Department, table 510-60003, Oct 2019 – Sep 2020 = 100): 84.0 in 2015, 104.1 in 2024, 105.7 in 2025 — up 2.7% in 2024 and 1.6% in 2025 (the table’s own year-on-year change). From 2015 to 2025 health prices rose about 26% while all consumer prices rose about 20% (index 91.0 to 108.9; computed by OpenInsurance).',
+          zh: '香港綜合消費物價指數，醫療（政府統計處，表 510-60003，2019 年 10 月至 2020 年 9 月 = 100）：2015 年 84.0、2024 年 104.1、2025 年 105.7——2024 年升 2.7%、2025 年升 1.6%（表中按年變動）。2015 至 2025 年，醫療價錢升約 26%，整體消費物價升約 20%（指數 91.0 至 108.9；由 OpenInsurance 計出）。' },
+        { label: 'official', src: 'dha',
+          en: 'Hong Kong’s Domestic Health Accounts (Health Bureau, 2024/25 provisional): current health expenditure HK$262,513 million in 2024/25, up 5.0% on 2023/24’s HK$250,022 million (computed by OpenInsurance) — HK$34,890 per person. Spending through privately purchased insurance: HK$26,399 million in 2024/25 against HK$10,491 million in 2014/15, about 2.5 times in ten years (computed by OpenInsurance) — a total that grows with the number of people insured as well as with costs.',
+          zh: '香港醫療衞生總開支帳目（醫務衞生局，2024/25 臨時數字）：2024/25 年度經常醫療開支 HK$262,513 million（百萬），比 2023/24 年度 HK$250,022 million 升 5.0%（由 OpenInsurance 計出）——每人 HK$34,890。經私人購買保險嘅開支：2024/25 年度 HK$26,399 million，2014/15 年度 HK$10,491 million，十年約 2.5 倍（由 OpenInsurance 計出）——呢個總數隨受保人數同成本一齊升。' },
+        { label: 'official', src: 'scCpi',
+          en: 'Alberta Consumer Price Index, health care (Statistics Canada, table 18-10-0005-01, 2002 = 100): 139.8 in 2015, 154.8 in 2023, 159.5 in 2024, 162.9 in 2025 — up 3.0% in 2024 and 2.1% in 2025. From 2015 to 2025 health care prices rose about 17% while all consumer prices in Alberta rose about 29% (index 133.7 to 172.2). Changes computed by OpenInsurance.',
+          zh: 'Alberta 消費物價指數，醫療護理（加拿大統計局，表 18-10-0005-01，2002 = 100）：2015 年 139.8、2023 年 154.8、2024 年 159.5、2025 年 162.9——2024 年升 3.0%、2025 年升 2.1%。2015 至 2025 年，醫療護理價錢升約 17%，Alberta 整體消費物價升約 29%（指數 133.7 至 172.2）。變動由 OpenInsurance 計出。' },
+        { label: 'official', src: 'cihi',
+          en: 'Canadian Institute for Health Information, Health Expenditure Data in Brief (Nov 2026): Alberta’s total health spending per person C$10,426 in 2026, up 4.4% from C$9,986 in 2025 (both forecasts). Across Canada, spending by private insurance per person was C$1,153.6 in 2024, up 9.0% from C$1,058.0 in 2023 — the nearest official series to an insurer’s claim cost; it is Canada-wide, not Alberta-only.',
+          zh: '加拿大健康資訊研究所（CIHI），Health Expenditure Data in Brief（2026 年 11 月）：Alberta 每人醫療總開支 2026 年 C$10,426，比 2025 年 C$9,986 升 4.4%（兩個都係預測）。全加拿大經私人保險嘅每人開支，2024 年 C$1,153.6，比 2023 年 C$1,058.0 升 9.0%——最接近保險公司賠款成本嘅官方數列；係全國數字，唔係只計 Alberta。' },
+        { label: 'reported', src: 'alea',
+          en: 'Hong Kong insurers’ medical trend (WTW Global Medical Trends Survey, as reported by Alea; re-read 2026-12-07): 10.3% in 2024, 9.8% forecast for 2025. It measures claim cost per insured person, not prices. WTW’s own page refuses automated reading and no Hong Kong government body publishes this rate, so it stays reported.',
+          zh: '香港保險公司醫療趨勢（WTW 全球醫療趨勢調查，經 Alea 轉述；2026-12-07 重讀）：2024 年 10.3%，2025 年預測 9.8%。佢量度嘅係每位受保人賠款成本，唔係價錢。WTW 原頁拒絕自動讀取，香港亦冇政府機構公開呢個升幅，所以維持「轉述」。' },
+        { label: 'unverified',
+          en: 'An official insurer claim-cost (“medical trend”) rate for Hong Kong or for Alberta: no government body in either place publishes one that we could find, so none is shown from an official source.',
+          zh: '香港或 Alberta 官方嘅保險公司賠款成本（「醫療趨勢」）升幅：兩地都搵唔到有政府機構公開，所以冇官方來源嘅數字可以顯示。' }
+      ]
     }
   ];
 
@@ -803,7 +879,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    REAL_DATA: REAL_DATA, per100k: per100k, dieBefore65: dieBefore65,
+    REAL_DATA: REAL_DATA, per100k: per100k, dieBefore65: dieBefore65, pctChange: pctChange,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
