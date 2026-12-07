@@ -11,8 +11,8 @@ Founding brief: `openinsurance-idea-2026-11-21.md` in the Dawn workspace. Single
 ## Files
 - `index.html` — the page. URL = state: `?lang=zh`, `#dissections`, `#d-<id>` deep links (scrolled to after render).
 - `dissections.js` — the seed content pack: the one source of the published dissections, plus its rules and renderer.
-- `space.js` — the Space (step 2 prototype): a family ticks off each dissection, keeps notes and its own numbers. Reads ids/titles from `dissections.js` (no second copy); stores only in the browser (`localStorage` key `openinsurance-space-v1`), no network call, no analytics; download / load a JSON copy; forget wipes it. Bridges: OpenLaw wills (`#hk-will`, `#ab-will`), OpenHealth 死 hall (`#hall-si`).
-- `test.js` — `node test.js` (offline) / `node test.js --live` (also checks the deployed files match the repo by MD5, and that the Space's bridge anchors exist on the live OpenLaw / OpenHealth sites). CI runs it on every push and weekly.
+- `space.js` — the Space's config: a family ticks off each dissection, keeps notes and its own numbers. The Space itself is the shared Dawn Space module (`https://dawnstudio.app/lib/dawn-space/v1/dawn-space.js`, repo dawn-studio, its rules owned by `lib/dawn-space/v1/dawn-space.test.js`); this file holds only OpenInsurance's storage key (`openinsurance-space-v1`, unchanged), number fields, bridges and strings. Rows come from `dissections.js` (no second copy); no network call, no analytics; download / load a JSON copy; forget wipes it. Bridges: OpenLaw wills (`#hk-will`, `#ab-will`), OpenHealth 死 hall (`#hall-si`).
+- `test.js` — `node test.js` (fetches the shared Dawn Space module and fails unless its MD5 equals the pin in `SHARED_MD5`; `DAWN_SPACE_FILE=<path>` uses a local copy instead) / `node test.js --live` (also checks the deployed files match the repo by MD5, and that the Space's bridge anchors exist on the live OpenLaw / OpenHealth sites). CI runs it on every push and weekly.
 
 ## Pack rules (test.js fails if any breaks)
 - Every number wears one truth label: **official / primary** (government, law text, or the body itself stating its own rules), **market example** (a real product or quote; never a recommendation), **reported** (a primary figure read second-hand), **teaching example** (made-up numbers showing a method), **not verified** (common saying, no primary source).
@@ -35,5 +35,6 @@ No licensed professional has reviewed the pack yet.
 ## Space rules (test.js fails if any breaks)
 - One source: `space.js` holds no dissection id or text; rows come from `OpenInsuranceDissections.live()`.
 - Private: `space.js` makes no network call and has no analytics hook; the Space markup carries no `data-cta`.
-- No silent loss: a malformed import is refused whole with a reason; entries for a dissection no longer published are kept and counted; blocked storage is detected and the page says so.
+- No silent loss: a malformed import is refused whole with a reason; entries for a dissection no longer published are kept and counted; blocked storage is detected and the page says so; a stored Space that cannot be read is never overwritten by the next tick (the page says so until the family loads a copy or forgets).
+- One shared module: the page loads the Space from dawnstudio.app by URL (never a copy) and `test.js` pins its MD5; if it cannot load, the Space section says so.
 - Not yet: one Dawn account (`@dawn-studio/auth`) to sync across devices — named, not built; the calculator (step 3).
