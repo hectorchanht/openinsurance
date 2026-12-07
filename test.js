@@ -180,6 +180,123 @@ ok(/k10/.test(page) && /continuity triad/.test(page), 'founding END GOAL kept');
 ok(/property="og:image" content="https:\/\/openinsurance\.dawnstudio\.app\/og\.png"/.test(page) && fs.existsSync(path.join(__dirname, 'og.png')), 'media card (og.png) linked and present');
 ok(/rel="canonical"/.test(page), 'canonical link present');
 
+// --- coverage burn 2026-12-07: guard edges, render escaping, the page's own script -------------------
+// known(): a guard gap this suite found. It prints KNOWN BUG and does not turn CI red; when the product
+// code is fixed it prints FIXED, and the line should then move to ok(). See .planning/audits/coverage-2026-12-07.md.
+let knownBugs = 0;
+function known(fixed, name) { if (fixed) console.log('FIXED (move to ok): ' + name); else { knownBugs++; console.log('KNOWN BUG ' + name); } }
+
+// rules: branches the fixtures above never reached
+ok(D.dissectionProblems(null, NOW)[0] === 'not an object' && D.dissectionProblems('x', NOW)[0] === 'not an object', 'non-object dissection is rejected, not thrown on');
+ok(mut(d => { d.id = 'Bad_Id'; }).some(p => /kebab/.test(p)) && mut(d => { d.id = '-lead'; }).some(p => /kebab/.test(p)), 'non-kebab id is rejected');
+ok(mut(d => { d.checked = '6 Dec 2026'; }).some(p => /YYYY-MM-DD/.test(p)) && mut(d => { delete d.checked; }).some(p => /YYYY-MM-DD/.test(p)), 'checked must be an ISO date');
+ok(mut(d => { d.jur = []; }).some(p => /jur/.test(p)), 'empty jurisdiction list is rejected');
+ok(mut(d => { d.sources[0].title = '  '; }).some(p => /title/.test(p)), 'untitled source is rejected');
+ok(mut(d => { d.en.title = ''; }).some(p => /en\.title empty/.test(p)) && mut(d => { d.zh.q = ' '; }).some(p => /zh\.q empty/.test(p)), 'empty title / question is rejected');
+ok(mut(d => { d.en.body = ['one']; d.zh.body = ['一']; }).some(p => /body needs at least 2/.test(p)), 'a body of one point is rejected');
+ok(mut(d => { d.zh.deeper = ['一']; d.en.deeper = ['one']; }).some(p => /deeper needs at least 2/.test(p)), 'a deeper of one point is rejected');
+ok(mut(d => { d.zh.gist += ' 一成半％'; }).some(p => /prose carries a number/.test(p)), 'full-width ％ in prose is rejected');
+ok(mut(d => { d.en.body[0] += ' US$5'; }).some(p => /prose/.test(p)) && mut(d => { d.en.body[0] += ' C$5'; }).some(p => /prose/.test(p)), 'US$ / C$ in prose are rejected');
+ok(mut(d => { d.zh.gist += ' 立即投保'; }).some(p => /sales/.test(p)) && mut(d => { d.en.deeper[0] += ' Limited-time offer'; }).some(p => /sales/.test(p)), '繁中 and hyphenated sales language is rejected');
+ok(mut(d => { d.figures[0].en += ' Sign up today.'; }).some(p => /figure 0: sales/.test(p)), 'sales language inside a figure is rejected');
+ok(mut(d => { d.figures[0].zh = ''; }).some(p => /needs EN and 繁中/.test(p)), 'figure missing 繁中 is rejected');
+ok(mut(d => { d.sources[0].url += '?ref=agent'; }).some(p => /tracking/.test(p)) && mut(d => { d.sources[0].url += '&aff=1'; }).length > 0, 'ref= / aff params are rejected');
+ok(mut(d => { d.figures.push({ label: 'illustrative', src: 'icb', en: 'a', zh: 'b' }); }).some(p => /illustrative must not cite/.test(p)), 'teaching example claiming a source is rejected');
+ok(mut(d => { d.sources.push({ id: 'alea', url: 'https://alea.care/x', kind: 'reported', title: 'r' }); d.figures.push({ label: 'official', src: 'alea', en: 'a', zh: 'b' }); }).some(p => /non-official/.test(p)), 'official figure on a reported source is rejected');
+ok(mut(d => { d.figures.push({ label: 'reported', src: 'icb', en: 'a', zh: 'b' }); }).some(p => /should be labelled official/.test(p)), 'reported figure on an official source is rejected');
+ok(mut(d => { d.sources.push({ id: 'alea', url: 'https://alea.care/x', kind: 'reported', title: 'r' }); d.figures.push({ label: 'reported', src: 'alea', en: 'a', zh: 'b' }); }).length === 0, 'reported figure on a reported source passes');
+ok(mut(d => { d.sources[0].kind = 'blog'; }).some(p => /allowed blog host/.test(p)), 'unknown source kind is rejected');
+const staleAt = days => mut(d => { d.checked = '2026-01-01'; }).length === 0 && D.dissectionProblems(Object.assign(JSON.parse(JSON.stringify(good)), { checked: '2026-01-01' }), new Date(Date.parse('2026-01-01') + days * 864e5)).some(p => /stale/.test(p));
+ok(!staleAt(365) && staleAt(366), 'review window: day 365 still live, day 366 stale');
+// host allow-list edges
+[['https://WWW.ICB.ORG.HK/en/faq.html', true], ['https://icb.org.hk', true], ['https://sub.canada.ca/x', true],
+ ['https://evilicb.org.hk/x', false], ['https://www.icb.org.hk@evil.example/x', false], ['https://icb.org.hk:8443/x', false],
+ ['https://icb.org.hk./x', false], ['https://icb.org.hk/a b', false], ['javascript:alert(1)//icb.org.hk', false], ['ftp://icb.org.hk/x', false]
+].forEach(([u, want]) => ok(D.hostAllowed(u, 'official') === want, 'hostAllowed(' + u + ') === ' + want));
+ok(!D.hostAllowed(undefined, 'official') && !D.hostAllowed('https://icb.org.hk/', 'nope') && !D.hostAllowed('https://alea.care/', 'official'), 'hostAllowed: no url / unknown kind / wrong kind is refused');
+
+// guard gaps found (report, do not fix product code here)
+known(mut(d => { d.checked = '2099-01-01'; }).length > 0, 'a checked date in the future passes, so the 365-day review guard never fires for it (typo 2062 for 2026 = never stale)');
+known(mut(d => { d.checked = '2026-02-31'; }).length > 0, 'an impossible calendar date (2026-02-31) passes as checked (Date.parse rolls it to 3 March)');
+known(mut(d => { d.figures.push({ label: 'reported', src: 'constructor', en: 'a', zh: 'b' }); }).length > 0, 'a reported figure citing src "constructor" / "toString" passes: srcIds is a plain {} so prototype keys look like sources; the figure renders with no citation');
+known(mut(d => { d.sources.push(JSON.parse(JSON.stringify(d.sources[0]))); }).length > 0, 'two sources with the same id pass; a figure then cites whichever came last in srcIds but the first in renderHTML');
+known((() => { try { mut(d => { d.figures.push(null); }); return true; } catch (e) { return false; } })(), 'a null figure throws in dissectionProblems instead of being reported (live() / renderHTML would throw and blank the whole pack)');
+
+// render: escaping, fallback, citations
+{
+  const evil = JSON.parse(JSON.stringify(good)); evil.id = 'escape-fixture';
+  evil.en.title = 'A <b>bold</b> "title" & \'quote\''; evil.en.body[0] = '<img src=x onerror=alert(1)>';
+  evil.sources[0].title = '</a><script>alert(1)</script>';
+  D.DISSECTIONS.push(evil);
+  const h = D.renderHTML('en', NOW);
+  D.DISSECTIONS.pop();
+  ok(h.includes('id="d-escape-fixture"'), 'render fixture is live');
+  ok(h.includes('A &lt;b&gt;bold&lt;/b&gt; &quot;title&quot; &amp; &#39;quote&#39;') && !h.includes('<b>bold'), 'dissection title is HTML-escaped');
+  ok(!/<img|<script/i.test(h), 'dissection body and source titles are HTML-escaped');
+}
+ok(D.renderHTML('fr', NOW) === D.renderHTML('en', NOW) && D.renderHTML(undefined, NOW) === D.renderHTML('en', NOW), 'unknown language falls back to English');
+{
+  const h = D.renderHTML('en', NOW);
+  const figs = D.live(NOW).reduce((a, d) => a.concat(d.figures), []);
+  ok((h.match(/<li data-label="(official|market|reported)">[^]*?class="cite" href="https:/g) || []).length >= figs.filter(f => f.src).length && (h.match(/class="cite" href="https:/g) || []).length === figs.filter(f => f.src).length, 'every sourced figure carries a [source] link, unsourced ones none: ' + figs.filter(f => f.src).length);
+  ok((h.match(/<time datetime="\d{4}-\d{2}-\d{2}">/g) || []).length === 8, 'every dissection shows its checked date');
+  ok((h.match(/<li data-label="unverified">/g) || []).length === 2 * D.unverifiedList(NOW).length, 'each unverified figure renders in its dissection and again in Not verified');
+}
+{
+  const s2 = JSON.parse(JSON.stringify(D.DISSECTIONS.find(d => d.figures.some(f => f.label === 'unverified')))); s2.id = 'stale-uv'; s2.checked = '2019-01-01';
+  D.DISSECTIONS.push(s2);
+  const n = D.unverifiedList(NOW).length;
+  D.DISSECTIONS.pop();
+  ok(n === D.unverifiedList(NOW).length, 'Not verified list skips a stale dissection (no dangling #d- link)');
+}
+ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
+
+// the page's own inline script: run it against a stub DOM
+{
+  const vm = require('vm');
+  const m = /<script>(const L=[\s\S]*?)<\/script>/.exec(page);
+  ok(!!m, 'page inline script found');
+  const boot = (search, hash, storage) => {
+    const els = {}, el = id => (els[id] = els[id] || { id, attrs: {}, innerHTML: '', scrolled: false, setAttribute(k, v) { this.attrs[k] = String(v); }, scrollIntoView() { this.scrolled = true; } });
+    ['b-en', 'b-zh', 'dx', 'sp', 'd-term-vs-whole'].forEach(el);
+    const texts = [{ dataset: { i: 'k14' }, textContent: '' }, { dataset: { i: 'nope' }, textContent: 'keep' }];
+    const mounts = [], replaced = [];
+    const href = 'https://openinsurance.dawnstudio.app/' + search + hash;
+    const win = {
+      OpenInsuranceDissections: D,
+      OpenInsuranceSpace: { mount: (node, l, rows, ls, doc) => mounts.push({ node, l, rows, ls }) },
+      get localStorage() { if (storage === 'blocked') throw new Error('SecurityError'); return storage; }
+    };
+    const ctx = {
+      window: win, URL, URLSearchParams, Date, console,
+      location: { href, search, hash, pathname: '/' },
+      history: { replaceState: (a, b, u) => replaced.push(u) },
+      document: { documentElement: {}, querySelectorAll: () => texts, getElementById: id => els[id] || null }
+    };
+    ctx.OpenInsuranceDissections = win.OpenInsuranceDissections; ctx.OpenInsuranceSpace = win.OpenInsuranceSpace;
+    vm.runInNewContext(m[1], ctx);
+    return { els, texts, mounts, replaced, doc: ctx.document };
+  };
+  const en = boot('', '', {});
+  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The eight dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
+  ok(en.els['b-en'].attrs['aria-pressed'] === 'true' && en.els['b-zh'].attrs['aria-pressed'] === 'false', 'language buttons report aria-pressed');
+  ok(en.els.dx.innerHTML === D.renderHTML('en', NOW), 'page renders the pack into #dx');
+  ok(en.mounts.length === 1 && en.mounts[0].l === 'en' && en.mounts[0].rows.length === 8 && en.mounts[0].rows[0].title === D.live(NOW)[0].en.title && Object.keys(en.mounts[0].rows[0]).join() === 'id,title', 'Space mounts with id + title rows from the live pack');
+  ok(en.replaced.length === 0, 'boot does not rewrite the URL');
+  const zh = boot('?lang=zh', '#d-term-vs-whole', {});
+  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '八篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
+  ok(zh.els['d-term-vs-whole'].scrolled, '#d-<id> deep link scrolls into view');
+  ok(boot('?lang=fr', '', {}).doc.documentElement.lang === 'en', 'unknown ?lang= falls back to English');
+  ok(!boot('', '#d-missing', {}).els['d-term-vs-whole'].scrolled, 'a deep link to a missing id does not throw or scroll elsewhere');
+  zh.els['b-en'].onclick();
+  ok(zh.replaced[0] === '/#d-term-vs-whole' && zh.doc.documentElement.lang === 'en', 'switching to EN drops ?lang and keeps the #hash');
+  en.els['b-zh'].onclick();
+  ok(en.replaced[0] === '/?lang=zh' && en.mounts.length === 2 && en.mounts[1].l === 'zh', 'switching to 繁中 writes ?lang=zh and remounts the Space');
+  const blocked = boot('', '', 'blocked').mounts[0].ls;
+  let threw = false; try { blocked.getItem('k'); } catch (e) { threw = true; }
+  ok(threw && typeof blocked.removeItem === 'function', 'blocked localStorage: the Space gets a storage that throws, so it can say nothing is kept');
+}
+
 // --- live --------------------------------------------------------------------------------
 async function live() {
   const md5 = b => crypto.createHash('md5').update(b).digest('hex');
@@ -207,6 +324,6 @@ async function live() {
 }
 
 (process.argv.includes('--live') ? live() : Promise.resolve()).catch(e => ok(false, 'live: ' + e.message)).then(() => {
-  console.log(passed + ' passed, ' + failed + ' failed');
+  console.log(passed + ' passed, ' + failed + ' failed' + (knownBugs ? ', ' + knownBugs + ' known bugs (not failing)' : ''));
   process.exit(failed ? 1 : 0);
 });
