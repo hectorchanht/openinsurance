@@ -38,7 +38,8 @@ ok(mut(d => { d.figures.push({ label: 'market', src: 'icb', en: 'a', zh: 'b' });
 ok(D.hostAllowed('https://www.vhis.gov.hk/x', 'official') && !D.hostAllowed('https://vhis.gov.hk.example/x', 'official') && !D.hostAllowed('https://www.bowtie.com.hk/x', 'official'), 'host allow-list match');
 
 // --- the shipped pack ------------------------------------------------------------
-ok(D.DISSECTIONS.length === 8, 'seed pack has the eight dissections (STATUS says eight): ' + D.DISSECTIONS.length);
+const PACK = 10; // eight seed dissections (step 1) + two real-data dissections (step 5); STATUS and the index heading say ten
+ok(D.DISSECTIONS.length === PACK, 'pack has the ten dissections (STATUS says ten): ' + D.DISSECTIONS.length);
 D.DISSECTIONS.forEach(d => ok(D.dissectionProblems(d, NOW).length === 0, 'dissection ' + d.id + ' valid: ' + D.dissectionProblems(d, NOW).join('; ')));
 const ids = D.DISSECTIONS.map(d => d.id);
 ok(new Set(ids).size === ids.length, 'dissection ids unique');
@@ -59,10 +60,10 @@ ok(uv.length === D.DISSECTIONS.reduce((n, d) => n + d.figures.filter(f => f.labe
 // --- rendering ---------------------------------------------------------------------
 ['en', 'zh'].forEach(l => {
   const html = D.renderHTML(l, NOW);
-  ok((html.match(/<article class="card dx" id="d-/g) || []).length === 9, l + ': 8 dissections + Not verified render');
+  ok((html.match(/<article class="card dx" id="d-/g) || []).length === PACK + 1, l + ': ' + PACK + ' dissections + Not verified render');
   ids.forEach(id => ok(html.includes('id="d-' + id + '"') && html.includes('href="#d-' + id + '"'), l + ': anchor + index link d-' + id));
-  ok((html.match(/<details>/g) || []).length === 8, l + ': every dissection has Go deeper');
-  ok((html.match(/class="dx-src"/g) || []).length === 8, l + ': every dissection lists sources');
+  ok((html.match(/<details>/g) || []).length === PACK, l + ': every dissection has Go deeper');
+  ok((html.match(/class="dx-src"/g) || []).length === PACK, l + ': every dissection lists sources');
   Object.keys(D.LABELS).forEach(k => ok(html.includes('class="tl ' + D.LABELS[k].cls + '"'), l + ': label ' + k + ' renders'));
   ok(!/<script/i.test(html), l + ': rendered pack contains no script');
 });
@@ -112,6 +113,55 @@ global.DawnSpace = loadShared();
   ok(D.coverGap(null).missing.length === 6, 'no numbers at all: all six listed missing');
 }
 
+// --- roadmap step 5: real data — one owner (REAL_DATA), every figure shows it, every number labelled ----------
+{
+  const R = D.REAL_DATA, byId = id => D.DISSECTIONS.find(d => d.id === id);
+  const odds = byId('death-and-illness-by-age'), cost = byId('cost-by-age');
+  ok(!!odds && !!cost, 'step 5 ships two real-data dissections: death-and-illness-by-age, cost-by-age');
+  ok(['hk', 'ab'].every(j => odds.jur.includes(j) && cost.jur.includes(j)), 'step 5 covers both places (Hong Kong, Alberta) in each real-data dissection');
+  const fig = (d, src) => d.figures.find(f => f.src === src);
+  const n = (x, dp = 0) => x.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  // life tables: official, from an official host, per-100,000 one-year deaths and the 40→65 count match the block
+  [['hkLife', 'csdLife'], ['abLife', 'scLife']].forEach(([k, s]) => {
+    const t = R[k], f = fig(odds, s), src = odds.sources.find(x => x.id === s);
+    ok(f && f.label === 'official' && src.kind === 'official' && D.hostAllowed(src.url, 'official'), k + ': life-table figure is official, on an official host');
+    ['m', 'f'].forEach(sex => {
+      const per = D.per100k(t.qx[sex]);
+      R.ages.forEach((a, i) => {
+        ok(new RegExp('\\b' + per[i] + ' at (age )?' + a + '\\b').test(f.en), k + ' ' + sex + ' en shows ' + per[i] + ' at ' + a + ' (from q(x) ' + t.qx[sex][i] + ')');
+        ok(f.zh.includes(a + ' 歲 ' + per[i]), k + ' ' + sex + ' 繁中 shows ' + a + ' 歲 ' + per[i]);
+      });
+      const b = D.dieBefore65(t, sex);
+      ok(f.en.includes((sex === 'm' ? 'Of men alive at 40, about ' : 'of women, about ') + b + ' in 100') && f.zh.includes((sex === 'm' ? '約有 ' : '約 ') + b + ' 個'), k + ' ' + sex + ': about ' + b + ' in 100 alive at 40 die before 65 (1 − l65/l40)');
+    });
+    ok(f.en.includes(t.table) && f.zh.includes(t.table), k + ': figure names the table ' + t.table);
+  });
+  ok(D.per100k(R.hkLife.qx.m).join() === '44,94,253,602' && D.dieBefore65(R.abLife, 'm') === 12, 'per100k / dieBefore65 arithmetic pinned (HK men 44…602; Alberta men 12 in 100)');
+  ok(R.ages.every((a, i) => i === 0 || ['hkLife', 'abLife'].every(k => ['m', 'f'].every(s => R[k].qx[s][i] > R[k].qx[s][i - 1]))), 'the life tables rise with age at every step quoted (a typo that breaks the curve fails)');
+  // cancer
+  { const f = fig(odds, 'scCancer'), c = R.abCancer;
+    ['m', 'f'].forEach(sex => c.per100k[sex].forEach(v => ok(f.en.includes(n(v, 1)) && f.zh.includes(n(v, 1)), 'Alberta cancer ' + sex + ' ' + n(v, 1) + ' shown EN + 繁中')));
+    ok(f.label === 'official' && f.en.includes(c.table), 'Alberta cancer figure is official and names ' + c.table); }
+  { const f = fig(odds, 'hkcar'), c = R.hkCancer;
+    ok(f.label === 'official' && [c.cases.m, c.cases.f].every(v => f.en.includes(n(v)) && f.zh.includes(n(v))) && f.en.includes('70 for men, 64 for women') && f.en.includes('1 in ' + c.before75.m), 'HK cancer registry figure shows cases, median ages, 1 in 4 before 75'); }
+  ok(odds.figures.some(f => f.label === 'unverified' && /morbidity/.test(f.en)), 'no all-illness morbidity table is published: said plainly, labelled not verified, no number');
+  // prices: market examples, dated, never a recommendation
+  [['yearly', 'btYearly'], ['level20', 'btLevel']].forEach(([k, s]) => { const f = fig(cost, s), p = R.hkPrice[k];
+    ok(f && f.label === 'market' && D.hostAllowed(cost.sources.find(x => x.id === s).url, 'market'), 'HK ' + k + ' price is a market example on a market host');
+    ['m', 'f'].forEach(sex => p[sex].forEach((v, i) => ok(f.en.includes('HK$' + n(v) + ' at ' + R.ages[i]) && f.zh.includes(R.ages[i] + ' 歲 HK$' + n(v)), 'HK ' + k + ' ' + sex + ' HK$' + n(v) + ' at ' + R.ages[i]))); });
+  { const f = fig(cost, 'btYearly'), y = R.hkPrice.yearly;
+    ok(f.en.includes('about ' + Math.round(y.m[3] / y.m[0]) + ' times') && f.en.includes('about ' + Math.round(y.f[3] / y.f[0]) + ' times'), 'the 60-vs-30 price ratio in the text is the ratio of the block (' + Math.round(y.m[3] / y.m[0]) + ', ' + Math.round(y.f[3] / y.f[0]) + ')');
+    ok(/dated 4 Sep 2024/.test(f.en) && /dated 7 Jul 2026/.test(fig(cost, 'btLevel').en) && /not a recommendation/.test(f.en), 'HK prices are dated and say not a recommendation'); }
+  { const f = fig(cost, 'policyme'), p = R.caPrice;
+    ok(f && f.label === 'market' && /updated 3 Dec 2026/.test(f.en) && /not a recommendation/.test(f.en) && /no Alberta-only table/.test(f.en), 'Canada price is a dated market example and says it is Canada-wide, not Alberta-only');
+    ['m', 'f'].forEach(sex => p[sex].forEach(v => v === null ? 0 : ok(f.en.includes('C$' + n(v, 2)) && f.zh.includes('C$' + n(v, 2)), 'Canada ' + sex + ' C$' + n(v, 2) + ' shown EN + 繁中')));
+    ok(p.m[3] === null && /not offered from age 55/.test(f.en), 'a price the seller does not offer is said, never guessed'); }
+  ok(cost.figures.some(f => f.label === 'unverified' && /Whole life/.test(f.en)), 'no readable whole-life price table: said plainly, no number');
+  // hosts added for step 5 must be allow-listed for their kind only
+  ok(['https://www.censtatd.gov.hk/x', 'https://www150.statcan.gc.ca/x', 'https://www3.ha.org.hk/x'].every(u => D.hostAllowed(u, 'official')) && !D.hostAllowed('https://www.policyme.com/x', 'official') && D.hostAllowed('https://www.policyme.com/x', 'market') && !D.hostAllowed('https://statcan.gc.ca.example/x', 'official'), 'step 5 hosts: C&SD, Statistics Canada, Hospital Authority official; PolicyMe market only');
+  ok(R.read === '2026-12-07' && odds.checked === R.read && cost.checked === R.read, 'real-data dissections are checked on the day the tables were read');
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
@@ -123,7 +173,7 @@ D.DISSECTIONS.forEach(d => ok(!spSrc.includes(d.en.title) && !spSrc.includes(d.z
 // model
 let st = SP.empty();
 SP.setDone(st, packIds[0], true); SP.setNote(st, packIds[1], 'talk to mum'); SP.setNumber(st, 'income', '420,000'); SP.setNumber(st, 'years', '15');
-ok(SP.progress(st, packIds).done === 1 && SP.progress(st, packIds).total === 8, 'progress counts done dissections');
+ok(SP.progress(st, packIds).done === 1 && SP.progress(st, packIds).total === PACK, 'progress counts done dissections');
 // step 4: every input the method needs is a Space field (the calculator reads the Space, nothing else)
 ok(D.METHOD_INPUTS.every(k => SP.NUMBERS.some(n => n.id === k)), 'every method input is a Space number field: ' + D.METHOD_INPUTS.join());
 ok(['education', 'savings'].every(k => SP.NUMBERS.find(n => n.id === k && n.en && n.zh)), 'Space gains education + savings fields, EN and 繁中');
@@ -163,7 +213,7 @@ ok(SP.renderHTML('en', st, pack('en'), false).includes('class="sp-warn"') && !SP
 // render
 ['en', 'zh'].forEach(l => {
   const html = SP.renderHTML(l, st, pack(l), true);
-  ok((html.match(/class="sp-row"/g) || []).length === 8, l + ': one Space row per published dissection');
+  ok((html.match(/class="sp-row"/g) || []).length === PACK, l + ': one Space row per published dissection');
   packIds.forEach(id => ok(html.includes('href="#d-' + id + '"'), l + ': Space row links to #d-' + id));
   ok(SP.NUMBERS.every(n => html.includes('data-num="' + n.id + '"')), l + ': every private number field renders');
   ok(SP.BRIDGES.every(b => html.includes('href="' + b.url + '"')), l + ': bridges to OpenLaw and OpenHealth render');
@@ -355,7 +405,7 @@ ok(D.renderHTML('fr', NOW) === D.renderHTML('en', NOW) && D.renderHTML(undefined
   const h = D.renderHTML('en', NOW);
   const figs = D.live(NOW).reduce((a, d) => a.concat(d.figures), []);
   ok((h.match(/<li data-label="(official|market|reported)">[^]*?class="cite" href="https:/g) || []).length >= figs.filter(f => f.src).length && (h.match(/class="cite" href="https:/g) || []).length === figs.filter(f => f.src).length, 'every sourced figure carries a [source] link, unsourced ones none: ' + figs.filter(f => f.src).length);
-  ok((h.match(/<time datetime="\d{4}-\d{2}-\d{2}">/g) || []).length === 8, 'every dissection shows its checked date');
+  ok((h.match(/<time datetime="\d{4}-\d{2}-\d{2}">/g) || []).length === PACK, 'every dissection shows its checked date');
   ok((h.match(/<li data-label="unverified">/g) || []).length === 2 * D.unverifiedList(NOW).length, 'each unverified figure renders in its dissection and again in Not verified');
 }
 {
@@ -395,14 +445,14 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
     return { els, texts, mounts, replaced, calcs, doc: ctx.document };
   };
   const en = boot('', '', {});
-  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The eight dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
+  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The ten dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
   ok(en.els['b-en'].attrs['aria-pressed'] === 'true' && en.els['b-zh'].attrs['aria-pressed'] === 'false', 'language buttons report aria-pressed');
   ok(en.els.dx.innerHTML === D.renderHTML('en', NOW), 'page renders the pack into #dx');
-  ok(en.mounts.length === 1 && en.mounts[0].l === 'en' && en.mounts[0].rows.length === 8 && en.mounts[0].rows[0].title === D.live(NOW)[0].en.title && Object.keys(en.mounts[0].rows[0]).join() === 'id,title', 'Space mounts with id + title rows from the live pack');
+  ok(en.mounts.length === 1 && en.mounts[0].l === 'en' && en.mounts[0].rows.length === PACK && en.mounts[0].rows[0].title === D.live(NOW)[0].en.title && Object.keys(en.mounts[0].rows[0]).join() === 'id,title', 'Space mounts with id + title rows from the live pack');
   ok(en.replaced.length === 0, 'boot does not rewrite the URL');
   ok(en.calcs.length === 1 && en.calcs[0].node === en.els.calc && en.calcs[0].spNode === en.els.sp && en.calcs[0].l === 'en' && en.calcs[0].deps.D === D && en.calcs[0].deps.SP === en.calcs[0].deps.SP && en.calcs[0].deps.SP.mount, 'page mounts the calculator into #calc, reading #sp, with the pack\'s method');
   const zh = boot('?lang=zh', '#d-term-vs-whole', {});
-  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '八篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
+  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '十篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
   ok(zh.els['d-term-vs-whole'].scrolled, '#d-<id> deep link scrolls into view');
   ok(boot('?lang=fr', '', {}).doc.documentElement.lang === 'en', 'unknown ?lang= falls back to English');
   ok(!boot('', '#d-missing', {}).els['d-term-vs-whole'].scrolled, 'a deep link to a missing id does not throw or scroll elsewhere');
@@ -429,6 +479,34 @@ async function live() {
   }
   { const r = await fetch(SHARED_URL + '?v=' + Date.now(), { cache: 'no-store' }); const b = Buffer.from(await r.arrayBuffer());
     ok(r.status === 200 && md5(b) === SHARED_MD5, 'live shared Dawn Space ' + r.status + ' md5 ' + md5(b) + ' == pinned ' + SHARED_MD5); }
+  // step 5: re-read the official tables the pack quotes; a revision there turns this red until the pack is re-checked
+  {
+    const R = D.REAL_DATA;
+    const r = await fetch('https://www.censtatd.gov.hk/api/get.php?id=115-01021&lang=en&full_series=1', { cache: 'no-store' });
+    const ds = r.ok ? (await r.json()).dataSet || [] : [];
+    const q = (sex, age) => (ds.find(x => x.period === R.hkLife.period && x.SEX === sex.toUpperCase() && x.sv === 'QX' && x.AGEDesc === String(age)) || {}).figure;
+    const l = (sex, age) => (ds.find(x => x.period === R.hkLife.period && x.SEX === sex.toUpperCase() && x.sv === 'LX' && x.AGEDesc === String(age)) || {}).figure;
+    ['m', 'f'].forEach(s => {
+      ok(R.ages.every((a, i) => q(s, a) === R.hkLife.qx[s][i]), 'live C&SD 115-01021 ' + R.hkLife.period + ' q(x) ' + s + ' == pack: ' + R.ages.map(a => q(s, a)).join(','));
+      ok(l(s, 40) === R.hkLife.l40[s] && l(s, 65) === R.hkLife.l65[s], 'live C&SD l(40), l(65) ' + s + ' == pack');
+    });
+    const vecs = [].concat(R.abLife.qxVectors.m, R.abLife.qxVectors.f, R.abCancer.vectors.m, R.abCancer.vectors.f);
+    const w = await fetch('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(vecs.map(v => ({ vectorId: v, latestN: 6 }))) });
+    const wj = w.ok ? await w.json() : [];
+    const val = (v, ref) => { const o = wj.find(x => x.object && x.object.vectorId === v); const p = o && o.object.vectorDataPoint.find(d => d.refPer === ref); return p ? p.value : undefined; };
+    ['m', 'f'].forEach(s => {
+      ok(R.abLife.qxVectors[s].every((v, i) => val(v, '2022-01-01') === R.abLife.qx[s][i]), 'live Statistics Canada 13-10-0114-01 2022/2024 q(x) ' + s + ' == pack: ' + R.abLife.qxVectors[s].map(v => val(v, '2022-01-01')).join(','));
+      ok(R.abCancer.vectors[s].every((v, i) => val(v, '2023-01-01') === R.abCancer.per100k[s][i]), 'live Statistics Canada 13-10-0111-01 2023 cancer ' + s + ' == pack: ' + R.abCancer.vectors[s].map(v => val(v, '2023-01-01')).join(','));
+    });
+    // every step-5 source still answers (a moved price list or table page is a dead citation)
+    // Statistics Canada's table viewer refuses automated clients (HTTP 403, seen 2026-12-07); its numbers are checked
+    // above through Statistics Canada's own data API (WDS) instead, so a 403 there is not a dead citation.
+    for (const s of D.DISSECTIONS.filter(d => d.id === 'death-and-illness-by-age' || d.id === 'cost-by-age').reduce((a, d) => a.concat(d.sources), [])) {
+      if (/^https:\/\/www150\.statcan\.gc\.ca\/t1\/tbl1\/en\/tv\.action\?pid=\d+$/.test(s.url)) { ok(wj.length === vecs.length && wj.every(x => x.status === 'SUCCESS'), 'live step-5 source ' + s.id + ': table viewer refuses bots; its data answered through the WDS API'); continue; }
+      let st = 0; for (let i = 0; i < 3 && st !== 200; i++) { try { st = (await fetch(s.url, { headers: { 'User-Agent': 'Mozilla/5.0' } })).status; } catch (e) {} }
+      ok(st === 200, 'live step-5 source ' + s.id + ' answers 200: ' + st);
+    }
+  }
   // bridges: the sibling anchors the Space links to must exist on the live sibling sites
   const get = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' }); if (r.ok) return await r.text(); } catch (e) {} } return ''; };
   for (const b of require('./space.js').BRIDGES) {

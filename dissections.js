@@ -1,4 +1,4 @@
-/* OpenInsurance seed content pack v1 — the eight dissections.
+/* OpenInsurance content pack — the eight seed dissections (step 1) and two real-data dissections (step 5).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -38,8 +38,9 @@
 
   // Allowed hosts per source kind (subdomains count).
   var SOURCE_HOSTS = {
-    official: ['ird.gov.hk', 'vhis.gov.hk', 'canada.ca', 'kings-printer.alberta.ca', 'icb.org.hk'],
-    market:   ['bowtie.com.hk', 'policygenius.com'],
+    official: ['ird.gov.hk', 'vhis.gov.hk', 'canada.ca', 'kings-printer.alberta.ca', 'icb.org.hk',
+               'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk'],
+    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com'],
     reported: ['alea.care']
   };
 
@@ -54,8 +55,46 @@
     bowtie:   { url: 'https://www.bowtie.com.hk/en/insurance/critical-illness', kind: 'market', title: 'Bowtie — critical illness product page (Hong Kong)' },
     abAct:    { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer) — ss. 652, 653, 660, 666' },
     icb:      { url: 'https://www.icb.org.hk/en/faq.html', kind: 'official', title: 'Insurance Complaints Bureau (Hong Kong) — FAQ' },
-    ird:      { url: 'https://www.ird.gov.hk/eng/tax/edu.htm', kind: 'official', title: 'Inland Revenue Department (Hong Kong) — Estate duty' }
+    ird:      { url: 'https://www.ird.gov.hk/eng/tax/edu.htm', kind: 'official', title: 'Inland Revenue Department (Hong Kong) — Estate duty' },
+    // roadmap step 5: real data (read 2026-12-07)
+    csdLife:  { url: 'https://www.censtatd.gov.hk/en/web_table.html?id=115-01021', kind: 'official', title: 'Census and Statistics Department (Hong Kong) — table 115-01021, Hong Kong life tables (2025)' },
+    scLife:   { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310011401', kind: 'official', title: 'Statistics Canada — table 13-10-0114-01, complete life table, three-year estimates (Alberta, 2022–2024)' },
+    hkcar:    { url: 'https://www3.ha.org.hk/cancereg/pdf/factsheet/2024/all_2024.pdf', kind: 'official', title: 'Hong Kong Cancer Registry, Hospital Authority (statutory body) — Cancer of all sites in 2024 (Aug 2026)' },
+    scCancer: { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310011101', kind: 'official', title: 'Statistics Canada — table 13-10-0111-01, new cases of primary cancer by age group and sex (Alberta, 2023)' },
+    btYearly: { url: 'https://www.bowtie.com.hk/assets/product/term-life/Premium-Schedule-Term-Life-$1,000,000-03.pdf', kind: 'market', title: 'Bowtie — Standard Monthly Premium Schedule, Term Life (yearly renewable), HK$1,000,000 sum insured (dated 4 Sep 2024)' },
+    btLevel:  { url: 'https://www.bowtie.com.hk/assets/product/level-term-life/Premium-Schedule-Level-Term-Life-$1,000,000-01.pdf', kind: 'market', title: 'Bowtie — Standard Monthly Premium Schedule, Term Life 5/10/20 Year Plan, HK$1,000,000 sum insured (dated 7 Jul 2026)' },
+    policyme: { url: 'https://www.policyme.com/term-life-insurance/age', kind: 'market', title: 'PolicyMe — term life insurance rates by age (Canada; page updated 3 Dec 2026)' }
   };
+
+  // ---- Roadmap step 5: the real-data block. ONE owner of every table value the two real-data dissections quote,
+  // copied from the primary table on the date read. test.js fails if a figure's text and this block disagree, and
+  // `node test.js --live` re-reads the official tables (C&SD API, Statistics Canada WDS) and fails if they moved.
+  var REAL_DATA = {
+    read: '2026-12-07',
+    ages: [30, 40, 50, 60],
+    // q(x): probability that someone alive at exact age x dies before x+1. l(x): survivors at exact age x.
+    hkLife: { src: 'csdLife', table: '115-01021', period: '2025',
+              qx: { m: [0.00044092, 0.00094271, 0.00252938, 0.00602207], f: [0.00027311, 0.00046424, 0.00129843, 0.00287388] },
+              l40: { m: 985654, f: 990646 }, l65: { m: 901383, f: 948051 } },
+    abLife: { src: 'scLife', table: '13-10-0114-01', period: '2022/2024',
+              qx: { m: [0.00182, 0.00239, 0.00369, 0.00775], f: [0.00090, 0.00118, 0.00214, 0.00474] },
+              qxVectors: { m: [123311513, 123311543, 123311573, 123311603], f: [123311514, 123311544, 123311574, 123311604] },
+              l40: { m: 95689, f: 97427 }, l65: { m: 84308, f: 90387 } },
+    // new cancer cases per 100,000 a year, age bands 30–34, 40–44, 50–54, 60–64
+    abCancer: { src: 'scCancer', table: '13-10-0111-01', period: '2023',
+                per100k: { m: [53.8, 146.8, 364.2, 1054.3], f: [106.5, 295.1, 506.1, 888.8] },
+                vectors: { m: [43910048, 43910056, 43910064, 43910072], f: [43914288, 43914296, 43914304, 43914312] } },
+    hkCancer: { src: 'hkcar', period: '2024', cases: { m: 19457, f: 20315 }, medianAge: { m: 70, f: 64 }, before75: { m: 4, f: 4 } },
+    // standard monthly premium, HK$1,000,000 sum insured, non-smoker, age last birthday 30 / 40 / 50 / 60
+    hkPrice: { yearly: { src: 'btYearly', m: [38, 68, 152, 472], f: [29, 48, 113, 258] },
+               level20: { src: 'btLevel', m: [72, 170, 517, 1718], f: [53, 114, 319, 1189] } },
+    // average monthly rate, 20-year term, C$500,000, non-smoker, age bands 30–34 / 40–44 / 50–54; not offered 55+
+    caPrice: { src: 'policyme', m: [28.14, 50.60, 157.25, null], f: [19.82, 36.97, 105.73, null] }
+  };
+  // Of 100,000 alive at each age, how many die before the next birthday (rounded, as the figures quote it).
+  function per100k(qx) { return qx.map(function (q) { return Math.round(q * 1e5); }); }
+  // Of 100 alive at 40, how many die before 65: 1 − l(65)/l(40), rounded. Computed by OpenInsurance from the table.
+  function dieBefore65(t, sex) { return Math.round((1 - t.l65[sex] / t.l40[sex]) * 100); }
   function src(id) { var s = S[id]; return { id: id, url: s.url, kind: s.kind, title: s.title }; }
 
   var CHECKED = '2026-12-06';
@@ -467,6 +506,119 @@
           en: 'Hong Kong: that a death benefit paid to a named beneficiary sits outside the estate and is paid without waiting for probate is widely stated by insurers; we found no Hong Kong statute or regulator page we could read to cite it.',
           zh: '香港：「指定受益人嘅身故賠償唔屬遺產、唔使等遺產承辦」係保險公司普遍講法；我哋搵唔到可以讀到並引用嘅香港法例或監管頁面。' }
       ]
+    },
+
+    {
+      id: 'death-and-illness-by-age', jur: ['hk', 'ab'], checked: '2026-12-07',
+      sources: [src('csdLife'), src('scLife'), src('hkcar'), src('scCancer')],
+      en: {
+        title: 'How likely are death and serious illness at each age?',
+        q: 'One voice quotes frightening odds to sell you cover; another says “nothing will happen to me”. What do the official tables say for someone your age?',
+        gist: 'Governments publish the odds. Dying in any one year is rare when young and climbs steeply with age; serious illness such as cancer climbs the same way. Cover is cheap while the odds are low — and that is often when a family depends on an income most.',
+        body: [
+          'A life table is the government’s own count: of everyone alive at a birthday, how many die before the next one. Hong Kong’s Census and Statistics Department and Statistics Canada each publish one, by sex and single year of age.',
+          'The one-year odds at thirty are tiny; by sixty they are many times higher. That curve is why a premium rises with age (see “What does cover cost at each age?”).',
+          'Small yearly odds add up over a long stretch. The same tables show how many people alive at forty do not reach sixty-five — the years a family usually leans on an earner (see figures).',
+          'Morbidity — how often people fall ill — has no single official table covering all illnesses in either place. Cancer is the exception: each place runs a registry that counts new cases by age and sex.',
+          'The tables describe a whole population, not you. Smoking, health and family history move your own odds, and insurers price those in when they underwrite.'
+        ],
+        deeper: [
+          'Life expectancy at birth is an average over a whole life; it says little about the risk in the years your children depend on you. Read the age-by-age rows instead.',
+          'Insurers price from their own experience tables (people who passed underwriting), usually lighter than the population table. Those tables are not published for families to read.',
+          'Critical illness cover is priced from insurers’ and reinsurers’ private tables for many illnesses — one reason its prices are hard to compare.',
+          'Alberta’s life table pools three years; Hong Kong’s is one calendar year. Compare the shape of the curve, not the last decimal.'
+        ]
+      },
+      zh: {
+        title: '每個年齡，死亡同重病嘅機會有幾大？',
+        q: '有人講好嚇人嘅機率嚟賣保險，又有人話「我唔會有事」。官方數據表，對你呢個年紀嘅人實際點講？',
+        gist: '機率政府有公開。後生時任何一年過身嘅機會好細，之後隨年紀急升；癌症呢類重病都係咁升。機率低嘅年紀保費平——而屋企最依靠收入嘅，往往正係呢段日子。',
+        body: [
+          '生命表係政府自己點算：所有喺某個生日仍然在生嘅人，有幾多喺下一個生日前過身。香港政府統計處同加拿大統計局各自出一份，按性別、逐歲列出。',
+          '三十歲嗰年過身嘅機會極細；到六十歲已經高好多倍。保費隨年紀上升，就係因為呢條曲線（見「每個年齡嘅保費要幾多？」）。',
+          '每年細細嘅機率，累積落長年期就唔細。同一份表亦計得出：四十歲在生嘅人，有幾多捱唔到六十五歲——即係屋企通常最依靠收入嘅嗰段年期（見下面數據）。',
+          '發病率——人有幾常患病——兩地都冇一份涵蓋所有疾病嘅官方總表。癌症係例外：兩地都有癌症資料統計中心，按年齡、性別點算新症。',
+          '數據表講嘅係成個人口，唔係你個人。吸煙、健康、家族病史都會改變你自己嘅機率，保險公司核保時會將呢啲計入價錢。'
+        ],
+        deeper: [
+          '出生時預期壽命係成世人嘅平均數，講唔到仔女依靠你嗰幾年嘅風險。要睇逐歲嗰幾行。',
+          '保險公司用自己嘅經驗表定價（即係通過核保嘅人），通常比人口表輕。呢啲表唔會公開畀家庭睇。',
+          '危疾保險用保險公司同再保險公司私有嘅多種疾病數據表定價——呢個係危疾價錢難比較嘅原因之一。',
+          'Alberta 嘅生命表合併三年；香港嘅係單一年份。比較曲線形狀，唔好比較最尾一個小數位。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'csdLife',
+          en: 'Hong Kong life tables 2025 (Census and Statistics Department, table 115-01021): of every 100,000 people alive at a birthday, deaths before the next — men: 44 at age 30, 94 at 40, 253 at 50, 602 at 60; women: 27 at 30, 46 at 40, 130 at 50, 287 at 60. Of men alive at 40, about 9 in 100 die before 65; of women, about 4 in 100 (computed by OpenInsurance from the table’s survivors column).',
+          zh: '香港生命表 2025（政府統計處，表 115-01021）：每 100,000 個喺某個生日在生嘅人，到下個生日前過身嘅人數——男：30 歲 44、40 歲 94、50 歲 253、60 歲 602；女：30 歲 27、40 歲 46、50 歲 130、60 歲 287。40 歲在生嘅男士，每 100 個約有 9 個捱唔到 65 歲；女士每 100 個約 4 個（由 OpenInsurance 按表中存活人數計出）。' },
+        { label: 'official', src: 'scLife',
+          en: 'Alberta life table 2022–2024 (Statistics Canada, table 13-10-0114-01): of every 100,000 people alive at a birthday, deaths before the next — men: 182 at age 30, 239 at 40, 369 at 50, 775 at 60; women: 90 at 30, 118 at 40, 214 at 50, 474 at 60. Of men alive at 40, about 12 in 100 die before 65; of women, about 7 in 100 (computed by OpenInsurance from the table’s survivors column).',
+          zh: 'Alberta 生命表 2022–2024（加拿大統計局，表 13-10-0114-01）：每 100,000 個喺某個生日在生嘅人，到下個生日前過身嘅人數——男：30 歲 182、40 歲 239、50 歲 369、60 歲 775；女：30 歲 90、40 歲 118、50 歲 214、60 歲 474。40 歲在生嘅男士，每 100 個約有 12 個捱唔到 65 歲；女士每 100 個約 7 個（由 OpenInsurance 按表中存活人數計出）。' },
+        { label: 'official', src: 'hkcar',
+          en: 'Hong Kong Cancer Registry (Hospital Authority), 2024: 19,457 new cancer cases in men and 20,315 in women; median age at diagnosis 70 for men, 64 for women; the risk of a cancer diagnosis before age 75 is 1 in 4 for men and 1 in 4 for women.',
+          zh: '香港癌症資料統計中心（醫院管理局），2024 年：男性癌症新症 19,457 宗、女性 20,315 宗；確診年齡中位數男 70 歲、女 64 歲；75 歲前確診癌症嘅風險，男女都係 4 個有 1 個。' },
+        { label: 'official', src: 'scCancer',
+          en: 'Alberta, 2023 (Statistics Canada, table 13-10-0111-01): new cancer cases a year per 100,000 people — men: 53.8 at ages 30 to 34, 146.8 at 40 to 44, 364.2 at 50 to 54, 1,054.3 at 60 to 64; women: 106.5 at 30 to 34, 295.1 at 40 to 44, 506.1 at 50 to 54, 888.8 at 60 to 64.',
+          zh: 'Alberta，2023 年（加拿大統計局，表 13-10-0111-01）：每 100,000 人每年癌症新症——男：30 至 34 歲 53.8、40 至 44 歲 146.8、50 至 54 歲 364.2、60 至 64 歲 1,054.3；女：30 至 34 歲 106.5、40 至 44 歲 295.1、50 至 54 歲 506.1、60 至 64 歲 888.8。' },
+        { label: 'unverified',
+          en: 'An official morbidity table covering all illnesses by age, for Hong Kong or for Alberta: we found none published; the illness tables insurers price critical illness cover from are private, so none is shown.',
+          zh: '香港或 Alberta 按年齡、涵蓋所有疾病嘅官方發病率表：我哋搵唔到有公開；保險公司為危疾定價用嘅疾病數據表屬私有，所以唔顯示任何數字。' }
+      ]
+    },
+
+    {
+      id: 'cost-by-age', jur: ['hk', 'ab'], checked: '2026-12-07',
+      sources: [src('btYearly'), src('btLevel'), src('policyme')],
+      en: {
+        title: 'What does cover cost at each age?',
+        q: 'The same cover that costs a meal a month at thirty can cost a small rent at sixty. How fast does the price climb — and why do some plans start dearer but stay flat?',
+        gist: 'Price follows the life table: the insurer charges roughly what it expects to pay out, plus its costs. A yearly-renewable plan starts cheapest and climbs every year; a level plan charges more at first and holds the price for its term. Some sellers print the whole price list — read it before anyone quotes you.',
+        body: [
+          'Yearly renewable term: the price is reset at each birthday from the insurer’s age table. Cheap while young, it climbs steeply after fifty — the life table’s curve, passed on (see “How likely are death and serious illness at each age?”).',
+          'Level term (ten or twenty years): the insurer averages the rising cost across the term, so you pay more than the yearly price at the start and less near the end. Cancel early and you have prepaid for years you never used.',
+          'Women pay less than men of the same age because, in both places’ life tables, fewer women die at each age.',
+          'Long level terms are often not sold past a certain age at all: an insurer will not promise twenty flat years to someone of sixty.',
+          'Buying earlier locks a lower price only on a level plan, and only for its term. Buy for the years the family needs the cover (see “How much cover does a family need?”), not because the price looks low.'
+        ],
+        deeper: [
+          'These are standard published rates for healthy non-smokers. Underwriting can add a loading or an exclusion, and smokers pay more (the same schedules print smoker prices).',
+          'Hong Kong premiums also carry the Insurance Authority’s levy on top of the schedule.',
+          'A price list is a market example, never a recommendation: we show these sellers because they publish their tables openly; others may be cheaper or dearer.',
+          'Stress-test a yearly plan: look up its price at the age you will be when the youngest child becomes independent, and ask whether the family could still pay it.'
+        ]
+      },
+      zh: {
+        title: '每個年齡嘅保費要幾多？',
+        q: '同一份保障，三十歲每月一餐飯錢，六十歲可能等於一筆細租金。價錢升得幾快？點解有啲計劃起步貴啲但價錢唔郁？',
+        gist: '價錢跟生命表行：保險公司大約收預計要賠嘅數，再加成本。每年續保計劃起步最平、年年加；平準計劃頭幾年收多啲，但保期內價錢不變。有啲公司將成張價目表公開——任何人報價之前，先自己睇。',
+        body: [
+          '每年續保定期：每個生日按保險公司嘅年齡表重新定價。後生時平，五十歲後急升——即係生命表條曲線轉嫁畀你（見「每個年齡，死亡同重病嘅機會有幾大？」）。',
+          '平準定期（十年或二十年）：保險公司將逐年上升嘅成本攤平喺成個保期，所以頭幾年畀多過每年續保價，尾段就畀少啲。提早取消，即係預繳咗冇用過嘅年份。',
+          '同齡女士保費比男士平，因為兩地生命表都顯示，每個年齡過身嘅女士都較少。',
+          '長年期平準計劃好多時過咗某個年齡就唔再賣：保險公司唔會向六十歲嘅人承諾二十年唔加價。',
+          '早買鎖住較低價錢，只限平準計劃，亦只限保期之內。按屋企需要保障嘅年期去買（見「一個家庭需要幾多保額？」），唔好因為價錢睇落平就買。'
+        ],
+        deeper: [
+          '以上係健康、非吸煙人士嘅公開標準費率。核保可以加費或者加不保事項；吸煙人士要畀更多（同一份價目表有列吸煙價）。',
+          '香港保費喺價目表之上仲要加保險業監管局徵費。',
+          '價目表係市場實例，唔係推介：我哋展示呢幾間，係因為佢哋公開成張表；其他公司可能平啲或者貴啲。',
+          '為每年續保計劃試壓：查吓最細嗰個仔女自立嗰年你幾多歲、嗰陣價錢幾多，問自己屋企仲供唔供得起。'
+        ]
+      },
+      figures: [
+        { label: 'market', src: 'btYearly',
+          en: 'Hong Kong, Bowtie Term Life (yearly renewable), standard monthly premium for HK$1,000,000 cover, non-smoker, age last birthday (premium schedule dated 4 Sep 2024, read 2026-12-07; an example, not a recommendation): men HK$38 at 30, HK$68 at 40, HK$152 at 50, HK$472 at 60; women HK$29 at 30, HK$48 at 40, HK$113 at 50, HK$258 at 60. The Insurance Authority levy is extra. At 60 the price is about 12 times the price at 30 for men and about 9 times for women (computed by OpenInsurance).',
+          zh: '香港，Bowtie 定期人壽（每年續保），保額 HK$1,000,000、非吸煙、按上次生日年齡嘅標準月供保費（價目表日期 2024 年 9 月 4 日，2026-12-07 讀取；只作例子，唔係推介）：男 30 歲 HK$38、40 歲 HK$68、50 歲 HK$152、60 歲 HK$472；女 30 歲 HK$29、40 歲 HK$48、50 歲 HK$113、60 歲 HK$258。保監局徵費另計。60 歲嘅價錢，男士約係 30 歲嘅 12 倍，女士約 9 倍（由 OpenInsurance 計出）。' },
+        { label: 'market', src: 'btLevel',
+          en: 'Same insurer, 20-year level plan (premium schedule dated 7 Jul 2026), monthly, fixed for the 20 years: men HK$72 at 30, HK$170 at 40, HK$517 at 50, HK$1,718 at 60; women HK$53 at 30, HK$114 at 40, HK$319 at 50, HK$1,189 at 60.',
+          zh: '同一間保險公司，20 年平準計劃（價目表日期 2026 年 7 月 7 日），每月、20 年內不變：男 30 歲 HK$72、40 歲 HK$170、50 歲 HK$517、60 歲 HK$1,718；女 30 歲 HK$53、40 歲 HK$114、50 歲 HK$319、60 歲 HK$1,189。' },
+        { label: 'market', src: 'policyme',
+          en: 'Canada-wide (no Alberta-only table was readable), PolicyMe’s own average monthly rates for 20-year term, C$500,000 cover, non-smoker (page updated 3 Dec 2026; an example, not a recommendation): men C$28.14 at ages 30 to 34, C$50.60 at 40 to 44, C$157.25 at 50 to 54; women C$19.82 at 30 to 34, C$36.97 at 40 to 44, C$105.73 at 50 to 54; this 20-year term is not offered from age 55.',
+          zh: '全加拿大（讀唔到只計 Alberta 嘅表），PolicyMe 自己公開嘅 20 年定期平均月費，保額 C$500,000、非吸煙（頁面 2026 年 12 月 3 日更新；只作例子，唔係推介）：男 30 至 34 歲 C$28.14、40 至 44 歲 C$50.60、50 至 54 歲 C$157.25；女 30 至 34 歲 C$19.82、40 至 44 歲 C$36.97、50 至 54 歲 C$105.73；55 歲起唔提供呢個 20 年定期。' },
+        { label: 'unverified',
+          en: 'Whole life and savings-plan premiums by age, for Hong Kong or Alberta: no seller we checked publishes a readable price table without a quote request, so none is shown.',
+          zh: '香港或 Alberta 終身人壽及儲蓄計劃按年齡嘅保費：我哋查過嘅公司，冇一間唔使申請報價就公開可讀嘅價目表，所以唔顯示任何數字。' }
+      ]
     }
   ];
 
@@ -557,8 +709,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The eight dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
-    zh: { contents: '八篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
+    en: { contents: 'The ten dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
+    zh: { contents: '十篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -621,6 +773,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
+    REAL_DATA: REAL_DATA, per100k: per100k, dieBefore65: dieBefore65,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
