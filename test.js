@@ -176,6 +176,65 @@ ok(!SP.renderHTML('en', xss, pack('en'), true).includes('<img'), 'family notes a
 ok(Object.keys(SP.UI.en).every(k => SP.UI.zh[k]), 'every Space string has 繁中');
 ok(SP.BRIDGES.some(b => /openlaw\.dawnstudio\.app/.test(b.url) && /will/.test(b.anchor)) && SP.BRIDGES.some(b => /openhealth\.dawnstudio\.app/.test(b.url) && b.anchor === 'hall-si'), 'triad bridges named: OpenLaw wills, OpenHealth 死 hall');
 
+
+// --- roadmap step 4: the teaching calculator (calc.js) ------------------------------------------------
+{
+  const C = require('./calc.js');
+  const cSrc = fs.readFileSync(path.join(__dirname, 'calc.js'), 'utf8');
+  const deps = { D, SP };
+  ok(!/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bDA\.|posthog|navigator\.|document\.cookie|localStorage|import\s*\(/i.test(cSrc.replace(/\/\*[\s\S]*?\*\//, '')), 'privacy: calc.js makes no network call, never touches analytics, cookies or storage');
+  ok(Object.keys(C.UI.en).every(k => C.UI.zh[k]) && Object.keys(C.UI.zh).every(k => C.UI.en[k]), 'every calculator string has EN and 繁中');
+  const W = D.WORKED_FAMILY;
+  const full = { numbers: { income: 420000, years: 15, debts: 2400000, education: 500000, savings: 300000, cover: 600000 }, currency: 'HKD' };
+  ['en', 'zh'].forEach(l => {
+    const h = C.renderHTML(l, full, deps);
+    const yours = h.split('<details')[0];
+    ok(yours.includes('<strong>HKD 8,300,000</strong>') && yours.includes('HKD 6,300,000') && yours.includes('HKD 9,200,000'), l + ': the family\'s numbers are worked line by line to the gap');
+    ok(h.includes('class="tl t-illustrative">' + (l === 'zh' ? '教學例子' : 'Teaching example') + '<'), l + ': labelled teaching example');
+    ok(h.includes(C.UI[l].notAdvice), l + ': says not advice, not a verdict');
+    ok((yours.match(/class="calc-row/g) || []).length === 9, l + ': nine lines: six inputs, three totals');
+    D.METHOD_INPUTS.forEach(k => ok(yours.includes(SP.NUMBERS.find(n => n.id === k)[l]), l + ': line label for ' + k + ' comes from the Space field'));
+    ok(!/<script|data-cta|on\w+=/i.test(h), l + ': calculator markup has no script, no analytics hook, no inline handler');
+    ok(h.includes('href="#d-how-much-cover"') && h.includes('href="#space"') === false, l + ': links the method\'s dissection; no fill-in nag when complete');
+    const part = C.renderHTML(l, { numbers: { income: 420000, years: 15 }, currency: 'CAD' }, deps);
+    const py = part.split('<details')[0];
+    ok(py.includes('class="calc-say is-missing"') && !py.includes('<strong>CAD') && (py.match(/calc-blank/g) || []).length >= 4 + 3, l + ': blank inputs: shown blank, no total guessed');
+    ['debts', 'education', 'savings', 'cover'].forEach(k => ok(py.includes(SP.NUMBERS.find(n => n.id === k)[l]) && py.split('is-missing')[1].includes(SP.NUMBERS.find(n => n.id === k)[l]), l + ': blank ' + k + ' is named plainly'));
+    ok(py.includes('href="#space"'), l + ': blank inputs point back to the Space');
+    ok(C.renderHTML(l, { numbers: Object.assign({}, full.numbers, { cover: 20000000 }), currency: 'USD' }, deps).includes(C.UI[l].gapNeg + '<strong>USD 11,100,000</strong>'), l + ': more held than counted is said as arithmetic, not hidden');
+    ok(C.renderHTML(l, { numbers: Object.assign({}, full.numbers, { income: 1e308, years: 10 }), currency: 'HKD' }, deps).includes(C.UI[l].tooLarge) && !C.renderHTML(l, { numbers: Object.assign({}, full.numbers, { income: 1e308, years: 10 }), currency: 'HKD' }, deps).includes('Infinity'), l + ': overflow is said, never Infinity');
+    const wk = h.split('<details')[1] || '';
+    ok(wk.includes('<strong>HKD 8,300,000</strong>'), l + ': the worked family, through the same function, lands on the dissection\'s HK$8,300,000');
+    ok(C.renderHTML(l, {}, null).includes(C.UI[l].noSpace), l + ': no Space → says nothing was computed');
+  });
+  // one method: the calculator's sum is D.coverGap's, whatever that returns
+  const spy = { D: Object.assign({}, D, { coverGap: () => ({ missing: [], yearsTotal: 1, needs: 2, has: 3, gap: 424242 }) }), SP };
+  ok(C.renderHTML('en', full, spy).includes('<strong>HKD 424,242</strong>'), 'one method: the calculator shows whatever dissections.js coverGap computes (no second formula)');
+  ok(!/\*\s*n\.|n\.income\s*\*|\+\s*n\.debts/.test(cSrc), 'calc.js holds no arithmetic of the method');
+  // read(): the Space's rendered fields, parsed by the Space's own rules
+  const inp = (id, v) => ({ getAttribute: () => id, value: v });
+  const spEl = (vals, cur) => ({ querySelectorAll: () => Object.entries(vals).map(([k, v]) => inp(k, v)), querySelector: () => (cur ? { value: cur } : null) });
+  const r = C.read(spEl({ income: '420,000', years: '15', debts: 'abc', cover: '-3', savings: '' }, 'CAD'), SP);
+  ok(r.numbers.income === 420000 && r.numbers.years === 15 && !('debts' in r.numbers) && !('cover' in r.numbers) && !('savings' in r.numbers) && r.currency === 'CAD', 'read(): Space fields parsed by the Space\'s rules; garbage, negative and blank stay blank');
+  ok(C.read(spEl({}, 'BTC'), SP).currency === 'HKD', 'read(): unknown currency falls back to the Space default');
+  ok(Object.keys(C.read(null, SP).numbers).length === 0, 'read(): no Space element → no numbers, no throw');
+  // mount(): follows the Space as the family types; a language switch does not double-wire
+  {
+    const vals = { income: '420000' }, listeners = [];
+    const sp = Object.assign(spEl(vals, 'HKD'), { addEventListener: (t, f) => listeners.push([t, f]) });
+    const el = { innerHTML: '' };
+    C.mount(el, 'en', sp, deps);
+    ok(el.innerHTML.includes('HKD 420,000') && el.innerHTML.includes('is-missing'), 'mount(): first draw reads the Space');
+    Object.assign(vals, { years: '15', debts: '2400000', education: '500000', savings: '300000', cover: '600000' });
+    listeners.forEach(([t, f]) => t === 'change' && f());
+    ok(el.innerHTML.split('<details')[0].includes('<strong>HKD 8,300,000</strong>'), 'mount(): a Space change redraws the calculator');
+    C.mount(el, 'zh', sp, deps);
+    ok(listeners.length === 1 && el.innerHTML.includes('教學例子'), 'mount(): language switch redraws in 繁中 and wires the Space only once');
+    const el2 = { innerHTML: '' }; C.mount(el2, 'en', sp, null);
+    ok(el2.innerHTML.includes(C.UI.en.noSpace), 'mount(): Space missing → says so, never throws');
+  }
+}
+
 // --- page wiring + STATUS ------------------------------------------------------------
 const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 ok(/<script src="\/dissections\.js"><\/script>/.test(page), 'page loads dissections.js');
@@ -188,6 +247,9 @@ ok(!/function parse|getItem|setItem|createObjectURL/.test(spSrc), 'space.js is c
 ok(/getElementById\('sp'\)/.test(spSrc) && /could not load/.test(spSrc), 'if the shared module fails to load, the Space section says so');
 ok(/OpenInsuranceSpace\.mount\(sp,l,OpenInsuranceDissections\.live\(/.test(page), 'page mounts the Space from the live pack on language switch');
 ok(/id="space"/.test(page) && /id="sp"/.test(page), 'page has the Space section (#space deep link)');
+ok(/<section class="block" id="calculator">[^]*?<div id="calc"><\/div>/.test(page) && page.indexOf('id="space"') < page.indexOf('id="calculator"'), 'page has the calculator section (#calculator), after the Space');
+ok(/<script src="\/calc\.js"><\/script>/.test(page) && page.indexOf('src="/space.js"') < page.indexOf('src="/calc.js"'), 'page loads calc.js after space.js');
+ok(/OpenInsuranceCalc\.mount\(calc,l,sp,\{D:window\.OpenInsuranceDissections,SP:window\.OpenInsuranceSpace\}\)/.test(page), 'page mounts the calculator on the Space, with the pack\'s method, on language switch');
 ok(/URLSearchParams\(location\.search\)\.get\('lang'\)/.test(page), 'URL = state: ?lang= is read');
 ok(/history\.replaceState/.test(page), 'URL = state: language is written to the URL');
 ok(/scrollIntoView/.test(page), 'URL = state: #d-<id> deep link scrolls after render');
@@ -306,13 +368,14 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
   ok(!!m, 'page inline script found');
   const boot = (search, hash, storage) => {
     const els = {}, el = id => (els[id] = els[id] || { id, attrs: {}, innerHTML: '', scrolled: false, setAttribute(k, v) { this.attrs[k] = String(v); }, scrollIntoView() { this.scrolled = true; } });
-    ['b-en', 'b-zh', 'dx', 'sp', 'd-term-vs-whole'].forEach(el);
+    ['b-en', 'b-zh', 'dx', 'sp', 'calc', 'd-term-vs-whole'].forEach(el);
     const texts = [{ dataset: { i: 'k14' }, textContent: '' }, { dataset: { i: 'nope' }, textContent: 'keep' }];
-    const mounts = [], replaced = [];
+    const mounts = [], replaced = [], calcs = [];
     const href = 'https://openinsurance.dawnstudio.app/' + search + hash;
     const win = {
       OpenInsuranceDissections: D,
       OpenInsuranceSpace: { mount: (node, l, rows, ls, doc) => mounts.push({ node, l, rows, ls }) },
+      OpenInsuranceCalc: { mount: (node, l, spNode, deps) => calcs.push({ node, l, spNode, deps }) },
       get localStorage() { if (storage === 'blocked') throw new Error('SecurityError'); return storage; }
     };
     const ctx = {
@@ -321,9 +384,9 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
       history: { replaceState: (a, b, u) => replaced.push(u) },
       document: { documentElement: {}, querySelectorAll: () => texts, getElementById: id => els[id] || null }
     };
-    ctx.OpenInsuranceDissections = win.OpenInsuranceDissections; ctx.OpenInsuranceSpace = win.OpenInsuranceSpace;
+    ctx.OpenInsuranceDissections = win.OpenInsuranceDissections; ctx.OpenInsuranceSpace = win.OpenInsuranceSpace; ctx.OpenInsuranceCalc = win.OpenInsuranceCalc;
     vm.runInNewContext(m[1], ctx);
-    return { els, texts, mounts, replaced, doc: ctx.document };
+    return { els, texts, mounts, replaced, calcs, doc: ctx.document };
   };
   const en = boot('', '', {});
   ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The eight dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
@@ -331,6 +394,7 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
   ok(en.els.dx.innerHTML === D.renderHTML('en', NOW), 'page renders the pack into #dx');
   ok(en.mounts.length === 1 && en.mounts[0].l === 'en' && en.mounts[0].rows.length === 8 && en.mounts[0].rows[0].title === D.live(NOW)[0].en.title && Object.keys(en.mounts[0].rows[0]).join() === 'id,title', 'Space mounts with id + title rows from the live pack');
   ok(en.replaced.length === 0, 'boot does not rewrite the URL');
+  ok(en.calcs.length === 1 && en.calcs[0].node === en.els.calc && en.calcs[0].spNode === en.els.sp && en.calcs[0].l === 'en' && en.calcs[0].deps.D === D && en.calcs[0].deps.SP === en.calcs[0].deps.SP && en.calcs[0].deps.SP.mount, 'page mounts the calculator into #calc, reading #sp, with the pack\'s method');
   const zh = boot('?lang=zh', '#d-term-vs-whole', {});
   ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '八篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
   ok(zh.els['d-term-vs-whole'].scrolled, '#d-<id> deep link scrolls into view');
@@ -340,6 +404,7 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
   ok(zh.replaced[0] === '/#d-term-vs-whole' && zh.doc.documentElement.lang === 'en', 'switching to EN drops ?lang and keeps the #hash');
   en.els['b-zh'].onclick();
   ok(en.replaced[0] === '/?lang=zh' && en.mounts.length === 2 && en.mounts[1].l === 'zh', 'switching to 繁中 writes ?lang=zh and remounts the Space');
+  ok(en.calcs.length === 2 && en.calcs[1].l === 'zh', 'switching to 繁中 redraws the calculator in 繁中');
   const blocked = boot('', '', 'blocked').mounts[0].ls;
   let threw = false; try { blocked.getItem('k'); } catch (e) { threw = true; }
   ok(threw && typeof blocked.removeItem === 'function', 'blocked localStorage: the Space gets a storage that throws, so it can say nothing is kept');
@@ -349,7 +414,7 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
 async function live() {
   const md5 = b => crypto.createHash('md5').update(b).digest('hex');
   const base = 'https://openinsurance.dawnstudio.app/';
-  for (const f of ['index.html', 'dissections.js', 'space.js', 'GRILLING.md']) {
+  for (const f of ['index.html', 'dissections.js', 'space.js', 'calc.js', 'GRILLING.md']) {
     const r = await fetch(base + (f === 'index.html' ? '' : f) + '?v=' + Date.now(), { cache: 'no-store' });
     const body = Buffer.from(await r.arrayBuffer());
     ok(r.status === 200, 'live ' + f + ' 200: ' + r.status);
