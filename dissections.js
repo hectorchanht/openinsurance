@@ -39,7 +39,7 @@
   // Allowed hosts per source kind (subdomains count).
   var SOURCE_HOSTS = {
     official: ['ird.gov.hk', 'vhis.gov.hk', 'canada.ca', 'kings-printer.alberta.ca', 'icb.org.hk',
-               'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk'],
+               'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com'],
     reported: ['alea.care']
   };
@@ -63,7 +63,10 @@
     scCancer: { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310011101', kind: 'official', title: 'Statistics Canada — table 13-10-0111-01, new cases of primary cancer by age group and sex (Alberta, 2023)' },
     btYearly: { url: 'https://www.bowtie.com.hk/assets/product/term-life/Premium-Schedule-Term-Life-$1,000,000-03.pdf', kind: 'market', title: 'Bowtie — Standard Monthly Premium Schedule, Term Life (yearly renewable), HK$1,000,000 sum insured (dated 4 Sep 2024)' },
     btLevel:  { url: 'https://www.bowtie.com.hk/assets/product/level-term-life/Premium-Schedule-Level-Term-Life-$1,000,000-01.pdf', kind: 'market', title: 'Bowtie — Standard Monthly Premium Schedule, Term Life 5/10/20 Year Plan, HK$1,000,000 sum insured (dated 7 Jul 2026)' },
-    policyme: { url: 'https://www.policyme.com/term-life-insurance/age', kind: 'market', title: 'PolicyMe — term life insurance rates by age (Canada; page updated 3 Dec 2026)' }
+    policyme: { url: 'https://www.policyme.com/term-life-insurance/age', kind: 'market', title: 'PolicyMe — term life insurance rates by age (Canada; page updated 3 Dec 2026)' },
+    // roadmap step 6: real data, part 2 (read 2026-12-07)
+    icbAr:    { url: 'https://www.icb.org.hk/files/ar_2025_26.pdf', kind: 'official', title: 'Insurance Complaints Bureau (Hong Kong) — Annual Report 2025-2026: statistics for 1 Jan to 31 Dec 2025 (Tables 1–3) and its 2025 survey of member insurers' },
+    olhiAr:   { url: 'https://olhi-oap.ca/wp-content/uploads/2026/09/OLHI-2026-Annual-Report.pdf', kind: 'official', title: 'OmbudService for Life and Health Insurance (OLHI, Canada) — 2026 Annual Report, year ended 31 Mar 2026: complaints by product and by company function' }
   };
 
   // ---- Roadmap step 5: the real-data block. ONE owner of every table value the two real-data dissections quote,
@@ -89,7 +92,20 @@
     hkPrice: { yearly: { src: 'btYearly', m: [38, 68, 152, 472], f: [29, 48, 113, 258] },
                level20: { src: 'btLevel', m: [72, 170, 517, 1718], f: [53, 114, 319, 1189] } },
     // average monthly rate, 20-year term, C$500,000, non-smoker, age bands 30–34 / 40–44 / 50–54; not offered 55+
-    caPrice: { src: 'policyme', m: [28.14, 50.60, 157.25, null], f: [19.82, 36.97, 105.73, null] }
+    caPrice: { src: 'policyme', m: [28.14, 50.60, 157.25, null], f: [19.82, 36.97, 105.73, null] },
+    // ---- step 6 (read 2026-12-07) ----
+    // Hong Kong ICB, claim-related complaints closed in 2025 (Annual Report 2025-2026, Table 2 rows / columns, Table 3)
+    icb: { src: 'icbAr', period: '2025', closed: 447,
+           nature: { terms: 244, excluded: 76, nondisclosure: 60, amount: 51, conditions: 9, other: 7 },
+           policy: { medical: 205, travel: 94, ci: 75, pa: 43, fire: 12, other: 8, life: 6, motor: 4 },
+           outcome: { settled: 113, noCase: 194, withdrawn: 84, panel: 56, panelForComplainant: 11, panelForInsurer: 45 },
+           paidTo: 124, paidHKDm: 13.6,
+           // ICB's survey of its member insurers, personal insurance claims in 2025 (Annual Report 2025-2026, chairman's review)
+           survey: { claimsM: 4, paidHKDbn: 44.1, settledPct: 91, responsePct: 66, marketPct: 90 } },
+    // OLHI, Canada-wide, year ended 31 Mar 2026 (2026 Annual Report, pp. 14, 17, 19)
+    olhi: { src: 'olhiAr', period: '2025-2026', complaints: 486, claim: 317,
+            product: { disability: 124, life: 113, ehcDental: 98, travel: 67, accidentSickness: 48, retirement: 17, investment: 10, other: 9 },
+            inquiries: 6813, abInquiries: 565 }
   };
   // Of 100,000 alive at each age, how many die before the next birthday (rounded, as the figures quote it).
   function per100k(qx) { return qx.map(function (q) { return Math.round(q * 1e5); }); }
@@ -355,8 +371,8 @@
     },
 
     {
-      id: 'why-claims-are-refused', jur: ['hk', 'ab'], checked: CHECKED,
-      sources: [src('icb'), src('abAct')],
+      id: 'why-claims-are-refused', jur: ['hk', 'ab'], checked: '2026-12-07',
+      sources: [src('icb'), src('abAct'), src('icbAr'), src('olhiAr')],
       en: {
         title: 'Why claims are refused',
         q: 'Years of premiums, one claim, refused for “non-disclosure”. Is refusal the insurer’s habit — or are there mines you can clear in advance?',
@@ -366,13 +382,14 @@
           'Waiting period: a term of the contract, not a conspiracy.',
           'Exclusions: for example injuries linked to alcohol or high-risk activity, or treatment the policy lists as excluded.',
           'Documents: missing medical reports, a disputed cause of death, an unverified beneficiary — usually fixable, only slow.',
-          'If you believe a refusal is wrong, Hong Kong’s Insurance Complaints Bureau handles personal-policy disputes free of charge before any court case (see figures).'
+          'If you believe a refusal is wrong, Hong Kong’s Insurance Complaints Bureau handles personal-policy disputes free of charge before any court case (see figures).',
+          'What the complaint bodies count: in Hong Kong the largest share of claim disputes is not fraud or paperwork but how the policy’s own wording applies to what happened, then exclusions, then non-disclosure; hospital and medical cover brings the most disputes. Canada’s ombudservice counts by product, not by cause: disability, life and extended health cover lead (see figures).'
         ],
         deeper: [
           'Utmost good faith: you must disclose every material fact — anything that would change whether, or at what price, the insurer accepts you. Unsure? Write it down, let underwriting decide, and keep a copy.',
           'Incontestability: in Alberta a life policy in force for two years can no longer be voided for non-disclosure unless there was fraud (see figures). Medical policies and other places may differ.',
           'Checklist: fill in the form yourself and answer every question; when in doubt, declare doctor visits; keep the application and the underwriting result; get an agent’s promises in writing; review cover and beneficiaries every year.',
-          'Refusal-rate figures that circulate online come from mixed sources; none could be verified, so none is shown here.'
+          'A refusal rate is harder to pin down than it looks. Hong Kong’s complaint bureau now publishes the insurers’ own settlement figure from a survey of its members, but it does not say what the rest are — refused, still open or withdrawn. Canada and Alberta publish no such figure (see figures).'
         ]
       },
       zh: {
@@ -384,13 +401,14 @@
           '等候期：係合約條款，唔係陰謀。',
           '不保事項：例如同飲酒或高危活動有關嘅受傷，或者保單列明唔包嘅治療。',
           '文件：醫療報告唔齊、死因有爭議、受益人身份未核實——多數補得返，只係慢。',
-          '覺得拒賠唔合理，香港保險投訴局免費處理個人保單爭議，唔使一嚟就打官司（見下面數據）。'
+          '覺得拒賠唔合理，香港保險投訴局免費處理個人保單爭議，唔使一嚟就打官司（見下面數據）。',
+          '投訴機構自己點算：香港索償爭議最多嘅，唔係欺詐、唔係文件，而係保單條款點樣套用落發生咗嘅事，跟住係不保事項，再之後係未披露；住院同醫療保險引起嘅爭議最多。加拿大嘅申訴機構按產品點算，唔按原因：傷殘、人壽同額外醫療保障排頭（見下面數據）。'
         ],
         deeper: [
           '最高誠信原則：你要披露所有重要事實——即係會影響保險公司接唔接、收幾多錢嘅事實。唔肯定？寫低，畀核保部決定，留副本。',
           '不可爭議：喺 Alberta，人壽保單生效滿兩年，除非涉及欺詐，唔可以再以未披露為由令保單無效（見下面數據）。醫療保單同其他地區可能唔同。',
           '清單：自己填表、逐題答；有疑問嘅求診紀錄照報；保留申請表同核保結果；agent 承諾要書面；每年檢討保障同受益人。',
-          '網上流傳嘅「拒賠率」來源混雜，冇一個核實到，所以呢度唔顯示。'
+          '「拒賠率」比睇落難定。香港保險投訴局而家公開咗佢向會員保險公司調查得嚟、保險公司自己嘅賠付數字，但冇講餘下嗰啲係乜——拒賠、未完，定係撤回。加拿大同 Alberta 都冇公開類似數字（見下面數據）。'
         ]
       },
       figures: [
@@ -403,9 +421,21 @@
         { label: 'unverified',
           en: 'A Hong Kong “two-year incontestable” rule for life policies: commonly said; we found no Hong Kong statute or regulator page we could read to cite it.',
           zh: '香港人壽保單「兩年不可爭議」：坊間常講；我哋搵唔到可以讀到並引用嘅香港法例或監管頁面。' },
+        { label: 'official', src: 'icbAr',
+          en: 'Insurance Complaints Bureau, claim-related complaints closed in 2025 (Annual Report 2025-2026, Table 2), 447 in all, by cause: how a policy term applies 244, excluded items 76, non-disclosure 60, amount of indemnity 51, breach of policy conditions 9, other 7. By type of policy: hospitalization / medical 205, travel 94, critical illness 75, personal accident / disability 43, fire / household 12, life 6, motor 4, other 8.',
+          zh: '香港保險投訴局，2025 年審結嘅索償相關投訴（2025-2026 年報，表二），共 447 宗，按類別：保單條款點樣套用 244、不保事項 76、未披露事實 60、賠償金額 51、違反保單條件 9、其他 7。按保單類別：住院／醫療 205、旅遊 94、危疾 75、個人意外／傷殘 43、火險／家居 12、人壽 6、汽車 4、其他 8。' },
+        { label: 'official', src: 'icbAr',
+          en: 'The same 447 cases by outcome (Table 3): 113 settled between insurer and complainant through the bureau, 194 had no prima facie case, 84 were withdrawn, 56 went to the Complaints Panel — which ruled for the complainant in 11 and upheld the insurer in 45. In all, 124 complainants received about HK$13.6 million.',
+          zh: '同一批 447 宗嘅結果（表三）：113 宗經投訴局由保險公司同投訴人和解、194 宗表面證據不成立、84 宗撤回、56 宗交投訴委員會——裁定投訴人得直 11 宗、維持保險公司決定 45 宗。合共 124 位投訴人收到約 HK$13.6 million（1,360 萬港元）。' },
+        { label: 'official', src: 'icbAr',
+          en: 'The bureau’s survey of its member insurers for 2025 (66% answered, covering over 90% of the market): nearly 4 million personal insurance claims, payouts over HK$44.1 billion, an overall claims settlement rate close to 91%. These are the insurers’ own figures; the report does not define the settlement rate, so the other 9 in 100 (computed by OpenInsurance) are not all refusals — some may be still open or withdrawn.',
+          zh: '投訴局向會員保險公司做嘅 2025 年調查（66% 回覆，覆蓋超過 90% 市場）：個人保險索償接近 4 million（400 萬）宗，賠款超過 HK$44.1 billion（441 億港元），整體賠付率接近 91%。呢啲係保險公司自己嘅數字；年報冇界定「賠付率」，所以餘下每 100 宗嘅 9 宗（由 OpenInsurance 計出）唔全部係拒賠——部分可能未完或者撤回。' },
+        { label: 'official', src: 'olhiAr',
+          en: 'OmbudService for Life and Health Insurance, Canada-wide, year ended 31 Mar 2026 (2026 Annual Report): 486 complaints reviewed, 317 of them about a claim. By product: disability 124, life 113, extended health / dental 98, travel 67, accident and sickness 48, retirement 17, investment 10, other 9. OLHI counts by product and company function, not by cause, so there is no Canadian non-disclosure count; Alberta is not split out (565 of OLHI’s 6,813 inquiries came from Alberta).',
+          zh: '加拿大人壽及健康保險申訴服務（OLHI），全加拿大，截至 2026 年 3 月 31 日嘅年度（2026 年報）：審閱 486 宗投訴，其中 317 宗關於索償。按產品：傷殘 124、人壽 113、額外醫療／牙科 98、旅遊 67、意外及疾病 48、退休 17、投資 10、其他 9。OLHI 按產品同公司職能點算，唔按原因，所以加拿大冇「未披露」嘅數字；Alberta 冇單獨列出（OLHI 6,813 宗查詢之中，565 宗來自 Alberta）。' },
         { label: 'unverified',
-          en: 'Industry-wide claim refusal rates: figures circulate, but none could be traced to a primary source.',
-          zh: '全行業拒賠率：坊間有數字流傳，但冇一個追溯到一手來源。' }
+          en: 'A claim refusal rate for Alberta or Canada, and the Insurance Authority’s own complaint counts for Hong Kong: none that we could read is published (ia.org.hk refused automated reading, HTTP 403, on 2026-12-07), so none is shown.',
+          zh: 'Alberta 或加拿大嘅拒賠率，同香港保險業監管局自己嘅投訴數字：我哋讀到嘅，冇一個有公開（ia.org.hk 2026-12-07 拒絕自動讀取，HTTP 403），所以唔顯示任何數字。' }
       ]
     },
 

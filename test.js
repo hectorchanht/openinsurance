@@ -162,6 +162,43 @@ global.DawnSpace = loadShared();
   ok(R.read === '2026-12-07' && odds.checked === R.read && cost.checked === R.read, 'real-data dissections are checked on the day the tables were read');
 }
 
+// --- roadmap step 6, part 1: why claims are refused — the complaint bodies' own counts, one owner (REAL_DATA) ----------
+{
+  const R = D.REAL_DATA, d = D.DISSECTIONS.find(x => x.id === 'why-claims-are-refused');
+  const n = x => x.toLocaleString('en-US');
+  const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+  const figs = s => d.figures.filter(f => f.src === s);
+  // the block adds up the way the report's own tables do (a typo in one cell fails here)
+  ok(sum(R.icb.nature) === R.icb.closed && sum(R.icb.policy) === R.icb.closed, 'ICB 2025: causes and policy types each add up to the ' + R.icb.closed + ' claim complaints closed (Table 2)');
+  ok(R.icb.outcome.settled + R.icb.outcome.noCase + R.icb.outcome.withdrawn + R.icb.outcome.panel === R.icb.closed && R.icb.outcome.panelForComplainant + R.icb.outcome.panelForInsurer === R.icb.outcome.panel, 'ICB 2025: outcomes add up to 447 and the panel rulings to 56 (Table 3)');
+  ok(sum(R.olhi.product) === R.olhi.complaints && R.olhi.claim < R.olhi.complaints && R.olhi.abInquiries < R.olhi.inquiries, 'OLHI 2025-2026: complaints by product add up to ' + R.olhi.complaints);
+  // every block value is shown, EN and 繁中, on an official source from an official host
+  const [cause, outcome, survey] = figs('icbAr'), olhi = figs('olhiAr')[0];
+  [cause, outcome, survey, olhi].forEach((f, i) => { const s = d.sources.find(x => x.id === f.src);
+    ok(f.label === 'official' && s.kind === 'official' && D.hostAllowed(s.url, 'official'), 'step 6 claims figure ' + i + ' is official, on an official host (' + s.url + ')'); });
+  const causeEn = { terms: 'how a policy term applies', excluded: 'excluded items', nondisclosure: 'non-disclosure', amount: 'amount of indemnity', conditions: 'breach of policy conditions', other: 'other' };
+  const causeZh = { terms: '保單條款點樣套用', excluded: '不保事項', nondisclosure: '未披露事實', amount: '賠償金額', conditions: '違反保單條件', other: '其他' };
+  Object.keys(R.icb.nature).forEach(k => ok(cause.en.includes(causeEn[k] + ' ' + R.icb.nature[k]) && cause.zh.includes(causeZh[k] + ' ' + R.icb.nature[k]), 'ICB cause ' + k + ' ' + R.icb.nature[k] + ' shown EN + 繁中'));
+  const polEn = { medical: 'hospitalization / medical', travel: 'travel', ci: 'critical illness', pa: 'personal accident / disability', fire: 'fire / household', other: 'other', life: 'life', motor: 'motor' };
+  Object.keys(R.icb.policy).forEach(k => ok(cause.en.includes(polEn[k] + ' ' + R.icb.policy[k]) && cause.zh.includes(' ' + R.icb.policy[k]), 'ICB policy type ' + k + ' ' + R.icb.policy[k] + ' shown'));
+  ok(Object.keys(R.icb.nature).sort((a, b) => R.icb.nature[b] - R.icb.nature[a])[0] === 'terms' && /how the policy’s own wording applies/.test(d.en.body.join(' ')) && /條款點樣套用/.test(d.zh.body.join(' ')), 'the prose names the largest cause the block holds (policy wording), EN + 繁中, without a number');
+  const o = R.icb.outcome;
+  [[o.settled, 'settled'], [o.noCase, 'no prima facie'], [o.withdrawn, 'withdrawn'], [o.panel, 'Complaints Panel'], [o.panelForComplainant, 'complainant in'], [o.panelForInsurer, 'insurer in']].forEach(([v, w]) => ok(new RegExp('\\b' + v + '\\b').test(outcome.en) && outcome.en.includes(w) && new RegExp('(^|[^0-9])' + v + ' 宗').test(outcome.zh), 'ICB outcome ' + w + ' ' + v + ' shown EN + 繁中'));
+  ok(outcome.en.includes(R.icb.paidTo + ' complainants received about HK$' + R.icb.paidHKDm + ' million') && outcome.zh.includes(R.icb.paidTo + ' 位投訴人收到約 HK$' + R.icb.paidHKDm + ' million'), 'ICB: 124 complainants, HK$13.6 million');
+  const sv = R.icb.survey;
+  ok(survey.en.includes('nearly ' + sv.claimsM + ' million') && survey.en.includes('HK$' + sv.paidHKDbn + ' billion') && survey.en.includes('close to ' + sv.settledPct + '%') && survey.en.includes(sv.responsePct + '% answered') && survey.en.includes('over ' + sv.marketPct + '% of the market') && survey.zh.includes('接近 ' + sv.settledPct + '%') && survey.zh.includes('HK$' + sv.paidHKDbn + ' billion'), 'ICB survey: 4 million claims, HK$44.1 billion, close to 91%, 66% answered, over 90% of market');
+  ok(survey.en.includes('the other ' + (100 - sv.settledPct) + ' in 100 (computed by OpenInsurance)') && survey.zh.includes('100 宗嘅 ' + (100 - sv.settledPct) + ' 宗') && /not all refusals/.test(survey.en) && /insurers’ own figures/.test(survey.en), 'the settlement rate is said as the insurers’ own, undefined, and the remainder is not called a refusal rate');
+  const polOl = { disability: 'disability', life: 'life', ehcDental: 'extended health / dental', travel: 'travel', accidentSickness: 'accident and sickness', retirement: 'retirement', investment: 'investment', other: 'other' };
+  Object.keys(R.olhi.product).forEach(k => ok(olhi.en.includes(polOl[k] + ' ' + R.olhi.product[k]) && olhi.zh.includes(' ' + R.olhi.product[k]), 'OLHI product ' + k + ' ' + R.olhi.product[k] + ' shown EN + 繁中'));
+  ok([R.olhi.complaints, R.olhi.claim, R.olhi.abInquiries].every(v => olhi.en.includes(n(v)) && olhi.zh.includes(n(v))) && olhi.en.includes(n(R.olhi.inquiries)) && olhi.zh.includes(n(R.olhi.inquiries)), 'OLHI 486 / 317 / 565 of 6,813 shown EN + 繁中');
+  ok(/not by cause/.test(olhi.en) && /Alberta is not split out/.test(olhi.en) && /year ended 31 Mar 2026/.test(olhi.en), 'OLHI says it is Canada-wide, by product not cause, and dated');
+  // the old not-verified line is replaced where a primary count exists; what is still missing is said, no number
+  ok(!d.figures.some(f => /^Industry-wide claim refusal rates/.test(f.en)), 'the "industry-wide refusal rates" not-verified line is gone (ICB publishes a primary figure)');
+  ok(d.figures.some(f => f.label === 'unverified' && /Alberta or Canada/.test(f.en) && /403/.test(f.en) && !/\d+%/.test(f.en)), 'no Alberta / Canada refusal rate and no readable IA count: said plainly, labelled not verified, no number');
+  ok(d.checked === '2026-12-07' && R.read === d.checked, 'why-claims-are-refused re-checked on the day the reports were read');
+  ok(D.hostAllowed('https://olhi-oap.ca/x', 'official') && !D.hostAllowed('https://olhi-oap.ca.example/x', 'official') && !D.hostAllowed('https://olhi-oap.ca/x', 'market'), 'step 6 host: OLHI official only');
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
