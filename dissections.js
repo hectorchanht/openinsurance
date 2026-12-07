@@ -592,8 +592,30 @@
     return h.join('');
   }
 
+  // ---- The how-much-cover method: ONE owner. The dissection `how-much-cover` teaches it with the worked family
+  // below, and the teaching calculator (calc.js) computes the family's own numbers through this same function;
+  // test.js fails if the worked family's figure text and coverGap(WORKED_FAMILY) disagree.
+  // Needs analysis: yearly amount the family depends on × years of dependency + debts + education (large planned
+  // costs) − savings − cover already held. A teaching method, never a verdict.
+  var METHOD_INPUTS = ['income', 'years', 'debts', 'education', 'savings', 'cover'];
+  var WORKED_FAMILY = { currency: 'HKD', income: 420000, years: 15, debts: 2400000, education: 500000, savings: 300000, cover: 600000 };
+  // n: { income, years, debts, education, savings, cover } — finite numbers >= 0. A missing input is never guessed:
+  // it is listed in `missing` and no total is given.
+  function coverGap(n) {
+    n = n || {};
+    var missing = METHOD_INPUTS.filter(function (k) { var v = n[k]; return typeof v !== 'number' || !isFinite(v) || v < 0; });
+    if (missing.length) return { missing: missing };
+    var yearsTotal = n.income * n.years;
+    var needs = yearsTotal + n.debts + n.education;
+    var has = n.savings + n.cover;
+    var gap = needs - has;
+    if (![yearsTotal, needs, has, gap].every(isFinite)) return { missing: [], tooLarge: true };
+    return { missing: [], yearsTotal: yearsTotal, needs: needs, has: has, gap: gap };
+  }
+
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
+    METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -94,6 +94,24 @@ function loadShared() {
 }
 global.DawnSpace = loadShared();
 
+// --- roadmap step 4, part 1: the how-much-cover method has one owner ------------------------------
+{
+  const W = D.WORKED_FAMILY, g = D.coverGap(W);
+  const hk = n => 'HK$' + n.toLocaleString('en-US');
+  const fig = D.DISSECTIONS.find(d => d.id === 'how-much-cover').figures.find(f => f.label === 'illustrative');
+  ok(g.missing.length === 0 && g.gap === 8300000, 'coverGap(worked family) == HK$8,300,000 (the dissection\'s answer): ' + g.gap);
+  ['en', 'zh'].forEach(l => [W.income, W.debts, W.education, W.savings, W.cover, g.yearsTotal, g.needs, g.gap].forEach(n =>
+    ok(fig[l].includes(hk(n)), l + ': worked-family figure text shows ' + hk(n) + ' (method and dissection agree)')));
+  ok(fig.en.includes('× ' + W.years + ' years') && fig.zh.includes('× ' + W.years + ' 年'), 'worked-family figure text shows the years: ' + W.years);
+  ok(D.METHOD_INPUTS.join() === 'income,years,debts,education,savings,cover', 'method inputs are the six named in GRILLING Q1b');
+  const m = D.coverGap({ income: 1, years: 2 });
+  ok(m.missing.join() === 'debts,education,savings,cover' && !('gap' in m), 'blank inputs are listed, never guessed: no total');
+  ok(D.coverGap(Object.assign({}, W, { debts: -1 })).missing.join() === 'debts' && D.coverGap(Object.assign({}, W, { cover: NaN })).missing.join() === 'cover' && D.coverGap(Object.assign({}, W, { years: '15' })).missing.join() === 'years', 'negative, NaN or string input counts as missing');
+  ok(D.coverGap(Object.assign({}, W, { cover: 20000000 })).gap === 8300000 + 600000 - 20000000, 'a negative gap is returned as plain arithmetic, not clamped');
+  ok(D.coverGap(Object.assign({}, W, { income: 1e308, years: 10 })).tooLarge === true, 'overflow is said, not shown as Infinity');
+  ok(D.coverGap(null).missing.length === 6, 'no numbers at all: all six listed missing');
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
