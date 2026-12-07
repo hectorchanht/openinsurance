@@ -61,7 +61,8 @@ Step 4 = **the teaching calculator**, built on Q1a (SETTLED) and Q1b (AUTO): the
 
 - The OpenTeacher pointer is now mirrored in the canon repo: `canon/sources/openinsurance/SUPERSEDED-BY-openinsurance-dissections.md` (hectorchanht/openteacher@6d31ffd, a canon DB row).
 - Shipped in step 5 (2026-12-07): mortality tables, cancer incidence (the one morbidity table either place publishes) and published premium schedules by age, Hong Kong and Alberta — dissections `death-and-illness-by-age` and `cost-by-age`, values owned by `REAL_DATA` in `dissections.js`. Still not in the pack: an all-illness morbidity table (none published) and whole-life prices by age (no readable table without a quote request).
-- ia.org.hk and WTW stay blocked to automated reading (F11; retried 2026-12-07 in step 5: HTTP 403 / 429 again); retry from a browser session.
+- Shipped in step 6 (2026-12-07): why claims are refused from the complaint bodies' own counts (ICB 2025, OLHI 2025-2026) and how fast medical costs rise (C&SD CPI health, Health Bureau health accounts, Statistics Canada CPI health care, CIHI) — `why-claims-are-refused` updated, `how-fast-medical-costs-rise` new. The WTW rate stays reported: no government in either place publishes an insurer claim-cost rate.
+- ia.org.hk and WTW stay blocked to automated reading (F11; retried 2026-12-07 in steps 5 and 6: ia.org.hk HTTP 403 again); retry from a browser session. An IA page would add the regulator's own complaint counts and the three HK "not verified" figures.
 
 ## Platform Sync check
 

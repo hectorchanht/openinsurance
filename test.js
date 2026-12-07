@@ -412,12 +412,15 @@ decisions.filter(d => d[2] === 'SETTLED').forEach(d => ok(/by the page/.test(d[3
 ok(/Step 4 = \*\*the teaching calculator\*\*/.test(grill) && /<div class="n">Step 4<\/div><h3>Teaching calculator<\/h3>/.test(page), 'GRILLING step 4 == ROADMAP step 4 (the teaching calculator)');
 ok(/step 3 done \(2026-12-07\)/.test(L.k13[0]) && /第三步已完成/.test(L.k13[1]), 'STATUS records step 3');
 ok(/step 4 done \(2026-12-07\)/.test(L.k13[0]) && /第四步已完成/.test(L.k13[1]), 'STATUS records step 4 done');
-ok(/step 5 done \(2026-12-07\)/.test(L.k13[0]) && /第五步已完成/.test(L.k13[1]) && /step 6, real data part 2/.test(L.k13[0]) && /第六步，真實數據第二部分/.test(L.k13[1]) && !/Next: step 5/.test(L.k13[0]), 'STATUS records step 5 done and names step 6');
+ok(/step 5 done \(2026-12-07\)/.test(L.k13[0]) && /第五步已完成/.test(L.k13[1]) && !/Next: step 5/.test(L.k13[0]), 'STATUS records step 5 done');
 ok(!/the calculator, and any review/.test(L.k13[0]) && !/課程、計算機/.test(L.k13[1]), 'STATUS no longer lists the calculator as not live');
 ok(/<div class="n">Step 4<\/div><h3>Teaching calculator<\/h3><p>[^<]*<a href="#calculator">Done 2026-12-07/.test(page), 'ROADMAP marks step 4 done and links #calculator');
 ok(/<div class="n">Step 5<\/div><h3>Real data<\/h3><p>[^<]*<a href="#d-death-and-illness-by-age">Done 2026-12-07/.test(page) && D.renderHTML('en', NOW).includes('id="d-death-and-illness-by-age"'), 'ROADMAP marks step 5 done and links a real-data dissection that exists');
-ok(/<div class="n">Step 6<\/div><h3>Real data, part 2<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 6 (real data, part 2) as the one next step');
-ok(/step 4 \(the teaching calculator\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /step 5 \(real data\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /next is step 6/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 5 done, step 6 next)');
+ok(/<div class="n">Step 6<\/div><h3>Real data, part 2<\/h3><p>[^<]*<a href="#d-how-fast-medical-costs-rise">Done 2026-12-07/.test(page) && D.renderHTML('en', NOW).includes('id="d-how-fast-medical-costs-rise"') && D.renderHTML('en', NOW).includes('id="d-why-claims-are-refused"'), 'ROADMAP marks step 6 done and links a dissection that renders');
+ok(/<div class="n">Step 7<\/div><h3>Money flows<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 7 (money flows) as the one next step');
+ok(/step 6 done \(2026-12-07\)/.test(L.k13[0]) && /第六步已完成/.test(L.k13[1]) && /step 7, money flows/.test(L.k13[0]) && /第七步，錢點流/.test(L.k13[1]) && !/Next: step 6/.test(L.k13[0]), 'STATUS records step 6 done and names step 7');
+ok(/step 6 \(real data, part 2\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /next is step 7/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 6 done, step 7 next)');
+ok(/step 4 \(the teaching calculator\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /step 5 \(real data\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 5 done)');
 ok(/step 3 \(grilling\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 3 done)');
 ok(!/[0-9a-f]{40}|password|api[_-]?key|secret[_-]?key/i.test(grill), 'GRILLING.md carries no secret-shaped string');
 // Q2b: never claim a licensed review that does not exist. A review needs a REVIEWS.md record (reviewer, licence, place, date).
