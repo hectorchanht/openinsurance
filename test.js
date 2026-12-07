@@ -262,7 +262,7 @@ ok(/step 1 done \(2026-12-06\)/.test(L.k13[0]) && /第一步已完成/.test(L.k1
 ok(!/first release in preparation/.test(page) && !/No features are live yet/.test(page), 'STATUS no longer claims nothing is live');
 ok(/Done 2026-12-06/.test(page), 'ROADMAP marks step 1 done');
 ok(/Prototype live 2026-12-06/.test(page), 'ROADMAP marks step 2 prototype live');
-ok(/Space prototype live/.test(L.k7[0]) && /Space 原型已上線/.test(L.k7[1]), 'STATUS pill names the Space');
+ok(/Teaching calculator live/.test(L.k7[0]) && /Space/.test(L.k7[0]) && /教學計算機已上線/.test(L.k7[1]) && /Space/.test(L.k7[1]), 'STATUS pill names the calculator and the Space');
 ok(/step 2 prototype live \(2026-12-06\)/.test(L.k13[0]) && /第二步原型已上線/.test(L.k13[1]) && /no account yet/.test(L.k13[0]), 'STATUS body records step 2 and says there is no account yet');
 ok(!/not live yet: the Space/.test(L.k13[0]), 'STATUS no longer lists the Space as not live');
 ok(/k10/.test(page) && /continuity triad/.test(page), 'founding END GOAL kept');
@@ -281,7 +281,12 @@ ok(['Q1', 'Q2', 'Q3', 'Q4', 'Q5'].every(q => decisions.some(d => d[1].startsWith
 decisions.filter(d => d[2] === 'OPEN').forEach(d => ok(/Recommended:/.test(d[3]), 'OPEN ' + d[1] + ' states a recommendation'));
 decisions.filter(d => d[2] === 'SETTLED').forEach(d => ok(/by the page/.test(d[3]) && /\(F\d+\)/.test(d[3]), 'SETTLED ' + d[1] + ' cites the page fact it rests on'));
 ok(/Step 4 = \*\*the teaching calculator\*\*/.test(grill) && /<div class="n">Step 4<\/div><h3>Teaching calculator<\/h3>/.test(page), 'GRILLING step 4 == ROADMAP step 4 (the teaching calculator)');
-ok(/step 3 done \(2026-12-07\)/.test(L.k13[0]) && /第三步已完成/.test(L.k13[1]) && /step 4, the teaching calculator/.test(L.k13[0]), 'STATUS records step 3 and names step 4');
+ok(/step 3 done \(2026-12-07\)/.test(L.k13[0]) && /第三步已完成/.test(L.k13[1]), 'STATUS records step 3');
+ok(/step 4 done \(2026-12-07\)/.test(L.k13[0]) && /第四步已完成/.test(L.k13[1]) && /step 5, real data/.test(L.k13[0]) && /第五步，真實數據/.test(L.k13[1]), 'STATUS records step 4 done and names step 5');
+ok(!/the calculator, and any review/.test(L.k13[0]) && !/課程、計算機/.test(L.k13[1]), 'STATUS no longer lists the calculator as not live');
+ok(/<div class="n">Step 4<\/div><h3>Teaching calculator<\/h3><p>[^<]*<a href="#calculator">Done 2026-12-07/.test(page), 'ROADMAP marks step 4 done and links #calculator');
+ok(/<div class="n">Step 5<\/div><h3>Real data<\/h3><p>Next:/.test(page), 'ROADMAP names step 5 (real data) as next');
+ok(/step 4 \(the teaching calculator\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /next is step 5/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 4 done, step 5 next)');
 ok(/step 3 \(grilling\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 3 done)');
 ok(!/[0-9a-f]{40}|password|api[_-]?key|secret[_-]?key/i.test(grill), 'GRILLING.md carries no secret-shaped string');
 // Q2b: never claim a licensed review that does not exist. A review needs a REVIEWS.md record (reviewer, licence, place, date).
