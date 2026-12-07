@@ -5,7 +5,8 @@
  * said out loud, no network, no analytics. This file is only OpenInsurance's config for it:
  *  - Storage key `openinsurance-space-v1` (unchanged since step 2, so no family loses a tick).
  *  - Rows: the page passes OpenInsuranceDissections.live() (id + title) — this file holds no dissection text.
- *  - The family's numbers: a private notebook, no sum, no verdict (the calculator is roadmap step 3). Not advice.
+ *  - The family's numbers: a private notebook. The teaching calculator (calc.js, roadmap step 4) reads them in this
+ *    browser and shows the pack's method line by line — a teaching example, never a verdict. Not advice.
  *  - Bridges (the continuity triad): OpenLaw wills, OpenHealth 死 hall.
  * One Dawn account (@dawn-studio/auth) sync is named, not built: until it exists the Space is device-local.
  * test.js pins the shared module's MD5. Exposes window.OpenInsuranceSpace and module.exports for tests.
@@ -28,6 +29,8 @@
       { id: 'income',   en: 'Yearly income the family depends on', zh: '家庭依靠嘅每年收入' },
       { id: 'years',    en: 'Years until the youngest is independent', zh: '仲有幾多年最細嗰個先獨立' },
       { id: 'debts',    en: 'Debts (mortgage, loans)', zh: '債務（按揭、貸款）' },
+      { id: 'education', en: 'Education and other large planned costs', zh: '教育同其他大額預算' },
+      { id: 'savings',  en: 'Savings the family could draw on', zh: '屋企可以動用嘅積蓄' },
       { id: 'cover',    en: 'Cover you already hold', zh: '而家已經有嘅保額' },
       { id: 'premium',  en: 'Premiums you pay each month', zh: '每月供緊嘅保費' }
     ],
@@ -45,7 +48,7 @@
         privacy: 'Your Space lives only in this browser. Nothing you tick, write or enter here is sent to Dawn or anyone else — not even to our anonymous page analytics. No account needed.',
         progress: 'worked through', of: 'of', notePh: 'What this means for our family…', noteLabel: 'Family note',
         done: 'We have worked through this',
-        numbers: 'Our numbers (private)', numbersLead: 'A private notebook for the figures the dissections ask about. No sum, no verdict yet: the teaching calculator is roadmap step 3. This is not advice.',
+        numbers: 'Our numbers (private)', numbersLead: 'A private notebook for the figures the dissections ask about. The teaching calculator below works the pack’s method through them, here in this browser — a teaching example, never a verdict. This is not advice.',
         currency: 'Currency',
         tools: 'Keep or move your Space', exp: 'Download a copy', imp: 'Load a copy', forget: 'Forget everything on this device',
         forgetConfirm: 'Erase your Space from this browser? Download a copy first if you want to keep it.',
@@ -59,7 +62,7 @@
         privacy: '你嘅 Space 只存喺呢個瀏覽器。你喺度剔嘅、寫嘅、填嘅，一樣都唔會傳去 Dawn 或者任何人——連我哋匿名嘅網頁分析都唔會收到。唔使開帳戶。',
         progress: '已經睇通', of: '／', notePh: '對我哋屋企嚟講代表乜……', noteLabel: '家庭筆記',
         done: '我哋已經睇通呢篇',
-        numbers: '我哋嘅數字（私人）', numbersLead: '拆解會問到嘅數字，喺呢度私人記低。暫時唔計總數、唔落結論：教學計算機係路線圖第三步。呢個唔係建議。',
+        numbers: '我哋嘅數字（私人）', numbersLead: '拆解會問到嘅數字，喺呢度私人記低。下面嘅教學計算機會喺呢個瀏覽器入面，用內容包嘅計法逐行計——係教學例子，唔係結論。呢個唔係建議。',
         currency: '貨幣',
         tools: '保存或者搬走你嘅 Space', exp: '下載一份副本', imp: '載入副本', forget: '喺呢部機忘記晒',
         forgetConfirm: '喺呢個瀏覽器刪走你嘅 Space？想保留嘅話，先下載一份副本。',

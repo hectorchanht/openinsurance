@@ -124,6 +124,15 @@ D.DISSECTIONS.forEach(d => ok(!spSrc.includes(d.en.title) && !spSrc.includes(d.z
 let st = SP.empty();
 SP.setDone(st, packIds[0], true); SP.setNote(st, packIds[1], 'talk to mum'); SP.setNumber(st, 'income', '420,000'); SP.setNumber(st, 'years', '15');
 ok(SP.progress(st, packIds).done === 1 && SP.progress(st, packIds).total === 8, 'progress counts done dissections');
+// step 4: every input the method needs is a Space field (the calculator reads the Space, nothing else)
+ok(D.METHOD_INPUTS.every(k => SP.NUMBERS.some(n => n.id === k)), 'every method input is a Space number field: ' + D.METHOD_INPUTS.join());
+ok(['education', 'savings'].every(k => SP.NUMBERS.find(n => n.id === k && n.en && n.zh)), 'Space gains education + savings fields, EN and 繁中');
+{ const s2 = SP.empty(); SP.setNumber(s2, 'education', '500,000'); SP.setNumber(s2, 'savings', '300000');
+  ok(s2.numbers.education === 500000 && s2.numbers.savings === 300000, 'education + savings parse like the other numbers');
+  const old = SP.parse('{"v":1,"progress":{},"numbers":{"income":420000,"years":15},"currency":"HKD"}');
+  ok(old.state && old.state.numbers.income === 420000 && !('education' in old.state.numbers), 'a step-2 copy (no education / savings) still loads whole');
+  const rt = SP.parse(SP.serialize(s2)); ok(rt.state && rt.state.numbers.education === 500000 && rt.state.numbers.savings === 300000, 'education + savings survive download / load'); }
+ok(!/roadmap step 3/.test(spSrc) && !/第三步/.test(spSrc), 'Space copy no longer says the calculator is step 3');
 ok(st.numbers.income === 420000 && st.numbers.years === 15, 'numbers parse with thousands separators');
 SP.setNumber(st, 'income', '-5'); ok(st.numbers.income === 420000, 'negative number refused, old value kept');
 SP.setNumber(st, 'income', 'abc'); ok(st.numbers.income === 420000, 'garbage number refused, old value kept');
