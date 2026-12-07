@@ -330,12 +330,13 @@ ok(!staleAt(365) && staleAt(366), 'review window: day 365 still live, day 366 st
 ].forEach(([u, want]) => ok(D.hostAllowed(u, 'official') === want, 'hostAllowed(' + u + ') === ' + want));
 ok(!D.hostAllowed(undefined, 'official') && !D.hostAllowed('https://icb.org.hk/', 'nope') && !D.hostAllowed('https://alea.care/', 'official'), 'hostAllowed: no url / unknown kind / wrong kind is refused');
 
-// guard gaps found (report, do not fix product code here)
-known(mut(d => { d.checked = '2099-01-01'; }).length > 0, 'a checked date in the future passes, so the 365-day review guard never fires for it (typo 2062 for 2026 = never stale)');
-known(mut(d => { d.checked = '2026-02-31'; }).length > 0, 'an impossible calendar date (2026-02-31) passes as checked (Date.parse rolls it to 3 March)');
-known(mut(d => { d.figures.push({ label: 'reported', src: 'constructor', en: 'a', zh: 'b' }); }).length > 0, 'a reported figure citing src "constructor" / "toString" passes: srcIds is a plain {} so prototype keys look like sources; the figure renders with no citation');
-known(mut(d => { d.sources.push(JSON.parse(JSON.stringify(d.sources[0]))); }).length > 0, 'two sources with the same id pass; a figure then cites whichever came last in srcIds but the first in renderHTML');
-known((() => { try { mut(d => { d.figures.push(null); }); return true; } catch (e) { return false; } })(), 'a null figure throws in dissectionProblems instead of being reported (live() / renderHTML would throw and blank the whole pack)');
+// guard gaps found by the 2026-12-07 coverage burn, fixed in step 5 (were known(); now they must hold)
+ok(mut(d => { d.checked = '2099-01-01'; }).some(p => /future/.test(p)), 'a checked date in the future is rejected (a typo 2062 for 2026 would never go stale)');
+ok(mut(d => { d.checked = NOW.toISOString().slice(0, 10); }).length === 0 && D.dissectionProblems(Object.assign(JSON.parse(JSON.stringify(good)), { checked: '2026-12-08' }), new Date('2026-12-07T00:00:00Z')).length === 0, 'today, or tomorrow across a time zone, is not "future"');
+ok(mut(d => { d.checked = '2026-02-31'; }).some(p => /YYYY-MM-DD/.test(p)) && mut(d => { d.checked = '2024-02-29'; }).every(p => !/YYYY-MM-DD/.test(p)), 'an impossible calendar date (2026-02-31) is rejected; a real leap day is not');
+ok(['constructor', 'toString', '__proto__'].every(k => mut(d => { d.figures.push({ label: 'reported', src: k, en: 'a', zh: 'b' }); }).some(p => /must cite a source/.test(p))), 'a figure citing a prototype key ("constructor") is rejected');
+ok(mut(d => { d.sources.push(JSON.parse(JSON.stringify(d.sources[0]))); }).some(p => /duplicate source id/.test(p)), 'two sources with the same id are rejected');
+ok((() => { try { return mut(d => { d.figures.push(null); }).some(p => /not an object/.test(p)); } catch (e) { return false; } })(), 'a null figure is reported, not thrown on (the pack never blanks)');
 
 // render: escaping, fallback, citations
 {

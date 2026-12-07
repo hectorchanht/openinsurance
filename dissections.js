@@ -486,7 +486,9 @@
     }
     return false;
   }
-  function validDate(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s)); }
+  // A real calendar day: 2026-02-31 is refused (Date.parse would roll it to 3 March).
+  function validDate(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s)) && new Date(Date.parse(s)).toISOString().slice(0, 10) === s; }
+  var FUTURE_SLACK_DAYS = 2; // time zones: a page checked "today" in Hong Kong is still tomorrow for no one past this
   function nonEmpty(s) { return typeof s === 'string' && s.trim().length > 0; }
 
   var PROSE_NUMBER = /%|HK\$|US\$|C\$|％/;
@@ -499,12 +501,14 @@
     if (!Array.isArray(d.jur) || !d.jur.length || d.jur.some(function (j) { return !JURS.hasOwnProperty(j); })) p.push('jur must list known jurisdictions');
     if (!validDate(d.checked)) p.push('checked must be a YYYY-MM-DD date');
     else if (((now || new Date()) - Date.parse(d.checked)) / 864e5 > REVIEW_DAYS) p.push('stale: checked more than ' + REVIEW_DAYS + ' days ago');
-    var srcIds = {};
+    else if ((Date.parse(d.checked) - (now || new Date())) / 864e5 > FUTURE_SLACK_DAYS) p.push('checked date is in the future (a typo would never go stale)');
+    var srcIds = Object.create(null); // no prototype keys: a figure citing "constructor" finds no source
     if (!Array.isArray(d.sources) || !d.sources.length) p.push('needs at least one source');
     else d.sources.forEach(function (s) {
       if (!s || !nonEmpty(s.title)) p.push('source needs a title');
       if (!s || !hostAllowed(s.url, s.kind)) p.push('source not https on an allowed ' + (s && s.kind) + ' host: ' + (s && s.url));
       if (s && SALES.test(s.url)) p.push('source url carries tracking/affiliate params');
+      if (s && s.id in srcIds) p.push('duplicate source id: ' + s.id);
       if (s) srcIds[s.id] = s;
     });
     ['en', 'zh'].forEach(function (l) {
@@ -525,6 +529,7 @@
     if (!Array.isArray(d.figures) || !d.figures.length) p.push('needs at least one labelled figure');
     else d.figures.forEach(function (f, i) {
       var tag = 'figure ' + i + ': ';
+      if (!f || typeof f !== 'object') { p.push(tag + 'not an object'); return; }
       if (!LABELS.hasOwnProperty(f.label)) { p.push(tag + 'unknown truth label'); return; }
       if (!nonEmpty(f.en) || !nonEmpty(f.zh)) p.push(tag + 'needs EN and 繁中');
       if (SALES.test((f.en || '') + (f.zh || ''))) p.push(tag + 'sales language');
