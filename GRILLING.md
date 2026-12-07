@@ -60,8 +60,8 @@ Step 4 = **the teaching calculator**, built on Q1a (SETTLED) and Q1b (AUTO): the
 ## Carry-overs
 
 - The OpenTeacher pointer is now mirrored in the canon repo: `canon/sources/openinsurance/SUPERSEDED-BY-openinsurance-dissections.md` (hectorchanht/openteacher@6d31ffd, a canon DB row).
-- Not yet in the pack (founding brief): mortality / morbidity tables, policy cost by age for Hong Kong — each needs a primary table per place; queued behind step 4.
-- ia.org.hk and WTW stay blocked to automated reading (F11); retry from a browser session.
+- Shipped in step 5 (2026-12-07): mortality tables, cancer incidence (the one morbidity table either place publishes) and published premium schedules by age, Hong Kong and Alberta — dissections `death-and-illness-by-age` and `cost-by-age`, values owned by `REAL_DATA` in `dissections.js`. Still not in the pack: an all-illness morbidity table (none published) and whole-life prices by age (no readable table without a quote request).
+- ia.org.hk and WTW stay blocked to automated reading (F11; retried 2026-12-07 in step 5: HTTP 403 / 429 again); retry from a browser session.
 
 ## Platform Sync check
 

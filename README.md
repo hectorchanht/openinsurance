@@ -4,13 +4,13 @@ OpenInsurance opens insurance with real data and truth: the only aim is your fam
 
 Live: https://openinsurance.dawnstudio.app/
 
-Status: the live page's STATUS section is the single public status. As of 2026-12-07: roadmap step 1 (seed content pack — the eight dissections) is done; step 2 (Space prototype) is live at `#space`; step 3 (grilling) is done — the record is `GRILLING.md` (live at `/GRILLING.md`); step 4 (the teaching calculator) is done, live at `#calculator`; next is step 5 (real data: mortality / morbidity tables and policy cost by age, per place).
+Status: the live page's STATUS section is the single public status. As of 2026-12-07: roadmap step 1 (seed content pack — the eight dissections) is done; step 2 (Space prototype) is live at `#space`; step 3 (grilling) is done — the record is `GRILLING.md` (live at `/GRILLING.md`); step 4 (the teaching calculator) is done, live at `#calculator`; step 5 (real data) is done — two dissections, `#d-death-and-illness-by-age` and `#d-cost-by-age`, Hong Kong and Alberta; next is step 6 (real data part 2: why claims are refused and how fast medical costs rise, per place, from primary tables).
 
 Founding brief: `openinsurance-idea-2026-11-21.md` in the Dawn workspace. Single static page, EN / 繁中 toggle, no build, no deps.
 
 ## Files
 - `index.html` — the page. URL = state: `?lang=zh`, `#dissections`, `#d-<id>` deep links (scrolled to after render).
-- `dissections.js` — the seed content pack: the one source of the published dissections, plus its rules and renderer, and the one owner of the how-much-cover method (`coverGap`, `WORKED_FAMILY`).
+- `dissections.js` — the content pack (eight seed dissections + two real-data dissections): the one source of the published dissections, plus its rules and renderer, the one owner of the how-much-cover method (`coverGap`, `WORKED_FAMILY`), and the one owner of every table value the real-data dissections quote (`REAL_DATA`).
 - `space.js` — the Space's config: a family ticks off each dissection, keeps notes and its own numbers. The Space itself is the shared Dawn Space module (`https://dawnstudio.app/lib/dawn-space/v1/dawn-space.js`, repo dawn-studio, its rules owned by `lib/dawn-space/v1/dawn-space.test.js`); this file holds only OpenInsurance's storage key (`openinsurance-space-v1`, unchanged), number fields, bridges and strings. Rows come from `dissections.js` (no second copy); no network call, no analytics; download / load a JSON copy; forget wipes it. Bridges: OpenLaw wills (`#hk-will`, `#ab-will`), OpenHealth 死 hall (`#hall-si`).
 - `calc.js` — the teaching calculator (roadmap step 4): reads the family's Space numbers on the page (parsed by the Space's own rules), works them through `OpenInsuranceDissections.coverGap` line by line, labelled teaching example. Holds no arithmetic, stores nothing, no network, no analytics.
 - `GRILLING.md` — roadmap step 3: facts, decisions (AUTO / OPEN / SETTLED), what step 4 builds. test.js checks every decision carries a state and every OPEN a recommendation.
@@ -33,6 +33,12 @@ Drafted from OpenTeacher content pack v1 (`openteacher/source/content-packs/open
 - Hong Kong "two-year incontestable" and "beneficiary payout outside the estate" claims could not be cited from an HK statute or regulator page here, so they are labelled not verified.
 
 No licensed professional has reviewed the pack yet.
+
+## Real-data rules (roadmap step 5; test.js fails if any breaks)
+- One owner: `REAL_DATA` in `dissections.js` holds each table value as the primary source published it (q(x), l(x), rates, prices) with its table id, period and read date (2026-12-07). Every figure's EN and 繁中 text must show those values; derived numbers (deaths per 100,000, how many alive at 40 die before 65, the 60-vs-30 price ratio) are computed by `per100k` / `dieBefore65` / the test from the block and named "computed by OpenInsurance".
+- Sources, per place: **official** — Census and Statistics Department table 115-01021 (Hong Kong life tables 2025), Statistics Canada tables 13-10-0114-01 (Alberta life table 2022/2024) and 13-10-0111-01 (Alberta cancer incidence 2023), Hong Kong Cancer Registry (Hospital Authority, a statutory body; 2024 factsheet). **market example** — Bowtie's published premium schedules (yearly renewable, dated 4 Sep 2024; 20-year level, dated 7 Jul 2026) and PolicyMe's published 20-year term rates (Canada-wide, updated 3 Dec 2026; no Alberta-only table was readable). Prices are examples, never a recommendation.
+- Said plainly, no number: neither place publishes an all-illness morbidity table (insurers' critical-illness tables are private); no seller checked publishes a readable whole-life price table without a quote request.
+- `node test.js --live` re-reads the C&SD API and Statistics Canada's WDS API and fails if a quoted value moved; it also checks every step-5 source still answers (Statistics Canada's table viewer refuses automated clients, so its check is the WDS read).
 
 ## Space rules (test.js fails if any breaks)
 - One source: `space.js` holds no dissection id or text; rows come from `OpenInsuranceDissections.live()`.
