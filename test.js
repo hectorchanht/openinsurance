@@ -275,6 +275,37 @@ global.DawnSpace = loadShared();
   ok(/Dawn takes no commission/.test(d.en.body[0]) && /Dawn 唔收佣金/.test(d.zh.body[0]), 'the dissection says Dawn takes no commission, EN + 繁中');
 }
 
+// --- roadmap step 8: money flows, part 2 — what commission costs in total, one owner (REAL_DATA) ----------
+{
+  const R = D.REAL_DATA, d = D.DISSECTIONS.find(x => x.id === 'how-sellers-are-paid');
+  const fig = s => d.figures.find(f => f.src === s), n = v => v.toLocaleString('en-US');
+  // Canada: Statistics Canada 33-10-0227-01, life, health and medical insurance carriers, the four quarters of 2025
+  const c = R.caComm, f = fig('scQfs'), src = d.sources.find(x => x.id === 'scQfs');
+  ok(f && f.label === 'official' && src.kind === 'official' && D.hostAllowed(src.url, 'official') && src.url.endsWith('pid=' + c.table.replace(/-/g, '')), 'step 8 Canada figure is official, on Statistics Canada, table ' + c.table);
+  ok(c.quarters.length === 4 && c.commissions.length === 4 && c.revenue.length === 4 && c.quarters.every(q => q.startsWith(c.period)), 'step 8 Canada block holds the four quarters of ' + c.period);
+  const cs = D.sum(c.commissions), rs = D.sum(c.revenue), r100 = D.per100(cs, rs, 1);
+  ok(cs === 5416 && rs === 57734 && r100 === 9.4, 'step 8 Canada totals computed from the block: ' + cs + ' / ' + rs + ' -> ' + r100 + ' per 100');
+  ['en', 'zh'].forEach(l => {
+    ok(f[l].includes('C$' + n(cs) + ' million') && f[l].includes('C$' + n(rs) + ' million') && f[l].includes('C$9.4') && f[l].includes(c.table), l + ': Canada totals and the computed share are shown from the block');
+    ok(f[l].includes(c.commissions.map(n).join(' / ')) && f[l].includes(c.revenue.map(n).join(' / ')), l + ': every quarterly value of the block is shown');
+    ok(f[l].includes('Alberta'), l + ': says Alberta is not split out');
+  });
+  ok(/computed by OpenInsurance/.test(f.en) && /OpenInsurance 計算/.test(f.zh), 'step 8 Canada share is named as computed by OpenInsurance');
+  ok(d.en.body.length === d.zh.body.length && /What it costs in total/.test(d.en.body.join(' ')) && /總共要幾多錢/.test(d.zh.body.join(' ')), 'step 8 adds the total-cost point, EN + 繁中');
+  // Hong Kong: one insurer's audited own figures, labelled market (README: an insurer's statement of its own figures is not official)
+  const h = R.hkHsic, hf = fig('hsic'), hs = d.sources.find(x => x.id === 'hsic');
+  ok(hf && hf.label === 'market' && hs.kind === 'market' && D.hostAllowed(hs.url, 'market') && !D.hostAllowed(hs.url, 'official'), 'step 8 Hong Kong insurer figure is market, never official (' + hs.url + ')');
+  [2025, 2024].forEach(y => {
+    const share = D.per100(h.acquisition[y], h.premiums[y], 1);
+    ['en', 'zh'].forEach(l => ok(hf[l].includes('HK$' + n(h.acquisition[y]) + ' thousand') && hf[l].includes('HK$' + n(h.premiums[y]) + ' thousand') && hf[l].includes('HK$' + share), l + ': Hong Kong ' + y + ' acquisition / premiums / computed share ' + share + ' shown from the block'));
+  });
+  ok(D.per100(h.acquisition[2025], h.premiums[2025], 1) === 5.8 && D.per100(h.acquisition[2024], h.premiums[2024], 1) === 5.1, 'step 8 Hong Kong shares computed from the block: 5.8 (2025), 5.1 (2024)');
+  ok(/commission is part of this, not all of it/.test(hf.en) && /唔係全部/.test(hf.zh) && /not the market/.test(hf.en) && /唔代表成個市場/.test(hf.zh), 'step 8 Hong Kong figure says acquisition costs are more than commission, and one insurer is not the market');
+  const uvT = D.unverifiedList(NOW).filter(x => /Total commission paid by all Hong Kong life insurers/.test(x.f.en));
+  ok(uvT.length === 1 && uvT[0].d.id === d.id && /HTTP 403/.test(uvT[0].f.en) && /data\.gov\.hk/.test(uvT[0].f.en) && !/\d+%|HK\$/.test(uvT[0].f.en), 'Hong Kong market-wide commission total: said once, not verified, no number, with what was searched');
+  ok(D.hostAllowed('https://www.hangseng.com/x', 'market') && !D.hostAllowed('https://hangseng.com.example/x', 'market'), 'step 8 host: Hang Seng market only');
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
@@ -452,9 +483,13 @@ ok(/<div class="n">Step 4<\/div><h3>Teaching calculator<\/h3><p>[^<]*<a href="#c
 ok(/<div class="n">Step 5<\/div><h3>Real data<\/h3><p>[^<]*<a href="#d-death-and-illness-by-age">Done 2026-12-07/.test(page) && D.renderHTML('en', NOW).includes('id="d-death-and-illness-by-age"'), 'ROADMAP marks step 5 done and links a real-data dissection that exists');
 ok(/<div class="n">Step 6<\/div><h3>Real data, part 2<\/h3><p>[^<]*<a href="#d-how-fast-medical-costs-rise">Done 2026-12-07/.test(page) && D.renderHTML('en', NOW).includes('id="d-how-fast-medical-costs-rise"') && D.renderHTML('en', NOW).includes('id="d-why-claims-are-refused"'), 'ROADMAP marks step 6 done and links a dissection that renders');
 ok(/<div class="n">Step 7<\/div><h3>Money flows<\/h3><p>[^<]*<a href="#d-how-sellers-are-paid">Done 2026-12-08/.test(page) && D.renderHTML('en', NOW).includes('id="d-how-sellers-are-paid"'), 'ROADMAP marks step 7 done and links the money-flows dissection that renders');
-ok(/<div class="n">Step 8<\/div><h3>Money flows, part 2<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 8 (money flows, part 2) as the one next step');
+ok(/<div class="n">Step 8<\/div><h3>Money flows, part 2<\/h3><p>[^<]*<a href="#d-how-sellers-are-paid">Done 2026-12-08/.test(page), 'ROADMAP marks step 8 done and links the dissection that carries the totals');
+ok(/<div class="n">Step 9<\/div><h3>Lapse in real data<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 9 (lapse in real data) as the one next step');
+ok(/Roadmap step 8 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第八步已完成（2026-12-08）/.test(L.k13[1]) && /Next: step 9, lapse in real data/.test(L.k13[0]) && /下一步：第九步，斷供嘅真實數據/.test(L.k13[1]) && !/Next: step 8/.test(L.k13[0]), 'STATUS records step 8 done and names step 9');
+ok(/what commission costs in total/.test(L.k7[0]) && /佣金總共幾多錢/.test(L.k7[1]), 'STATUS headline (k7) names the commission totals, EN + 繁中');
+{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /next is step 9/.test(rm) && !/next is step 8/.test(rm), 'README Status line matches STATUS (step 8 done, step 9 next)'); }
 ok(/step 6 done \(2026-12-07\)/.test(L.k13[0]) && /第六步已完成/.test(L.k13[1]) && /step 7 done \(2026-12-08\)/.test(L.k13[0]) && /第七步已完成（2026-12-08）/.test(L.k13[1]) && /step 8, money flows part 2/.test(L.k13[0]) && /第八步，錢點流第二部分/.test(L.k13[1]) && !/Next: step 7/.test(L.k13[0]), 'STATUS records step 7 done and names step 8');
-{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 6 \(real data, part 2\) is done/.test(rm) && /step 7 \(money flows\) is done/.test(rm) && /next is step 8/.test(rm), 'README Status line matches STATUS (step 7 done, step 8 next)'); }
+{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 6 \(real data, part 2\) is done/.test(rm) && /step 7 \(money flows\) is done/.test(rm), 'README Status line matches STATUS (step 7 done)'); }
 ok(/step 4 \(the teaching calculator\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /step 5 \(real data\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 5 done)');
 ok(/step 3 \(grilling\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 3 done)');
 ok(!/[0-9a-f]{40}|password|api[_-]?key|secret[_-]?key/i.test(grill), 'GRILLING.md carries no secret-shaped string');
@@ -673,6 +708,20 @@ async function live() {
     const s = all.find(x => x.id === 'dlaIa');
     let st = 0; for (let k = 0; k < 3 && st !== 200 && st !== 429; k++) { try { st = (await fetch(s.url, { headers: { 'User-Agent': 'Mozilla/5.0' } })).status; } catch (e) {} }
     ok(st === 200 || st === 429, 'live step-7 source dlaIa answers (200, or 429 = refuses bots): ' + st);
+  }
+  // step 8: what commission costs in total. Statistics Canada 33-10-0227-01 re-read through WDS (a revised quarter turns this red
+  // until the pack is re-checked); the Hang Seng Insurance 2025 audited statements pinned by MD5 as read 2026-12-08.
+  {
+    const c = D.REAL_DATA.caComm;
+    const w = await fetch('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([c.vectors.commissions, c.vectors.revenue].map(v => ({ vectorId: v, latestN: 16 }))) });
+    const wj = w.ok ? await w.json() : [];
+    const val = (v, q) => { const o = wj.find(x => x.object && x.object.vectorId === v); const pt = o && o.object.vectorDataPoint.find(p => p.refPer === q); return pt ? pt.value : undefined; };
+    ok(wj.length === 2 && wj.every(x => x.status === 'SUCCESS'), 'live step-8 source scQfs: table viewer refuses bots; its data answered through the WDS API');
+    ok(c.quarters.every((q, i) => val(c.vectors.commissions, q) === c.commissions[i] && val(c.vectors.revenue, q) === c.revenue[i]),
+      'live Statistics Canada ' + c.table + ' commissions / revenue ' + c.period + ' == pack: ' + c.quarters.map(q => val(c.vectors.commissions, q) + '/' + val(c.vectors.revenue, q)).join(','));
+    const s = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []).find(x => x.id === 'hsic'), want = '093c40e277251ea87edb0a5624723fdb';
+    let st = 0, h = ''; for (let k = 0; k < 3 && st !== 200; k++) { try { const x = await fetch(s.url, { cache: 'no-store', headers: { 'User-Agent': 'Mozilla/5.0' } }); st = x.status; if (x.ok) h = md5(Buffer.from(await x.arrayBuffer())); } catch (e) {} }
+    ok(st === 200 && h === want, 'live step-8 source hsic answers 200 (' + st + ') and is the copy read 2026-12-08 (md5 ' + h + ')');
   }
   // bridges: the sibling anchors the Space links to must exist on the live sibling sites
   const get = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' }); if (r.ok) return await r.text(); } catch (e) {} } return ''; };

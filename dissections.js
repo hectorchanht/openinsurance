@@ -1,4 +1,4 @@
-/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6) and one money-flows dissection (step 7).
+/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6) and one money-flows dissection (step 7; extended in step 8 with what commission costs in total).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -41,7 +41,7 @@
     official: ['ird.gov.hk', 'vhis.gov.hk', 'canada.ca', 'kings-printer.alberta.ca', 'icb.org.hk',
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org'],
-    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com'],
+    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com'],
     reported: ['alea.care', 'dlapiper.com']
   };
 
@@ -76,7 +76,10 @@
     dlaIa:    { url: 'https://www.dlapiper.com/en/insights/publications/2025/08/hong-kong-insurance-authority-issues-practice-note', kind: 'reported', title: 'DLA Piper (law firm, 11 Aug 2025) — reporting the Hong Kong Insurance Authority’s Practice Note on remuneration structures and commission spreading for participating policies (30 Jul 2025)' },
     abIaar:   { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_122.pdf', kind: 'official', title: 'Alberta Insurance Agents and Adjusters Regulation, AR 122/2001 (King’s Printer; consolidated to AR 209/2026, current as of 30 Jul 2026) — ss. 1(d), 15(4)' },
     abForm:   { url: 'https://www.alberta.ca/system/files/custom_downloaded_images/insurance-form-life-insurance-disclosure.pdf', kind: 'official', title: 'Government of Alberta (Alberta Finance) — Life Insurance Disclosure Form, for anyone replacing a life policy' },
-    ccirFtc:  { url: 'https://www.ccir-ccrra.org/Documents/View/3450', kind: 'official', title: 'Canadian Council of Insurance Regulators and Canadian Insurance Services Regulatory Organizations — Guidance: Conduct of Insurance Business and Fair Treatment of Customers (Sep 2018), ss. 6.1–6.2' }
+    ccirFtc:  { url: 'https://www.ccir-ccrra.org/Documents/View/3450', kind: 'official', title: 'Canadian Council of Insurance Regulators and Canadian Insurance Services Regulatory Organizations — Guidance: Conduct of Insurance Business and Fair Treatment of Customers (Sep 2018), ss. 6.1–6.2' },
+    // roadmap step 8: money flows, part 2 — what commission costs in total (read 2026-12-08)
+    scQfs:    { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310022701', kind: 'official', title: 'Statistics Canada — table 33-10-0227-01, Quarterly Survey of Financial Statements: balance sheet and income statement by financial industry (life, health and medical insurance carriers, Canada, 2025)' },
+    hsic:     { url: 'https://www.hangseng.com/content/dam/wpb/hase/hangseng-insurance/pdf/HSIC%20FY25%20Financial%20Statement%20(Signed%20and%20searchable)_accessible.pdf', kind: 'market', title: 'Hang Seng Insurance Company Limited (a Hong Kong life insurer) — audited financial statements for the year ended 31 December 2025 (auditor PwC), note 14(a), life direct participating contracts' }
   };
 
   // ---- Roadmap step 5: the real-data block. ONE owner of every table value the two real-data dissections quote,
@@ -132,9 +135,24 @@
     // Alberta: the only commission-disclosure duty in AR 122/2001 (restricted certificates), and the province's own replacement form
     abPay: { src: 'abIaar', read: '2026-12-08', reg: 'AR 122/2001', section: 's. 15(4)', consolidatedTo: 'AR 209/2026' },
     abForm: { src: 'abForm', read: '2026-12-08', quote: 'All new policies have some new costs, such as those for underwriting, administration and agent\'s commission.' },
-    ccir: { src: 'ccirFtc', read: '2026-12-08', published: 'Sep 2018', quote: 'from compensation structures, performance targets or performance management criteria' }
+    ccir: { src: 'ccirFtc', read: '2026-12-08', published: 'Sep 2018', quote: 'from compensation structures, performance targets or performance management criteria' },
+    // ---- step 8: money flows, part 2 — what commission costs in total (read 2026-12-08) ----
+    // Canada: life, health and medical insurance carriers (NAICS 5241), Canada-wide, C$ million, the four quarters of 2025, not seasonally
+    // adjusted. Alberta is not split out. Read through Statistics Canada's WDS API (the table viewer refuses automated clients).
+    caComm: { src: 'scQfs', table: '33-10-0227-01', read: '2026-12-08', period: '2025',
+              quarters: ['2025-01-01', '2025-04-01', '2025-07-01', '2025-10-01'],
+              vectors: { commissions: 1146160846, revenue: 1146160778 },
+              commissions: [1295, 1281, 1329, 1511], revenue: [14182, 14182, 14536, 14834] },
+    // Hong Kong: no market-wide commission count is readable (the IA's statistics are on ia.org.hk, HTTP 403; its quarterly long-term
+    // statistics mirrored on data.gov.hk count premiums, not commission). One insurer's audited own figures instead, labelled market:
+    // Hang Seng Insurance, HK$ thousand, note 14(a) movement table "Life direct participating contracts", cash flows (PDF pp. 51, 57).
+    hkHsic: { src: 'hsic', read: '2026-12-08', unit: 'HK$ thousand',
+              acquisition: { 2025: 2182215, 2024: 1572409 }, premiums: { 2025: 37649687, 2024: 31020959 } }
   };
   // Percentage change from a to b, rounded to dp decimals. Computed by OpenInsurance from the block.
+  function sum(a) { return a.reduce(function (t, x) { return t + x; }, 0); }
+  // How much of b is a, per 100 of b, rounded to dp decimals. Computed by OpenInsurance from the block.
+  function per100(a, b, dp) { var f = Math.pow(10, dp || 0); return Math.round(a / b * 100 * f) / f; }
   function pctChange(a, b, dp) { var f = Math.pow(10, dp || 0); return Math.round((b / a - 1) * 100 * f) / f; }
   // Of 100,000 alive at each age, how many die before the next birthday (rounded, as the figures quote it).
   function per100k(qx) { return qx.map(function (q) { return Math.round(q * 1e5); }); }
@@ -743,7 +761,7 @@
 
     {
       id: 'how-sellers-are-paid', jur: ['hk', 'ab'], checked: '2026-12-08',
-      sources: [src('dlaIa'), src('abIaar'), src('abForm'), src('ccirFtc')],
+      sources: [src('dlaIa'), src('abIaar'), src('abForm'), src('ccirFtc'), src('scQfs'), src('hsic')],
       en: {
         title: 'How are the people selling insurance paid?',
         q: 'The person explaining a policy to you is usually paid by the insurer when you sign. How much, when, and what do the rules make them tell you?',
@@ -751,6 +769,7 @@
         body: [
           'Who pays: you pay the premium; the insurer pays the agent out of it. Dawn takes no commission, so it has no stake in which policy you choose — an agent does.',
           'When they are paid: commission is weighted to the year you sign. Hong Kong’s regulator now caps the share of total commission that can be paid in the first year of a regular-premium participating policy (the savings-type life policies that pay bonuses), and spreads the rest over later years — because pay at the point of sale rewarded the sale more than the service after it (see figures).',
+          'What it costs in total: commission is not a side cost. Across a whole market it is a real slice of every premium dollar — Statistics Canada counts what Canada’s life and health insurers pay in commission each quarter, and it is set against their insurance revenue below. Hong Kong publishes no such count that can be read openly, so one Hong Kong insurer’s audited accounts stand in, as an example. Whoever pays a premium pays a share of it.',
           'What it means for you: a policy kept for many years and a policy dropped after one can pay the seller much the same. Replacing an old policy with a new one starts a new commission — Alberta’s own replacement form names the agent’s commission as one of the new costs.',
           'What the rules make them tell you: Canada’s regulators expect conflicts from pay and sales targets to be avoided or managed, with the customer’s interest put first, and say disclosure alone must not push the burden onto the buyer. Alberta’s agent regulation names one explicit duty to say you are being paid — for sellers under a restricted certificate, who sell insurance alongside another deal such as a loan or a car rental.',
           'So ask, every time: how are you paid on this policy, and how much of it comes in the first year? An honest seller can answer.'
@@ -769,6 +788,7 @@
         body: [
           '邊個畀錢：你交保費，保險公司從保費入面畀 agent。Dawn 唔收佣金，所以你揀邊張單同佢冇關係——agent 就有。',
           '幾時收：佣金集中喺簽單嗰年。香港監管機構而家限制定期供款分紅保單（會派紅利嘅儲蓄型人壽單）第一年可以畀嘅佣金佔總佣金幾多，其餘要攤到之後幾年——因為喺銷售嗰刻畀錢，獎勵咗銷售多過售後服務（見下面數據）。',
+          '總共要幾多錢：佣金唔係小數。成個市場計，佢係每蚊保費入面實實在在嘅一份——加拿大統計局每季都數加拿大人壽及健康保險公司畀出幾多佣金，下面同佢哋嘅保險收入對照。香港冇一個公開讀得到嘅同類統計，所以用一間香港保險公司經審計嘅帳目做例子。交保費嘅人，就係出緊呢份錢。',
           '對你有咩影響：一張供咗好多年嘅單，同一張一年就斷供嘅單，賣家可能收差唔多。用新單換舊單，會重新產生一筆佣金——Alberta 政府自己嘅換單表格，就將 agent 佣金列為新成本之一。',
           '規則要佢哋講啲乜：加拿大監管機構要求由薪酬同銷售目標引起嘅利益衝突要避免或者管理好，客人利益行先，而且講明單靠披露唔可以將責任推畀買家。Alberta 嘅 agent 規例只係對一類人明文要求講出自己有收錢——持限制牌照、喺貸款或者租車等交易旁邊順帶賣保險嘅人。',
           '所以每次都問：呢張單你點收錢？第一年收幾多？老實嘅賣家答得出。'
@@ -793,6 +813,15 @@
         { label: 'official', src: 'ccirFtc',
           en: 'CCIR and CISRO (Canada’s insurance regulators and licensing bodies, Alberta’s included), Guidance: Conduct of Insurance Business and Fair Treatment of Customers (Sep 2018): conflicts of interest may arise “from compensation structures, performance targets or performance management criteria”; insurers and intermediaries are to place a customer’s interests ahead of their own, and disclosure must not “put an unreasonable onus on the Customer”.',
           zh: 'CCIR 同 CISRO（加拿大保險監管機構同發牌機構，包括 Alberta），《保險業務操守及公平對待客戶指引》（2018 年 9 月）：利益衝突可以源自「from compensation structures, performance targets or performance management criteria」（薪酬結構、業績目標或者考核準則）；保險公司同中介要將客人利益放喺自己之前，披露唔可以「put an unreasonable onus on the Customer」（將不合理嘅責任推畀客人）。' },
+        { label: 'official', src: 'scQfs',
+          en: 'Statistics Canada, table 33-10-0227-01 (Quarterly Survey of Financial Statements; life, health and medical insurance carriers, Canada-wide, not seasonally adjusted, read 2026-12-08): in 2025 these insurers paid C$5,416 million in “insurance commissions paid” (by quarter: 1,295 / 1,281 / 1,329 / 1,511), against C$57,734 million of “insurance revenue (net premiums)” (by quarter: 14,182 / 14,182 / 14,536 / 14,834) — about C$9.4 of commission for every C$100 of insurance revenue (computed by OpenInsurance). Alberta is not split out; the survey is revised as late filings arrive.',
+          zh: '加拿大統計局，表 33-10-0227-01（財務報表季度調查；人壽、健康及醫療保險公司，全加拿大，未經季節性調整，2026-12-08 讀取）：2025 年呢類保險公司付出「insurance commissions paid」（保險佣金）C$5,416 million（逐季：1,295 / 1,281 / 1,329 / 1,511），對照「insurance revenue (net premiums)」（保險收入，淨保費）C$57,734 million（逐季：14,182 / 14,182 / 14,536 / 14,834）——每 C$100 保險收入，大約 C$9.4 係佣金（由 OpenInsurance 計算）。冇分拆 Alberta；遲交嘅報表到咗，調查數字會修訂。' },
+        { label: 'market', src: 'hsic',
+          en: 'Hang Seng Insurance Company Limited, audited financial statements for 2025 (auditor PwC; note 14(a), life direct participating contracts — the savings-type policies that pay bonuses): “insurance acquisition cash flows” of HK$2,182,215 thousand paid in 2025 (2024: HK$1,572,409 thousand), against “premiums received” of HK$37,649,687 thousand (2024: HK$31,020,959 thousand) — about HK$5.8 for every HK$100 of premiums received in 2025 (2024: HK$5.1; computed by OpenInsurance). Acquisition cash flows are commission plus the other costs of selling and setting up a policy, so commission is part of this, not all of it. One insurer that sells mainly through its parent bank, not the market; an example, never a recommendation.',
+          zh: '恒生保險有限公司，2025 年經審計財務報表（核數師 PwC；附註 14(a)，直接分紅人壽合約——會派紅利嘅儲蓄型保單）：2025 年付出「insurance acquisition cash flows」（保險獲取現金流）HK$2,182,215 thousand（2024 年：HK$1,572,409 thousand），對照「premiums received」（已收保費）HK$37,649,687 thousand（2024 年：HK$31,020,959 thousand）——2025 年每收 HK$100 保費，大約 HK$5.8 用喺獲取成本（2024 年：HK$5.1；由 OpenInsurance 計算）。獲取現金流係佣金加上其他銷售同開單成本，所以佣金係其中一部分，唔係全部。呢間係主要經母公司銀行銷售嘅一間保險公司，唔代表成個市場；係例子，唔係推介。' },
+        { label: 'unverified',
+          en: 'Total commission paid by all Hong Kong life insurers in a year. Searched 2026-12-08: the Insurance Authority’s annual statistics are on ia.org.hk, which refuses automated reading (HTTP 403); the IA’s quarterly long-term statistics mirrored on data.gov.hk count premiums and policies, not commission. Until the IA’s own figure can be read, no market-wide total is shown.',
+          zh: '香港全部人壽保險公司一年總共畀出幾多佣金。2026-12-08 查過：保險業監管局嘅年度統計喺 ia.org.hk，拒絕自動讀取（HTTP 403）；data.gov.hk 轉載嘅監管局長期業務季度統計，數嘅係保費同保單，唔係佣金。讀到監管局自己嘅數字之前，唔顯示全市場總數。' },
         { label: 'unverified',
           en: 'Exact commission rates by company and product — including how much of a whole-life premium an agent is paid in the first year — in either place. Searched 2026-12-07 and 2026-12-08: the Insurance Authority (ia.org.hk refuses automated reading, HTTP 403), Alberta’s Insurance Agents and Adjusters Regulation and Fair Practices Regulation, the CCIR / CISRO guidance and Alberta’s life insurance disclosure form; none publishes a rate.',
           zh: '兩地逐間公司、逐個產品嘅確實佣金率——包括終身單第一年畀 agent 保費嘅幾多。2026-12-07 同 2026-12-08 查過：保險業監管局（ia.org.hk 拒絕自動讀取，HTTP 403）、Alberta 保險代理及理算規例同公平做法規例、CCIR／CISRO 指引、Alberta 人壽保險披露表格；全部都冇公開佣金率。' }
@@ -951,7 +980,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    REAL_DATA: REAL_DATA, per100k: per100k, dieBefore65: dieBefore65, pctChange: pctChange,
+    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, sum: sum, dieBefore65: dieBefore65, pctChange: pctChange,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
