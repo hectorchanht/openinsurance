@@ -38,8 +38,8 @@ ok(mut(d => { d.figures.push({ label: 'market', src: 'icb', en: 'a', zh: 'b' });
 ok(D.hostAllowed('https://www.vhis.gov.hk/x', 'official') && !D.hostAllowed('https://vhis.gov.hk.example/x', 'official') && !D.hostAllowed('https://www.bowtie.com.hk/x', 'official'), 'host allow-list match');
 
 // --- the shipped pack ------------------------------------------------------------
-const PACK = 11; // eight seed dissections (step 1) + two real-data dissections (step 5) + one (step 6); STATUS and the index heading say eleven
-ok(D.DISSECTIONS.length === PACK, 'pack has the eleven dissections (STATUS says eleven): ' + D.DISSECTIONS.length);
+const PACK = 12; // eight seed dissections (step 1) + two real-data dissections (step 5) + one (step 6) + one money-flows dissection (step 7); STATUS and the index heading say twelve
+ok(D.DISSECTIONS.length === PACK, 'pack has the twelve dissections (STATUS says twelve): ' + D.DISSECTIONS.length);
 D.DISSECTIONS.forEach(d => ok(D.dissectionProblems(d, NOW).length === 0, 'dissection ' + d.id + ' valid: ' + D.dissectionProblems(d, NOW).join('; ')));
 const ids = D.DISSECTIONS.map(d => d.id);
 ok(new Set(ids).size === ids.length, 'dissection ids unique');
@@ -241,6 +241,40 @@ global.DawnSpace = loadShared();
   ok(['https://www.healthbureau.gov.hk/x', 'https://www.cihi.ca/x'].every(u => D.hostAllowed(u, 'official')) && !D.hostAllowed('https://www.cihi.ca/x', 'market') && !D.hostAllowed('https://cihi.ca.example/x', 'official'), 'step 6 hosts: Health Bureau, CIHI official only');
 }
 
+// --- roadmap step 7: money flows — what the people selling insurance are paid, from the regulators' own rules ----------
+{
+  const R = D.REAL_DATA, d = D.DISSECTIONS.find(x => x.id === 'how-sellers-are-paid'), tw = D.DISSECTIONS.find(x => x.id === 'term-vs-whole');
+  ok(!!d && ['hk', 'ab'].every(j => d.jur.includes(j)) && d.checked === R.hkSpread.read && tw.checked === R.hkSpread.read, 'step 7 ships how-sellers-are-paid (Hong Kong + Alberta) and re-checks term-vs-whole, both on the day the rules were read');
+  const fig = (x, s) => x.figures.find(f => f.src === s);
+  // Hong Kong: the IA cap is reported (ia.org.hk refuses automated reading), and every block value is shown, EN + 繁中, in both places it appears
+  const h = R.hkSpread;
+  [fig(d, 'dlaIa'), fig(tw, 'dlaIa')].forEach((f, i) => {
+    const where = i ? 'term-vs-whole' : 'how-sellers-are-paid';
+    ok(f && f.label === 'reported', where + ': the IA first-year cap is labelled reported, not official');
+    ok(f.en.includes('no more than ' + h.firstYearMaxPct + '% of the total commission') && f.zh.includes('總佣金嘅 ' + h.firstYearMaxPct + '%'), where + ': first-year cap ' + h.firstYearMaxPct + '% shown EN + 繁中 from the block');
+    ok(f.en.includes('at least ' + h.spreadYears + ' years') && f.zh.includes('最少 ' + h.spreadYears + ' 年'), where + ': spread over at least ' + h.spreadYears + ' years, EN + 繁中');
+    ok(f.en.includes(h.effective) && f.zh.includes(h.effective) && f.en.includes(h.issued), where + ': in force ' + h.effective + ', issued ' + h.issued);
+    ok(/participating/.test(f.en) && /分紅/.test(f.zh), where + ': the cap is scoped to participating policies, not claimed for all life insurance');
+  });
+  ok(/refuses automated reading \(HTTP 403\)/.test(fig(d, 'dlaIa').en) && /HTTP 403/.test(fig(d, 'dlaIa').zh), 'the reported label says why: the IA page refuses automated reading');
+  ok(fig(tw, 'dlaIa').en.includes('“' + d.en.title + '”') && fig(tw, 'dlaIa').zh.includes('「' + d.zh.title + '」') && tw.en.body.join(' ').includes('“' + d.en.title + '”') && tw.zh.body.join(' ').includes('「' + d.zh.title + '」'), 'term-vs-whole points to the new dissection by its own title, EN + 繁中');
+  // the old not-verified line is gone from term-vs-whole; the rate gap is said once, with what was searched
+  ok(!tw.figures.some(f => f.label === 'unverified'), 'term-vs-whole no longer carries the old not-verified commission line (replaced by the reported IA rule)');
+  const uvC = D.unverifiedList(NOW).filter(x => /commission rates/i.test(x.f.en));
+  ok(uvC.length === 1 && uvC[0].d.id === d.id && /Searched 2026-12-07 and 2026-12-08/.test(uvC[0].f.en) && /ia\.org\.hk refuses automated reading, HTTP 403/.test(uvC[0].f.en) && /none publishes a rate/.test(uvC[0].f.en) && !/\d+%/.test(uvC[0].f.en), 'exact commission rates: said once, not verified, no number, with what was searched');
+  // Alberta / Canada: official, on official hosts, quoting the block's own text
+  ['abIaar', 'abForm', 'ccirFtc'].forEach(s => { const f = fig(d, s), src = d.sources.find(x => x.id === s);
+    ok(f && f.label === 'official' && src.kind === 'official' && D.hostAllowed(src.url, 'official'), 'step 7 figure ' + s + ' is official, on an official host (' + src.url + ')'); });
+  ok(fig(d, 'abForm').en.includes('“' + R.abForm.quote + '”') && fig(d, 'abForm').zh.includes(R.abForm.quote), 'Alberta replacement form quoted verbatim from the block, EN + 繁中');
+  ok(fig(d, 'abIaar').en.includes(R.abPay.reg) && fig(d, 'abIaar').en.includes(R.abPay.section) && fig(d, 'abIaar').zh.includes(R.abPay.section) && fig(d, 'abIaar').en.includes(R.abPay.consolidatedTo), 'Alberta regulation figure names ' + R.abPay.reg + ' ' + R.abPay.section + ', consolidated to ' + R.abPay.consolidatedTo);
+  ok(/sets no commission rate and does not require the amount to be told/.test(fig(d, 'abIaar').en), 'Alberta: the regulation’s silence on rates and amounts is said plainly');
+  ok(fig(d, 'ccirFtc').en.includes('“' + R.ccir.quote + '”') && fig(d, 'ccirFtc').zh.includes(R.ccir.quote) && fig(d, 'ccirFtc').en.includes(R.ccir.published), 'CCIR / CISRO guidance quoted verbatim from the block (' + R.ccir.published + ')');
+  // hosts added for step 7: allow-listed for their kind only
+  ok(['https://www.alberta.ca/x', 'https://www.ccir-ccrra.org/x'].every(u => D.hostAllowed(u, 'official')) && D.hostAllowed('https://www.dlapiper.com/x', 'reported') && !D.hostAllowed('https://www.dlapiper.com/x', 'official') && !D.hostAllowed('https://www.alberta.ca/x', 'market') && !D.hostAllowed('https://ccir-ccrra.org.example/x', 'official') && !D.hostAllowed('https://evilalberta.ca/x', 'official'), 'step 7 hosts: Alberta, CCIR official only; DLA Piper reported only');
+  // the page's own promise: Dawn takes no commission, said in the dissection
+  ok(/Dawn takes no commission/.test(d.en.body[0]) && /Dawn 唔收佣金/.test(d.zh.body[0]), 'the dissection says Dawn takes no commission, EN + 繁中');
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
@@ -386,7 +420,7 @@ const lMatch = /const L=(\{.*?\});function setLang/s.exec(page);
 ok(!!lMatch, 'i18n block found');
 const L = lMatch ? JSON.parse(lMatch[1]) : {};
 ok(Object.values(L).every(v => Array.isArray(v) && v.length === 2 && v[0] && v[1]), 'every i18n key has EN and 繁中');
-ok(/eleven dissections/.test(L.k7[0]) && /十一篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK, 'STATUS pill matches the shipped pack (eleven)');
+ok(/twelve dissections/.test(L.k7[0]) && /十二篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The twelve dissections') && D.renderHTML('zh', NOW).includes('十二篇拆解'), 'STATUS pill and the index heading match the shipped pack (twelve)');
 ok(/step 1 done \(2026-12-06\)/.test(L.k13[0]) && /第一步已完成/.test(L.k13[1]), 'STATUS body records step 1 done');
 ok(!/first release in preparation/.test(page) && !/No features are live yet/.test(page), 'STATUS no longer claims nothing is live');
 ok(/Done 2026-12-06/.test(page), 'ROADMAP marks step 1 done');
@@ -417,9 +451,10 @@ ok(!/the calculator, and any review/.test(L.k13[0]) && !/課程、計算機/.tes
 ok(/<div class="n">Step 4<\/div><h3>Teaching calculator<\/h3><p>[^<]*<a href="#calculator">Done 2026-12-07/.test(page), 'ROADMAP marks step 4 done and links #calculator');
 ok(/<div class="n">Step 5<\/div><h3>Real data<\/h3><p>[^<]*<a href="#d-death-and-illness-by-age">Done 2026-12-07/.test(page) && D.renderHTML('en', NOW).includes('id="d-death-and-illness-by-age"'), 'ROADMAP marks step 5 done and links a real-data dissection that exists');
 ok(/<div class="n">Step 6<\/div><h3>Real data, part 2<\/h3><p>[^<]*<a href="#d-how-fast-medical-costs-rise">Done 2026-12-07/.test(page) && D.renderHTML('en', NOW).includes('id="d-how-fast-medical-costs-rise"') && D.renderHTML('en', NOW).includes('id="d-why-claims-are-refused"'), 'ROADMAP marks step 6 done and links a dissection that renders');
-ok(/<div class="n">Step 7<\/div><h3>Money flows<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 7 (money flows) as the one next step');
-ok(/step 6 done \(2026-12-07\)/.test(L.k13[0]) && /第六步已完成/.test(L.k13[1]) && /step 7, money flows/.test(L.k13[0]) && /第七步，錢點流/.test(L.k13[1]) && !/Next: step 6/.test(L.k13[0]), 'STATUS records step 6 done and names step 7');
-ok(/step 6 \(real data, part 2\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /next is step 7/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 6 done, step 7 next)');
+ok(/<div class="n">Step 7<\/div><h3>Money flows<\/h3><p>[^<]*<a href="#d-how-sellers-are-paid">Done 2026-12-08/.test(page) && D.renderHTML('en', NOW).includes('id="d-how-sellers-are-paid"'), 'ROADMAP marks step 7 done and links the money-flows dissection that renders');
+ok(/<div class="n">Step 8<\/div><h3>Money flows, part 2<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 8 (money flows, part 2) as the one next step');
+ok(/step 6 done \(2026-12-07\)/.test(L.k13[0]) && /第六步已完成/.test(L.k13[1]) && /step 7 done \(2026-12-08\)/.test(L.k13[0]) && /第七步已完成（2026-12-08）/.test(L.k13[1]) && /step 8, money flows part 2/.test(L.k13[0]) && /第八步，錢點流第二部分/.test(L.k13[1]) && !/Next: step 7/.test(L.k13[0]), 'STATUS records step 7 done and names step 8');
+{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 6 \(real data, part 2\) is done/.test(rm) && /step 7 \(money flows\) is done/.test(rm) && /next is step 8/.test(rm), 'README Status line matches STATUS (step 7 done, step 8 next)'); }
 ok(/step 4 \(the teaching calculator\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /step 5 \(real data\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 5 done)');
 ok(/step 3 \(grilling\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 3 done)');
 ok(!/[0-9a-f]{40}|password|api[_-]?key|secret[_-]?key/i.test(grill), 'GRILLING.md carries no secret-shaped string');
@@ -624,6 +659,20 @@ async function live() {
     for (const id of ['csdCpi', 'dha']) { const s = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []).find(x => x.id === id);
       let st = 0; for (let k = 0; k < 3 && st !== 200; k++) { try { st = (await fetch(s.url)).status; } catch (e) {} }
       ok(st === 200, 'live step-6 source ' + id + ' answers 200: ' + st); }
+  }
+  // step 7: the rules on how sellers are paid. The Alberta regulation, the Alberta form and the CCIR guidance are pinned by MD5 as
+  // read 2026-12-08 (an amended regulation or re-issued guidance turns this red until re-read). DLA Piper refuses automated
+  // clients (HTTP 429, seen 2026-12-08); a 200 or 429 means the page is there, anything else is a dead citation.
+  {
+    const all = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []);
+    for (const [id, want] of [['abIaar', 'e44a152c6bfe1ad549db80ef3b3943a0'], ['abForm', 'b4c675e938f31d6c6bf058f0124cf236'], ['ccirFtc', 'c3b16ae5e84a4b89dc5180ee987b8bbe']]) {
+      const s = all.find(x => x.id === id);
+      let st = 0, h = ''; for (let k = 0; k < 3 && st !== 200; k++) { try { const x = await fetch(s.url, { cache: 'no-store', headers: { 'User-Agent': 'Mozilla/5.0' } }); st = x.status; if (x.ok) h = md5(Buffer.from(await x.arrayBuffer())); } catch (e) {} }
+      ok(st === 200 && h === want, 'live step-7 source ' + id + ' answers 200 (' + st + ') and is the copy read 2026-12-08 (md5 ' + h + ')');
+    }
+    const s = all.find(x => x.id === 'dlaIa');
+    let st = 0; for (let k = 0; k < 3 && st !== 200 && st !== 429; k++) { try { st = (await fetch(s.url, { headers: { 'User-Agent': 'Mozilla/5.0' } })).status; } catch (e) {} }
+    ok(st === 200 || st === 429, 'live step-7 source dlaIa answers (200, or 429 = refuses bots): ' + st);
   }
   // bridges: the sibling anchors the Space links to must exist on the live sibling sites
   const get = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' }); if (r.ok) return await r.text(); } catch (e) {} } return ''; };

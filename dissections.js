@@ -1,4 +1,4 @@
-/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5) and one (step 6).
+/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6) and one money-flows dissection (step 7).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -40,9 +40,9 @@
   var SOURCE_HOSTS = {
     official: ['ird.gov.hk', 'vhis.gov.hk', 'canada.ca', 'kings-printer.alberta.ca', 'icb.org.hk',
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
-               'healthbureau.gov.hk', 'cihi.ca'],
+               'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com'],
-    reported: ['alea.care']
+    reported: ['alea.care', 'dlapiper.com']
   };
 
   var S = {
@@ -71,7 +71,12 @@
     csdCpi:   { url: 'https://www.censtatd.gov.hk/en/web_table.html?id=510-60003', kind: 'official', title: 'Census and Statistics Department (Hong Kong) — table 510-60003, Consumer Price Indices at COICOP division level (Oct 2019 – Sep 2020 = 100)' },
     dha:      { url: 'https://www.healthbureau.gov.hk/statistics/en/dha.htm', kind: 'official', title: 'Health Bureau (Hong Kong) — Domestic Health Accounts, Tables 1 and 2 (2024/25 provisional; released 13 Nov 2026)' },
     scCpi:    { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501', kind: 'official', title: 'Statistics Canada — table 18-10-0005-01, Consumer Price Index, annual average (Alberta, health care and all-items, 2002 = 100)' },
-    cihi:     { url: 'https://www.cihi.ca/sites/default/files/document/health-expenditure-data-in-brief-2026-en.pdf', kind: 'official', title: 'Canadian Institute for Health Information (set up and funded by Canada’s federal, provincial and territorial governments) — Health Expenditure Data in Brief, November 2026' }
+    cihi:     { url: 'https://www.cihi.ca/sites/default/files/document/health-expenditure-data-in-brief-2026-en.pdf', kind: 'official', title: 'Canadian Institute for Health Information (set up and funded by Canada’s federal, provincial and territorial governments) — Health Expenditure Data in Brief, November 2026' },
+    // roadmap step 7: money flows (read 2026-12-08)
+    dlaIa:    { url: 'https://www.dlapiper.com/en/insights/publications/2025/08/hong-kong-insurance-authority-issues-practice-note', kind: 'reported', title: 'DLA Piper (law firm, 11 Aug 2025) — reporting the Hong Kong Insurance Authority’s Practice Note on remuneration structures and commission spreading for participating policies (30 Jul 2025)' },
+    abIaar:   { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_122.pdf', kind: 'official', title: 'Alberta Insurance Agents and Adjusters Regulation, AR 122/2001 (King’s Printer; consolidated to AR 209/2026, current as of 30 Jul 2026) — ss. 1(d), 15(4)' },
+    abForm:   { url: 'https://www.alberta.ca/system/files/custom_downloaded_images/insurance-form-life-insurance-disclosure.pdf', kind: 'official', title: 'Government of Alberta (Alberta Finance) — Life Insurance Disclosure Form, for anyone replacing a life policy' },
+    ccirFtc:  { url: 'https://www.ccir-ccrra.org/Documents/View/3450', kind: 'official', title: 'Canadian Council of Insurance Regulators and Canadian Insurance Services Regulatory Organizations — Guidance: Conduct of Insurance Business and Fair Treatment of Customers (Sep 2018), ss. 6.1–6.2' }
   };
 
   // ---- Roadmap step 5: the real-data block. ONE owner of every table value the two real-data dissections quote,
@@ -118,7 +123,16 @@
     hkDha: { src: 'dha', period: '2024/25', che: { prev: 250022, last: 262513 }, perHead: 34890, privIns: { first: 10491, last: 26399 } },
     abCpi: { src: 'scCpi', table: '18-10-0005-01', vectors: { health: 41694710, all: 41694625 },
              health: { 2015: 139.8, 2023: 154.8, 2024: 159.5, 2025: 162.9 }, all: { 2015: 133.7, 2025: 172.2 } },
-    cihi: { src: 'cihi', abPerHead: { 2025: 9986, 2026: 10426 }, abPct: 4.4, caPrivInsPerHead: { 2023: 1058.0, 2024: 1153.6 }, caPrivPct: 9.0 }
+    cihi: { src: 'cihi', abPerHead: { 2025: 9986, 2026: 10426 }, abPct: 4.4, caPrivInsPerHead: { 2023: 1058.0, 2024: 1153.6 }, caPrivPct: 9.0 },
+    // ---- step 7: money flows (read 2026-12-08) ----
+    // Hong Kong IA Practice Note on commission spreading for regular-premium participating policies (as reported by DLA Piper;
+    // ia.org.hk refuses automated reading, HTTP 403). firstYearMaxPct: the most of the total commission payable in policy year 1;
+    // spreadYears: the rest spread evenly over at least this many years, or the premium payment term if shorter.
+    hkSpread: { src: 'dlaIa', read: '2026-12-08', issued: '30 Jul 2025', effective: '1 January 2026', firstYearMaxPct: 70, spreadYears: 5 },
+    // Alberta: the only commission-disclosure duty in AR 122/2001 (restricted certificates), and the province's own replacement form
+    abPay: { src: 'abIaar', read: '2026-12-08', reg: 'AR 122/2001', section: 's. 15(4)', consolidatedTo: 'AR 209/2026' },
+    abForm: { src: 'abForm', read: '2026-12-08', quote: 'All new policies have some new costs, such as those for underwriting, administration and agent\'s commission.' },
+    ccir: { src: 'ccirFtc', read: '2026-12-08', published: 'Sep 2018', quote: 'from compensation structures, performance targets or performance management criteria' }
   };
   // Percentage change from a to b, rounded to dp decimals. Computed by OpenInsurance from the block.
   function pctChange(a, b, dp) { var f = Math.pow(10, dp || 0); return Math.round((b / a - 1) * 100 * f) / f; }
@@ -229,15 +243,15 @@
     },
 
     {
-      id: 'term-vs-whole', jur: ['general'], checked: CHECKED,
-      sources: [src('pg'), src('fcacLife')],
+      id: 'term-vs-whole', jur: ['general'], checked: '2026-12-08',
+      sources: [src('pg'), src('fcacLife'), src('dlaIa')],
       en: {
         title: 'Term life vs whole life',
         q: 'The same cover costs a little a month on one policy and many times more on another. Is the dear one better — and why is it the one agents usually push?',
         gist: 'Term life rents protection: cheap, pure, ends on a date. Whole life buys protection plus savings: far dearer, lasts for life, builds cash value. For most families, term cover across the heaviest years is the cheapest way to fill the gap.',
         body: [
           'Why the price gap: term covers a set period and most people outlive it, so the insurer usually pays nothing. Whole life will almost certainly pay, and part of each premium builds cash value — so the premium is many times higher.',
-          'Follow the commission: agents are commonly paid a share of the premium, so a much larger premium means a much larger commission. That does not make the agent wrong; it tells you where the incentive sits.',
+          'Follow the commission: agents are commonly paid a share of the premium, so a much larger premium means a much larger commission. That does not make the agent wrong; it tells you where the incentive sits (see “How are the people selling insurance paid?”).',
           'Who genuinely needs permanent cover: a family with a lifelong dependant (for example a child with special needs); an estate that needs cash for tax or to balance what heirs receive; someone deliberately using a policy to pass wealth on.',
           'The lapse trap: stop paying and the insurer may cancel the policy. The cash value you get back is less than the premiums you paid, and in the first years it is usually very little. A policy you cannot keep paying loses the money and the protection together.'
         ],
@@ -254,7 +268,7 @@
         gist: '定期人壽係「租」保障：平、純粹、到期完。終身人壽係「買」保障加儲蓄：貴好多、保到終身、有現金價值。對大多數家庭，用定期填最重責任嗰段年期，係最抵嘅做法。',
         body: [
           '價錢點解差咁遠：定期只保一段時間，多數人平安過咗，保險公司通常唔使賠；終身幾乎一定要賠，而且每期保費有部分累積現金價值——所以保費貴好多倍。',
-          '跟住佣金睇：agent 佣金通常按保費比例計，保費大好多，佣金就大好多。唔代表 agent 講錯，但你要知道佢嘅誘因企喺邊。',
+          '跟住佣金睇：agent 佣金通常按保費比例計，保費大好多，佣金就大好多。唔代表 agent 講錯，但你要知道佢嘅誘因企喺邊（見「賣保險嘅人點收錢？」）。',
           '邊個真係需要終身：有終身受養人嘅家庭（例如有特殊需要嘅仔女）；遺產要預留現金交稅或者平衡分配；刻意用保單做傳承嘅人。',
           '斷供陷阱：停供，保險公司可以取消保單。退返嘅現金價值少過你已畀嘅保費，頭幾年通常好少。供唔落去嘅保單，錢同保障一齊冇咗。'
         ],
@@ -272,9 +286,9 @@
         { label: 'official', src: 'fcacLife',
           en: 'Financial Consumer Agency of Canada: term premiums are generally less expensive than permanent premiums when you first buy; permanent policies usually build cash value, and what you get back if you cancel is less than you paid in premiums; if you do not pay your premiums, the insurer may cancel your policy.',
           zh: '加拿大金融消費者局：初買時定期保費一般平過終身；終身保單通常累積現金價值，取消時退返嘅金額少過已付保費；唔交保費，保險公司可以取消保單。' },
-        { label: 'unverified',
-          en: 'Exact commission rates by company and product — including the claim that first-year commission on whole life is especially high — are widely said but not published by any primary source we could check.',
-          zh: '逐間公司、逐個產品嘅確實佣金率——包括「終身單首年佣金特別高」——坊間廣泛咁講，但我哋查唔到公開一手來源。' }
+        { label: 'reported', src: 'dlaIa',
+          en: 'First-year commission, Hong Kong: from 1 January 2026 the Insurance Authority allows no more than 70% of the total commission on a regular-premium participating policy (the bonus-paying savings type of life policy) to be paid in the first policy year, the rest spread over at least 5 years (IA Practice Note of 30 Jul 2025, as reported by DLA Piper) — the regulator’s own reason being pay that rewarded the point of sale. Exact rates by company and product are still not published: see “How are the people selling insurance paid?”.',
+          zh: '香港首年佣金：由 1 January 2026 起，保險業監管局規定定期供款分紅保單（會派紅利嘅儲蓄型人壽單）第一個保單年度最多只可以畀總佣金嘅 70%，其餘攤喺最少 5 年（監管局 2025 年 7 月 30 日《執業備註》，經 DLA Piper 轉述）——監管局自己講嘅原因，係薪酬獎勵咗銷售嗰刻。逐間公司、逐個產品嘅確實佣金率仍然冇公開：見「賣保險嘅人點收錢？」。' }
       ]
     },
 
@@ -725,6 +739,64 @@
           en: 'An official insurer claim-cost (“medical trend”) rate for Hong Kong or for Alberta: no government body in either place publishes one that we could find, so none is shown from an official source.',
           zh: '香港或 Alberta 官方嘅保險公司賠款成本（「醫療趨勢」）升幅：兩地都搵唔到有政府機構公開，所以冇官方來源嘅數字可以顯示。' }
       ]
+    },
+
+    {
+      id: 'how-sellers-are-paid', jur: ['hk', 'ab'], checked: '2026-12-08',
+      sources: [src('dlaIa'), src('abIaar'), src('abForm'), src('ccirFtc')],
+      en: {
+        title: 'How are the people selling insurance paid?',
+        q: 'The person explaining a policy to you is usually paid by the insurer when you sign. How much, when, and what do the rules make them tell you?',
+        gist: 'Most agents are paid by the insurer, mostly as commission on the premium, much of it in the first year. Regulators in both places treat that as a conflict of interest to be managed — Hong Kong now limits how much can be paid up front on one kind of policy — but neither place publishes the rates, and the amount is rarely told to the buyer.',
+        body: [
+          'Who pays: you pay the premium; the insurer pays the agent out of it. Dawn takes no commission, so it has no stake in which policy you choose — an agent does.',
+          'When they are paid: commission is weighted to the year you sign. Hong Kong’s regulator now caps the share of total commission that can be paid in the first year of a regular-premium participating policy (the savings-type life policies that pay bonuses), and spreads the rest over later years — because pay at the point of sale rewarded the sale more than the service after it (see figures).',
+          'What it means for you: a policy kept for many years and a policy dropped after one can pay the seller much the same. Replacing an old policy with a new one starts a new commission — Alberta’s own replacement form names the agent’s commission as one of the new costs.',
+          'What the rules make them tell you: Canada’s regulators expect conflicts from pay and sales targets to be avoided or managed, with the customer’s interest put first, and say disclosure alone must not push the burden onto the buyer. Alberta’s agent regulation names one explicit duty to say you are being paid — for sellers under a restricted certificate, who sell insurance alongside another deal such as a loan or a car rental.',
+          'So ask, every time: how are you paid on this policy, and how much of it comes in the first year? An honest seller can answer.'
+        ],
+        deeper: [
+          'Commission is not the scandal; it is how most insurance is sold. The point is to know where the incentive sits, as with any salesperson.',
+          'The bigger the premium, the bigger the commission: that is why the dearer whole-life plan and the large savings plan pay the seller more than term cover (see “Term life vs whole life”).',
+          'The Hong Kong cap is reported, not official, here: the Insurance Authority’s own site refuses automated reading, so the rule is cited through a law firm’s summary until the regulator’s page can be read.',
+          'What was searched and not found is listed under the not-verified figure below, so the gap is visible rather than filled with a guess.'
+        ]
+      },
+      zh: {
+        title: '賣保險嘅人點收錢？',
+        q: '同你解釋保單嗰個人，通常喺你簽名嗰陣由保險公司出錢。收幾多、幾時收、規則要佢哋同你講啲乜？',
+        gist: '大部分 agent 由保險公司出錢，主要係按保費計嘅佣金，好大部分喺第一年收。兩地監管機構都當佢係要管理嘅利益衝突——香港而家限制咗一類保單可以預先畀幾多——但兩地都冇公開佣金率，買家亦好少知道實數。',
+        body: [
+          '邊個畀錢：你交保費，保險公司從保費入面畀 agent。Dawn 唔收佣金，所以你揀邊張單同佢冇關係——agent 就有。',
+          '幾時收：佣金集中喺簽單嗰年。香港監管機構而家限制定期供款分紅保單（會派紅利嘅儲蓄型人壽單）第一年可以畀嘅佣金佔總佣金幾多，其餘要攤到之後幾年——因為喺銷售嗰刻畀錢，獎勵咗銷售多過售後服務（見下面數據）。',
+          '對你有咩影響：一張供咗好多年嘅單，同一張一年就斷供嘅單，賣家可能收差唔多。用新單換舊單，會重新產生一筆佣金——Alberta 政府自己嘅換單表格，就將 agent 佣金列為新成本之一。',
+          '規則要佢哋講啲乜：加拿大監管機構要求由薪酬同銷售目標引起嘅利益衝突要避免或者管理好，客人利益行先，而且講明單靠披露唔可以將責任推畀買家。Alberta 嘅 agent 規例只係對一類人明文要求講出自己有收錢——持限制牌照、喺貸款或者租車等交易旁邊順帶賣保險嘅人。',
+          '所以每次都問：呢張單你點收錢？第一年收幾多？老實嘅賣家答得出。'
+        ],
+        deeper: [
+          '佣金本身唔係醜聞；大部分保險都係咁賣。重點係知道誘因企喺邊，同對任何推銷員一樣。',
+          '保費越大，佣金越大：所以貴嘅終身單同大額儲蓄單，畀賣家嘅錢多過定期保障（見「定期人壽 vs 終身人壽」）。',
+          '香港嗰個上限喺呢度標「轉述」，唔係「官方」：保險業監管局網站拒絕自動讀取，所以暫時經律師行摘要引用，直至讀到監管局原頁。',
+          '查過但搵唔到嘅，列喺下面嗰條未核實數據，等個缺口睇得見，而唔係用估嘅數填。'
+        ]
+      },
+      figures: [
+        { label: 'reported', src: 'dlaIa',
+          en: 'Hong Kong Insurance Authority, Practice Note on remuneration for participating policies (issued 30 Jul 2025, in force from 1 January 2026), as reported by DLA Piper: for participating long-term policies with regular premiums, no more than 70% of the total commission may be paid in the first policy year; the rest must be spread evenly over at least 5 years, or the premium payment term if shorter. The reason given: commission practices that “disproportionately reward intermediaries at the point of sale”. The IA’s own page refuses automated reading (HTTP 403), so this stays reported.',
+          zh: '香港保險業監管局，分紅保單薪酬《執業備註》（2025 年 7 月 30 日發出，1 January 2026 起生效），經 DLA Piper 轉述：定期供款嘅分紅長期保單，第一個保單年度最多只可以畀總佣金嘅 70%；其餘要平均攤喺最少 5 年，或者供款期（如較短）。所講原因：佣金做法「disproportionately reward intermediaries at the point of sale」（喺銷售嗰刻不成比例咁獎勵中介）。監管局原頁拒絕自動讀取（HTTP 403），所以維持「轉述」。' },
+        { label: 'official', src: 'abForm',
+          en: 'Government of Alberta, Life Insurance Disclosure Form (given to anyone replacing a life policy, before applying for the new one): “All new policies have some new costs, such as those for underwriting, administration and agent\'s commission.”',
+          zh: 'Alberta 政府，人壽保險披露表格（換單嘅人申請新單之前要收到）：「All new policies have some new costs, such as those for underwriting, administration and agent\'s commission.」——每張新單都有新成本，包括核保、行政同 agent 佣金。' },
+        { label: 'official', src: 'abIaar',
+          en: 'Alberta Insurance Agents and Adjusters Regulation (AR 122/2001, consolidated to AR 209/2026): s. 1(d) defines a “conflict of interest position” as one where an agent “has an incentive to act other than in the best interest of the client”; s. 15(4) requires a restricted-certificate holder who receives any compensation from an insurer for selling insurance to disclose that fact to the buyer. The regulation sets no commission rate and does not require the amount to be told.',
+          zh: 'Alberta 保險代理及理算規例（AR 122/2001，綜合至 AR 209/2026）：s. 1(d) 將「利益衝突位置」定義為 agent「有誘因唔以客人最佳利益行事」；s. 15(4) 要求持限制牌照、從保險公司收取任何報酬嘅人，向買家披露呢件事。規例冇訂佣金率，亦冇要求講出金額。' },
+        { label: 'official', src: 'ccirFtc',
+          en: 'CCIR and CISRO (Canada’s insurance regulators and licensing bodies, Alberta’s included), Guidance: Conduct of Insurance Business and Fair Treatment of Customers (Sep 2018): conflicts of interest may arise “from compensation structures, performance targets or performance management criteria”; insurers and intermediaries are to place a customer’s interests ahead of their own, and disclosure must not “put an unreasonable onus on the Customer”.',
+          zh: 'CCIR 同 CISRO（加拿大保險監管機構同發牌機構，包括 Alberta），《保險業務操守及公平對待客戶指引》（2018 年 9 月）：利益衝突可以源自「from compensation structures, performance targets or performance management criteria」（薪酬結構、業績目標或者考核準則）；保險公司同中介要將客人利益放喺自己之前，披露唔可以「put an unreasonable onus on the Customer」（將不合理嘅責任推畀客人）。' },
+        { label: 'unverified',
+          en: 'Exact commission rates by company and product — including how much of a whole-life premium an agent is paid in the first year — in either place. Searched 2026-12-07 and 2026-12-08: the Insurance Authority (ia.org.hk refuses automated reading, HTTP 403), Alberta’s Insurance Agents and Adjusters Regulation and Fair Practices Regulation, the CCIR / CISRO guidance and Alberta’s life insurance disclosure form; none publishes a rate.',
+          zh: '兩地逐間公司、逐個產品嘅確實佣金率——包括終身單第一年畀 agent 保費嘅幾多。2026-12-07 同 2026-12-08 查過：保險業監管局（ia.org.hk 拒絕自動讀取，HTTP 403）、Alberta 保險代理及理算規例同公平做法規例、CCIR／CISRO 指引、Alberta 人壽保險披露表格；全部都冇公開佣金率。' }
+      ]
     }
   ];
 
@@ -815,8 +887,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The ten dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
-    zh: { contents: '十篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
+    en: { contents: 'The twelve dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
+    zh: { contents: '十二篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
