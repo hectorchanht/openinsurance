@@ -1,4 +1,4 @@
-/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) and one on how often policies lapse (step 9).
+/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -41,7 +41,7 @@
     official: ['ird.gov.hk', 'vhis.gov.hk', 'canada.ca', 'kings-printer.alberta.ca', 'icb.org.hk',
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk'],
-    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org'],
+    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca'],
     reported: ['alea.care', 'dlapiper.com']
   };
 
@@ -82,7 +82,12 @@
     hsic:     { url: 'https://www.hangseng.com/content/dam/wpb/hase/hangseng-insurance/pdf/HSIC%20FY25%20Financial%20Statement%20(Signed%20and%20searchable)_accessible.pdf', kind: 'market', title: 'Hang Seng Insurance Company Limited (a Hong Kong life insurer) — audited financial statements for the year ended 31 December 2025 (auditor PwC), note 14(a), life direct participating contracts' },
     // roadmap step 9: lapse in real data (read 2026-12-08)
     iaLt:     { url: 'https://data.gov.hk/en-data/dataset/ia-ialtb-lstatsq2024q4', kind: 'official', title: 'Insurance Authority (Hong Kong) — Quarterly Release of Provisional Statistics for Long Term Business 2024 (January to December): tables LT QR (Lapse) “Direct business - Termination & Alternation”, LT QR (IF) and LT QR (NB), the IA’s own CSV files read byte for byte from the Hong Kong government’s open-data archive (data.gov.hk, archived 19 Sep 2025)' },
-    soaShock: { url: 'https://www.soa.org/globalassets/assets/files/resources/experience-studies/2020/lapse-mort-post-level-canada.pdf', kind: 'market', title: 'Canadian Institute of Actuaries and Society of Actuaries (study by RGA Reinsurance Company, Nov 2020) — Report on the Lapse and Mortality Experience of Post-Level Premium Period Term Plans: 12 Canadian insurers, policy anniversaries 2012–2017, Tables 1 and 3' }
+    soaShock: { url: 'https://www.soa.org/globalassets/assets/files/resources/experience-studies/2020/lapse-mort-post-level-canada.pdf', kind: 'market', title: 'Canadian Institute of Actuaries and Society of Actuaries (study by RGA Reinsurance Company, Nov 2020) — Report on the Lapse and Mortality Experience of Post-Level Premium Period Term Plans: 12 Canadian insurers, policy anniversaries 2012–2017, Tables 1 and 3' },
+    // roadmap step 10: what a lapse costs (read 2026-12-09)
+    chubbGtps: { url: 'https://www.chubb.com/content/dam/chubb-sites/chubb/hk-en/pdf/ua_pb_en_apr26.pdf', kind: 'market', title: 'Chubb Life Insurance Hong Kong Limited — Golden Touch Premier Saver, product brochure (April 2026, P137/PB/AGY_BKG/EN/0426/LU): worked example p. 6, surrender charge table p. 9' },
+    hklWp:     { url: 'https://sportal.chbank.com/data/media/document/20260122-160604044.pdf', kind: 'market', title: 'Hong Kong Life Insurance Limited (distributed by Chong Hing Bank, its appointed licensed insurance agency) — Wealth Prestige Savings Insurance Plan, product brochure: guaranteed cash value, p. 4' },
+    empireSol100: { url: 'https://www.empire.ca/sites/default/files/2023-10/Sample-Contract-Solution-100-JLTD-EN-web.pdf', kind: 'market', title: 'The Empire Life Insurance Company — sample contract, Solution 100 Joint Second Death, non-participating permanent life (contract pages current as at October 2023): data page, schedule of premiums, table of guaranteed values (pp. 1–3)' },
+    abActLapse: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(e)–(f), 651(3), 658: what a life policy must state, the period of grace, reinstatement after lapse' }
   };
 
   // ---- Roadmap step 5: the real-data block. ONE owner of every table value the two real-data dissections quote,
@@ -173,12 +178,50 @@
     // (jump = average next-period / level premium); exposed = policy-years exposed; lapses; rate as published (per cent).
     caLapse: { src: 'soaShock', read: '2026-12-08', period: '2012–2017', companies: 12, md5: 'f66a72a0cfb5d6c9b2608e75c95b498e',
                t10: { before: { duration: 9, exposed: 461755, lapses: 31051, rate: 6.7 }, shock: { duration: 10, exposed: 443994, lapses: 237237, rate: 53.4 }, after: { duration: 11, exposed: 225199, lapses: 97940, rate: 43.5 }, jump: 4.5 },
-               t20: { before: { duration: 19, exposed: 40383, lapses: 1429, rate: 3.5 }, shock: { duration: 20, exposed: 30201, lapses: 15545, rate: 51.5 }, jump: 5.6 } }
+               t20: { before: { duration: 19, exposed: 40383, lapses: 1429, rate: 3.5 }, shock: { duration: 20, exposed: 30201, lapses: 15545, rate: 51.5 }, jump: 5.6 } },
+    // ---- step 10: what a lapse costs (read 2026-12-09) ----
+    // Hong Kong: the same IA file as hkLapse (LT QR (Lapse), 2024, md5 da718a30...), its money columns — "Amount of benefit payments
+    // in the period", HK$ thousand, exactly as printed (row "Total"; participating row separately). Paid in 2024 against policies
+    // lapsed or surrendered in 2024, by how long the policy had run (months 1–13, 14–25, after 25). Premiums paid in are not in the
+    // table. Individual business only: the bands exclude group and retirement-scheme classes, which the file's own "Total Lapse /
+    // Surrender benefits paid" column includes, so OpenInsurance sums the three bands itself.
+    hkLapsePaid: { src: 'iaLt', file: 'lapse', unit: 'HK$ thousand', read: '2026-12-09',
+                   paid: [1929868.039471, 2637287.533496, 136474295.088203],
+                   par: [689310.816825, 892105.292138, 59148287.738271],
+                   maturity: 67499131.680058, death: 16067629.972763 },
+    // Hong Kong, market examples (insurers' own brochures; premiums paid in are what the IA table lacks). Chubb's Golden Touch
+    // Premier Saver: a surrender charge = deduction base (initial annual basic premium x 10) x the rate for the policy year, taken
+    // from the account value on surrender or lapse before year 11 (p. 9); the brochure's own example is Mr. Chan, 35, US$6,500 a
+    // year for 20 years (p. 6), whose year-5 charge it works out as US$6,825. Rates per cent, years 1–10, as printed.
+    hkSurrenderCharge: { src: 'chubbGtps', read: '2026-12-09', md5: 'ebe1cc355526aeede7712c5011e33d6d', currency: 'US$',
+                         annual: 6500, term: 20, base: 10, workedYear: 5, worked: 6825,
+                         rates: { 5: [4.00, 3.60, 3.20, 2.80, 2.40, 2.00, 1.60, 1.20, 0.80, 0.40],
+                                  10: [7.00, 6.50, 6.00, 5.60, 4.80, 4.00, 3.20, 2.40, 1.60, 0.80],
+                                  20: [17.50, 15.75, 14.00, 12.25, 10.50, 8.75, 7.00, 5.25, 3.50, 1.75] } },
+    // Hong Kong Life's Wealth Prestige (single premium, participating): "Guaranteed Cash Value that starts from 83% of the premium
+    // paid, which increases over time"; non-guaranteed annual dividend from the end of policy year 3 (p. 4).
+    hkGcvStart: { src: 'hklWp', read: '2026-12-09', md5: 'ff10f83b640046f871553ad1cf94d016', startPct: 83, dividendFromYear: 3 },
+    // Canada, market example: Empire Life's published sample contract (C$500,000 joint second-death permanent life, two smokers,
+    // insurance age 28, C$3,340 a year including the policy fee, payable to 2095). Guaranteed cash value at policy years 1–20,
+    // C$, as printed in its table of guaranteed values (p. 3). Premiums paid by year n = n x annual (annual mode), computed.
+    caCashValue: { src: 'empireSol100', read: '2026-12-09', md5: 'b1557fc1b9372bade5325e89233e3c3b', currency: 'C$',
+                   annual: 3340, sum: 500000, age: 28,
+                   cv: [0, 0, 0, 0, 0, 0, 0, 0, 0, 10550, 16180, 23560, 30900, 36105, 41805, 48030, 54800, 62150, 66755, 71500] },
+    // Alberta: the Insurance Act's lapse rules (s. 651(3) grace, s. 658 reinstatement). Days and years as enacted.
+    abLapseRules: { src: 'abActLapse', read: '2026-12-09', graceDays: 30, industrialGraceDays: 28, reinstateDays: 30, reinstateYears: 2 }
   };
   // Percentage change from a to b, rounded to dp decimals. Computed by OpenInsurance from the block.
   function sum(a) { return a.reduce(function (t, x) { return t + x; }, 0); }
   // How much of b is a, per 100 of b, rounded to dp decimals. Computed by OpenInsurance from the block.
   function per100(a, b, dp) { var f = Math.pow(10, dp || 0); return Math.round(a / b * 100 * f) / f; }
+  // Step 10: a surrender charge in money for one policy year — deduction base (annual premium x base) x the year's rate, per cent.
+  // Computed by OpenInsurance from the brochure's table; cents kept (US$10,237.50 is not rounded away).
+  function surrenderCharge(h, term, year) { return Math.round(h.annual * h.base * h.rates[term][year - 1]) / 100; }
+  // Thousands (as the IA prints them) to whole millions, and an average per policy in whole dollars.
+  // The first policy year whose guaranteed cash value reaches the premiums paid by then (n x annual); 0 if none in the table.
+  function breakevenYear(cv, annual) { for (var i = 0; i < cv.length; i++) if (cv[i] >= (i + 1) * annual) return i + 1; return 0; }
+  function millions(k) { return Math.round(k / 1000); }
+  function perPolicy(k, n) { return Math.round(k * 1000 / n); }
   function pctChange(a, b, dp) { var f = Math.pow(10, dp || 0); return Math.round((b / a - 1) * 100 * f) / f; }
   // Of 100,000 alive at each age, how many die before the next birthday (rounded, as the figures quote it).
   function per100k(qx) { return qx.map(function (q) { return Math.round(q * 1e5); }); }
@@ -914,6 +957,77 @@
           en: 'How many life policies lapse or are surrendered each year in Alberta or in Canada as a whole. Searched 2026-12-08: Statistics Canada’s tables and the federal insurance regulator OSFI (which treats lapse as a capital risk) publish no count; the actuaries’ study above covers only the insurers that took part, and only term policies.',
           zh: 'Alberta 或者全加拿大每年有幾多人壽保單斷供或者退保。2026-12-08 查過：加拿大統計局嘅數據表同聯邦保險監管機構 OSFI（將斷供當資本風險處理）都冇公布點算；上面嘅精算研究只包參與嘅保險公司，亦只係定期保單。' }
       ]
+    },
+    {
+      id: 'what-a-lapse-costs', jur: ['hk', 'ab'], checked: '2026-12-09',
+      sources: [src('iaLt'), src('chubbGtps'), src('hklWp'), src('empireSol100'), src('abActLapse')],
+      en: {
+        title: 'What does a lapse cost?',
+        q: 'If the premiums stop, or you cash the policy in early, how much of what you paid in comes back — and what decides it?',
+        gist: 'Early on, very little comes back. Hong Kong’s regulator counts the money insurers paid out on lapse and surrender, and it is small per policy in the first two years; insurers’ own brochures show why — charges that can be larger than everything paid in during the first year, and guaranteed values that start below what you paid. A Canadian insurer’s sample policy shows the same: years of premiums with no guaranteed cash value at all. In Alberta the law gives a short grace period and a way back, but not your money back.',
+        body: [
+          'The words: the cash value is what a savings-type policy is worth if you end it; the surrender value is what you actually receive after charges and any loans; a surrender charge is the fee taken off if you end the policy in its early years. A pure protection policy, like term or medical cover, usually has no cash value at all: when it lapses, nothing comes back.',
+          'Hong Kong counts the money, not the loss: the Insurance Authority publishes, beside the number of policies lapsed or surrendered, how much insurers paid out on them in the year, by how long the policy had run (see figures). It does not publish what those policyholders had paid in, so the loss cannot be read from the regulator’s table alone.',
+          'The early years are where the money goes: a policy dropped in its first two years pays back, on average, a small sum per policy — many pay nothing. Older policies pay back much more, because their cash value has had years to grow. Across all of them, more money left Hong Kong’s life insurers through lapse and surrender in 2024 than through maturity, death and critical illness together.',
+          'The brochures show the gap: insurers’ own product brochures print the charges and the guaranteed values. One shows a surrender charge in the first policy year larger than the whole first year’s premium; another promises a guaranteed cash value that starts below the single premium paid. The bonuses or dividends that make the long-term figures look good are not guaranteed, and usually start only after the first few years.',
+          'Alberta’s law sets a short way back, not a refund: the Insurance Act gives a grace period after a missed premium, a further short window to pay and restore the policy, and a right to reinstate within a longer period if you pay everything owed with interest and prove you are still insurable. Once the cash value has been paid out, that right is gone. A Canadian insurer’s published sample policy shows what a lapse leaves: no guaranteed cash value for the first several years of a permanent policy. No Canadian government publishes how much is paid back on lapse or surrender.',
+          'So ask for the year-by-year table before signing: the benefit illustration shows, for each year, the total premiums paid, the guaranteed cash value and the surrender value. Find the year the guaranteed value first reaches what you paid — that is how long the money is locked in.'
+        ],
+        deeper: [
+          'The averages shown are computed by OpenInsurance: the money paid in the year divided by the policies lapsed or surrendered in it. The two are counted in the same year but are not matched policy by policy, and they mix every kind of policy — term and medical policies that return nothing beside large savings policies — so read them as rough scale, not as what one policy returns.',
+          'A large payout on an old policy is not always a loss: by then a savings policy may return more than was paid in. The loss is concentrated in the early years, which is why the regulator counts them separately.',
+          'The brochure figures are one insurer’s product each, labelled as market examples, not the market. Other products charge differently; the policy’s own illustration is the only figure that applies to it.',
+          'Lapse also has a cost that no table shows: cover the family still needs is gone, and buying it again later costs more, because the person is older and may no longer be insurable.'
+        ]
+      },
+      zh: {
+        title: '斷供要蝕幾多？',
+        q: '如果停咗供，或者提早退保，已經畀咗嘅錢攞得返幾多——由乜嘢決定？',
+        gist: '早期斷，攞返好少。香港監管機構點算保險公司喺斷供同退保畀出幾多錢，頭兩年嘅保單每張攞返好少；保險公司自己嘅產品小冊子講明原因——頭一年嘅收費可以大過頭一年畀晒嘅保費，保證價值亦由低過已畀嘅錢開始。一間加拿大保險公司嘅樣本保單一樣：供咗好多年，保證現金價值都係零。Alberta 法律畀一段短寬限期同一條返轉頭嘅路，但唔會還返錢畀你。',
+        body: [
+          '用字：現金價值係儲蓄型保單終止時值幾多；退保價值係扣除收費同貸款之後真正攞到嘅錢；退保費係頭幾年終止保單要扣嘅費用。純保障保單，例如定期或者醫療，通常冇現金價值：斷咗，乜都攞唔返。',
+          '香港數錢，唔數蝕：保險業監管局除咗公布斷供同退保保單數目，亦公布保險公司當年喺呢啲保單畀出幾多錢，按保單生效咗幾耐分開（見下面數據）。佢冇公布嗰啲保單持有人之前畀咗幾多，所以淨睇監管局個表計唔到蝕幾多。',
+          '錢都蝕喺頭幾年：頭兩年就斷嘅單，平均每張攞返好少——好多張係零。較耐嘅保單攞返多好多，因為現金價值已經積咗好多年。全部加埋，2024 年經斷供同退保離開香港人壽保險公司嘅錢，多過期滿、身故同危疾加埋。',
+          '小冊子講明差距：保險公司自己嘅產品小冊子印明收費同保證價值。一份顯示第一個保單年度嘅退保費大過成年保費；另一份承諾嘅保證現金價值，由低過已畀嘅整筆保費開始。令長期數字好睇嘅紅利或者週年紅利唔保證，通常頭幾年之後先開始。',
+          'Alberta 法律畀一條短路返轉頭，唔係退錢：保險法喺漏供之後畀寬限期，再畀一段短時間補供恢復保單，同埋喺較長期限內，只要補晒欠款連利息、證明仍然受保，就有權恢復。現金價值一經提走，呢個權利就冇咗。一間加拿大保險公司公開嘅樣本保單顯示斷供剩低乜：終身保單頭幾年冇任何保證現金價值。加拿大冇政府公布斷供或者退保畀返幾多錢。',
+          '所以簽之前要攞逐年表：利益說明逐年列出已繳總保費、保證現金價值同退保價值。搵出保證價值第一次追到已畀嘅錢係邊年——嗰個就係啲錢鎖住幾耐。'
+        ],
+        deeper: [
+          '下面嘅平均數由 OpenInsurance 計算：當年畀出嘅錢除以當年斷供或者退保嘅保單數。兩樣喺同一年點算，但唔係逐張對應，亦將所有保單混埋——乜都攞唔返嘅定期同醫療保單，同大額儲蓄保單——所以只當粗略規模，唔係一張單攞返幾多。',
+          '舊保單攞返一大筆唔一定係蝕：到嗰陣，儲蓄保單可能攞返多過已畀。蝕集中喺頭幾年，所以監管機構分開數。',
+          '小冊子數字各自係一間保險公司嘅一個產品，標做市場實例，唔代表成個市場。其他產品收費唔同；只有張單自己嘅利益說明先適用。',
+          '斷供仲有一樣冇表數到嘅代價：屋企仲需要嘅保障冇咗，遲啲再買會貴啲，因為人老咗，亦可能已經唔受保。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'iaLt',
+          en: 'Hong Kong Insurance Authority, provisional long-term statistics, 2024 (January to December), the same table “LT QR (Lapse)”, its money columns “Amount of benefit payments in the period — Lapse / Surrender Benefits Paid”, individual policies: HK$1,930 million paid on the 57,745 policies lapsed or surrendered within their first 13 months — about HK$33,421 a policy; HK$2,637 million on the 73,154 in months 14 to 25 — about HK$36,051 a policy; HK$136,474 million on the 476,991 after month 25 — about HK$286,115 a policy (averages computed by OpenInsurance: money paid in the year divided by policies ended in it, all kinds of policy mixed). Read 2026-12-09 from the government’s open-data archive (dataset ia-ialtb-lstatsq2024q4).',
+          zh: '香港保險業監管局，長期業務臨時統計，2024 年（一月至十二月），同一個表「LT QR (Lapse)」嘅金額欄「Amount of benefit payments in the period — Lapse / Surrender Benefits Paid」（期內斷供／退保利益支付），個人保單：頭 13 個月內斷供或退保嘅 57,745 張，共支付 HK$1,930 million（百萬）——大約每張 HK$33,421；第 14 至 25 個月嘅 73,154 張，HK$2,637 million——大約每張 HK$36,051；第 25 個月之後嘅 476,991 張，HK$136,474 million——大約每張 HK$286,115（平均數由 OpenInsurance 計算：當年支付金額除以當年終止保單數，所有保單種類混埋）。2026-12-09 喺政府資料一線通歷史檔案讀取（數據集 ia-ialtb-lstatsq2024q4）。' },
+        { label: 'official', src: 'iaLt',
+          en: 'The same table, participating business only (savings-type policies that pay bonuses): HK$689 million on the 16,922 lapsed or surrendered within 13 months — about HK$40,735 a policy; HK$892 million on the 24,386 in months 14 to 25 — about HK$36,583; HK$59,148 million on the 229,451 after month 25 — about HK$257,782. Participating policies took HK$60,730 million, about 43 of every 100 dollars paid on lapse and surrender of individual policies in 2024 (computed by OpenInsurance).',
+          zh: '同一個表，只計分紅業務（會派紅利嘅儲蓄型保單）：13 個月內斷供或退保嘅 16,922 張，HK$689 million——大約每張 HK$40,735；第 14 至 25 個月嘅 24,386 張，HK$892 million——大約 HK$36,583；第 25 個月之後嘅 229,451 張，HK$59,148 million——大約 HK$257,782。分紅保單共佔 HK$60,730 million，大約係 2024 年個人保單斷供同退保每 100 蚊支付入面嘅 43 蚊（由 OpenInsurance 計算）。' },
+        { label: 'official', src: 'iaLt',
+          en: 'The same table, all individual policies: HK$141,041 million paid on lapse and surrender in 2024 (the three periods added by OpenInsurance), against HK$67,499 million paid on maturity or expiry and HK$16,068 million on death or dread disease — about 1.7 dollars paid on lapse and surrender for every dollar paid on those together (computed by OpenInsurance). The table does not say what the lapsed policies had paid in.',
+          zh: '同一個表，所有個人保單：2024 年斷供同退保共支付 HK$141,041 million（三段由 OpenInsurance 加埋），對照期滿或到期支付 HK$67,499 million、身故或嚴重疾病支付 HK$16,068 million——斷供同退保每支付大約 1.7 蚊，嗰兩樣加埋先支付 1 蚊（由 OpenInsurance 計算）。個表冇講斷咗嘅保單之前畀咗幾多。' },
+        { label: 'market', src: 'chubbGtps',
+          en: 'Chubb Life Insurance Hong Kong, Golden Touch Premier Saver product brochure (April 2026): on surrender or lapse before the 11th policy year, a surrender charge of the initial annual premium times 10, times a rate for the year — for a 20-year premium term, 17.50% in year 1, 15.75% in year 2, 14.00% in year 3, 10.50% in year 5, 1.75% in year 10, nil after. For the brochure’s own example, Mr. Chan paying US$6,500 a year, that is US$11,375 in year 1 against US$6,500 paid in, US$10,237.50 in year 2 against US$13,000, and US$6,825 in year 5 against US$32,500 (the year-5 figure is the brochure’s own; the others and the premiums paid computed by OpenInsurance). One insurer’s product, not the market; read 2026-12-09.',
+          zh: 'Chubb Life Insurance Hong Kong（安達人壽香港）Golden Touch Premier Saver 產品小冊子（2026 年 4 月）：第 11 個保單年度之前退保或斷供，要扣退保費，等於首年年繳保費乘 10，再乘當年費率——20 年供款期：第 1 年 17.50%、第 2 年 15.75%、第 3 年 14.00%、第 5 年 10.50%、第 10 年 1.75%，之後冇。用小冊子自己嘅例子，陳生每年畀 US$6,500：第 1 年扣 US$11,375，已畀 US$6,500；第 2 年扣 US$10,237.50，已畀 US$13,000；第 5 年扣 US$6,825，已畀 US$32,500（第 5 年數字係小冊子自己計；其餘同已繳保費由 OpenInsurance 計算）。一間保險公司嘅一個產品，唔代表市場；2026-12-09 讀取。' },
+        { label: 'market', src: 'hklWp',
+          en: 'Hong Kong Life Insurance, Wealth Prestige Savings Insurance Plan product brochure (a single-premium participating savings plan sold through Chong Hing Bank): “Guaranteed Cash Value that starts from 83% of the premium paid”; the non-guaranteed annual dividend starts only from the end of policy year 3. So in the early years the guaranteed part of a surrender can be as low as 83 of every 100 paid in. One insurer’s product, not the market; read 2026-12-09.',
+          zh: '香港人壽 Wealth Prestige Savings Insurance Plan 產品小冊子（經創興銀行銷售嘅整付保費分紅儲蓄計劃）：「Guaranteed Cash Value that starts from 83% of the premium paid」（保證現金價值由已繳保費 83% 開始）；非保證週年紅利由第 3 個保單年度完結先開始。所以頭幾年退保，保證部分可以低至每 100 蚊得返 83 蚊。一間保險公司嘅一個產品，唔代表市場；2026-12-09 讀取。' },
+        { label: 'market', src: 'empireSol100',
+          en: 'Empire Life (Canada), published sample contract, Solution 100 Joint Second Death (non-participating permanent life, C$500,000, two smokers at insurance age 28, C$3,340 a year), its table of guaranteed values: guaranteed cash value 0 at the end of each of policy years 1 to 9 — C$30,060 paid in by then, nothing guaranteed back; C$10,550 in year 10 against C$33,400 paid; C$62,150 in year 18 against C$60,120, the first year it reaches what was paid; C$71,500 in year 20 against C$66,800 (premiums paid and the first year computed by OpenInsurance, annual payment assumed). Canada-wide product, Alberta not split out; one insurer’s sample, not the market; read 2026-12-09.',
+          zh: 'Empire Life（加拿大）公開樣本保單 Solution 100 Joint Second Death（不分紅終身壽險，C$500,000，兩位吸煙人士、投保年齡 28，每年 C$3,340）嘅保證價值表：第 1 至 9 個保單年度完結，保證現金價值都係 0——到嗰陣已畀 C$30,060，保證攞返零；第 10 年 C$10,550，已畀 C$33,400；第 18 年 C$62,150，已畀 C$60,120，係第一年追到已畀嘅錢；第 20 年 C$71,500，已畀 C$66,800（已繳保費同第一年由 OpenInsurance 計算，假設每年繳）。全加拿大產品，冇分拆 Alberta；一間保險公司嘅樣本，唔代表市場；2026-12-09 讀取。' },
+        { label: 'official', src: 'abActLapse',
+          en: 'Alberta Insurance Act: a missed premium (other than the first) may be paid within a period of grace of 30 days (28 days for an industrial contract), or longer if the contract says so (s. 651(3)); a policy that lapses at the end of the grace period may be reinstated by paying the overdue premium within a further 30 days, if the insured person is alive (s. 658(2)); after that, the insurer must reinstate it if, within 2 years of the lapse, the insured applies, pays all overdue premiums and other debts with interest, and gives evidence of good health and insurability (s. 658(3)) — but not if the cash surrender value has been paid (s. 658(4)). Every policy must state its reinstatement conditions and its cash-surrender options (s. 643(2)). Read 2026-12-09.',
+          zh: 'Alberta 保險法：漏咗嘅保費（第一期除外）可以喺 30 日寬限期內補交（industrial contract 係 28 日），合約寫得更長就照合約（第 651(3) 條）；寬限期完結時斷咗嘅保單，只要受保人仍在生，可以喺之後 30 日內補交欠供恢復（第 658(2) 條）；之後，如果喺斷供 2 年內申請、補交所有欠供同其他欠款連利息，並證明健康同仍然受保，保險公司必須恢復（第 658(3) 條）——但現金退保價值已經支付就唔適用（第 658(4) 條）。每張保單都要寫明恢復條件同現金退保選項（第 643(2) 條）。2026-12-09 讀取。' },
+        { label: 'unverified',
+          en: 'How much of what they had paid in Hong Kong policyholders lost when their policies lapsed or were surrendered, across the market. Searched 2026-12-09: the Insurance Authority’s lapse table counts the money paid back, not the premiums paid in, and its 2025 quarters are not yet in the government archive (version count 0 for each of 1q25 to 4q25); a market-wide figure needs those premiums, which no public table carries.',
+          zh: '香港保單持有人斷供或者退保時，全市場合共蝕咗已畀保費嘅幾多。2026-12-09 查過：保險業監管局嘅斷供表數畀返嘅錢，唔數已畀嘅保費，2025 年各季亦未入政府歷史檔案（1q25 至 4q25 版本數都係 0）；全市場數字要嗰啲保費，冇公開表有。' },
+        { label: 'unverified',
+          en: 'How much money Canadian or Alberta policyholders get back, or lose, on lapse and surrender. Searched 2026-12-09: Statistics Canada’s insurer tables and the federal regulator OSFI publish no split of surrender payments, so there is no Canadian count to set beside Hong Kong’s; the sample policy above shows one product’s guaranteed values, not what policyholders actually received.',
+          zh: '加拿大或者 Alberta 保單持有人斷供同退保攞返幾多、蝕幾多。2026-12-09 查過：加拿大統計局嘅保險公司數據表同聯邦監管機構 OSFI 都冇分拆退保支付，所以冇加拿大數字可以同香港對照；上面嘅樣本保單只係一個產品嘅保證價值，唔係保單持有人實際攞返幾多。' }
+      ]
     }
   ];
 
@@ -1004,8 +1118,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The thirteen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
-    zh: { contents: '十三篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
+    en: { contents: 'The fourteen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
+    zh: { contents: '十四篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -1068,7 +1182,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, sum: sum, dieBefore65: dieBefore65, pctChange: pctChange,
+    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, perPolicy: perPolicy, sum: sum, dieBefore65: dieBefore65, pctChange: pctChange,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
