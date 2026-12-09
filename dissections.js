@@ -1,4 +1,4 @@
-/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6) and one money-flows dissection (step 7; extended in step 8 with what commission costs in total).
+/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) and one on how often policies lapse (step 9).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -40,8 +40,8 @@
   var SOURCE_HOSTS = {
     official: ['ird.gov.hk', 'vhis.gov.hk', 'canada.ca', 'kings-printer.alberta.ca', 'icb.org.hk',
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
-               'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org'],
-    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com'],
+               'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk'],
+    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org'],
     reported: ['alea.care', 'dlapiper.com']
   };
 
@@ -79,7 +79,10 @@
     ccirFtc:  { url: 'https://www.ccir-ccrra.org/Documents/View/3450', kind: 'official', title: 'Canadian Council of Insurance Regulators and Canadian Insurance Services Regulatory Organizations — Guidance: Conduct of Insurance Business and Fair Treatment of Customers (Sep 2018), ss. 6.1–6.2' },
     // roadmap step 8: money flows, part 2 — what commission costs in total (read 2026-12-08)
     scQfs:    { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310022701', kind: 'official', title: 'Statistics Canada — table 33-10-0227-01, Quarterly Survey of Financial Statements: balance sheet and income statement by financial industry (life, health and medical insurance carriers, Canada, 2025)' },
-    hsic:     { url: 'https://www.hangseng.com/content/dam/wpb/hase/hangseng-insurance/pdf/HSIC%20FY25%20Financial%20Statement%20(Signed%20and%20searchable)_accessible.pdf', kind: 'market', title: 'Hang Seng Insurance Company Limited (a Hong Kong life insurer) — audited financial statements for the year ended 31 December 2025 (auditor PwC), note 14(a), life direct participating contracts' }
+    hsic:     { url: 'https://www.hangseng.com/content/dam/wpb/hase/hangseng-insurance/pdf/HSIC%20FY25%20Financial%20Statement%20(Signed%20and%20searchable)_accessible.pdf', kind: 'market', title: 'Hang Seng Insurance Company Limited (a Hong Kong life insurer) — audited financial statements for the year ended 31 December 2025 (auditor PwC), note 14(a), life direct participating contracts' },
+    // roadmap step 9: lapse in real data (read 2026-12-08)
+    iaLt:     { url: 'https://data.gov.hk/en-data/dataset/ia-ialtb-lstatsq2024q4', kind: 'official', title: 'Insurance Authority (Hong Kong) — Quarterly Release of Provisional Statistics for Long Term Business 2024 (January to December): tables LT QR (Lapse) “Direct business - Termination & Alternation”, LT QR (IF) and LT QR (NB), the IA’s own CSV files read byte for byte from the Hong Kong government’s open-data archive (data.gov.hk, archived 19 Sep 2025)' },
+    soaShock: { url: 'https://www.soa.org/globalassets/assets/files/resources/experience-studies/2020/lapse-mort-post-level-canada.pdf', kind: 'market', title: 'Canadian Institute of Actuaries and Society of Actuaries (study by RGA Reinsurance Company, Nov 2020) — Report on the Lapse and Mortality Experience of Post-Level Premium Period Term Plans: 12 Canadian insurers, policy anniversaries 2012–2017, Tables 1 and 3' }
   };
 
   // ---- Roadmap step 5: the real-data block. ONE owner of every table value the two real-data dissections quote,
@@ -147,7 +150,30 @@
     // statistics mirrored on data.gov.hk count premiums, not commission). One insurer's audited own figures instead, labelled market:
     // Hang Seng Insurance, HK$ thousand, note 14(a) movement table "Life direct participating contracts", cash flows (PDF pp. 51, 57).
     hkHsic: { src: 'hsic', read: '2026-12-08', unit: 'HK$ thousand',
-              acquisition: { 2025: 2182215, 2024: 1572409 }, premiums: { 2025: 37649687, 2024: 31020959 } }
+              acquisition: { 2025: 2182215, 2024: 1572409 }, premiums: { 2025: 37649687, 2024: 31020959 } },
+    // ---- step 9: lapse in real data (read 2026-12-08) ----
+    // Hong Kong: the Insurance Authority's provisional long-term statistics for 2024 (January to December, the fourth-quarter
+    // release is year to date). ia.org.hk refuses automated reading (HTTP 403); data.gov.hk's historical archive holds the IA's own
+    // files byte for byte (list-file-versions, then get-file at `archived`). 2025 quarters are not yet archived (version-count 0,
+    // checked 2026-12-08). Individual policies, direct business. md5 pins each file as read; `node test.js --live` re-reads them.
+    hkLapse: { src: 'iaLt', dataset: 'ia-ialtb-lstatsq2024q4', period: '2024', read: '2026-12-08',
+               files: {
+                 lapse:    { url: 'https://www.ia.org.hk/en/infocenter/statistics/files/4q24_long_B.LT.QR.8_LT_QR_(Lapse)_E.csv', archived: '20250919-1212', md5: 'da718a307e4e29f0d2089cbff8d421e3' },
+                 inforce:  { url: 'https://www.ia.org.hk/en/infocenter/statistics/files/4q24_long_B.LT.QR.6_LT_QR_(IF)_E.csv', archived: '20250919-1219', md5: '54cc71e296ae78ee68e6978850c4496f' },
+                 business: { url: 'https://www.ia.org.hk/en/infocenter/statistics/files/4q24_long_B.LT.QR.1_LT_QR_(NB)_E.csv', archived: '20250919-1213', md5: 'feb49a19df073c7cef59d44df3ae0d38' } },
+               // policies lapsed or surrendered, by how long the policy had run: months 1–13, 14–25, after 25 (row "Total")
+               lapsed: [57745, 73154, 476991],
+               // the same, participating business only (row "Participating Business-Total of Participating Business")
+               par: [16922, 24386, 229451],
+               maturity: 177093, death: 29836,          // ended by maturity or expiry; by death or dread disease (row "Total")
+               inforce: 15678670,                       // policies in force at 31 Dec 2024, other than retirement-scheme classes G and H
+               newRegular: 996069 },                    // new policies sold in 2024 with non-single (regular) premiums
+    // Canada: no government counts lapses. The one published Canadian lapse study (CIA / SOA, by RGA): level-premium term policies
+    // of 12 insurers, policy anniversaries 2012–2017, by policy count. In the year the level period ends the premium jumps
+    // (jump = average next-period / level premium); exposed = policy-years exposed; lapses; rate as published (per cent).
+    caLapse: { src: 'soaShock', read: '2026-12-08', period: '2012–2017', companies: 12, md5: 'f66a72a0cfb5d6c9b2608e75c95b498e',
+               t10: { before: { duration: 9, exposed: 461755, lapses: 31051, rate: 6.7 }, shock: { duration: 10, exposed: 443994, lapses: 237237, rate: 53.4 }, after: { duration: 11, exposed: 225199, lapses: 97940, rate: 43.5 }, jump: 4.5 },
+               t20: { before: { duration: 19, exposed: 40383, lapses: 1429, rate: 3.5 }, shock: { duration: 20, exposed: 30201, lapses: 15545, rate: 51.5 }, jump: 5.6 } }
   };
   // Percentage change from a to b, rounded to dp decimals. Computed by OpenInsurance from the block.
   function sum(a) { return a.reduce(function (t, x) { return t + x; }, 0); }
@@ -826,6 +852,68 @@
           en: 'Exact commission rates by company and product — including how much of a whole-life premium an agent is paid in the first year — in either place. Searched 2026-12-07 and 2026-12-08: the Insurance Authority (ia.org.hk refuses automated reading, HTTP 403), Alberta’s Insurance Agents and Adjusters Regulation and Fair Practices Regulation, the CCIR / CISRO guidance and Alberta’s life insurance disclosure form; none publishes a rate.',
           zh: '兩地逐間公司、逐個產品嘅確實佣金率——包括終身單第一年畀 agent 保費嘅幾多。2026-12-07 同 2026-12-08 查過：保險業監管局（ia.org.hk 拒絕自動讀取，HTTP 403）、Alberta 保險代理及理算規例同公平做法規例、CCIR／CISRO 指引、Alberta 人壽保險披露表格；全部都冇公開佣金率。' }
       ]
+    },
+    {
+      id: 'how-often-policies-lapse', jur: ['hk', 'ab'], checked: '2026-12-08',
+      sources: [src('iaLt'), src('soaShock')],
+      en: {
+        title: 'How often do policies lapse?',
+        q: 'A seller talks about the day the policy pays out. How many policies never get there — dropped because the premium stopped, or cashed in early — and when does it happen?',
+        gist: 'Far more life policies end by lapse or surrender than by death or maturity. Hong Kong’s regulator counts them every year, by how long the policy had run; in Canada an actuaries’ study shows about half of term policies dropped in the year the premium jumps. A policy you cannot keep paying is the most common way insurance ends.',
+        body: [
+          'The words: a policy lapses when the premiums stop and the cover ends; it is surrendered when you cash it in and end it. Either way the protection is gone, and in a savings-type policy’s early years the money you get back is usually far less than you paid in (see “Term life vs whole life”).',
+          'Hong Kong counts it: the Insurance Authority publishes, every quarter, how many policies lapsed or were surrendered, split by whether the policy was in its first 13 months, its 14th to 25th month, or older. In 2024 more policies ended this way than ended by death, critical illness, maturity and expiry together (see figures).',
+          'The early ones cost most: a policy dropped in its first two years has usually returned little or nothing, and the seller has usually been paid most of the commission already (see “How are the people selling insurance paid?”). The regulator counts these separately because they are the sign of a policy sold to someone who could not keep it.',
+          'Savings-type policies are a large share: the participating policies — the ones that pay bonuses and are sold as savings — account for a large part of every year’s lapses and surrenders in Hong Kong.',
+          'Canada does not count it: no government in Canada or Alberta publishes how many policies lapse. The one published Canadian study, by the actuaries’ professional bodies, follows term policies of a group of insurers: the year the level premium ends and the price jumps, about half the policies are dropped.',
+          'So test the worst year, not this year: before signing, ask whether the family could still pay if income fell, or when the premium steps up. If not, the policy is more likely to end in a lapse than in a claim.'
+        ],
+        deeper: [
+          'These are counts of policies, not people: one family may hold several, and one person may drop one policy to buy another.',
+          'The ratios shown are rough scale, computed by OpenInsurance, not an actuarial lapse rate: the policies dropped in a year were sold over many earlier years, so they are set against the policies in force and the policies sold only to give a sense of size.',
+          'Why the Hong Kong figures are labelled official: they are the Insurance Authority’s own statistics file, read unchanged from the Hong Kong government’s open-data archive, because the IA’s own site refuses automated reading. The 2025 releases are not yet in that archive, so 2024 is the latest year shown.',
+          'Dropping term cover when the price jumps is not always a mistake — the family may no longer need it. The trap is losing cover the family still needs, or ending a savings policy in the years when it returns the least.'
+        ]
+      },
+      zh: {
+        title: '保單有幾常斷供？',
+        q: '賣家講保單賠錢嗰日。有幾多張單去唔到嗰日——停供斷咗，或者提早退保——仲要喺幾時發生？',
+        gist: '人壽保單以斷供或者退保收場，遠多過以身故或者期滿收場。香港監管機構每年都數，按保單生效咗幾耐分開；加拿大一份精算師研究就見到，定期保費跳升嗰年，大約一半保單被放棄。供唔落去，係保險最常見嘅結局。',
+        body: [
+          '用字：停咗供、保障終止，叫斷供（lapse）；自己攞返現金價值、終止保單，叫退保（surrender）。兩樣都係保障冇咗；儲蓄型保單頭幾年，攞返嘅錢通常遠少過已畀嘅（見「定期人壽 vs 終身人壽」）。',
+          '香港有數：保險業監管局每季公布有幾多張保單斷供或者退保，按保單處於頭 13 個月、第 14 至 25 個月，定係更耐分開。2024 年，以呢種方式終止嘅保單，多過身故、危疾、期滿同到期加埋（見下面數據）。',
+          '早期斷供蝕得最多：頭兩年就斷嘅單，通常攞返好少甚至冇，而賣家通常已經收咗大部分佣金（見「賣保險嘅人點收錢？」）。監管機構將呢啲分開數，因為佢哋係賣咗張單畀供唔起嘅人嘅跡象。',
+          '儲蓄型保單佔好大份：分紅保單——會派紅利、當儲蓄嚟賣嗰類——喺香港每年嘅斷供同退保入面佔好大一部分。',
+          '加拿大冇數：加拿大同 Alberta 都冇政府公布有幾多保單斷供。唯一一份公開嘅加拿大研究，由精算師專業團體出，追蹤一班保險公司嘅定期保單：平穩保費期完結、價錢跳升嗰年，大約一半保單被放棄。',
+          '所以要試最差嗰年，唔係今年：簽之前問，如果收入跌咗，或者保費一級級加上去，屋企仲供唔供得起？供唔起，張單以斷供收場嘅機會，大過以索償收場。'
+        ],
+        deeper: [
+          '呢啲數係保單張數，唔係人數：一個家庭可以有幾張，一個人亦可能斷一張再買另一張。',
+          '下面嘅比例只係粗略規模，由 OpenInsurance 計算，唔係精算斷供率：一年內斷嘅保單係之前好多年賣出嘅，所以同有效保單、新賣保單對照，只係俾你知大細。',
+          '點解香港數字標「官方」：佢哋係保險業監管局自己嘅統計檔案，原封不動咁喺香港政府資料一線通嘅歷史檔案讀出，因為監管局網站拒絕自動讀取。2025 年嘅公布未入檔案，所以最新只顯示 2024 年。',
+          '定期保費跳升嗰陣放棄保障，唔一定係錯——屋企可能已經唔再需要。陷阱係失去仲需要嘅保障，或者喺儲蓄單攞返最少嗰幾年斷咗佢。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'iaLt',
+          en: 'Hong Kong Insurance Authority, provisional long-term statistics, 2024 (January to December), table “LT QR (Lapse) Direct business - Termination & Alternation”, individual policies: 57,745 lapsed or surrendered within their first 13 months, 73,154 in months 14 to 25, and 476,991 after month 25 — 607,890 in all (computed by OpenInsurance). In the same year 177,093 policies ended by maturity or expiry and 29,836 by death or dread disease (critical illness): about 2.9 policies lapsed or surrendered for every one that ended either way (computed by OpenInsurance). Read 2026-12-08 from the government’s open-data archive (dataset ia-ialtb-lstatsq2024q4).',
+          zh: '香港保險業監管局，長期業務臨時統計，2024 年（一月至十二月），表「LT QR (Lapse) Direct business - Termination & Alternation」（直接業務——終止及更改），個人保單：頭 13 個月內斷供或退保 57,745 張，第 14 至 25 個月 73,154 張，第 25 個月之後 476,991 張——合共 607,890 張（由 OpenInsurance 計算）。同年有 177,093 張因期滿或到期終止，29,836 張因身故或嚴重疾病（危疾）終止：每一張咁樣終止，大約有 2.9 張斷供或退保（由 OpenInsurance 計算）。2026-12-08 喺政府資料一線通歷史檔案讀取（數據集 ia-ialtb-lstatsq2024q4）。' },
+        { label: 'official', src: 'iaLt',
+          en: 'The same table, participating business only (the savings-type policies that pay bonuses): 16,922 lapsed or surrendered within 13 months, 24,386 in months 14 to 25, 229,451 after month 25 — 270,759 in all, about 45 of every 100 lapses and surrenders in 2024 (computed by OpenInsurance).',
+          zh: '同一個表，只計分紅業務（會派紅利嘅儲蓄型保單）：13 個月內斷供或退保 16,922 張，第 14 至 25 個月 24,386 張，第 25 個月之後 229,451 張——合共 270,759 張，大約係 2024 年每 100 張斷供同退保入面嘅 45 張（由 OpenInsurance 計算）。' },
+        { label: 'official', src: 'iaLt',
+          en: 'For scale, from the IA’s in-force and new-business tables for 2024: 15,678,670 individual policies in force at the end of 2024 (other than retirement-scheme business) and 996,069 new regular-premium policies sold in 2024. The 607,890 lapses and surrenders are about 3.9 for every 100 policies in force; the 130,899 dropped within their first 25 months are about 13.1 for every 100 regular-premium policies sold that year (computed by OpenInsurance; a rough scale, not a lapse rate — the dropped policies were sold in earlier years).',
+          zh: '講規模，用監管局 2024 年有效業務同新業務表：2024 年底有效個人保單 15,678,670 張（退休計劃業務除外），2024 年賣出定期供款新保單 996,069 張。607,890 張斷供同退保，大約係每 100 張有效保單 3.9 張；頭 25 個月內斷嘅 130,899 張，大約係當年每 100 張定期供款新單 13.1 張（由 OpenInsurance 計算；粗略規模，唔係斷供率——斷嘅保單係之前年份賣出）。' },
+        { label: 'market', src: 'soaShock',
+          en: 'Canadian Institute of Actuaries and Society of Actuaries, lapse study of 10-year level term policies at 12 Canadian insurers (policy anniversaries 2012–2017, by policy count; Canada-wide, Alberta not split out): in policy year 9, 31,051 of 461,755 policy-years lapsed (6.7%); in policy year 10, when the level premium ends and the next premium averages 4.5 times the old one, 237,237 of 443,994 lapsed (53.4%); in year 11, 97,940 of 225,199 (43.5%). Pooled experience of the insurers that took part, not a government count and not the whole market; read 2026-12-08.',
+          zh: '加拿大精算師學會同北美精算師協會，12 間加拿大保險公司 10 年平穩保費定期保單嘅斷供研究（保單週年日 2012–2017，按保單張數；全加拿大，冇分拆 Alberta）：第 9 個保單年度，461,755 個保單年入面 31,051 個斷供（6.7%）；第 10 年，平穩保費完結、下一期保費平均係舊保費 4.5 倍，443,994 入面 237,237 個斷供（53.4%）；第 11 年，225,199 入面 97,940 個（43.5%）。係參與研究嘅保險公司匯集嘅經驗，唔係政府點算，亦唔代表成個市場；2026-12-08 讀取。' },
+        { label: 'market', src: 'soaShock',
+          en: 'The same study, 20-year level term: in policy year 19, 1,429 of 40,383 policy-years lapsed (3.5%); in policy year 20, when the next premium averages 5.6 times the old one, 15,545 of 30,201 lapsed (51.5%).',
+          zh: '同一份研究，20 年平穩保費定期：第 19 個保單年度，40,383 個保單年入面 1,429 個斷供（3.5%）；第 20 年，下一期保費平均係舊保費 5.6 倍，30,201 入面 15,545 個斷供（51.5%）。' },
+        { label: 'unverified',
+          en: 'How many life policies lapse or are surrendered each year in Alberta or in Canada as a whole. Searched 2026-12-08: Statistics Canada’s tables and the federal insurance regulator OSFI (which treats lapse as a capital risk) publish no count; the actuaries’ study above covers only the insurers that took part, and only term policies.',
+          zh: 'Alberta 或者全加拿大每年有幾多人壽保單斷供或者退保。2026-12-08 查過：加拿大統計局嘅數據表同聯邦保險監管機構 OSFI（將斷供當資本風險處理）都冇公布點算；上面嘅精算研究只包參與嘅保險公司，亦只係定期保單。' }
+      ]
     }
   ];
 
@@ -916,8 +1004,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The twelve dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
-    zh: { contents: '十二篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
+    en: { contents: 'The thirteen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
+    zh: { contents: '十三篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 

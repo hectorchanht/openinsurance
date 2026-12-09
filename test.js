@@ -38,8 +38,8 @@ ok(mut(d => { d.figures.push({ label: 'market', src: 'icb', en: 'a', zh: 'b' });
 ok(D.hostAllowed('https://www.vhis.gov.hk/x', 'official') && !D.hostAllowed('https://vhis.gov.hk.example/x', 'official') && !D.hostAllowed('https://www.bowtie.com.hk/x', 'official'), 'host allow-list match');
 
 // --- the shipped pack ------------------------------------------------------------
-const PACK = 12; // eight seed dissections (step 1) + two real-data dissections (step 5) + one (step 6) + one money-flows dissection (step 7); STATUS and the index heading say twelve
-ok(D.DISSECTIONS.length === PACK, 'pack has the twelve dissections (STATUS says twelve): ' + D.DISSECTIONS.length);
+const PACK = 13; // eight seed dissections (step 1) + two real-data dissections (step 5) + one (step 6) + one money-flows dissection (step 7) + one on lapse (step 9); STATUS and the index heading say thirteen
+ok(D.DISSECTIONS.length === PACK, 'pack has the thirteen dissections (STATUS says thirteen): ' + D.DISSECTIONS.length);
 D.DISSECTIONS.forEach(d => ok(D.dissectionProblems(d, NOW).length === 0, 'dissection ' + d.id + ' valid: ' + D.dissectionProblems(d, NOW).join('; ')));
 const ids = D.DISSECTIONS.map(d => d.id);
 ok(new Set(ids).size === ids.length, 'dissection ids unique');
@@ -306,6 +306,41 @@ global.DawnSpace = loadShared();
   ok(D.hostAllowed('https://www.hangseng.com/x', 'market') && !D.hostAllowed('https://hangseng.com.example/x', 'market'), 'step 8 host: Hang Seng market only');
 }
 
+// --- roadmap step 9: lapse in real data, one owner (REAL_DATA) --------------------------------------------
+{
+  const R = D.REAL_DATA, d = D.DISSECTIONS.find(x => x.id === 'how-often-policies-lapse'), n = v => v.toLocaleString('en-US');
+  ok(!!d && d.jur.join() === 'hk,ab' && d.checked === '2026-12-08', 'step 9 dissection how-often-policies-lapse is published, Hong Kong + Alberta, checked 2026-12-08');
+  const figs = s => d.figures.filter(f => f.src === s);
+  // Hong Kong: the IA's own files read byte for byte through data.gov.hk's archive — official (AUTO, README "Lapse in real data")
+  const h = R.hkLapse, src = d.sources.find(x => x.id === 'iaLt'), [f1, f2, f3] = figs('iaLt');
+  ok(src.kind === 'official' && D.hostAllowed(src.url, 'official') && src.url.endsWith(h.dataset) && [f1, f2, f3].every(f => f && f.label === 'official'), 'step 9 Hong Kong figures are official, cited on data.gov.hk, dataset ' + h.dataset);
+  ok(Object.values(h.files).every(x => /^https:\/\/www\.ia\.org\.hk\/en\/infocenter\/statistics\/files\/4q24_long_/.test(x.url) && /^[0-9a-f]{32}$/.test(x.md5) && /^\d{8}-\d{4}$/.test(x.archived)), 'step 9 block names each IA file, its archive time and its md5');
+  ok(h.lapsed.length === 3 && h.par.length === 3 && h.par.every((v, i) => v < h.lapsed[i]), 'step 9 block: three duration bands; participating is part of the total');
+  const t = D.sum(h.lapsed), e = h.lapsed[0] + h.lapsed[1], p = D.sum(h.par), ended = h.maturity + h.death;
+  ok(t === 607890 && e === 130899 && p === 270759 && Math.round(t / ended * 10) / 10 === 2.9 && D.per100(p, t, 0) === 45 && D.per100(t, h.inforce, 1) === 3.9 && D.per100(e, h.newRegular, 1) === 13.1,
+    'step 9 Hong Kong totals and ratios computed from the block: ' + [t, e, p, D.per100(p, t, 0), D.per100(t, h.inforce, 1), D.per100(e, h.newRegular, 1)].join(' / '));
+  ['en', 'zh'].forEach(l => {
+    ok(h.lapsed.every(v => f1[l].includes(n(v))) && f1[l].includes(n(t)) && f1[l].includes(n(h.maturity)) && f1[l].includes(n(h.death)) && f1[l].includes('2.9') && f1[l].includes(h.dataset), l + ': Hong Kong lapse counts by band, total, maturity / death and the computed ratio shown from the block');
+    ok(h.par.every(v => f2[l].includes(n(v))) && f2[l].includes(n(p)) && f2[l].includes(' 45 '), l + ': participating lapse counts, total and share shown from the block');
+    ok(f3[l].includes(n(h.inforce)) && f3[l].includes(n(h.newRegular)) && f3[l].includes(n(t)) && f3[l].includes(n(e)) && f3[l].includes('3.9') && f3[l].includes('13.1'), l + ': in-force / new-business scale and both ratios shown from the block');
+    [f1, f2, f3].forEach((f, i) => ok(/computed by OpenInsurance/.test(f.en) && /OpenInsurance 計算/.test(f.zh), 'step 9 Hong Kong figure ' + (i + 1) + ' names what OpenInsurance computed'));
+  });
+  ok(/not a lapse rate/.test(f3.en) && /唔係斷供率/.test(f3.zh), 'step 9 scale ratio says it is not a lapse rate, EN + 繁中');
+  // Canada: the CIA / SOA study — pooled insurer experience, market (README: an insurer's own figures are not official)
+  const c = R.caLapse, cs = d.sources.find(x => x.id === 'soaShock'), [g10, g20] = figs('soaShock');
+  ok(cs.kind === 'market' && D.hostAllowed(cs.url, 'market') && !D.hostAllowed(cs.url, 'official') && g10.label === 'market' && g20.label === 'market', 'step 9 Canada study is market, never official (' + cs.url + ')');
+  [['t10', g10], ['t20', g20]].forEach(([k, g]) => Object.keys(c[k]).filter(x => x !== 'jump').forEach(b => {
+    const r = c[k][b];
+    ok(D.per100(r.lapses, r.exposed, 1) === r.rate, 'step 9 Canada ' + k + ' ' + b + ': published rate ' + r.rate + ' == lapses / exposed from the block');
+    ['en', 'zh'].forEach(l => ok(g[l].includes(n(r.lapses)) && g[l].includes(n(r.exposed)) && g[l].includes(r.rate + '%') && g[l].includes(c[k].jump + (l === 'en' ? ' times' : ' 倍')), l + ': Canada ' + k + ' ' + b + ' values and the premium jump shown from the block'));
+  }));
+  ok(/Alberta not split out/.test(g10.en) && /冇分拆 Alberta/.test(g10.zh) && /not a government count/.test(g10.en) && /唔係政府點算/.test(g10.zh) && g10.en.includes(c.period) && g10.en.includes(c.companies + ' Canadian insurers'), 'step 9 Canada study says its scope: period, insurers, no Alberta split, not a government count');
+  const uvL = D.unverifiedList(NOW).filter(x => x.d.id === d.id);
+  ok(uvL.length === 1 && /OSFI/.test(uvL[0].f.en) && /Statistics Canada/.test(uvL[0].f.en) && !/\d+%|C\$/.test(uvL[0].f.en), 'Canada / Alberta lapse count: said once, not verified, no number, with what was searched');
+  ok(d.en.body.length === d.zh.body.length && d.en.deeper.length === d.zh.deeper.length, 'step 9 EN and 繁中 have the same points');
+  ok(D.hostAllowed('https://data.gov.hk/x', 'official') && D.hostAllowed('https://www.soa.org/x', 'market') && !D.hostAllowed('https://www.soa.org/x', 'official') && !D.hostAllowed('https://data.gov.hk.example/x', 'official'), 'step 9 hosts: data.gov.hk official only; soa.org market only');
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
@@ -451,8 +486,8 @@ const lMatch = /const L=(\{.*?\});function setLang/s.exec(page);
 ok(!!lMatch, 'i18n block found');
 const L = lMatch ? JSON.parse(lMatch[1]) : {};
 ok(Object.values(L).every(v => Array.isArray(v) && v.length === 2 && v[0] && v[1]), 'every i18n key has EN and 繁中');
-ok(/twelve dissections/.test(L.k7[0]) && /十二篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The twelve dissections') && D.renderHTML('zh', NOW).includes('十二篇拆解'), 'STATUS pill and the index heading match the shipped pack (twelve)');
-ok(L.k14[0] === 'The twelve dissections' && L.k14[1] === '十二篇拆解', 'the section heading (k14) says twelve, like the pack');
+ok(/thirteen dissections/.test(L.k7[0]) && /十三篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The thirteen dissections') && D.renderHTML('zh', NOW).includes('十三篇拆解'), 'STATUS pill and the index heading match the shipped pack (thirteen)');
+ok(L.k14[0] === 'The thirteen dissections' && L.k14[1] === '十三篇拆解', 'the section heading (k14) says thirteen, like the pack');
 ok(/step 1 done \(2026-12-06\)/.test(L.k13[0]) && /第一步已完成/.test(L.k13[1]), 'STATUS body records step 1 done');
 ok(!/first release in preparation/.test(page) && !/No features are live yet/.test(page), 'STATUS no longer claims nothing is live');
 ok(/Done 2026-12-06/.test(page), 'ROADMAP marks step 1 done');
@@ -485,10 +520,13 @@ ok(/<div class="n">Step 5<\/div><h3>Real data<\/h3><p>[^<]*<a href="#d-death-and
 ok(/<div class="n">Step 6<\/div><h3>Real data, part 2<\/h3><p>[^<]*<a href="#d-how-fast-medical-costs-rise">Done 2026-12-07/.test(page) && D.renderHTML('en', NOW).includes('id="d-how-fast-medical-costs-rise"') && D.renderHTML('en', NOW).includes('id="d-why-claims-are-refused"'), 'ROADMAP marks step 6 done and links a dissection that renders');
 ok(/<div class="n">Step 7<\/div><h3>Money flows<\/h3><p>[^<]*<a href="#d-how-sellers-are-paid">Done 2026-12-08/.test(page) && D.renderHTML('en', NOW).includes('id="d-how-sellers-are-paid"'), 'ROADMAP marks step 7 done and links the money-flows dissection that renders');
 ok(/<div class="n">Step 8<\/div><h3>Money flows, part 2<\/h3><p>[^<]*<a href="#d-how-sellers-are-paid">Done 2026-12-08/.test(page), 'ROADMAP marks step 8 done and links the dissection that carries the totals');
-ok(/<div class="n">Step 9<\/div><h3>Lapse in real data<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 9 (lapse in real data) as the one next step');
-ok(/Roadmap step 8 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第八步已完成（2026-12-08）/.test(L.k13[1]) && /Next: step 9, lapse in real data/.test(L.k13[0]) && /下一步：第九步，斷供嘅真實數據/.test(L.k13[1]) && !/Next: step 8/.test(L.k13[0]), 'STATUS records step 8 done and names step 9');
+ok(/<div class="n">Step 9<\/div><h3>Lapse in real data<\/h3><p>[^<]*<a href="#d-how-often-policies-lapse">Done 2026-12-08/.test(page) && D.renderHTML('en', NOW).includes('id="d-how-often-policies-lapse"'), 'ROADMAP marks step 9 done and links the lapse dissection that renders');
+ok(/<div class="n">Step 10<\/div><h3>What a lapse costs<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 10 (what a lapse costs) as the one next step');
+ok(/Roadmap step 8 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第八步已完成（2026-12-08）/.test(L.k13[1]) && /step 9, lapse in real data|step 9 done/.test(L.k13[0]) && !/Next: step 8/.test(L.k13[0]), 'STATUS records step 8 done');
+ok(/Roadmap step 9 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第九步已完成（2026-12-08）/.test(L.k13[1]) && /Next: step 10, what a lapse costs/.test(L.k13[0]) && /下一步：第十步，斷供要蝕幾多/.test(L.k13[1]) && !/Next: step 9/.test(L.k13[0]), 'STATUS records step 9 done and names step 10');
+ok(/lapse tables/.test(L.k7[0]) && /斷供數據表/.test(L.k7[1]), 'STATUS headline (k7) names the lapse tables, EN + 繁中');
 ok(/what commission costs in total/.test(L.k7[0]) && /佣金總共幾多錢/.test(L.k7[1]), 'STATUS headline (k7) names the commission totals, EN + 繁中');
-{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /next is step 9/.test(rm) && !/next is step 8/.test(rm), 'README Status line matches STATUS (step 8 done, step 9 next)'); }
+{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /step 9 \(lapse in real data\) is done/.test(rm) && /next is step 10/.test(rm) && !/next is step 9/.test(rm), 'README Status line matches STATUS (step 9 done, step 10 next)'); }
 ok(/step 6 done \(2026-12-07\)/.test(L.k13[0]) && /第六步已完成/.test(L.k13[1]) && /step 7 done \(2026-12-08\)/.test(L.k13[0]) && /第七步已完成（2026-12-08）/.test(L.k13[1]) && /step 8, money flows part 2/.test(L.k13[0]) && /第八步，錢點流第二部分/.test(L.k13[1]) && !/Next: step 7/.test(L.k13[0]), 'STATUS records step 7 done and names step 8');
 { const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 6 \(real data, part 2\) is done/.test(rm) && /step 7 \(money flows\) is done/.test(rm), 'README Status line matches STATUS (step 7 done)'); }
 ok(/step 4 \(the teaching calculator\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /step 5 \(real data\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 5 done)');
@@ -600,14 +638,14 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
     return { els, texts, mounts, replaced, calcs, doc: ctx.document };
   };
   const en = boot('', '', {});
-  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The twelve dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
+  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The thirteen dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
   ok(en.els['b-en'].attrs['aria-pressed'] === 'true' && en.els['b-zh'].attrs['aria-pressed'] === 'false', 'language buttons report aria-pressed');
   ok(en.els.dx.innerHTML === D.renderHTML('en', NOW), 'page renders the pack into #dx');
   ok(en.mounts.length === 1 && en.mounts[0].l === 'en' && en.mounts[0].rows.length === PACK && en.mounts[0].rows[0].title === D.live(NOW)[0].en.title && Object.keys(en.mounts[0].rows[0]).join() === 'id,title', 'Space mounts with id + title rows from the live pack');
   ok(en.replaced.length === 0, 'boot does not rewrite the URL');
   ok(en.calcs.length === 1 && en.calcs[0].node === en.els.calc && en.calcs[0].spNode === en.els.sp && en.calcs[0].l === 'en' && en.calcs[0].deps.D === D && en.calcs[0].deps.SP === en.calcs[0].deps.SP && en.calcs[0].deps.SP.mount, 'page mounts the calculator into #calc, reading #sp, with the pack\'s method');
   const zh = boot('?lang=zh', '#d-term-vs-whole', {});
-  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '十二篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
+  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '十三篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
   ok(zh.els['d-term-vs-whole'].scrolled, '#d-<id> deep link scrolls into view');
   ok(boot('?lang=fr', '', {}).doc.documentElement.lang === 'en', 'unknown ?lang= falls back to English');
   ok(!boot('', '#d-missing', {}).els['d-term-vs-whole'].scrolled, 'a deep link to a missing id does not throw or scroll elsewhere');
@@ -723,6 +761,40 @@ async function live() {
     const s = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []).find(x => x.id === 'hsic'), want = '093c40e277251ea87edb0a5624723fdb';
     let st = 0, h = ''; for (let k = 0; k < 3 && st !== 200; k++) { try { const x = await fetch(s.url, { cache: 'no-store', headers: { 'User-Agent': 'Mozilla/5.0' } }); st = x.status; if (x.ok) h = md5(Buffer.from(await x.arrayBuffer())); } catch (e) {} }
     ok(st === 200 && h === want, 'live step-8 source hsic answers 200 (' + st + ') and is the copy read 2026-12-08 (md5 ' + h + ')');
+  }
+  // step 9: lapse in real data. The IA's three 2024 CSVs are re-read through data.gov.hk's archive API (list-file-versions, then
+  // get-file) and pinned by MD5 as read 2026-12-08; the lapse table is parsed and must still hold the block's values. The CIA / SOA
+  // study PDF is pinned by MD5. A re-archived file, or a moved PDF, turns this red until the pack is re-checked.
+  {
+    const h = D.REAL_DATA.hkLapse, api = 'https://api.data.gov.hk/v1/historical-archive/';
+    for (const [k, f] of Object.entries(h.files)) {
+      let body = null, ts = [];
+      for (let i = 0; i < 3 && body === null; i++) { try {
+        // the archive refuses an `end` later than yesterday (its clock is Hong Kong's), so ask up to two days ago
+        const end = new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10).replace(/-/g, '');
+        const v = await (await fetch(api + 'list-file-versions?url=' + encodeURIComponent(f.url) + '&start=20180101&end=' + end, { cache: 'no-store' })).json();
+        ts = v.timestamps || [];
+        // get-file answers with JSON { location } (S3), or follows through to the file itself; take either
+        const g = await fetch(api + 'get-file?url=' + encodeURIComponent(f.url) + '&time=' + f.archived, { cache: 'no-store' });
+        let b = Buffer.from(await g.arrayBuffer());
+        if (/^\s*\{/.test(b.slice(0, 20).toString('utf8'))) { const x = await fetch(JSON.parse(b.toString('utf8')).location, { cache: 'no-store' }); b = x.ok ? Buffer.from(await x.arrayBuffer()) : null; }
+        if (g.ok && b) body = b;
+      } catch (e) {} }
+      ok(ts.includes(f.archived) && ts[ts.length - 1] === f.archived, 'live data.gov.hk archive: IA ' + k + ' file latest version is ' + f.archived + ' (versions: ' + ts.join(',') + ')');
+      ok(body && md5(body) === f.md5, 'live data.gov.hk archive: IA ' + k + ' file md5 ' + (body && md5(body)) + ' == pinned ' + f.md5);
+      if (k === 'lapse' && body) {
+        const rows = body.toString('utf8').replace(/^﻿/, '').split(/\r?\n/).map(r => r.split(','));
+        const row = name => (rows.find(r => r[0] === name) || []).slice(1).map(Number);
+        const tot = row('Total'), par = row('Participating Business-Total of Participating Business');
+        ok(tot.slice(0, 3).join() === h.lapsed.join() && par.slice(0, 3).join() === h.par.join() && tot[3] === h.maturity && tot[4] === h.death, 'live IA lapse table 2024 == pack: ' + tot.slice(0, 5).join(','));
+      }
+    }
+    const s = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []).find(x => x.id === 'soaShock'), want = D.REAL_DATA.caLapse.md5;
+    let st = 0, hh = ''; for (let k = 0; k < 3 && st !== 200; k++) { try { const x = await fetch(s.url, { cache: 'no-store', headers: { 'User-Agent': 'Mozilla/5.0' } }); st = x.status; if (x.ok) hh = md5(Buffer.from(await x.arrayBuffer())); } catch (e) {} }
+    ok(st === 200 && hh === want, 'live step-9 source soaShock answers 200 (' + st + ') and is the copy read 2026-12-08 (md5 ' + hh + ')');
+    const ia = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []).find(x => x.id === 'iaLt');
+    let st2 = 0; for (let k = 0; k < 3 && st2 !== 200; k++) { try { st2 = (await fetch(ia.url, { headers: { 'User-Agent': 'Mozilla/5.0' } })).status; } catch (e) {} }
+    ok(st2 === 200, 'live step-9 source iaLt (data.gov.hk dataset page) answers 200: ' + st2);
   }
   // bridges: the sibling anchors the Space links to must exist on the live sibling sites
   const get = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' }); if (r.ok) return await r.text(); } catch (e) {} } return ''; };
