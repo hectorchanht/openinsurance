@@ -1,4 +1,4 @@
-/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) and one on where the rest goes (step 12).
+/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) one on where the rest goes (step 12) and one on what happens if the insurer fails (step 13).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -40,7 +40,9 @@
   var SOURCE_HOSTS = {
     official: ['ird.gov.hk', 'vhis.gov.hk', 'canada.ca', 'kings-printer.alberta.ca', 'icb.org.hk',
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
-               'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk'],
+               'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
+               'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
+               'assuris.ca', 'justice.gc.ca'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca'],
     reported: ['alea.care', 'dlapiper.com']
   };
@@ -89,7 +91,19 @@
     empireSol100: { url: 'https://www.empire.ca/sites/default/files/2023-10/Sample-Contract-Solution-100-JLTD-EN-web.pdf', kind: 'market', title: 'The Empire Life Insurance Company — sample contract, Solution 100 Joint Second Death, non-participating permanent life (contract pages current as at October 2023): data page, schedule of premiums, table of guaranteed values (pp. 1–3)' },
     abActLapse: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(e)–(f), 651(3), 658: what a life policy must state, the period of grace, reinstatement after lapse' },
     // roadmap step 12: where the rest goes (read 2026-12-09)
-    iaFin:    { url: 'https://data.gov.hk/en-data/dataset/ia-iaebs-ebsstatsq2024q4', kind: 'official', title: 'Insurance Authority (Hong Kong) — Quarterly Release of Provisional Financial Information on Insurance Industry (as at December 2024): “Provisional Statistics on Hong Kong Insurance Market - Information on Assets and Liabilities”, sheet “By Fund”, the IA’s own XLSX file read byte for byte from the Hong Kong government’s open-data archive (data.gov.hk, archived 19 Sep 2025)' }
+    iaFin:    { url: 'https://data.gov.hk/en-data/dataset/ia-iaebs-ebsstatsq2024q4', kind: 'official', title: 'Insurance Authority (Hong Kong) — Quarterly Release of Provisional Financial Information on Insurance Industry (as at December 2024): “Provisional Statistics on Hong Kong Insurance Market - Information on Assets and Liabilities”, sheet “By Fund”, the IA’s own XLSX file read byte for byte from the Hong Kong government’s open-data archive (data.gov.hk, archived 19 Sep 2025)' },
+    // roadmap step 13: if the insurer fails (read 2026-12-09)
+    hkCap41:  { url: 'https://www.elegislation.gov.hk/hk/cap41', kind: 'official', title: 'Insurance Ordinance (Cap. 41), Hong Kong e-Legislation — ss. 10, 13AA, 21B, 23, 26, 27, 35, 35AA, 42, 44, 45, 46, 48 (version of 16 Nov 2026), with the Insurance (Valuation and Capital) Rules (Cap. 41R) r. 5 (version of 24 Aug 2025); text read through the Hong Kong Legal Information Institute’s copy of the same consolidated versions' },
+    fstbRbc:  { url: 'https://www.fstb.gov.hk/fsb/en/business/policy_highlights/insurance-industry.html', kind: 'official', title: 'Financial Services and the Treasury Bureau (Hong Kong) — Insurance and Risk Management: the risk-based capital regime, introduced 1 July 2024' },
+    ppsConc:  { url: 'https://www.fstb.gov.hk/fsb/en/publication/consult/doc/Consultation_Conclusions_PPS_Dec_2023_e.pdf', kind: 'official', title: 'Financial Services and the Treasury Bureau (Hong Kong) — Consultation Conclusions: Establishing a Policy Holders’ Protection Scheme (December 2023), paras 4.5, 4.8' },
+    ppsPaper: { url: 'https://www.fstb.gov.hk/fsb/en/publication/consult/doc/Consultation_PPS_Dec_2022_e.pdf', kind: 'official', title: 'Financial Services and the Treasury Bureau (Hong Kong) — Consultation Paper: Establishing a Policy Holders’ Protection Scheme (30 December 2022), para 1.6, footnote 11, paras 5.9, 5.12' },
+    pa2025:   { url: 'https://www.policyaddress.gov.hk/2025/public/pdf/supplement/supplement-full_en.pdf', kind: 'official', title: 'The Chief Executive’s 2025 Policy Address (Hong Kong) — Supplement: “Continue to take forward the legislative preparatory work for establishing a policy holders’ protection scheme” (FSTB)' },
+    osfiLicat: { url: 'https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/life-insurance-capital-adequacy-test-2025-chapter-1-overview-general-requirements', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada) — Life Insurance Capital Adequacy Test (2025), Chapter 1, sections 1.2 and 1.5: minimum and supervisory target ratios' },
+    osfiLcq:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, LCQ (LICAT quarterly return) data: “Total Canadian Life Companies” and each Canadian life company, LICAT ratios' },
+    assuris:  { url: 'https://assuris.ca/how-am-i-protected/', kind: 'official', title: 'Assuris (Canadian Life and Health Insurance Compensation Corporation, the life and health insurers’ protection body) — How am I protected? and its Memorandum of Operation, as amended and restated 20 May 2026, s. 3.02: its own coverage rules' },
+    assurisMoo: { url: 'https://assuris.ca/wp-content/uploads/2024/05/Memorandum-of-Operation_Amended-and-restated-May-25-2023.pdf', kind: 'official', title: 'Assuris — Memorandum of Operation, as amended and restated 20 May 2026 (PDF), ss. 2.01, 3.02: who and what is covered, maximum protection per covered person per policy, separately for each member insurer' },
+    wura:     { url: 'https://laws-lois.justice.gc.ca/eng/acts/w-11/FullText.html', kind: 'official', title: 'Winding-up and Restructuring Act, RSC 1985 c W-11 (Justice Laws, Canada) — Part III, ss. 161, 162: order of payment when an insurer is wound up, transfer or reinsurance of policies' },
+    abActFail: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 57, 182, 817–819: provisional liquidator, insolvent provincial companies, compensation associations' }
   };
 
   // ---- Roadmap step 5: the real-data block. ONE owner of every table value the two real-data dissections quote,
@@ -263,8 +277,52 @@
               totalExpenses: [21612, 17463, 24953, 17051],   // "Total expenses"
               netIncome: [1846, 2053, 2433, 1680],           // "Net income or loss"
               q4: '2025-10-01',                              // balance sheet at the end of the fourth quarter of 2025
-              assets: 1265624, insurance: 447468, segregated: 572744, equity: 138708 }
+              assets: 1265624, insurance: 447468, segregated: 572744, equity: 138708 },
+    // ---- step 13: if the insurer fails (read 2026-12-09) ----
+    // Hong Kong: the capital rules as the law text states them. Cap. 41 and Cap. 41R read through HKLII's copy of the consolidated
+    // versions (API getcapversiontoc, version ids below; `node test.js --live` re-reads the latest version and fails if a quoted
+    // phrase is gone). The risk-based capital regime's start date is the FSTB's own statement.
+    hkCap: { src: 'hkCap41', read: '2026-12-09', rbcFrom: '1 July 2024',
+             versions: { cap41: { id: 56304, date: '2026-11-16' }, cap41R: { id: 51744, date: '2025-08-24' } },
+             minPct: 50,          // r. 5(3): minimum capital amount = 50% of the prescribed capital amount
+             floor: 20000000,     // r. 5(1)(c): capital base never below HK$20,000,000
+             quotes: { cap41R_5: 'the minimum capital amount is determined as 50% of the prescribed capital amount',
+                       cap41R_5c: '$20,000,000',
+                       s35AA: 'a plan for restoring the insurer to a sound financial position',
+                       s42: 'is less than the minimum capital amount for the insurer',
+                       s46: 'with a view to its being transferred as a going concern to another insurer',
+                       s48: 'reduce the amount of the contracts of the insurer',
+                       s45: 'the assets representing a separate fund of the insurer are available only for meeting the liabilities' } },
+    // Hong Kong: the proposed Policy Holders' Protection Scheme — NOT law. Option 1 was chosen in the consultation conclusions
+    // (Dec 2023, para 4.5); its formula, worked examples (footnote 11) and the levy (paras 5.9, 5.12) are the consultation paper's
+    // (Dec 2022). The LegCo Panel paper of 3 Apr 2023 says the same, but legco.gov.hk serves an incomplete TLS chain (Node refuses it).
+    hkPps: { src: 'ppsConc', read: '2026-12-09', law: false, conclusions: '28 Dec 2023',
+             limit: 1000000, full: 100000, beyondPct: 80, capReachedAt: 1225000,
+             levyPct: 0.07, extraLevyMaxPct: 1, insolvencies: 3,
+             md5: { ppsConc: '71fc5b4f5a0541d8c7c93201bea2c5b1', ppsPaper: 'c1ca724dc12d456e03506129c11c98b5', pa2025: '066c93da186b4f1a27e0721fed7bfc76' } },
+    // Canada: OSFI's LICAT (2025) chapter 1, ss. 1.2, 1.5, as OSFI states its own rules (per cent, and C$ for the floor).
+    caLicat: { src: 'osfiLicat', read: '2026-12-09', minTotal: 90, minCore: 55, targetTotal: 100, targetCore: 70, floor: 5000000, cte: 99 },
+    // Canada: OSFI's LCQ open data, life companies incorporated in Canada (foreign branches use a different test, LIMAT, and are
+    // left out). "Total Canadian Life Companies" (id 1000008) is OSFI's own aggregate; amounts in C$ thousand as the file holds them.
+    // Fiscal Q4 2025 is the year end that matches Statistics Canada's 2025 balance sheet (caRest); Q3 2026 is the latest in the file.
+    caLcq: { src: 'osfiLcq', read: '2026-12-09',
+             csv: 'https://open.canada.ca/data/dataset/1358284b-26e7-4c69-abd8-398d3da2c270/resource/cc2cae60-cdc4-4428-b64c-cdaa2eb0b700/download/life_insurance_companies_quarterly_lcq.csv',
+             points: { core: 'D1010010010', total: 'D1010010020', available: 'D1010010030', surplus: 'D1010010060', deposits: 'D1010010070', buffer: 'D1010010360' },
+             quarter: 'Q4 - 2025', total: 135.86, core: 105.86,
+             available: 156800840.25, surplus: 35757894.20, deposits: 5000613.00, buffer: 145409219.86,
+             companies: 32, lowest: 123.85,
+             latest: { quarter: 'Q3 - 2026', total: 134.22, core: 105.50 } },
+    // Canada: Assuris's own coverage rules (its page and Memorandum of Operation s. 3.02, 20 May 2026), C$; each is "up to the
+    // amount or 90% of the benefit, whichever is higher", per covered person per policy, separately for each member insurer.
+    assuris: { src: 'assuris', read: '2026-12-09', memo: '20 May 2026', memoMd5: 'b02c209b5615ad7768771ab344ea5267', pct: 90,
+               limits: { death: 1000000, health: 250000, income: 5000, cash: 100000, accumulated: 100000, segregated: 100000 },
+               examples: [{ benefit: 750000, kept: 750000 }, { benefit: 1500000, kept: 1350000 }] }
   };
+  // Step 13: what a policyholder keeps under a "full up to X, then a share" rule, both computed by OpenInsurance from the block.
+  // Proposed HK scheme (not law): 100% of the first `full`, `pct`% of the rest, never above `limit`.
+  function ppsPays(amount, h) { return Math.min(h.limit, amount <= h.full ? amount : h.full + Math.round((amount - h.full) * h.beyondPct / 100)); }
+  // Assuris: the benefit up to `limit`, or `pct`% of it, whichever is higher (never more than the benefit itself).
+  function assurisKeeps(benefit, limit, pct) { return Math.min(benefit, Math.max(limit, Math.round(benefit * pct / 100))); }
   // Step 11: one IA column summed over a group of rows (field 'prem' or 'paid'; i = column, or every column when i is undefined).
   function sumRows(h, group, field, i) {
     return sum(h.groups[group].map(function (k) { var a = h.rows[k][field]; return i === undefined ? sum(a) : a[i]; }));
@@ -1213,8 +1271,98 @@
           en: 'How much profit and investment income Hong Kong’s insurers made as a whole market in a year. Searched 2026-12-09: the Insurance Authority’s annual statistics (revenue accounts by insurer) are on ia.org.hk, which refuses automated reading (HTTP 403); data.gov.hk holds the IA’s quarterly long-term business tables (premiums, policies, payments) and the industry balance sheet, but no income statement.',
           zh: '香港保險公司全市場一年賺幾多利潤同投資收入。2026-12-09 查過：保險業監管局嘅年度統計（逐間公司嘅收入賬）喺 ia.org.hk，網站拒絕自動讀取（HTTP 403）；data.gov.hk 有監管局嘅季度長期業務數據表（保費、保單、支付）同行業資產負債表，但冇收益表。' }
       ]
+    },
+    {
+      id: 'if-the-insurer-fails', jur: ['hk', 'ab'], checked: '2026-12-09',
+      sources: [src('hkCap41'), src('fstbRbc'), src('ppsConc'), src('ppsPaper'), src('pa2025'), src('iaFin'), src('osfiLicat'), src('osfiLcq'), src('scQfs'), src('assuris'), src('assurisMoo'), src('wura'), src('abActFail')],
+      en: {
+        title: 'What happens if the insurer fails?',
+        q: 'A policy is a promise that may run for decades. What stands behind it if the insurance company gets into trouble — and what would my family actually get back?',
+        gist: 'Two layers stand behind the promise. First, capital rules: each regulator makes insurers hold money above what they owe policyholders, and steps in long before that cushion runs out. Second, what happens if an insurer still fails: the law keeps the funds for long-term policies for those policyholders, and tries to move the policies to another insurer rather than end them. Hong Kong has no policyholder protection fund yet — one has been proposed for years and is still not law. Canada has Assuris, the industry’s protection body, which guarantees policyholders keep a set amount or a share of each benefit. Both places put policyholders ahead of most other creditors. None of this is a reason to pick or drop an insurer: one capital ratio is not a rating.',
+        body: [
+          'The words: capital is money an insurer holds above what it owes policyholders, so that a bad year does not stop it paying. A capital requirement is the least the regulator lets it hold; a capital ratio compares what it holds with that requirement. Winding up is the court process that ends a failed company and shares out what is left. A protection scheme (or compensation body) is a fund that pays policyholders part of what a failed insurer cannot.',
+          'Hong Kong: since mid-2024 insurers work under a risk-based capital regime — the more risk an insurer carries, the more capital it must hold (see figures). If its capital falls, or risks falling, below the prescribed level, the Insurance Authority can require a plan to restore it; below the minimum, the insurer is treated by law as unable to pay its debts. The Authority can stop it selling new policies, put a manager in charge, or ask the court to wind it up.',
+          'If a Hong Kong long-term insurer is wound up, the assets kept in its separate long-term funds are used for those policyholders first. The liquidator must keep the long-term business running, aiming to transfer it whole to another insurer, and may not sell new policies; the court can instead reduce the amounts of the contracts. A reduction means your policy continues, but pays less than it promised.',
+          'Hong Kong has no general policyholder protection fund. The government has proposed one since 2011; its consultation conclusions chose the lowest of the three compensation limits offered, and the scheme is still at the drafting stage — not law (see figures). Until it exists, a Hong Kong policyholder of a failed life insurer relies on the separate funds, a transfer, and whatever the winding up pays. Only motor and employees’ compensation policies have their own insolvency schemes today.',
+          'Canada / Alberta: federally regulated life insurers must keep a capital ratio above OSFI’s minimum, and OSFI expects them to stay above a higher supervisory target so it can step in early (see figures). If an insurer is wound up, federal law pays policyholders after the costs of the winding up and preferred creditors, and ahead of the insurer’s other creditors; the liquidator may move policies to another insurer with the court’s approval. Assuris then guarantees each policyholder keeps a set amount or a share of each benefit, whichever is higher. Alberta’s Insurance Act makes every licensed insurer of a designated class a member of the designated compensation association and sends an insolvent Alberta-incorporated insurer into the federal winding-up law.',
+          'What this means for you: the protection limits apply per person and per policy at each insurer, and differ by product — a large death benefit, a cash value and a medical benefit each have their own limit, and a benefit above the limit can be cut. A capital ratio shows one company at one date; it is not a rating and not a promise. Keep your policy papers, know which company (not which agent or bank) is your insurer, and if you hold a large benefit, read what the protection rules would keep. Education, never advice.'
+        ],
+        deeper: [
+          'Hong Kong’s capital rules are in the Insurance Ordinance (Cap. 41) and the Insurance (Valuation and Capital) Rules (Cap. 41R). The prescribed capital amount is built from risk modules (market, life insurance, general insurance, counterparty default and operational risk) under the rules; the minimum capital amount is a fixed share of it, and there is a money floor. Insurers incorporated outside Hong Kong (other than designated insurers) keep separate long-term funds for their Hong Kong branch business.',
+          'The Hong Kong regulator does not publish insurers’ capital ratios in a form that can be read here: its statistics are on its own website, which refuses automated reading, and the government archive holds no capital file. The industry balance sheet shows the long-term funds’ net assets — a cushion, but not the risk-based capital measure.',
+          'OSFI’s capital test (LICAT) compares available capital, plus some allowances, with a base solvency buffer computed from the insurer’s risks; the target level is calibrated, in OSFI’s words, to a severe one-in-a-hundred-year tail over one year. OSFI publishes each company’s ratio and its own industry total as open data; foreign insurers’ Canadian branches use a different test (LIMAT) and are left out here. Alberta also licenses insurers it incorporates itself; this page covers the federal test, which applies to the life insurers most Albertans buy from.',
+          'Assuris covers policies issued in Canada by its member insurers to Canadian citizens and residents; benefits covered by another compensation scheme are excluded. It arranges for covered benefits to continue on substantially the same terms, usually through a transfer to another insurer. Future increases under the policy (dividends, interest, indexing) are applied to the protected amount after the failure.'
+        ]
+      },
+      zh: {
+        title: '如果保險公司出事，會點？',
+        q: '保單係一個可以維持幾十年嘅承諾。如果保險公司出問題，背後有咩保住佢——我屋企實際可以攞返幾多？',
+        gist: '承諾背後有兩層。第一層係資本規則：每個監管機構都要保險公司喺欠保單持有人嘅錢以上再持有一筆錢，並喺呢個緩衝用完之前好耐就出手。第二層係保險公司真係倒閉會點：法例將長期保單嘅基金留畀嗰批保單持有人，並盡量將保單轉去另一間保險公司，而唔係終止。香港暫時未有保單持有人保障基金——建議咗好多年，仍然未立法。加拿大有 Assuris，保險業嘅保障機構，保證保單持有人每項利益保留一個定額或者一個比例。兩地都將保單持有人排喺大部分其他債權人之前。呢啲都唔係揀或者放棄一間保險公司嘅理由：一個資本比率唔係評級。',
+        body: [
+          '用字：資本係保險公司喺欠保單持有人嘅錢以上持有嘅錢，令差嘅一年都唔會停止賠付。資本要求係監管機構准佢持有嘅最低數；資本比率將佢持有嘅同呢個要求比較。清盤係法庭終結一間倒閉公司、分配剩餘資產嘅程序。保障計劃（或者補償機構）係一個基金，代倒閉保險公司賠返部分佢畀唔到嘅錢畀保單持有人。',
+          '香港：由 2024 年年中起，保險公司按風險為本資本制度運作——承擔風險越多，要持有嘅資本越多（見下面數據）。如果資本跌穿或者有機會跌穿訂明水平，保險業監管局可以要求佢交計劃恢復；跌穿最低水平，法例就當佢無力償債。監管局可以禁止佢賣新保單、委任經理人接管，或者向法庭申請清盤。',
+          '如果香港一間長期業務保險公司清盤，佢獨立長期業務基金入面嘅資產先用嚟應付嗰批保單持有人。清盤人要繼續經營長期業務，目標係成盤轉讓畀另一間保險公司，唔可以賣新保單；法庭亦可以改為削減合約金額。削減即係你張單繼續有效，但賠得少過原本承諾。',
+          '香港冇一般保單持有人保障基金。政府由 2011 年起建議設立；諮詢總結揀咗三個賠償上限之中最低嗰個，計劃仍然喺草擬階段——未立法（見下面數據）。喺計劃成立之前，倒閉人壽保險公司嘅香港保單持有人靠獨立基金、轉讓同清盤分到幾多。而家只有汽車同僱員補償保單有自己嘅無力償債計劃。',
+          '加拿大／Alberta：聯邦監管嘅人壽保險公司要將資本比率保持喺 OSFI 最低要求以上，OSFI 仲期望佢哋高過一個更高嘅監管目標，方便提早出手（見下面數據）。如果保險公司清盤，聯邦法例喺清盤費用同優先債權人之後、保險公司其他債權人之前賠保單持有人；清盤人經法庭批准可以將保單轉去另一間保險公司。之後 Assuris 保證每個保單持有人每項利益保留一個定額或者一個比例，以較高者為準。Alberta 保險法令每間持牌經營指定類別保險嘅公司成為指定補償機構嘅成員，並將無力償債嘅 Alberta 註冊保險公司交由聯邦清盤法處理。',
+          '對你嘅意思：保障上限按每人、每張單、每間保險公司計，而且逐種產品唔同——大額身故賠償、現金價值同醫療利益各有上限，超過上限嘅利益可以被削。資本比率只係顯示一間公司喺一個日子嘅情況；唔係評級，亦唔係承諾。保留好保單文件，知道你嘅保險公司係邊間（唔係邊個 agent 或者邊間銀行），如果你有大額利益，睇吓保障規則會保留幾多。教育，唔係建議。'
+        ],
+        deeper: [
+          '香港嘅資本規則喺《保險業條例》（第 41 章）同《保險業（估值及資本）規則》（第 41R 章）。訂明資本額按規則由風險模組（市場、人壽保險、一般保險、交易對手違責同營運風險）計出；最低資本額係佢嘅固定比例，另外有一個金額下限。香港以外註冊嘅保險公司（指定保險人除外）為香港分行業務另設長期業務基金。',
+          '香港監管機構冇以呢度讀得到嘅形式公布保險公司嘅資本比率：佢嘅統計喺自己網站，網站拒絕自動讀取，政府歷史檔案亦冇資本檔案。行業資產負債表列出長期業務基金嘅淨資產——係一個緩衝，但唔係風險為本嘅資本量度。',
+          'OSFI 嘅資本測試（LICAT）將可用資本加若干准許額，同按保險公司風險計出嘅基本償付能力緩衝比較；目標水平按 OSFI 嘅講法，校準到一年內百年一遇嘅嚴重尾部情況。OSFI 以開放數據公布每間公司嘅比率同佢自己計嘅業界總數；外國保險公司嘅加拿大分行用另一個測試（LIMAT），呢度唔計。Alberta 亦會發牌畀喺 Alberta 註冊嘅保險公司；呢頁講聯邦測試，適用於大部分 Alberta 人光顧嘅人壽保險公司。',
+          'Assuris 保障佢成員保險公司喺加拿大向加拿大公民同居民發出嘅保單；已受其他補償計劃保障嘅利益除外。佢會安排受保障利益以大致相同條款繼續，通常經轉讓畀另一間保險公司。保單之後嘅增加（紅利、利息、指數調整）喺倒閉之後按受保障金額計。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'hkCap41',
+          en: 'Hong Kong capital rules (Insurance (Valuation and Capital) Rules, Cap. 41R, r. 5; Insurance Ordinance, Cap. 41, ss. 10, 13AA): an insurer must at all times hold a capital base no less than each of its prescribed capital amount (set by its risks), its minimum capital amount — 50% of the prescribed capital amount — and HK$20,000,000. Below, or at risk of falling below, the prescribed capital amount: the Insurance Authority may require a plan to restore the insurer to a sound financial position (s. 35AA(2)). Below the minimum capital amount: a short-term financial scheme (s. 35AA(4)), and the insurer is deemed unable to pay its debts (s. 42), a ground for the Authority to petition for winding up (s. 44). Cap. 41 version of 16 Nov 2026 and Cap. 41R version of 24 Aug 2025, read 2026-12-09.',
+          zh: '香港資本規則（《保險業（估值及資本）規則》第 41R 章第 5 條；《保險業條例》第 41 章第 10、13AA 條）：保險公司嘅資本基礎任何時候都唔可以少過以下每一項：訂明資本額（按風險計）、最低資本額——訂明資本額嘅 50%——同 HK$20,000,000。低於或者有機會低於訂明資本額：保險業監管局可以要求佢交計劃，令保險公司恢復穩健財政狀況（第 35AA(2) 條）。低於最低資本額：要交短期財務計劃（第 35AA(4) 條），而保險公司被當作無力償付債項（第 42 條），係監管局呈請清盤嘅理由（第 44 條）。第 41 章 2026 年 11 月 16 日版本、第 41R 章 2025 年 8 月 24 日版本，2026-12-09 讀取。' },
+        { label: 'official', src: 'fstbRbc',
+          en: 'Hong Kong introduced the risk-based capital regime for its insurance industry on 1 July 2024 (Financial Services and the Treasury Bureau); after a 2025 review, lower capital requirements for eligible infrastructure investment take effect from 31 December 2026. Read 2026-12-09.',
+          zh: '香港喺 2024 年 7 月 1 日為保險業引入風險為本資本制度（財經事務及庫務局）；2025 年檢討之後，合資格基建投資嘅較低資本要求由 2026 年 12 月 31 日起生效。2026-12-09 讀取。' },
+        { label: 'official', src: 'hkCap41',
+          en: 'What happens to Hong Kong policies when an insurer fails (Cap. 41): the Authority may bar new business (s. 27) or put a Manager in charge of the insurer’s affairs (s. 35(2)(b)); in a winding up, assets of a separate long-term fund (kept by law under s. 21B) are available only for that fund’s liabilities (s. 45(2)); the liquidator must carry on the long-term business with a view to transferring it as a going concern to another insurer, and may not effect new contracts (s. 46(2)); the court may reduce the amount of the contracts (s. 46(5)), or do so instead of a winding-up order (s. 48). Read 2026-12-09.',
+          zh: '香港保險公司出事時保單會點（第 41 章）：監管局可以禁止佢做新業務（第 27 條），或者委任經理人接管佢嘅事務（第 35(2)(b) 條）；清盤時，獨立長期業務基金（法例第 21B 條規定要設）嘅資產只可以用嚟應付嗰個基金嘅負債（第 45(2) 條）；清盤人要繼續經營長期業務，目標係以持續經營方式轉讓畀另一間保險公司，唔可以訂立新合約（第 46(2) 條）；法庭可以削減合約金額（第 46(5) 條），或者以此代替清盤令（第 48 條）。2026-12-09 讀取。' },
+        { label: 'official', src: 'ppsConc',
+          en: 'Hong Kong’s proposed Policy Holders’ Protection Scheme — NOT law: the consultation conclusions (28 Dec 2023) chose Option 1, a compensation limit of HK$1,000,000: 100% of the first HK$100,000 plus 80% of the rest, per policy for long-term policies; transfer of long-term policies to another insurer comes first. Computed by OpenInsurance from that formula, and equal to the government paper’s own worked figures: a claim of HK$500,000 would get HK$420,000; the HK$1,000,000 cap is reached at a claim of HK$1,225,000. Arithmetic on a proposal, not a promise.',
+          zh: '香港建議中嘅保單持有人保障計劃——未立法：諮詢總結（2023 年 12 月 28 日）揀咗方案一，賠償上限 HK$1,000,000：首 HK$100,000 賠 100%，其餘賠 80%，長期保單按每張單計；優先將長期保單轉讓畀另一間保險公司。OpenInsurance 按呢條公式計算，同政府文件自己嘅例子一樣：HK$500,000 嘅申索會攞 HK$420,000；申索去到 HK$1,225,000 就到 HK$1,000,000 上限。係建議嘅算術，唔係承諾。' },
+        { label: 'official', src: 'ppsPaper',
+          en: 'The government’s consultation paper (30 Dec 2022): since the late 1990s Hong Kong has had 3 insurer insolvencies, all small-to-medium general insurers, and none of a long-term insurer; the scheme would be funded by levies on insurers starting at 0.07% of premiums of protected policies, with any additional levy after an insolvency capped at 1%, in a Long Term Fund and a General Fund; compensation would start on a “specified event” declared once winding up has begun. Read 2026-12-09.',
+          zh: '政府諮詢文件（2022 年 12 月 30 日）：自 1990 年代後期，香港有 3 間保險公司無力償債，全部係中小型一般保險公司，冇長期業務保險公司；計劃會由向保險公司收取嘅徵費支付，由受保障保單保費嘅 0.07% 開始，無力償債後嘅額外徵費上限 1%，分長期業務基金同一般業務基金；清盤開始後宣布「指明事件」先開始賠償。2026-12-09 讀取。' },
+        { label: 'official', src: 'pa2025',
+          en: 'Status checked 2026-12-09: the 2025 Policy Address supplement lists the scheme as work still to do — “continue to take forward the legislative preparatory work for establishing a policy holders’ protection scheme” — and the Insurance Ordinance as consolidated to 16 Nov 2026 contains no such scheme. It is not law.',
+          zh: '2026-12-09 查過嘅狀況：2025 年施政報告補篇將計劃列為仍要做嘅工作——「繼續推展設立保單持有人保障計劃嘅立法籌備工作」——而綜合至 2026 年 11 月 16 日嘅《保險業條例》冇呢個計劃。未立法。' },
+        { label: 'official', src: 'iaFin',
+          en: 'The cushion on Hong Kong’s balance sheet (from where the rest goes): at 31 December 2024 the long-term funds of all authorised insurers held net assets of HK$620,942 million — about 13 of every 100 dollars of their assets. Share computed by OpenInsurance. This is book net assets, not the risk-based capital ratio; unaudited, provisional.',
+          zh: '香港資產負債表上嘅緩衝（見「保費其餘嘅錢去咗邊」）：2024 年 12 月 31 日，所有獲授權保險公司嘅長期業務基金淨資產 HK$620,942 million（百萬）——每 100 蚊資產大約 13 蚊。比例由 OpenInsurance 計算。呢個係賬面淨資產，唔係風險為本資本比率；未經審計、臨時數字。' },
+        { label: 'official', src: 'osfiLicat',
+          en: 'Canada’s life insurer capital test (OSFI, LICAT 2025, ss. 1.2, 1.5): insurers must keep at least a Total Ratio of 90% and a Core Ratio of 55%; OSFI’s supervisory targets are 100% (Total) and 70% (Core), cushions that let it step in early; a Canadian life company must also hold at least C$5,000,000 of available capital. The target level aims to align with a conditional tail expectation of 99% over one year. Read 2026-12-09.',
+          zh: '加拿大人壽保險公司資本測試（OSFI，LICAT 2025，第 1.2、1.5 節）：保險公司嘅總比率（Total Ratio）最少要 90%、核心比率（Core Ratio）最少 55%；OSFI 嘅監管目標係 100%（總）同 70%（核心），係方便佢提早出手嘅緩衝；加拿大人壽保險公司亦要持有最少 C$5,000,000 可用資本。目標水平按一年內條件尾部期望值 99% 校準。2026-12-09 讀取。' },
+        { label: 'official', src: 'osfiLcq',
+          en: 'OSFI’s own industry total, “Total Canadian Life Companies”, fiscal Q4 2025: LICAT Total Ratio 135.86%, Core Ratio 105.86% — available capital C$156,801 million, surplus allowance C$35,758 million and eligible deposits C$5,001 million against a base solvency buffer of C$145,409 million (the ratio recomputed from these by OpenInsurance: 135.86). The 32 Canadian life companies reporting a ratio that quarter were all above the 100% supervisory target; the lowest was 123.85% (computed by OpenInsurance from the same file). Latest quarter in the file, fiscal Q3 2026: 134.22% Total, 105.5% Core. One ratio is not a rating; Alberta not split out; read 2026-12-09.',
+          zh: 'OSFI 自己計嘅業界總數「Total Canadian Life Companies」，2025 財政年度第四季：LICAT 總比率 135.86%、核心比率 105.86%——可用資本 C$156,801 million、盈餘准許額 C$35,758 million 同合資格存款 C$5,001 million，對照基本償付能力緩衝 C$145,409 million（OpenInsurance 由呢啲數重新計出比率：135.86）。嗰季有報比率嘅 32 間加拿大人壽保險公司全部高過 100% 監管目標；最低係 123.85%（OpenInsurance 由同一檔案計算）。檔案最新一季，2026 財政年度第三季：總比率 134.22%、核心比率 105.5%。一個比率唔係評級；冇分拆 Alberta；2026-12-09 讀取。' },
+        { label: 'official', src: 'scQfs',
+          en: 'Statistics Canada (from where the rest goes): at the end of 2025 Canada’s life, health and medical insurers held total equity of C$138,708 million, about 11 of every 100 dollars of their assets. Share computed by OpenInsurance; book equity, not OSFI’s capital measure; Alberta not split out.',
+          zh: '加拿大統計局（見「保費其餘嘅錢去咗邊」）：2025 年底，加拿大人壽、健康及醫療保險公司總權益 C$138,708 million，每 100 蚊資產大約 11 蚊。比例由 OpenInsurance 計算；係賬面權益，唔係 OSFI 嘅資本量度；冇分拆 Alberta。' },
+        { label: 'official', src: 'assuris',
+          en: 'Assuris, stating its own rules: if a member life and health insurer fails, the policyholder keeps up to C$1,000,000 or 90% of a death benefit, whichever is higher; C$250,000 or 90% of a health expense benefit; C$5,000 a month or 90% of a monthly income benefit; C$100,000 or 90% of a cash value, an accumulated value or a segregated fund guarantee. Assuris’s own examples: a C$750,000 death benefit is kept whole; a C$1,500,000 death benefit keeps C$1,350,000 (both recomputed by OpenInsurance from the rule). Read 2026-12-09.',
+          zh: 'Assuris 講自己嘅規則：如果成員人壽及健康保險公司倒閉，保單持有人保留身故賠償最多 C$1,000,000 或者 90%，以較高者為準；醫療開支利益 C$250,000 或者 90%；每月收入利益每月 C$5,000 或者 90%；現金價值、累積價值或者分隔基金保證 C$100,000 或者 90%。Assuris 自己嘅例子：C$750,000 身故賠償全數保留；C$1,500,000 身故賠償保留 C$1,350,000（兩個都由 OpenInsurance 按規則重新計算）。2026-12-09 讀取。' },
+        { label: 'official', src: 'assurisMoo',
+          en: 'Assuris Memorandum of Operation (as amended and restated 20 May 2026), s. 3.02: the maximum protection is per covered person per policy, and applies separately to each member insurer; covered benefits are those under policies issued in Canada by a member to a Canadian citizen or resident (s. 2.01), and Assuris arranges for them to continue under substantially the same terms. Limits differ by product: read each benefit, not the policy as a whole.',
+          zh: 'Assuris 運作備忘錄（2026 年 5 月 20 日修訂重述）第 3.02 條：最高保障按每個受保人、每張保單計，並逐間成員保險公司分開計；受保障利益係成員喺加拿大向加拿大公民或者居民發出嘅保單（第 2.01 條），Assuris 會安排佢哋以大致相同條款繼續。上限逐種產品唔同：要逐項利益睇，唔係睇成張單。' },
+        { label: 'official', src: 'wura',
+          en: 'Canada’s Winding-up and Restructuring Act, s. 161(1): when an insurer is wound up, claims are paid in this order — costs of liquidation; preferred creditors; then policyholders (for life and accident and sickness policies, claims already arisen and the value of the policies, or the price of transferring or reinsuring them); s. 161(2.1): other creditors of a life insurer are paid only after policyholders are paid in full. s. 162: the liquidator may, with the court’s approval and without the policyholders’ consent, transfer or reinsure all or part of the policies. Read 2026-12-09.',
+          zh: '加拿大《清盤及重組法》第 161(1) 條：保險公司清盤時，申索按以下次序支付——清盤費用；優先債權人；然後係保單持有人（人壽同意外及疾病保單：已出現嘅申索同保單價值，或者轉讓或再保險嘅代價）；第 161(2.1) 條：人壽保險公司嘅其他債權人要等保單持有人全數獲付之後先獲付。第 162 條：清盤人經法庭批准，毋須保單持有人同意，可以轉讓或者再保險全部或部分保單。2026-12-09 讀取。' },
+        { label: 'official', src: 'abActFail',
+          en: 'Alberta Insurance Act: an Alberta-incorporated insurer that is insolvent under the federal Winding-up and Restructuring Act is outside the Act’s own voluntary liquidation process (s. 182); the Minister may appoint a provisional liquidator (s. 57) and enter into agreements with compensation associations (s. 817); once a regulation designates a compensation association for a class of insurance, every insurer licensed for that class is a member, bound by its memorandum of operation and liable for its levies (s. 819). Current as of 14 May 2026; read 2026-12-09.',
+          zh: 'Alberta 保險法：按聯邦《清盤及重組法》無力償債嘅 Alberta 註冊保險公司，唔適用法例自己嘅自願清算程序（第 182 條）；部長可以委任臨時清盤人（第 57 條），並同補償機構訂立協議（第 817 條）；一旦規例為某類保險指定補償機構，每間持牌經營嗰類保險嘅公司都係成員，受佢嘅運作備忘錄約束，要繳佢嘅徵費（第 819 條）。現行至 2026 年 5 月 14 日；2026-12-09 讀取。' },
+        { label: 'unverified',
+          en: 'The capital ratios of Hong Kong’s insurers, one by one or as a market. Searched 2026-12-09: the Insurance Authority’s statistics are on ia.org.hk, which refuses automated reading (HTTP 403); data.gov.hk holds the IA’s premium, policy and payment tables and the industry balance sheet, but no capital-adequacy file. Insurers’ own public disclosures under the risk-based capital regime were not read here.',
+          zh: '香港保險公司嘅資本比率，逐間或者全市場。2026-12-09 查過：保險業監管局嘅統計喺 ia.org.hk，網站拒絕自動讀取（HTTP 403）；data.gov.hk 有監管局嘅保費、保單同支付數據表同行業資產負債表，但冇資本充足檔案。呢度未讀保險公司按風險為本資本制度自己公開嘅資料。' }
+      ]
     }
   ];
+
 
   // ---------------------------------------------------------------- rules
   function parseUrl(u) {
@@ -1303,8 +1451,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The sixteen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
-    zh: { contents: '十六篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
+    en: { contents: 'The seventeen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
+    zh: { contents: '十七篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -1367,7 +1515,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange,
+    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

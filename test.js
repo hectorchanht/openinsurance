@@ -38,8 +38,8 @@ ok(mut(d => { d.figures.push({ label: 'market', src: 'icb', en: 'a', zh: 'b' });
 ok(D.hostAllowed('https://www.vhis.gov.hk/x', 'official') && !D.hostAllowed('https://vhis.gov.hk.example/x', 'official') && !D.hostAllowed('https://www.bowtie.com.hk/x', 'official'), 'host allow-list match');
 
 // --- the shipped pack ------------------------------------------------------------
-const PACK = 16; // eight seed (step 1) + two real-data (step 5) + one (step 6) + one money-flows (step 7) + one on lapse (step 9) + one on what a lapse costs (step 10) + one on what comes back as claims (step 11) + one on where the rest goes (step 12); STATUS and the index heading say sixteen
-ok(D.DISSECTIONS.length === PACK, 'pack has the sixteen dissections (STATUS says sixteen): ' + D.DISSECTIONS.length);
+const PACK = 17; // eight seed (step 1) + two real-data (step 5) + one (step 6) + one money-flows (step 7) + one on lapse (step 9) + one on what a lapse costs (step 10) + one on what comes back as claims (step 11) + one on where the rest goes (step 12) + one on if the insurer fails (step 13); STATUS and the index heading say seventeen
+ok(D.DISSECTIONS.length === PACK, 'pack has the seventeen dissections (STATUS says seventeen): ' + D.DISSECTIONS.length);
 D.DISSECTIONS.forEach(d => ok(D.dissectionProblems(d, NOW).length === 0, 'dissection ' + d.id + ' valid: ' + D.dissectionProblems(d, NOW).join('; ')));
 const ids = D.DISSECTIONS.map(d => d.id);
 ok(new Set(ids).size === ids.length, 'dissection ids unique');
@@ -471,6 +471,65 @@ global.DawnSpace = loadShared();
   ok(/one company in one year, not the market/.test(d.en.body[2]) && /一間公司一年嘅數，唔係市場/.test(d.zh.body[2]), 'step 12 caveat: one company is not the market, in the body too, EN + 繁中');
 }
 
+// --- roadmap step 13: if the insurer fails, one owner (REAL_DATA) ---------------------------------------------
+{
+  const R = D.REAL_DATA, d = D.DISSECTIONS.find(x => x.id === 'if-the-insurer-fails'), n = v => v.toLocaleString('en-US'), P = D.per100, M = Math.round;
+  ok(!!d && d.jur.join() === 'hk,ab' && d.checked === '2026-12-09' && D.live(NOW).includes(d), 'step 13 dissection if-the-insurer-fails is published, Hong Kong + Alberta, checked 2026-12-09');
+  const fig = s => d.figures.filter(f => f.src === s), has = (f, xs) => xs.every(x => f.en.includes(x) && f.zh.includes(x));
+  const both = (f, en, zh) => f.en.includes(en) && f.zh.includes(zh);
+  const srcOf = id => d.sources.find(x => x.id === id);
+  // every step-13 source is official on an allow-listed host (a law text, a regulator, the government, or the body stating its own rules)
+  const ids = ['hkCap41', 'fstbRbc', 'ppsConc', 'ppsPaper', 'pa2025', 'osfiLicat', 'osfiLcq', 'assuris', 'assurisMoo', 'wura', 'abActFail'];
+  ok(ids.every(id => srcOf(id) && srcOf(id).kind === 'official' && D.hostAllowed(srcOf(id).url, 'official')), 'step 13 sources are official, on allow-listed hosts: ' + ids.join(', '));
+  ok(d.figures.filter(f => f.label !== 'unverified').every(f => f.label === 'official'), 'step 13 figures are all official except the one said plainly as not verified');
+  // Hong Kong capital rules: figure text == block
+  const c = R.hkCap, [k1, k3] = fig('hkCap41');
+  ok(k1 && has(k1, [c.minPct + '%', 'HK$' + n(c.floor)]) && both(k1, 'version of 16 Nov 2026', '2026 年 11 月 16 日版本') && c.versions.cap41.date === '2026-11-16' && c.versions.cap41R.date === '2025-08-24', 'step 13 figure 1 (HK capital rules) text == block: ' + c.minPct + '% of PCR, HK$' + n(c.floor) + ' floor, versions dated');
+  ok(['s. 35AA(2)', 's. 35AA(4)', 's. 42', 's. 44'].every(s => k1.en.includes(s)) && ['第 35AA(2) 條', '第 35AA(4) 條', '第 42 條', '第 44 條'].every(s => k1.zh.includes(s)), 'step 13 figure 1 cites the ladder (restoration plan, short-term scheme, deemed insolvent, petition), EN + 繁中');
+  ok(k3 && ['s. 27', 's. 35(2)(b)', 's. 45(2)', 's. 46(2)', 's. 46(5)', 's. 48'].every(s => k3.en.includes(s)) && ['第 27 條', '第 35(2)(b) 條', '第 45(2) 條', '第 46(2) 條', '第 46(5) 條', '第 48 條'].every(s => k3.zh.includes(s)), 'step 13 figure 3 (what happens to HK policies) cites ss. 27, 35, 45, 46, 48, EN + 繁中');
+  ok(Object.values(c.quotes).every(q => typeof q === 'string' && q.length > 5), 'step 13 HK law block carries the phrases --live re-reads');
+  const [rb] = fig('fstbRbc');
+  ok(rb && both(rb, c.rbcFrom, '2024 年 7 月 1 日'), 'step 13 RBC start date (' + c.rbcFrom + ') == block, EN + 繁中');
+  // Hong Kong PPS: NOT law; formula computed from the block and must reproduce the government's own cap figure
+  const p = R.hkPps, [pp] = fig('ppsConc'), [lg] = fig('ppsPaper'), [pa] = fig('pa2025');
+  ok(p.law === false && /NOT law/.test(pp.en) && /未立法/.test(pp.zh) && /not law/.test(pa.en) && /未立法/.test(pa.zh) && /not law/.test(d.en.body[3]) && /未立法/.test(d.zh.body[3]), 'step 13 says plainly the HK protection scheme is NOT law, in the figures and the body, EN + 繁中');
+  ok(D.ppsPays(p.capReachedAt, p) === p.limit && D.ppsPays(p.capReachedAt - 1000, p) < p.limit, 'step 13 PPS formula reproduces the paper’s own figure: the cap is reached at HK$' + n(p.capReachedAt));
+  ok(D.ppsPays(500000, p) === 420000, 'step 13 PPS formula reproduces the paper’s own example (footnote 11): HK$500,000 → HK$420,000');
+  ok(has(pp, ['HK$' + n(p.limit), 'HK$' + n(p.full), p.beyondPct + '%', 'HK$500,000', 'HK$' + n(D.ppsPays(500000, p)), 'HK$' + n(p.capReachedAt)]) && both(pp, 'Computed by OpenInsurance', 'OpenInsurance 按呢條公式計算'), 'step 13 PPS figure text == block, example computed: HK$500,000 → HK$' + n(D.ppsPays(500000, p)));
+  ok(has(lg, [p.levyPct + '%', p.extraLevyMaxPct + '%', p.insolvencies + ' ']) && D.ppsPays(50000, p) === 50000, 'step 13 consultation-paper figure text == block (levy ' + p.levyPct + '%, +' + p.extraLevyMaxPct + '%, ' + p.insolvencies + ' insolvencies)');
+  ok(Object.values(p.md5).every(h => /^[0-9a-f]{32}$/.test(h)) && R.assuris.memoMd5.length === 32, 'step 13 PDFs pinned by MD5 (conclusions, consultation paper, Policy Address, Assuris memorandum)');
+  // reused blocks, not copies
+  const [fa] = fig('iaFin'), [fq] = fig('scQfs'), lt = R.hkFin.longTerm;
+  ok(fa && has(fa, ['HK$' + n(M(lt.net)) + ' million']) && P(lt.net, lt.assets) === 13 && both(fa, 'about 13 of every 100', '大約 13 蚊') && srcOf('iaFin') && srcOf('iaFin').kind === 'official', 'step 13 HK cushion reads the step-12 block (hkFin net assets ' + n(M(lt.net)) + ', ' + P(lt.net, lt.assets) + ' per 100), not a copy');
+  ok(fq && has(fq, ['C$' + n(R.caRest.equity) + ' million']) && P(R.caRest.equity, R.caRest.assets) === 11 && both(fq, 'about 11 of every 100', '大約 11 蚊'), 'step 13 Canada equity reads the step-12 block (caRest), not a copy');
+  ok(both(fa, 'not the risk-based capital ratio', '唔係風險為本資本比率') && both(fq, 'not OSFI’s capital measure', '唔係 OSFI 嘅資本量度'), 'step 13 says book net assets / equity are not the regulators’ capital measure, EN + 繁中');
+  // Canada LICAT rules and OSFI's own industry total
+  const L = R.caLicat, [lr] = fig('osfiLicat');
+  ok(L.minTotal < L.targetTotal && L.minCore < L.targetCore && has(lr, [L.minTotal + '%', L.minCore + '%', L.targetTotal + '%', L.targetCore + '%', 'C$' + n(L.floor), L.cte + '%']), 'step 13 LICAT rules figure text == block (min ' + L.minTotal + '/' + L.minCore + ', targets ' + L.targetTotal + '/' + L.targetCore + ')');
+  const q = R.caLcq, [lq] = fig('osfiLcq'), mil = v => 'C$' + n(M(v / 1000)) + ' million';
+  const recomputed = Math.round((q.available + q.surplus + q.deposits) / q.buffer * 1e4) / 100;
+  ok(recomputed === q.total, 'step 13 OSFI total ratio recomputed from its parts == the file’s own: ' + recomputed);
+  ok(has(lq, [q.total + '%', q.core + '%', mil(q.available), mil(q.surplus), mil(q.deposits), mil(q.buffer), q.companies + ' ', q.lowest + '%', q.latest.total + '%', String(q.latest.core)]) && q.lowest > L.targetTotal, 'step 13 OSFI industry figure text == block; every company above the target (lowest ' + q.lowest + ')');
+  ok(both(lq, 'One ratio is not a rating', '一個比率唔係評級') && both(lq, 'Alberta not split out', '冇分拆 Alberta'), 'step 13 caveat: one capital ratio is not a rating, in the data figure, EN + 繁中');
+  // Assuris: own rules, examples recomputed
+  const A = R.assuris, [as] = fig('assuris'), [am] = fig('assurisMoo'), C = v => 'C$' + n(v);
+  ok(has(as, [C(A.limits.death), C(A.limits.health), C(A.limits.income), C(A.limits.cash), A.pct + '%']) && A.limits.cash === A.limits.accumulated && A.limits.cash === A.limits.segregated, 'step 13 Assuris figure text == block (limits by benefit)');
+  ok(A.examples.every(e => D.assurisKeeps(e.benefit, A.limits.death, A.pct) === e.kept && has(as, [C(e.benefit), C(e.kept)])), 'step 13 Assuris’s own examples recomputed by assurisKeeps: ' + A.examples.map(e => e.benefit + '→' + e.kept).join(', '));
+  ok(am && both(am, 'per covered person per policy', '每個受保人、每張保單') && both(am, 'separately to each member insurer', '逐間成員保險公司分開') && both(am, A.memo, '2026 年 5 月 20 日'), 'step 13 caveat: Assuris limits are per person, per policy, per insurer (memorandum ' + A.memo + '), EN + 繁中');
+  // Canada / Alberta law
+  const [w] = fig('wura'), [ab] = fig('abActFail');
+  ok(w && ['s. 161(1)', 's. 161(2.1)', 's. 162'].every(s => w.en.includes(s)) && ['第 161(1) 條', '第 161(2.1) 條', '第 162 條'].every(s => w.zh.includes(s)), 'step 13 WURA figure cites ss. 161, 162, EN + 繁中');
+  ok(ab && ['s. 182', 's. 57', 's. 817', 's. 819'].every(s => ab.en.includes(s)) && ['第 182 條', '第 57 條', '第 817 條', '第 819 條'].every(s => ab.zh.includes(s)) && srcOf('abActFail').url === D.DISSECTIONS.flatMap(x => x.sources).find(x => x.id === 'abActLapse').url, 'step 13 Alberta figure cites ss. 57, 182, 817–819 from the same Act PDF as step 10');
+  // said plainly, no number
+  const uv = d.figures.filter(f => f.label === 'unverified');
+  ok(uv.length === 1 && !/\d+%|HK\$|C\$|US\$/.test(uv[0].en + uv[0].zh) && /HTTP 403/.test(uv[0].en) && /no capital-adequacy file/.test(uv[0].en) && D.unverifiedList(NOW).some(x => x.f === uv[0]), 'step 13: Hong Kong insurers’ capital ratios said plainly as unreadable (HTTP 403), no number, listed in Not verified');
+  // caveats in every copy
+  ok(d.en.body.length === d.zh.body.length && d.en.deeper.length === d.zh.deeper.length, 'step 13 EN and 繁中 have the same points');
+  ok(/per person and per policy at each insurer/.test(d.en.body[5]) && /按每人、每張單、每間保險公司計/.test(d.zh.body[5]) && /differ by product/.test(d.en.body[5]) && /逐種產品唔同/.test(d.zh.body[5]), 'step 13 caveat: limits per person per insurer, differ by product, EN + 繁中');
+  ok(/not a rating/.test(d.en.body[5]) && /唔係評級/.test(d.zh.body[5]) && /one capital ratio is not a rating/.test(d.en.gist) && /一個資本比率唔係評級/.test(d.zh.gist), 'step 13 caveat: one capital ratio is not a rating, gist and body, EN + 繁中');
+  ok(/Education, never advice/.test(d.en.body[5]) && /教育，唔係建議/.test(d.zh.body[5]), 'step 13 caveat: education, never advice, EN + 繁中');
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
@@ -616,8 +675,8 @@ const lMatch = /const L=(\{.*?\});function setLang/s.exec(page);
 ok(!!lMatch, 'i18n block found');
 const L = lMatch ? JSON.parse(lMatch[1]) : {};
 ok(Object.values(L).every(v => Array.isArray(v) && v.length === 2 && v[0] && v[1]), 'every i18n key has EN and 繁中');
-ok(/sixteen dissections/.test(L.k7[0]) && /十六篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The sixteen dissections') && D.renderHTML('zh', NOW).includes('十六篇拆解'), 'STATUS pill and the index heading match the shipped pack (sixteen)');
-ok(L.k14[0] === 'The sixteen dissections' && L.k14[1] === '十六篇拆解', 'the section heading (k14) says sixteen, like the pack');
+ok(/seventeen dissections/.test(L.k7[0]) && /十七篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The seventeen dissections') && D.renderHTML('zh', NOW).includes('十七篇拆解'), 'STATUS pill and the index heading match the shipped pack (seventeen)');
+ok(L.k14[0] === 'The seventeen dissections' && L.k14[1] === '十七篇拆解', 'the section heading (k14) says seventeen, like the pack');
 ok(/step 1 done \(2026-12-06\)/.test(L.k13[0]) && /第一步已完成/.test(L.k13[1]), 'STATUS body records step 1 done');
 ok(!/first release in preparation/.test(page) && !/No features are live yet/.test(page), 'STATUS no longer claims nothing is live');
 ok(/Done 2026-12-06/.test(page), 'ROADMAP marks step 1 done');
@@ -654,18 +713,21 @@ ok(/<div class="n">Step 9<\/div><h3>Lapse in real data<\/h3><p>[^<]*<a href="#d-
 ok(/<div class="n">Step 10<\/div><h3>What a lapse costs<\/h3><p>[^<]*<a href="#d-what-a-lapse-costs">Done 2026-12-09/.test(page) && D.renderHTML('en', NOW).includes('id="d-what-a-lapse-costs"'), 'ROADMAP marks step 10 done and links the lapse-cost dissection that renders');
 ok(/<div class="n">Step 11<\/div><h3>What comes back as claims<\/h3><p>[^<]*<a href="#d-what-comes-back-as-claims">Done 2026-12-09/.test(page) && D.renderHTML('en', NOW).includes('id="d-what-comes-back-as-claims"'), 'ROADMAP marks step 11 done and links the claims dissection that renders');
 ok(/<div class="n">Step 12<\/div><h3>Where the rest goes<\/h3><p>[^<]*<a href="#d-where-the-rest-goes">Done 2026-12-09/.test(page) && D.renderHTML('en', NOW).includes('id="d-where-the-rest-goes"'), 'ROADMAP marks step 12 done and links the where-the-rest-goes dissection that renders');
-ok(/<div class="n">Step 13<\/div><h3>If the insurer fails<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 13 (if the insurer fails) as the one next step');
+ok(/<div class="n">Step 13<\/div><h3>If the insurer fails<\/h3><p>[^<]*<a href="#d-if-the-insurer-fails">Done 2026-12-09/.test(page) && D.renderHTML('en', NOW).includes('id="d-if-the-insurer-fails"'), 'ROADMAP marks step 13 done and links the if-the-insurer-fails dissection that renders');
+ok(/<div class="n">Step 14<\/div><h3>Bonuses promised and paid<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 14 (bonuses promised and paid) as the one next step');
 ok(/Roadmap step 8 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第八步已完成（2026-12-08）/.test(L.k13[1]) && /step 9, lapse in real data|step 9 done/.test(L.k13[0]) && !/Next: step 8/.test(L.k13[0]), 'STATUS records step 8 done');
 ok(/Roadmap step 9 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第九步已完成（2026-12-08）/.test(L.k13[1]) && /step 10, what a lapse costs|step 10 done/.test(L.k13[0]) && !/Next: step 9/.test(L.k13[0]), 'STATUS records step 9 done');
 ok(/Roadmap step 10 done \(2026-12-09\)/.test(L.k13[0]) && /路線圖第十步已完成（2026-12-09）/.test(L.k13[1]) && !/Next: step 10/.test(L.k13[0]) && !/下一步：第十步/.test(L.k13[1]), 'STATUS records step 10 done');
 ok(/Roadmap step 11 done \(2026-12-09\)/.test(L.k13[0]) && /路線圖第十一步已完成（2026-12-09）/.test(L.k13[1]) && !/Next: step 11/.test(L.k13[0]) && !/下一步：第十一步/.test(L.k13[1]), 'STATUS records step 11 done');
-ok(/Roadmap step 12 done \(2026-12-09\)/.test(L.k13[0]) && /路線圖第十二步已完成（2026-12-09）/.test(L.k13[1]) && /Next: step 13, if the insurer fails/.test(L.k13[0]) && /下一步：第十三步，如果保險公司出事/.test(L.k13[1]) && !/Next: step 12/.test(L.k13[0]) && !/下一步：第十二步/.test(L.k13[1]), 'STATUS records step 12 done and names step 13');
+ok(/Roadmap step 12 done \(2026-12-09\)/.test(L.k13[0]) && /路線圖第十二步已完成（2026-12-09）/.test(L.k13[1]) && !/Next: step 12/.test(L.k13[0]) && !/下一步：第十二步/.test(L.k13[1]), 'STATUS records step 12 done');
+ok(/Roadmap step 13 done \(2026-12-09\)/.test(L.k13[0]) && /路線圖第十三步已完成（2026-12-09）/.test(L.k13[1]) && /Next: step 14, bonuses promised and paid/.test(L.k13[0]) && /下一步：第十四步，紅利承諾同實際派發/.test(L.k13[1]) && !/Next: step 13/.test(L.k13[0]) && !/下一步：第十三步/.test(L.k13[1]) && /still not law/.test(L.k13[0]) && /仍然未立法/.test(L.k13[1]) && /One capital ratio is not a rating/.test(L.k13[0]) && /一個資本比率唔係評級/.test(L.k13[1]), 'STATUS records step 13 done (protection scheme not law; a ratio is not a rating) and names step 14');
+ok(/what happens if the insurer fails/.test(L.k7[0]) && /保險公司出事會點/.test(L.k7[1]), 'STATUS headline (k7) names what happens if the insurer fails, EN + 繁中');
 ok(/where the rest goes/.test(L.k7[0]) && /其餘嘅錢去咗邊/.test(L.k7[1]), 'STATUS headline (k7) names where the rest goes, EN + 繁中');
 ok(/what comes back as claims/.test(L.k7[0]) && /索償攞返幾多/.test(L.k7[1]), 'STATUS headline (k7) names what comes back as claims, EN + 繁中');
 ok(/what a lapse costs/.test(L.k7[0]) && /斷供代價/.test(L.k7[1]), 'STATUS headline (k7) names what a lapse costs, EN + 繁中');
 ok(/lapse tables/.test(L.k7[0]) && /斷供數據表/.test(L.k7[1]), 'STATUS headline (k7) names the lapse tables, EN + 繁中');
 ok(/what commission costs in total/.test(L.k7[0]) && /佣金總共幾多錢/.test(L.k7[1]), 'STATUS headline (k7) names the commission totals, EN + 繁中');
-{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /step 9 \(lapse in real data\) is done/.test(rm) && /step 10 \(what a lapse costs\) is done/.test(rm) && /step 11 \(what comes back as claims\) is done/.test(rm) && /step 12 \(where the rest goes\) is done/.test(rm) && /next is step 13/.test(rm) && !/next is step 12/.test(rm), 'README Status line matches STATUS (step 12 done, step 13 next)'); }
+{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /step 9 \(lapse in real data\) is done/.test(rm) && /step 10 \(what a lapse costs\) is done/.test(rm) && /step 11 \(what comes back as claims\) is done/.test(rm) && /step 12 \(where the rest goes\) is done/.test(rm) && /step 13 \(if the insurer fails\) is done/.test(rm) && /next is step 14/.test(rm) && !/next is step 13/.test(rm), 'README Status line matches STATUS (step 13 done, step 14 next)'); }
 ok(/step 6 done \(2026-12-07\)/.test(L.k13[0]) && /第六步已完成/.test(L.k13[1]) && /step 7 done \(2026-12-08\)/.test(L.k13[0]) && /第七步已完成（2026-12-08）/.test(L.k13[1]) && /step 8, money flows part 2/.test(L.k13[0]) && /第八步，錢點流第二部分/.test(L.k13[1]) && !/Next: step 7/.test(L.k13[0]), 'STATUS records step 7 done and names step 8');
 { const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 6 \(real data, part 2\) is done/.test(rm) && /step 7 \(money flows\) is done/.test(rm), 'README Status line matches STATUS (step 7 done)'); }
 ok(/step 4 \(the teaching calculator\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /step 5 \(real data\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 5 done)');
@@ -777,14 +839,14 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
     return { els, texts, mounts, replaced, calcs, doc: ctx.document };
   };
   const en = boot('', '', {});
-  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The sixteen dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
+  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The seventeen dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
   ok(en.els['b-en'].attrs['aria-pressed'] === 'true' && en.els['b-zh'].attrs['aria-pressed'] === 'false', 'language buttons report aria-pressed');
   ok(en.els.dx.innerHTML === D.renderHTML('en', NOW), 'page renders the pack into #dx');
   ok(en.mounts.length === 1 && en.mounts[0].l === 'en' && en.mounts[0].rows.length === PACK && en.mounts[0].rows[0].title === D.live(NOW)[0].en.title && Object.keys(en.mounts[0].rows[0]).join() === 'id,title', 'Space mounts with id + title rows from the live pack');
   ok(en.replaced.length === 0, 'boot does not rewrite the URL');
   ok(en.calcs.length === 1 && en.calcs[0].node === en.els.calc && en.calcs[0].spNode === en.els.sp && en.calcs[0].l === 'en' && en.calcs[0].deps.D === D && en.calcs[0].deps.SP === en.calcs[0].deps.SP && en.calcs[0].deps.SP.mount, 'page mounts the calculator into #calc, reading #sp, with the pack\'s method');
   const zh = boot('?lang=zh', '#d-term-vs-whole', {});
-  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '十六篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
+  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '十七篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
   ok(zh.els['d-term-vs-whole'].scrolled, '#d-<id> deep link scrolls into view');
   ok(boot('?lang=fr', '', {}).doc.documentElement.lang === 'en', 'unknown ?lang= falls back to English');
   ok(!boot('', '#d-missing', {}).els['d-term-vs-whole'].scrolled, 'a deep link to a missing id does not throw or scroll elsewhere');
@@ -1030,6 +1092,44 @@ async function live() {
       ok(qs.every((q, i) => val(c.vectors[k], q) === c[k][i]), 'live Statistics Canada ' + c.table + ' ' + k + ' ' + c.period + ' == pack: ' + qs.map(q => val(c.vectors[k], q)).join(','));
     for (const k of ['assets', 'insurance', 'segregated', 'equity'])
       ok(val(c.vectors[k], c.q4) === c[k], 'live Statistics Canada ' + c.table + ' ' + k + ' at ' + c.q4 + ' == pack: ' + val(c.vectors[k], c.q4));
+  }
+  // step 13: if the insurer fails. Hong Kong law text is re-read from HKLII's latest consolidated versions of Cap. 41 / 41R (every
+  // quoted phrase must still be there; Cap. 41 must still hold no protection scheme — red when a scheme is enacted: re-read the pack);
+  // e-Legislation must answer. The four PDFs are pinned by MD5 (a re-issued file turns it red until re-read). The FSTB, OSFI and
+  // Assuris pages must still state the quoted rules. OSFI's LCQ CSV is re-read: fiscal Q4 2025 values must be unchanged.
+  {
+    const all = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []), S13 = id => all.find(x => x.id === id), R = D.REAL_DATA;
+    const UA = { 'User-Agent': 'Mozilla/5.0' };
+    const text = h => h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#8217;|&rsquo;/g, '’').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+    const page = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, { cache: 'no-store', headers: UA }); if (r.ok) return text(await r.text()); } catch (e) {} } return ''; };
+    const json = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, { cache: 'no-store' }); if (r.ok) return await r.json(); } catch (e) {} } return null; };
+    const law = async cap => { const v = await json('https://www.hklii.hk/api/getcapversions?lang=en&cap=' + cap); if (!v || !v.length) return { id: null, body: '' };
+      const toc = await json('https://www.hklii.hk/api/getcapversiontoc?id=' + v[0].id); return { id: v[0].id, date: v[0].date, body: toc ? text(toc.map(x => x.content).join(' ')) : '' }; };
+    const c41 = await law('41'), c41r = await law('41R'), q = R.hkCap.quotes, body = c41.body + ' ' + c41r.body;
+    for (const [k, s] of Object.entries(q)) ok(body.includes(s), 'live HKLII Cap. 41 (version ' + c41.id + ') / 41R (version ' + c41r.id + ') still say [' + k + ']: “' + s + '”');
+    ok(c41.body.length > 100000 && !/protection scheme/i.test(c41.body), 'live HKLII Cap. 41 (version ' + c41.id + ', ' + c41.date + ') still holds no policy holders’ protection scheme (red when enacted: re-read the pack)');
+    let st = 0; for (let k = 0; k < 3 && st !== 200; k++) { try { st = (await fetch(S13('hkCap41').url, { headers: UA })).status; } catch (e) {} }
+    ok(st === 200, 'live step-13 source hkCap41 (e-Legislation) answers 200: ' + st);
+    for (const [id, want] of [['ppsConc', R.hkPps.md5.ppsConc], ['ppsPaper', R.hkPps.md5.ppsPaper], ['pa2025', R.hkPps.md5.pa2025], ['assurisMoo', R.assuris.memoMd5]]) {
+      let s2 = 0, hh = ''; for (let k = 0; k < 3 && hh !== want; k++) { try { const x = await fetch(S13(id).url, { cache: 'no-store', headers: UA }); s2 = x.status; if (x.ok) hh = md5(Buffer.from(await x.arrayBuffer())); } catch (e) {} }
+      ok(s2 === 200 && hh === want, 'live step-13 source ' + id + ' answers 200 (' + s2 + ') and is the copy read 2026-12-09 (md5 ' + hh + ')');
+    }
+    const fstb = await page(S13('fstbRbc').url);
+    ok(fstb.includes('RBC regime for the Hong Kong insurance industry on ' + R.hkCap.rbcFrom), 'live FSTB page still dates the RBC regime ' + R.hkCap.rbcFrom);
+    const L = R.caLicat, licat = await page(S13('osfiLicat').url);
+    ok(licat.includes('Supervisory Target Total Ratio of ' + L.targetTotal + '% and a Supervisory Target Core Ratio of ' + L.targetCore + '%') && licat.includes('Total Ratio of ' + L.minTotal + '% and a Core Ratio of ' + L.minCore + '%') && licat.includes('$' + L.floor / 1e6 + ' million') && licat.includes('(CTE) of ' + L.cte + '%'), 'live OSFI LICAT ch. 1 still states min ' + L.minTotal + '/' + L.minCore + ', targets ' + L.targetTotal + '/' + L.targetCore + ', floor, CTE ' + L.cte);
+    const A = R.assuris, as = await page(S13('assuris').url), C = v => '$' + v.toLocaleString('en-US');
+    ok([C(A.limits.death), C(A.limits.health), C(A.limits.income) + '/month', C(A.limits.cash), A.pct + '%'].every(s => as.includes(s)), 'live Assuris page still states its limits (' + [A.limits.death, A.limits.health, A.limits.income, A.limits.cash].join(' / ') + ', ' + A.pct + '%)');
+    const wu = await page(S13('wura').url);
+    ok(wu.includes('claims of policyholders of the company ranking as follows') && wu.includes('without the consent of the policyholders, arrange for the transfer or reinsurance'), 'live Justice Laws WURA still holds s. 161(1)(c) and s. 162(1)');
+    const Q = R.caLcq; let csv = '';
+    for (let i = 0; i < 3 && !csv; i++) { try { const r = await fetch(Q.csv, { cache: 'no-store' }); if (r.ok) csv = await r.text(); } catch (e) {} }
+    const rows = csv.replace(/^﻿/, '').split(/\r?\n/).map(l => (l.match(/"([^"]*)"/g) || []).map(s => s.slice(1, -1)));
+    const v = (id, qtr, pt) => { const r = rows.find(r => r[3] === id && r[1] === qtr && r[11] === pt); return r ? Number(r[15]) : undefined; };
+    const P = Q.points, got = { total: v('1000008', Q.quarter, P.total), core: v('1000008', Q.quarter, P.core), available: v('1000008', Q.quarter, P.available), surplus: v('1000008', Q.quarter, P.surplus), deposits: v('1000008', Q.quarter, P.deposits), buffer: v('1000008', Q.quarter, P.buffer) };
+    ok(Object.entries(got).every(([k, x]) => x === Q[k]), 'live OSFI LCQ Total Canadian Life Companies ' + Q.quarter + ' == pack: ' + JSON.stringify(got));
+    const per = rows.filter(r => r[1] === Q.quarter && r[11] === P.total && r[6] === 'Canadian Life Companies' && !/^100000/.test(r[3]) && r[15] !== '').map(r => Number(r[15]));
+    ok(per.length === Q.companies && Math.min(...per) === Q.lowest, 'live OSFI LCQ ' + Q.quarter + ': ' + per.length + ' Canadian life companies, lowest ' + Math.min(...per) + ' == pack');
   }
   // bridges: the sibling anchors the Space links to must exist on the live sibling sites
   const get = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' }); if (r.ok) return await r.text(); } catch (e) {} } return ''; };
