@@ -1,4 +1,4 @@
-/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10).
+/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) and one on where the rest goes (step 12).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -87,7 +87,9 @@
     chubbGtps: { url: 'https://www.chubb.com/content/dam/chubb-sites/chubb/hk-en/pdf/ua_pb_en_apr26.pdf', kind: 'market', title: 'Chubb Life Insurance Hong Kong Limited — Golden Touch Premier Saver, product brochure (April 2026, P137/PB/AGY_BKG/EN/0426/LU): worked example p. 6, surrender charge table p. 9' },
     hklWp:     { url: 'https://sportal.chbank.com/data/media/document/20260122-160604044.pdf', kind: 'market', title: 'Hong Kong Life Insurance Limited (distributed by Chong Hing Bank, its appointed licensed insurance agency) — Wealth Prestige Savings Insurance Plan, product brochure: guaranteed cash value, p. 4' },
     empireSol100: { url: 'https://www.empire.ca/sites/default/files/2023-10/Sample-Contract-Solution-100-JLTD-EN-web.pdf', kind: 'market', title: 'The Empire Life Insurance Company — sample contract, Solution 100 Joint Second Death, non-participating permanent life (contract pages current as at October 2023): data page, schedule of premiums, table of guaranteed values (pp. 1–3)' },
-    abActLapse: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(e)–(f), 651(3), 658: what a life policy must state, the period of grace, reinstatement after lapse' }
+    abActLapse: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(e)–(f), 651(3), 658: what a life policy must state, the period of grace, reinstatement after lapse' },
+    // roadmap step 12: where the rest goes (read 2026-12-09)
+    iaFin:    { url: 'https://data.gov.hk/en-data/dataset/ia-iaebs-ebsstatsq2024q4', kind: 'official', title: 'Insurance Authority (Hong Kong) — Quarterly Release of Provisional Financial Information on Insurance Industry (as at December 2024): “Provisional Statistics on Hong Kong Insurance Market - Information on Assets and Liabilities”, sheet “By Fund”, the IA’s own XLSX file read byte for byte from the Hong Kong government’s open-data archive (data.gov.hk, archived 19 Sep 2025)' }
   };
 
   // ---- Roadmap step 5: the real-data block. ONE owner of every table value the two real-data dissections quote,
@@ -155,7 +157,13 @@
     // statistics mirrored on data.gov.hk count premiums, not commission). One insurer's audited own figures instead, labelled market:
     // Hang Seng Insurance, HK$ thousand, note 14(a) movement table "Life direct participating contracts", cash flows (PDF pp. 51, 57).
     hkHsic: { src: 'hsic', read: '2026-12-08', unit: 'HK$ thousand',
-              acquisition: { 2025: 2182215, 2024: 1572409 }, premiums: { 2025: 37649687, 2024: 31020959 } },
+              acquisition: { 2025: 2182215, 2024: 1572409 }, premiums: { 2025: 37649687, 2024: 31020959 },
+              // step 12 (read 2026-12-09, same pinned PDF): income statement (p. 10) and balance sheet (p. 12), whole company, as printed.
+              // investment = "Net investment income"; financeToPolicy = "Net insurance finance expenses" (the part of investment
+              // income owed to policyholders); service = "Insurance service results"; profit = "Profit for the year"; liabilities =
+              // "Insurance contract liabilities"; assets = "Total assets"; equity = "Total equity".
+              results: { 2025: { revenue: 4114749, service: 2900161, investment: 17935226, financeToPolicy: 17077732, investResult: 857494, beforeTax: 3402688, tax: 464156, profit: 2938532, liabilities: 228144051, assets: 245861018, equity: 11784831 },
+                         2024: { revenue: 3299931, service: 2383456, investment: 6159632, financeToPolicy: 5326835, investResult: 832797, beforeTax: 2829000, tax: 417246, profit: 2411754, liabilities: 188444854, assets: 206347032, equity: 11213901 } } },
     // ---- step 9: lapse in real data (read 2026-12-08) ----
     // Hong Kong: the Insurance Authority's provisional long-term statistics for 2024 (January to December, the fourth-quarter
     // release is year to date). ia.org.hk refuses automated reading (HTTP 403); data.gov.hk's historical archive holds the IA's own
@@ -234,7 +242,28 @@
                 vectors: { claims: 1146160828, reserves: 1146160847, investment: 1146160805 },
                 claims: [10344, 10323, 10578, 10482],     // "Claims and benefits (policyholder or certificate holder benefits incurred and paid)"
                 reserves: [5882, 1600, 8965, 771],        // "Increase or decrease in insurance and investment contract liabilities"
-                investment: [3912, 3957, 3963, 4805] }    // "Investment revenue"
+                investment: [3912, 3957, 3963, 4805] },   // "Investment revenue"
+    // ---- step 12: where the rest goes (read 2026-12-09) ----
+    // Hong Kong: the Insurance Authority's provisional balance sheet of the whole market at 31 Dec 2024, HK$ million, sheet "By Fund",
+    // column "Long term business" (the funds insurers keep for long-term policies; retirement-scheme classes included; for insurers
+    // incorporated outside Hong Kong, other than designated insurers, the Hong Kong branch only). Values exactly as the file holds them.
+    // No market-wide profit or investment income is readable: the IA's annual statistics are on ia.org.hk (HTTP 403), and the
+    // data.gov.hk archive holds only this balance sheet. 2025 quarters not yet archived (version-count 0, checked 2026-12-09).
+    hkFin: { src: 'iaFin', dataset: 'ia-iaebs-ebsstatsq2024q4', unit: 'HK$ million', asAt: '31 Dec 2024', read: '2026-12-09',
+             file: { url: 'https://www.ia.org.hk/en/infocenter/statistics/files/4q24_Industry_Financial_Info.xlsx', archived: '20250919-1218', md5: 'd3981cc8dc99a3c87fa3fac9cb3c409e' },
+             longTerm: { assets: 4695723.001009, debt: 2399479.640143, equities: 1218700.969484, linked: 379761.942763,
+                         liabilities: 4074780.616481, insurance: 3651053.275985, net: 620942.384528 },
+             par: { assets: 2961275.243756, insurance: 2410619.243327 } },   // "Of which belongs to: long term business – participating business"
+    // Canada: the same Statistics Canada table and quarters as caComm / caClaims (whose claims, reserves, investment and commission
+    // vectors this figure reuses: one owner). Income statement: the four quarters of 2025. Balance sheet: the last quarter of 2025.
+    caRest: { src: 'scQfs', table: '33-10-0227-01', read: '2026-12-09', period: '2025',
+              vectors: { totalRevenue: 1146160774, totalExpenses: 1146160822, netIncome: 1146160873,
+                         assets: 1146160678, insurance: 1545660496, segregated: 1146160743, equity: 1146160762 },
+              totalRevenue: [23677, 19490, 27730, 18944],    // "Total revenue"
+              totalExpenses: [21612, 17463, 24953, 17051],   // "Total expenses"
+              netIncome: [1846, 2053, 2433, 1680],           // "Net income or loss"
+              q4: '2025-10-01',                              // balance sheet at the end of the fourth quarter of 2025
+              assets: 1265624, insurance: 447468, segregated: 572744, equity: 138708 }
   };
   // Step 11: one IA column summed over a group of rows (field 'prem' or 'paid'; i = column, or every column when i is undefined).
   function sumRows(h, group, field, i) {
@@ -251,6 +280,8 @@
   // The first policy year whose guaranteed cash value reaches the premiums paid by then (n x annual); 0 if none in the table.
   function breakevenYear(cv, annual) { for (var i = 0; i < cv.length; i++) if (cv[i] >= (i + 1) * annual) return i + 1; return 0; }
   function millions(k) { return Math.round(k / 1000); }
+  // Step 12: how many times b fits in a, rounded to a whole number (reserves as years of payments). Computed by OpenInsurance.
+  function times(a, b) { return Math.round(a / b); }
   function perPolicy(k, n) { return Math.round(k * 1000 / n); }
   function pctChange(a, b, dp) { var f = Math.pow(10, dp || 0); return Math.round((b / a - 1) * 100 * f) / f; }
   // Of 100,000 alive at each age, how many die before the next birthday (rounded, as the figures quote it).
@@ -1123,6 +1154,65 @@
           en: 'How much of what one family pays in over the life of a policy comes back to that family. Searched 2026-12-09: both places publish a year’s premiums and a year’s payments across all policies; no public table follows the same policies from the first premium to the last payment.',
           zh: '一個家庭成張保單期內畀咗幾多、攞返幾多。2026-12-09 查過：兩地都只公布一年內所有保單嘅保費同支付；冇公開數據表由第一期保費到最後一筆支付追蹤同一批保單。' }
       ]
+    },
+    {
+      id: 'where-the-rest-goes', jur: ['hk', 'ab'], checked: '2026-12-09',
+      sources: [src('iaFin'), src('hsic'), src('scQfs')],
+      en: {
+        title: 'Where does the rest of the premium go?',
+        q: 'If insurers pay out only part of a year’s premiums, where does the rest go — reserves, investments, expenses or profit?',
+        gist: 'Most of the money that is not paid out in the year is not kept by the insurer: it is held as reserves, owed to policyholders for later claims, cash values and maturities, and invested until then. Hong Kong’s regulator publishes the whole market’s balance sheet: its long-term funds hold about twelve years of payments, mostly in bonds and shares. Canada’s statistics office shows where each dollar of its life and health insurers’ revenue went in a year — claims, money set aside, commission, running costs — and what was left as profit. Hong Kong publishes no market-wide profit figure in a form that can be read; one insurer’s audited accounts show how it works for that company only.',
+        body: [
+          'The words: a reserve (an insurance liability on the balance sheet) is money the insurer owes to policyholders — the expected cost of future claims, cash values and maturity payments on policies already sold. It is not profit and not the insurer’s to spend. Investment income is what the reserves and the insurer’s own capital earn while they wait to be paid. Profit is what is left after claims, the increase in reserves, commission, running costs and tax.',
+          'Hong Kong counts the stock, not the flow: the Insurance Authority’s provisional figures give the assets and liabilities of all insurers at the end of the year (see figures). In the funds kept for long-term policies, most of the assets are matched by insurance liabilities — money owed to policyholders — and only a smaller slice is the insurers’ own net assets. Set against the benefits paid in 2024, the liabilities are many years of payments: this is where the premiums not paid out in the year go.',
+          'Investment income mostly belongs to policyholders too: on participating and savings policies, most of what the investments earn is passed back as bonuses and cash values. One Hong Kong insurer’s audited accounts show it: the investment income was large, but nearly all of it was recorded as owed to policyholders, and the insurer’s own result came mostly from the insurance service. That is one company in one year, not the market.',
+          'Canada counts the flow: Statistics Canada’s quarterly survey shows the whole income statement of Canada’s life, health and medical insurers. Revenue is insurance revenue plus investment revenue and other revenue; out of each dollar of it go claims and benefits, the increase in what is set aside for future claims, commission and other costs; what is left is profit before tax. Its balance sheet shows the reserves held at the year end. Alberta is not split out.',
+          'Why profit per dollar is not the whole story: insurers hold capital so that claims are paid even in a bad year, and regulators set how much; a profit that looks small against revenue can be large against the capital put in, and the other way round. Reserves change with interest rates and with how long people are expected to live, so one year’s increase can swing widely. Read these figures as where the money goes, not as a verdict on any insurer or product.',
+          'For your own policy, what matters is what the reserves stand behind: for savings-type policies, the guaranteed part of the cash value is what the insurer must pay; the non-guaranteed bonuses depend on how the investments do and on the company’s own decisions. The benefit illustration and the company’s bonus history, not a market total, tell you how much of your premium is building value for you.'
+        ],
+        deeper: [
+          'The Hong Kong balance sheet is the Insurance Authority’s provisional, unaudited figure for all authorised insurers. Its “long term business” column covers the funds kept for long-term policies, the retirement-scheme classes included; for insurers incorporated outside Hong Kong (other than designated insurers) it covers the Hong Kong branch only. The step 11 payments leave out the retirement-scheme classes and count direct business, so the years-of-payments ratio is rough scale only.',
+          'Under the current accounting standard (IFRS 17), insurance revenue is not the cash premiums of the year, and the investment income owed to policyholders is shown as “insurance finance expenses”. The insurer’s figures here are read from its income statement as printed, and its whole company is counted, not only the participating policies used in step 8.',
+          'Canada’s figures are Statistics Canada’s survey of insurers’ financial statements: total revenue includes revenue other than insurance and investment revenue (shown as the remainder), and the costs other than claims, reserves and commission are shown as one remainder. Segregated funds (investment-linked accounts held for policyholders) are shown on the balance sheet beside the insurance liabilities.',
+          'Hong Kong’s market-wide profit and investment income are in the Insurance Authority’s annual statistics on its own website, which refuses automated reading; the government archive holds only the balance sheet. Hong Kong’s 2025 figures are not yet in the archive, so 2024 is the latest year read.'
+        ]
+      },
+      zh: {
+        title: '保費其餘嘅錢去咗邊？',
+        q: '如果保險公司一年只畀返部分保費出嚟，其餘嘅錢去咗邊——儲備、投資、開支定利潤？',
+        gist: '同年冇畀出嘅錢，大部分唔係保險公司留低：佢係儲備，欠保單持有人，留畀之後嘅索償、現金價值同期滿，未畀之前拎去投資。香港監管機構公布全市場嘅資產負債表：長期業務基金大約有十二年嘅支付，大部分係債券同股票。加拿大統計局列出人壽同健康保險公司一年每蚊收入去咗邊——索償、撥備、佣金、營運開支——同剩低幾多做利潤。香港冇可讀嘅全市場利潤數字；一間保險公司經審計嘅賬目只可以顯示嗰間公司點運作。',
+        body: [
+          '用字：儲備（資產負債表上嘅保險負債）係保險公司欠保單持有人嘅錢——已賣保單將來嘅索償、現金價值同期滿支付嘅預計成本。佢唔係利潤，亦唔係保險公司可以隨便用嘅錢。投資收入係儲備同保險公司自己嘅資本喺等緊支付期間賺到嘅錢。利潤係扣除索償、儲備增加、佣金、營運開支同稅之後剩低嘅錢。',
+          '香港數存量，唔數流量：保險業監管局嘅臨時數字列出所有保險公司年底嘅資產同負債（見下面數據）。長期保單嘅基金入面，大部分資產都對應住保險負債——欠保單持有人嘅錢——保險公司自己嘅淨資產只係細嘅一份。對照 2024 年畀出嘅利益，負債係好多年嘅支付：同年冇畀出嘅保費就係去咗呢度。',
+          '投資收入大部分亦屬於保單持有人：分紅同儲蓄保單投資賺到嘅錢，大部分以紅利同現金價值畀返。一間香港保險公司經審計嘅賬目顯示到：投資收入好大，但差唔多全部記錄為欠保單持有人，保險公司自己嘅業績主要嚟自保險服務。呢個係一間公司一年嘅數，唔係市場。',
+          '加拿大數流量：加拿大統計局嘅季度調查列出加拿大人壽、健康及醫療保險公司成份收益表。收入係保險收入加投資收入同其他收入；每蚊收入畀出去做索償及利益、為將來索償增加撥備、佣金同其他開支；剩低嘅就係除稅前利潤。佢嘅資產負債表列出年底持有嘅儲備。冇分拆 Alberta。',
+          '點解每蚊收入嘅利潤唔係成個故事：保險公司要持有資本，確保差嘅年份都賠得出，監管機構規定要幾多；對收入睇落細嘅利潤，對投入嘅資本可以好大，反之亦然。儲備會隨利率同預計壽命改變，所以一年嘅增加可以上落好大。當呢啲數字係錢去咗邊，唔係任何保險公司或者產品嘅結論。',
+          '你自己張單，重點係儲備背後保證咗乜：儲蓄型保單嘅現金價值，保證部分係保險公司一定要畀；非保證紅利視乎投資表現同公司自己嘅決定。利益說明同公司嘅紅利實現紀錄，唔係市場總數，先話到你知你嘅保費有幾多為你積緊價值。'
+        ],
+        deeper: [
+          '香港嘅資產負債表係保險業監管局對所有獲授權保險公司嘅臨時、未經審計數字。「long term business」（長期業務）一欄包括長期保單嘅基金，退休計劃類別都計；香港以外註冊嘅保險公司（指定保險人除外）只計香港分行。第十一步嘅支付唔計退休計劃類別、只計直接業務，所以幾多年支付嘅比例只係粗略規模。',
+          '按現行會計準則（IFRS 17），保險收入唔係當年嘅現金保費；欠保單持有人嘅投資收入列為「insurance finance expenses」（保險財務開支）。呢間保險公司嘅數字按佢收益表原文讀出，計成間公司，唔止第八步用嘅分紅保單。',
+          '加拿大嘅數字係加拿大統計局對保險公司財務報表嘅調查：總收入包括保險同投資收入以外嘅收入（列為餘數），索償、儲備同佣金以外嘅開支合併列為一個餘數。分隔基金（為保單持有人持有嘅投資相連賬戶）喺資產負債表上同保險負債並列。',
+          '香港全市場嘅利潤同投資收入喺保險業監管局網站嘅年度統計，網站拒絕自動讀取；政府歷史檔案只有資產負債表。香港 2025 年數字未入檔案，所以最新讀到係 2024 年。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'iaFin',
+          en: 'Hong Kong Insurance Authority, provisional statistics on the Hong Kong insurance market, assets and liabilities as at 31 December 2024, the funds kept for long-term business (all authorised insurers; unaudited): total assets HK$4,695,723 million — debt securities HK$2,399,480 million (about 51 of every 100 dollars), equities HK$1,218,701 million (about 26), assets held for unit-linked and retirement-scheme policyholders HK$379,762 million (about 8); insurance liabilities HK$3,651,053 million, about 78 of every 100 dollars of the assets, HK$2,410,619 million of them on participating business; net assets HK$620,942 million, about 13 of every 100. The insurance liabilities are about 12 times the benefits paid in 2024 (HK$315,940 million, from what comes back as claims; rough scale only — the two tables do not cover exactly the same business). Shares and the multiple computed by OpenInsurance. Read 2026-12-09 from the government’s open-data archive (dataset ia-iaebs-ebsstatsq2024q4).',
+          zh: '香港保險業監管局，香港保險市場臨時統計，截至 2024 年 12 月 31 日嘅資產同負債，長期業務基金（所有獲授權保險公司；未經審計）：總資產 HK$4,695,723 million（百萬）——債務證券 HK$2,399,480 million（每 100 蚊大約 51 蚊）、股權 HK$1,218,701 million（大約 26 蚊）、為單位相連同退休計劃保單持有人持有嘅資產 HK$379,762 million（大約 8 蚊）；保險負債 HK$3,651,053 million，每 100 蚊資產大約 78 蚊，其中 HK$2,410,619 million 屬分紅業務；淨資產 HK$620,942 million，每 100 蚊大約 13 蚊。保險負債大約係 2024 年畀出利益（HK$315,940 million，見「保費有幾多以索償攞返」）嘅 12 倍；只係粗略規模——兩個表涵蓋嘅業務唔完全一樣。比例同倍數由 OpenInsurance 計算。2026-12-09 喺政府資料一線通歷史檔案讀取（數據集 ia-iaebs-ebsstatsq2024q4）。' },
+        { label: 'market', src: 'hsic',
+          en: 'Hang Seng Insurance (one Hong Kong life insurer), audited accounts for 2025, whole company: net investment income HK$17,935,226 thousand, of which HK$17,077,732 thousand was recorded as owed to policyholders (“net insurance finance expenses”) — about 95 of every 100 dollars (2024: about 86); net investment result HK$857,494 thousand; insurance service result HK$2,900,161 thousand; profit for the year HK$2,938,532 thousand after HK$464,156 thousand of tax (2024: HK$2,411,754 thousand). Insurance contract liabilities at the year end HK$228,144,051 thousand, total equity HK$11,784,831 thousand — the year’s profit is about 1.3 dollars for every 100 of insurance liabilities. Shares computed by OpenInsurance. One company in one year: not the market.',
+          zh: '恒生保險（一間香港人壽保險公司），2025 年經審計賬目，成間公司：投資收入淨額 HK$17,935,226 thousand（千），其中 HK$17,077,732 thousand 記錄為欠保單持有人（「net insurance finance expenses」，保險財務開支淨額）——每 100 蚊大約 95 蚊（2024 年：大約 86 蚊）；投資業績淨額 HK$857,494 thousand；保險服務業績 HK$2,900,161 thousand；年度利潤 HK$2,938,532 thousand，已扣稅 HK$464,156 thousand（2024 年：HK$2,411,754 thousand）。年底保險合約負債 HK$228,144,051 thousand，總權益 HK$11,784,831 thousand——年度利潤大約係每 100 蚊保險負債 1.3 蚊。比例由 OpenInsurance 計算。一間公司一年嘅數：唔係市場。' },
+        { label: 'official', src: 'scQfs',
+          en: 'Statistics Canada, table 33-10-0227-01 (Quarterly Survey of Financial Statements), life, health and medical insurance carriers, Canada-wide, the four quarters of 2025: total revenue C$89,841 million — insurance revenue C$57,734 million (about 64 of every 100 dollars), investment revenue C$16,637 million (about 19), other revenue C$15,470 million (about 17). Out of it: claims and benefits C$41,727 million (about 46 of every 100), the increase in insurance and investment contract liabilities C$17,218 million (about 19), insurance commissions C$5,416 million (about 6), all other expenses C$16,718 million (about 19; total expenses C$81,079 million); left before tax C$8,762 million (about 10). Net income C$8,012 million — about 9 of every 100 dollars of revenue. Remainders and shares computed by OpenInsurance; Alberta not split out; read 2026-12-09.',
+          zh: '加拿大統計局，表 33-10-0227-01（季度財務報表調查），人壽、健康及醫療保險公司，全加拿大，2025 年四個季度：總收入 C$89,841 million——保險收入 C$57,734 million（每 100 蚊大約 64 蚊）、投資收入 C$16,637 million（大約 19 蚊）、其他收入 C$15,470 million（大約 17 蚊）。當中畀出：索償及利益 C$41,727 million（每 100 蚊大約 46 蚊）、保險及投資合約負債增加 C$17,218 million（大約 19 蚊）、保險佣金 C$5,416 million（大約 6 蚊）、其他所有開支 C$16,718 million（大約 19 蚊；總開支 C$81,079 million）；除稅前剩低 C$8,762 million（大約 10 蚊）。淨收入 C$8,012 million——每 100 蚊收入大約 9 蚊。餘數同比例由 OpenInsurance 計算；冇分拆 Alberta；2026-12-09 讀取。' },
+        { label: 'official', src: 'scQfs',
+          en: 'The same table, balance sheet at the end of 2025 (fourth quarter): total assets C$1,265,624 million; insurance contract liabilities C$447,468 million (about 35 of every 100 dollars of assets) — about 11 times the year’s claims and benefits; segregated fund liabilities (investment-linked accounts held for policyholders) C$572,744 million (about 45); total equity C$138,708 million (about 11). Shares and the multiple computed by OpenInsurance; Alberta not split out.',
+          zh: '同一個表，2025 年底（第四季）嘅資產負債表：總資產 C$1,265,624 million；保險合約負債 C$447,468 million（每 100 蚊資產大約 35 蚊）——大約係全年索償及利益嘅 11 倍；分隔基金負債（為保單持有人持有嘅投資相連賬戶）C$572,744 million（大約 45 蚊）；總權益 C$138,708 million（大約 11 蚊）。比例同倍數由 OpenInsurance 計算；冇分拆 Alberta。' },
+        { label: 'unverified',
+          en: 'How much profit and investment income Hong Kong’s insurers made as a whole market in a year. Searched 2026-12-09: the Insurance Authority’s annual statistics (revenue accounts by insurer) are on ia.org.hk, which refuses automated reading (HTTP 403); data.gov.hk holds the IA’s quarterly long-term business tables (premiums, policies, payments) and the industry balance sheet, but no income statement.',
+          zh: '香港保險公司全市場一年賺幾多利潤同投資收入。2026-12-09 查過：保險業監管局嘅年度統計（逐間公司嘅收入賬）喺 ia.org.hk，網站拒絕自動讀取（HTTP 403）；data.gov.hk 有監管局嘅季度長期業務數據表（保費、保單、支付）同行業資產負債表，但冇收益表。' }
+      ]
     }
   ];
 
@@ -1213,8 +1303,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The fifteen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
-    zh: { contents: '十五篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
+    en: { contents: 'The sixteen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
+    zh: { contents: '十六篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -1277,7 +1367,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange,
+    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
