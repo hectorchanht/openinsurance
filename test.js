@@ -38,8 +38,8 @@ ok(mut(d => { d.figures.push({ label: 'market', src: 'icb', en: 'a', zh: 'b' });
 ok(D.hostAllowed('https://www.vhis.gov.hk/x', 'official') && !D.hostAllowed('https://vhis.gov.hk.example/x', 'official') && !D.hostAllowed('https://www.bowtie.com.hk/x', 'official'), 'host allow-list match');
 
 // --- the shipped pack ------------------------------------------------------------
-const PACK = 14; // eight seed (step 1) + two real-data (step 5) + one (step 6) + one money-flows (step 7) + one on lapse (step 9) + one on what a lapse costs (step 10); STATUS and the index heading say fourteen
-ok(D.DISSECTIONS.length === PACK, 'pack has the fourteen dissections (STATUS says fourteen): ' + D.DISSECTIONS.length);
+const PACK = 15; // eight seed (step 1) + two real-data (step 5) + one (step 6) + one money-flows (step 7) + one on lapse (step 9) + one on what a lapse costs (step 10) + one on what comes back as claims (step 11); STATUS and the index heading say fifteen
+ok(D.DISSECTIONS.length === PACK, 'pack has the fifteen dissections (STATUS says fifteen): ' + D.DISSECTIONS.length);
 D.DISSECTIONS.forEach(d => ok(D.dissectionProblems(d, NOW).length === 0, 'dissection ' + d.id + ' valid: ' + D.dissectionProblems(d, NOW).join('; ')));
 const ids = D.DISSECTIONS.map(d => d.id);
 ok(new Set(ids).size === ids.length, 'dissection ids unique');
@@ -388,6 +388,45 @@ global.DawnSpace = loadShared();
   ok(['chubb.com', 'chbank.com', 'empire.ca'].every(x => D.hostAllowed('https://www.' + x + '/x', 'market') && !D.hostAllowed('https://www.' + x + '/x', 'official') && !D.hostAllowed('https://' + x + '.example/x', 'market')), 'step 10 hosts: insurer / distributor sites are market only');
 }
 
+// --- roadmap step 11: what comes back as claims, one owner (REAL_DATA) --------------------------------------
+{
+  const R = D.REAL_DATA, d = D.DISSECTIONS.find(x => x.id === 'what-comes-back-as-claims'), n = v => v.toLocaleString('en-US');
+  ok(!!d && d.jur.join() === 'hk,ab' && d.checked === '2026-12-09' && D.live(NOW).includes(d), 'step 11 dissection what-comes-back-as-claims is published, Hong Kong + Alberta, checked 2026-12-09');
+  const figs = s => d.figures.filter(f => f.src === s);
+  // Hong Kong: the two pinned step-9 IA files (premiums from LT QR (IF), payments from LT QR (Lapse)) — official, one copy each
+  const h = R.hkClaims, L9 = R.hkLapse, [f1, f2, f3, f4] = figs('iaLt'), S = (g, f, i) => D.sumRows(h, g, f, i), M = D.millions;
+  ok(h.src === 'iaLt' && h.files.every(k => /^[0-9a-f]{32}$/.test(L9.files[k].md5)) && h.files.join() === 'inforce,lapse' && [f1, f2, f3, f4].every(f => f && f.label === 'official'), 'step 11 Hong Kong figures are official and read from the pinned step-9 IA files (IF + Lapse)');
+  ok(Object.values(h.rows).every(r => r.prem.length === 3 && r.paid.length === 5 && typeof r.name === 'string') && Object.values(h.groups).every(g => g.every(k => h.rows[k])), 'step 11 block: every row has 3 premium and 5 payment columns; every group names real rows');
+  // one owner across steps: the lapse money in this block must be the step-10 block's money, and the participating lapse total its three bands
+  ok(M(S('all', 'paid', 0)) === M(D.sum(R.hkLapsePaid.paid)) && Math.abs(h.rows.par.paid[0] - D.sum(R.hkLapsePaid.par)) < 1e-6, 'step 11 lapse/surrender money == step 10 block (HK$' + n(M(S('all', 'paid', 0))) + ' million)');
+  const all = { p: M(S('all', 'prem')), b: M(S('all', 'paid')), prem: [0, 1, 2].map(i => M(S('all', 'prem', i))), paid: [0, 1, 2, 3, 4].map(i => M(S('all', 'paid', i))), claims: S('all', 'paid', 2) + S('all', 'paid', 4) };
+  ok(all.p === 501697 && all.b === 315940 && D.per100(S('all', 'paid'), S('all', 'prem')) === 63 && D.per100(all.claims, S('all', 'prem')) === 21 && M(all.claims) === 107317, 'step 11 Hong Kong totals computed from the block: ' + [all.p, all.b, D.per100(S('all', 'paid'), S('all', 'prem')), D.per100(all.claims, S('all', 'prem'))].join(' / '));
+  const has = (f, xs) => xs.every(x => f.en.includes(x) && f.zh.includes(x));
+  ok(has(f1, [all.p, all.b, M(all.claims)].concat(all.prem, all.paid).map(v => 'HK$' + n(v) + ' million')) && f1.en.includes('about 63 dollars') && f1.zh.includes('63 蚊') && f1.en.includes('about 21 of them') && f1.zh.includes('21 蚊'), 'step 11 figure 1 (all business) text == block, EN + 繁中');
+  const med = [S('medical', 'prem'), S('medical', 'paid'), S('medical', 'paid', 4)];
+  ok(has(f2, med.map(v => 'HK$' + n(M(v)) + ' million')) && f2.en.includes('about ' + D.per100(med[1], med[0]) + ' dollars') && f2.en.includes(D.per100(med[2], med[0]) + ' of them') && f2.zh.includes(D.per100(med[1], med[0]) + ' 蚊') && f2.zh.includes(D.per100(med[2], med[0]) + ' 蚊喺嗰欄'), 'step 11 figure 2 (medical) text == block: ' + med.map(M).join(' / ') + ', ' + D.per100(med[1], med[0]) + ' per 100');
+  const ci = [S('ci', 'prem'), S('ci', 'paid'), S('ci', 'paid', 2)], ciPar = D.per100(D.sum(h.rows.parCi.prem), ci[0]);
+  ok(has(f3, ci.map(v => 'HK$' + n(M(v)) + ' million')) && f3.en.includes('about ' + ciPar + ' of every 100') && f3.zh.includes(ciPar + ' 蚊係分紅') && f3.en.includes('about ' + D.per100(ci[1], ci[0]) + ' dollars') && f3.en.includes(D.per100(ci[2], ci[0]) + ' of them'), 'step 11 figure 3 (critical illness) text == block: ' + ci.map(M).join(' / ') + ', participating ' + ciPar + ' per 100');
+  const tm = [S('term', 'prem'), S('term', 'paid', 2)];
+  ok(has(f4, tm.map(v => 'HK$' + n(M(v)) + ' million')) && f4.en.includes('about ' + D.per100(tm[0], S('all', 'prem'), 1) + ' of every 100') && f4.en.includes('about ' + D.per100(tm[1], tm[0]) + ' dollars') && f4.zh.includes(D.per100(tm[1], tm[0]) + ' 蚊'), 'step 11 figure 4 (term) text == block');
+  // protection vs savings, the dissection's own claim: medical pays back a far larger share in the year than critical illness
+  ok(D.per100(med[1], med[0]) > 2 * D.per100(ci[1], ci[0]) && ciPar > 50, 'step 11: medical pays back more than twice the critical-illness share in the year; critical illness is mostly participating (body point 3 holds)');
+  [f1, f2, f3, f4].forEach((f, i) => ok(/computed by OpenInsurance/.test(f.en) && /OpenInsurance 計算/.test(f.zh), 'step 11 Hong Kong figure ' + (i + 1) + ' names what OpenInsurance computed'));
+  ok(/are not the same policies/.test(f1.en) && /唔係同一批保單/.test(f1.zh), 'step 11 says premiums and payments of a year are not the same policies, EN + 繁中');
+  // Canada: Statistics Canada claims and benefits against the step-8 revenue (one owner: caComm.revenue)
+  const c = R.caClaims, cc = R.caComm, [g] = figs('scQfs'), src = d.sources.find(x => x.id === 'scQfs');
+  ok(g && g.label === 'official' && src.kind === 'official' && c.table === cc.table && c.period === cc.period && c.claims.length === 4 && c.reserves.length === 4 && c.investment.length === 4, 'step 11 Canada figure is official, same table and quarters as step 8');
+  const cl = D.sum(c.claims), rv = D.sum(cc.revenue), rs = D.sum(c.reserves), iv = D.sum(c.investment);
+  ok(cl === 41727 && rv === 57734 && D.per100(cl, rv) === 72 && rs === 17218 && iv === 16637, 'step 11 Canada totals computed from the block: ' + [cl, rv, D.per100(cl, rv), rs, iv].join(' / '));
+  ok(has(g, [cl, rv, rs, iv].map(v => 'C$' + n(v) + ' million')) && g.en.includes('about ' + D.per100(cl, rv) + ' dollars') && g.zh.includes(D.per100(cl, rv) + ' 蚊'), 'step 11 Canada figure text == block, EN + 繁中');
+  ok(/Alberta not split out/.test(g.en) && /冇分拆 Alberta/.test(g.zh) && /computed by OpenInsurance/.test(g.en), 'step 11 Canada figure says Alberta is not split out and names what was computed');
+  // said plainly, no number
+  const uv = D.unverifiedList(NOW).filter(x => x.d.id === d.id);
+  ok(uv.length === 2 && uv.every(x => !/\d+%|HK\$|C\$|US\$/.test(x.f.en + x.f.zh)) && /no split by product or province/.test(uv[0].f.en) && /no public table follows the same policies/.test(uv[1].f.en), 'step 11: product claims ratios in Canada and one family’s lifetime return said plainly as unpublished, no number');
+  ok(d.en.body.length === d.zh.body.length && d.en.deeper.length === d.zh.deeper.length, 'step 11 EN and 繁中 have the same points');
+  ok(d.en.deeper.some(x => /reserves|investment/.test(x)) || d.en.body.some(x => /reserves and earn investment income/.test(x)), 'step 11 caveat: a year’s benefits are not matched to its premiums (reserves, investment income)');
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
@@ -533,8 +572,8 @@ const lMatch = /const L=(\{.*?\});function setLang/s.exec(page);
 ok(!!lMatch, 'i18n block found');
 const L = lMatch ? JSON.parse(lMatch[1]) : {};
 ok(Object.values(L).every(v => Array.isArray(v) && v.length === 2 && v[0] && v[1]), 'every i18n key has EN and 繁中');
-ok(/fourteen dissections/.test(L.k7[0]) && /十四篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The fourteen dissections') && D.renderHTML('zh', NOW).includes('十四篇拆解'), 'STATUS pill and the index heading match the shipped pack (fourteen)');
-ok(L.k14[0] === 'The fourteen dissections' && L.k14[1] === '十四篇拆解', 'the section heading (k14) says fourteen, like the pack');
+ok(/fifteen dissections/.test(L.k7[0]) && /十五篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The fifteen dissections') && D.renderHTML('zh', NOW).includes('十五篇拆解'), 'STATUS pill and the index heading match the shipped pack (fifteen)');
+ok(L.k14[0] === 'The fifteen dissections' && L.k14[1] === '十五篇拆解', 'the section heading (k14) says fifteen, like the pack');
 ok(/step 1 done \(2026-12-06\)/.test(L.k13[0]) && /第一步已完成/.test(L.k13[1]), 'STATUS body records step 1 done');
 ok(!/first release in preparation/.test(page) && !/No features are live yet/.test(page), 'STATUS no longer claims nothing is live');
 ok(/Done 2026-12-06/.test(page), 'ROADMAP marks step 1 done');
@@ -569,14 +608,17 @@ ok(/<div class="n">Step 7<\/div><h3>Money flows<\/h3><p>[^<]*<a href="#d-how-sel
 ok(/<div class="n">Step 8<\/div><h3>Money flows, part 2<\/h3><p>[^<]*<a href="#d-how-sellers-are-paid">Done 2026-12-08/.test(page), 'ROADMAP marks step 8 done and links the dissection that carries the totals');
 ok(/<div class="n">Step 9<\/div><h3>Lapse in real data<\/h3><p>[^<]*<a href="#d-how-often-policies-lapse">Done 2026-12-08/.test(page) && D.renderHTML('en', NOW).includes('id="d-how-often-policies-lapse"'), 'ROADMAP marks step 9 done and links the lapse dissection that renders');
 ok(/<div class="n">Step 10<\/div><h3>What a lapse costs<\/h3><p>[^<]*<a href="#d-what-a-lapse-costs">Done 2026-12-09/.test(page) && D.renderHTML('en', NOW).includes('id="d-what-a-lapse-costs"'), 'ROADMAP marks step 10 done and links the lapse-cost dissection that renders');
-ok(/<div class="n">Step 11<\/div><h3>What comes back as claims<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 11 (what comes back as claims) as the one next step');
+ok(/<div class="n">Step 11<\/div><h3>What comes back as claims<\/h3><p>[^<]*<a href="#d-what-comes-back-as-claims">Done 2026-12-09/.test(page) && D.renderHTML('en', NOW).includes('id="d-what-comes-back-as-claims"'), 'ROADMAP marks step 11 done and links the claims dissection that renders');
+ok(/<div class="n">Step 12<\/div><h3>Where the rest goes<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 12 (where the rest goes) as the one next step');
 ok(/Roadmap step 8 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第八步已完成（2026-12-08）/.test(L.k13[1]) && /step 9, lapse in real data|step 9 done/.test(L.k13[0]) && !/Next: step 8/.test(L.k13[0]), 'STATUS records step 8 done');
 ok(/Roadmap step 9 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第九步已完成（2026-12-08）/.test(L.k13[1]) && /step 10, what a lapse costs|step 10 done/.test(L.k13[0]) && !/Next: step 9/.test(L.k13[0]), 'STATUS records step 9 done');
-ok(/Roadmap step 10 done \(2026-12-09\)/.test(L.k13[0]) && /路線圖第十步已完成（2026-12-09）/.test(L.k13[1]) && /Next: step 11, what comes back as claims/.test(L.k13[0]) && /下一步：第十一步，索償攞返幾多/.test(L.k13[1]) && !/Next: step 10/.test(L.k13[0]) && !/下一步：第十步/.test(L.k13[1]), 'STATUS records step 10 done and names step 11');
+ok(/Roadmap step 10 done \(2026-12-09\)/.test(L.k13[0]) && /路線圖第十步已完成（2026-12-09）/.test(L.k13[1]) && !/Next: step 10/.test(L.k13[0]) && !/下一步：第十步/.test(L.k13[1]), 'STATUS records step 10 done');
+ok(/Roadmap step 11 done \(2026-12-09\)/.test(L.k13[0]) && /路線圖第十一步已完成（2026-12-09）/.test(L.k13[1]) && /Next: step 12, where the rest goes/.test(L.k13[0]) && /下一步：第十二步，其餘嘅錢去咗邊/.test(L.k13[1]) && !/Next: step 11/.test(L.k13[0]) && !/下一步：第十一步/.test(L.k13[1]), 'STATUS records step 11 done and names step 12');
+ok(/what comes back as claims/.test(L.k7[0]) && /索償攞返幾多/.test(L.k7[1]), 'STATUS headline (k7) names what comes back as claims, EN + 繁中');
 ok(/what a lapse costs/.test(L.k7[0]) && /斷供代價/.test(L.k7[1]), 'STATUS headline (k7) names what a lapse costs, EN + 繁中');
 ok(/lapse tables/.test(L.k7[0]) && /斷供數據表/.test(L.k7[1]), 'STATUS headline (k7) names the lapse tables, EN + 繁中');
 ok(/what commission costs in total/.test(L.k7[0]) && /佣金總共幾多錢/.test(L.k7[1]), 'STATUS headline (k7) names the commission totals, EN + 繁中');
-{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /step 9 \(lapse in real data\) is done/.test(rm) && /step 10 \(what a lapse costs\) is done/.test(rm) && /next is step 11/.test(rm) && !/next is step 10/.test(rm), 'README Status line matches STATUS (step 10 done, step 11 next)'); }
+{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /step 9 \(lapse in real data\) is done/.test(rm) && /step 10 \(what a lapse costs\) is done/.test(rm) && /step 11 \(what comes back as claims\) is done/.test(rm) && /next is step 12/.test(rm) && !/next is step 11/.test(rm), 'README Status line matches STATUS (step 11 done, step 12 next)'); }
 ok(/step 6 done \(2026-12-07\)/.test(L.k13[0]) && /第六步已完成/.test(L.k13[1]) && /step 7 done \(2026-12-08\)/.test(L.k13[0]) && /第七步已完成（2026-12-08）/.test(L.k13[1]) && /step 8, money flows part 2/.test(L.k13[0]) && /第八步，錢點流第二部分/.test(L.k13[1]) && !/Next: step 7/.test(L.k13[0]), 'STATUS records step 7 done and names step 8');
 { const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 6 \(real data, part 2\) is done/.test(rm) && /step 7 \(money flows\) is done/.test(rm), 'README Status line matches STATUS (step 7 done)'); }
 ok(/step 4 \(the teaching calculator\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /step 5 \(real data\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 5 done)');
@@ -688,14 +730,14 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
     return { els, texts, mounts, replaced, calcs, doc: ctx.document };
   };
   const en = boot('', '', {});
-  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The fourteen dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
+  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The fifteen dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
   ok(en.els['b-en'].attrs['aria-pressed'] === 'true' && en.els['b-zh'].attrs['aria-pressed'] === 'false', 'language buttons report aria-pressed');
   ok(en.els.dx.innerHTML === D.renderHTML('en', NOW), 'page renders the pack into #dx');
   ok(en.mounts.length === 1 && en.mounts[0].l === 'en' && en.mounts[0].rows.length === PACK && en.mounts[0].rows[0].title === D.live(NOW)[0].en.title && Object.keys(en.mounts[0].rows[0]).join() === 'id,title', 'Space mounts with id + title rows from the live pack');
   ok(en.replaced.length === 0, 'boot does not rewrite the URL');
   ok(en.calcs.length === 1 && en.calcs[0].node === en.els.calc && en.calcs[0].spNode === en.els.sp && en.calcs[0].l === 'en' && en.calcs[0].deps.D === D && en.calcs[0].deps.SP === en.calcs[0].deps.SP && en.calcs[0].deps.SP.mount, 'page mounts the calculator into #calc, reading #sp, with the pack\'s method');
   const zh = boot('?lang=zh', '#d-term-vs-whole', {});
-  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '十四篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
+  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '十五篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
   ok(zh.els['d-term-vs-whole'].scrolled, '#d-<id> deep link scrolls into view');
   ok(boot('?lang=fr', '', {}).doc.documentElement.lang === 'en', 'unknown ?lang= falls back to English');
   ok(!boot('', '#d-missing', {}).els['d-term-vs-whole'].scrolled, 'a deep link to a missing id does not throw or scroll elsewhere');
@@ -712,20 +754,23 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
 // --- live --------------------------------------------------------------------------------
 async function live() {
   const md5 = b => crypto.createHash('md5').update(b).digest('hex');
+  // a fetch retried up to 3 times on a network error or a non-2xx answer (one "fetch failed" used to abort the whole live suite,
+  // seen 2026-12-09); the last answer is returned, so a real outage still turns the check red
+  const rfetch = async (u, o) => { let last; for (let i = 0; i < 3; i++) { try { const r = await fetch(u, o); if (r.ok) return r; last = r; } catch (e) { last = e; } } if (last instanceof Error) throw last; return last; };
   const base = 'https://openinsurance.dawnstudio.app/';
   for (const f of ['index.html', 'dissections.js', 'space.js', 'calc.js', 'GRILLING.md']) {
-    const r = await fetch(base + (f === 'index.html' ? '' : f) + '?v=' + Date.now(), { cache: 'no-store' });
+    const r = await rfetch(base + (f === 'index.html' ? '' : f) + '?v=' + Date.now(), { cache: 'no-store' });
     const body = Buffer.from(await r.arrayBuffer());
     ok(r.status === 200, 'live ' + f + ' 200: ' + r.status);
     const local = md5(fs.readFileSync(path.join(__dirname, f)));
     ok(md5(body) === local, 'live ' + f + ' md5 ' + md5(body) + ' == repo ' + local);
   }
-  { const r = await fetch(SHARED_URL + '?v=' + Date.now(), { cache: 'no-store' }); const b = Buffer.from(await r.arrayBuffer());
+  { const r = await rfetch(SHARED_URL + '?v=' + Date.now(), { cache: 'no-store' }); const b = Buffer.from(await r.arrayBuffer());
     ok(r.status === 200 && md5(b) === SHARED_MD5, 'live shared Dawn Space ' + r.status + ' md5 ' + md5(b) + ' == pinned ' + SHARED_MD5); }
   // step 5: re-read the official tables the pack quotes; a revision there turns this red until the pack is re-checked
   {
     const R = D.REAL_DATA;
-    const r = await fetch('https://www.censtatd.gov.hk/api/get.php?id=115-01021&lang=en&full_series=1', { cache: 'no-store' });
+    const r = await rfetch('https://www.censtatd.gov.hk/api/get.php?id=115-01021&lang=en&full_series=1', { cache: 'no-store' });
     const ds = r.ok ? (await r.json()).dataSet || [] : [];
     const q = (sex, age) => (ds.find(x => x.period === R.hkLife.period && x.SEX === sex.toUpperCase() && x.sv === 'QX' && x.AGEDesc === String(age)) || {}).figure;
     const l = (sex, age) => (ds.find(x => x.period === R.hkLife.period && x.SEX === sex.toUpperCase() && x.sv === 'LX' && x.AGEDesc === String(age)) || {}).figure;
@@ -734,7 +779,7 @@ async function live() {
       ok(l(s, 40) === R.hkLife.l40[s] && l(s, 65) === R.hkLife.l65[s], 'live C&SD l(40), l(65) ' + s + ' == pack');
     });
     const vecs = [].concat(R.abLife.qxVectors.m, R.abLife.qxVectors.f, R.abCancer.vectors.m, R.abCancer.vectors.f);
-    const w = await fetch('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(vecs.map(v => ({ vectorId: v, latestN: 6 }))) });
+    const w = await rfetch('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(vecs.map(v => ({ vectorId: v, latestN: 6 }))) });
     const wj = w.ok ? await w.json() : [];
     const val = (v, ref) => { const o = wj.find(x => x.object && x.object.vectorId === v); const p = o && o.object.vectorDataPoint.find(d => d.refPer === ref); return p ? p.value : undefined; };
     ['m', 'f'].forEach(s => {
@@ -754,20 +799,20 @@ async function live() {
   // PDFs by MD5 — a revised table or a re-issued report turns this red until the pack is re-checked.
   {
     const R = D.REAL_DATA;
-    const r = await fetch('https://www.censtatd.gov.hk/api/get.php?id=510-60003&lang=en&full_series=1', { cache: 'no-store' });
+    const r = await rfetch('https://www.censtatd.gov.hk/api/get.php?id=510-60003&lang=en&full_series=1', { cache: 'no-store' });
     const ds = r.ok ? (await r.json()).dataSet || [] : [];
     const g = (div, y, sv) => (ds.find(x => x.freq === 'Y' && x.period === String(y) && x.sv === 'CC_CM_1920' && x.COICOPDesc === div && x.svDesc === sv) || {}).figure;
     ok([2015, 2024, 2025].every(y => g('Health', y, 'Index') === R.hkCpi.health[y]) && [2024, 2025].every(y => g('Health', y, 'Year-on-year % change') === R.hkCpi.yoy[y]) && [2015, 2025].every(y => g('Total', y, 'Index') === R.hkCpi.all[y]),
       'live C&SD 510-60003 health / total index == pack: ' + [2015, 2024, 2025].map(y => g('Health', y, 'Index')).join(','));
     const vecs = [R.abCpi.vectors.health, R.abCpi.vectors.all];
-    const w = await fetch('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(vecs.map(v => ({ vectorId: v, latestN: 20 }))) });
+    const w = await rfetch('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(vecs.map(v => ({ vectorId: v, latestN: 20 }))) });
     const wj = w.ok ? await w.json() : [];
     const val = (v, y) => { const o = wj.find(x => x.object && x.object.vectorId === v); const pt = o && o.object.vectorDataPoint.find(q => q.refPer === y + '-01-01'); return pt ? pt.value : undefined; };
     ok(wj.length === 2 && wj.every(x => x.status === 'SUCCESS'), 'live step-6 source scCpi: table viewer refuses bots; its data answered through the WDS API');
     ok([2015, 2023, 2024, 2025].every(y => val(R.abCpi.vectors.health, y) === R.abCpi.health[y]) && [2015, 2025].every(y => val(R.abCpi.vectors.all, y) === R.abCpi.all[y]),
       'live Statistics Canada 18-10-0005-01 Alberta health care / all-items == pack: ' + [2015, 2023, 2024, 2025].map(y => val(R.abCpi.vectors.health, y)).join(','));
     // Health Bureau DHA CSVs are UTF-16, tab-separated; the 2024/25 row and the privately purchased insurance row must still read the same
-    const csv = async n => { const x = await fetch('https://www.healthbureau.gov.hk/statistics/download/dha/en/Table_' + n + '.csv', { cache: 'no-store' }); return x.ok ? new TextDecoder('utf-16le').decode(await x.arrayBuffer()) : ''; };
+    const csv = async n => { const x = await rfetch('https://www.healthbureau.gov.hk/statistics/download/dha/en/Table_' + n + '.csv', { cache: 'no-store' }); return x.ok ? new TextDecoder('utf-16le').decode(await x.arrayBuffer()) : ''; };
     const m = s => n(s) + ' Mn', n = v => v.toLocaleString('en-US');
     const t1 = (await csv(1)).split(/\r?\n/), row = t1.find(l => l.startsWith('2024/25')) || '', prev = t1.find(l => l.startsWith('2023/24')) || '';
     ok(row.includes(m(R.hkDha.che.last)) && row.includes('"' + n(R.hkDha.perHead) + '"') && prev.includes(m(R.hkDha.che.prev)), 'live Health Bureau DHA Table 1: 2024/25 CHE ' + m(R.hkDha.che.last) + ', per head ' + n(R.hkDha.perHead) + ', 2023/24 ' + m(R.hkDha.che.prev));
@@ -802,7 +847,7 @@ async function live() {
   // until the pack is re-checked); the Hang Seng Insurance 2025 audited statements pinned by MD5 as read 2026-12-08.
   {
     const c = D.REAL_DATA.caComm;
-    const w = await fetch('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([c.vectors.commissions, c.vectors.revenue].map(v => ({ vectorId: v, latestN: 16 }))) });
+    const w = await rfetch('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([c.vectors.commissions, c.vectors.revenue].map(v => ({ vectorId: v, latestN: 16 }))) });
     const wj = w.ok ? await w.json() : [];
     const val = (v, q) => { const o = wj.find(x => x.object && x.object.vectorId === v); const pt = o && o.object.vectorDataPoint.find(p => p.refPer === q); return pt ? pt.value : undefined; };
     ok(wj.length === 2 && wj.every(x => x.status === 'SUCCESS'), 'live step-8 source scQfs: table viewer refuses bots; its data answered through the WDS API');
@@ -875,6 +920,35 @@ async function live() {
       let st3 = 0; for (let k = 0; k < 3 && st3 !== 200; k++) { try { st3 = (await fetch(ab.url, { headers: { 'User-Agent': 'Mozilla/5.0' } })).status; } catch (e) {} }
       ok(st3 === 200, 'live step-10 source abActLapse (Alberta Insurance Act PDF) answers 200: ' + st3);
     }
+  }
+  // step 11: what comes back as claims. The two pinned IA files (IF, Lapse) are re-read through the data.gov.hk archive; every
+  // block row's premium and payment columns must still read the same, and the IF file's own "Total" premiums must equal the block's
+  // sum (no row left out). Statistics Canada's claims / reserves / investment vectors are re-read through WDS.
+  {
+    const h = D.REAL_DATA.hkClaims, L9 = D.REAL_DATA.hkLapse, api = 'https://api.data.gov.hk/v1/historical-archive/';
+    const read = async f => { for (let i = 0; i < 3; i++) { try {
+      const g = await fetch(api + 'get-file?url=' + encodeURIComponent(f.url) + '&time=' + f.archived, { cache: 'no-store' });
+      let b = Buffer.from(await g.arrayBuffer());
+      if (/^\s*\{/.test(b.slice(0, 20).toString('utf8'))) { const x = await fetch(JSON.parse(b.toString('utf8')).location, { cache: 'no-store' }); b = x.ok ? Buffer.from(await x.arrayBuffer()) : null; }
+      if (g.ok && b && md5(b) === f.md5) return b.toString('utf8').replace(/^﻿/, '').split(/\r?\n/).map(r => r.split(','));
+    } catch (e) {} } return []; };
+    const ifRows = await read(L9.files.inforce), lpRows = await read(L9.files.lapse);
+    const row = (rows, name) => (rows.find(r => r[0] === name) || []).slice(1).map(Number);
+    for (const [k, r] of Object.entries(h.rows)) {
+      const p = row(ifRows, r.name).slice(3, 6), q = row(lpRows, r.name).slice(11, 16);
+      ok(p.join() === r.prem.join() && q.join() === r.paid.join(), 'live IA 2024 ' + k + ' premiums (IF) and payments (Lapse) == pack: ' + p.join('/') + ' | ' + q.join('/'));
+    }
+    const tot = row(ifRows, 'Total').slice(3, 6);
+    ok(tot.length === 3 && Math.abs(D.sum(tot) - D.sumRows(h, 'all', 'prem')) < 1, 'live IA IF "Total" premiums ' + D.sum(tot) + ' == the block’s all-business sum (no class left out)');
+    const c = D.REAL_DATA.caClaims, vecs = Object.values(c.vectors);
+    let wj = [];
+    for (let i = 0; i < 3 && !(wj.length === vecs.length && wj.every(x => x.status === 'SUCCESS')); i++) { try {
+      const w = await fetch('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(vecs.map(v => ({ vectorId: v, latestN: 16 }))) });
+      wj = w.ok ? await w.json() : [];
+    } catch (e) {} }
+    const val = (v, q) => { const o = wj.find(x => x.object && x.object.vectorId === v); const pt = o && o.object.vectorDataPoint.find(p => p.refPer === q); return pt ? pt.value : undefined; };
+    for (const k of ['claims', 'reserves', 'investment'])
+      ok(D.REAL_DATA.caComm.quarters.every((q, i) => val(c.vectors[k], q) === c[k][i]), 'live Statistics Canada ' + c.table + ' ' + k + ' ' + c.period + ' == pack: ' + D.REAL_DATA.caComm.quarters.map(q => val(c.vectors[k], q)).join(','));
   }
   // bridges: the sibling anchors the Space links to must exist on the live sibling sites
   const get = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' }); if (r.ok) return await r.text(); } catch (e) {} } return ''; };

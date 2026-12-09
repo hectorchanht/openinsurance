@@ -208,8 +208,38 @@
                    annual: 3340, sum: 500000, age: 28,
                    cv: [0, 0, 0, 0, 0, 0, 0, 0, 0, 10550, 16180, 23560, 30900, 36105, 41805, 48030, 54800, 62150, 66755, 71500] },
     // Alberta: the Insurance Act's lapse rules (s. 651(3) grace, s. 658 reinstatement). Days and years as enacted.
-    abLapseRules: { src: 'abActLapse', read: '2026-12-09', graceDays: 30, industrialGraceDays: 28, reinstateDays: 30, reinstateYears: 2 }
+    abLapseRules: { src: 'abActLapse', read: '2026-12-09', graceDays: 30, industrialGraceDays: 28, reinstateDays: 30, reinstateYears: 2 },
+    // ---- step 11: what comes back as claims (read 2026-12-09) ----
+    // Hong Kong: the same two pinned IA files as step 9 (LT QR (IF) md5 54cc71e2..., LT QR (Lapse) md5 da718a30...), 2024, HK$ thousand,
+    // exactly as printed. prem = "Direct Premiums receivable": [single, non-single first-year, non-single renewal] (LT QR (IF), columns 4-6);
+    // paid = "Amount of benefit payments in the period": [total lapse / surrender, maturity / expiry, death / dread disease, cash value
+    // options, other claims and benefits] (LT QR (Lapse), columns 12-16). Rows by the files' own names. The retirement-scheme classes
+    // G and H are left out (the IF file counts them in a separate table). Class C (investment-linked) is one total in the Lapse file,
+    // so the product rows are participating + other business only.
+    hkClaims: { src: 'iaLt', files: ['inforce', 'lapse'], unit: 'HK$ thousand', read: '2026-12-09', period: '2024',
+                rows: {
+                  par:       { name: 'Participating Business-Total of Participating Business', prem: [75356336.456281, 100079957.354752, 222953784.584274], paid: [60729703.847234, 13293093.128255, 11248745.212136, 201489, 54637381.177368] },
+                  other:     { name: 'Other Businesses-Total of Other Businesses', prem: [10094414.949406, 15600013.37661, 53634899.58961], paid: [46825014.4552, 53502224.543853, 4015427.898583, -119229, 29722473.292561] },
+                  linked:    { name: 'Linked Long Term (Class C)-Total of Class C', prem: [11801642.6186, 1450523.79328, 10725378.9813], paid: [33486760.358736, 703814.00795, 803456.862044, 0, 6889370.51615] },
+                  parMed:    { name: 'Participating Business-Accident & Health (Medical)', prem: [0, 50223, 1464521], paid: [40576, 0, 24745, 0, 595265.052995] },
+                  otherMed:  { name: 'Other Businesses-Accident & Health (Medical)', prem: [3, 1486019.34234, 22457611.965], paid: [225172.35466, 1068556.648798, 472443.396416, 0, 14448278.330436] },
+                  parCi:     { name: 'Participating Business-Accident & Health (Critical Illness)', prem: [-45, 3612559.70175, 49791900.04951], paid: [843620.169723, 18835.74406, 4712349.299252, 85446, 4135445.339304] },
+                  otherCi:   { name: 'Other Businesses-Accident & Health (Critical Illness)', prem: [48, 156676.90566, 3107180.38987], paid: [84118.186428, 50030.264749, 942684.08554, 0, 460456.597253] },
+                  parTerm:   { name: 'Participating Business-Term', prem: [0, 8134, 228595.513618], paid: [734.59986, 823, 72889.805, 0, 80.73724] },
+                  otherTerm: { name: 'Other Businesses-Term', prem: [-2, 112095.51266, 1806260.96493], paid: [1991.231343, 9097, 614744.196579, -120736, 45282.47992] } },
+                groups: { all: ['par', 'other', 'linked'], medical: ['parMed', 'otherMed'], ci: ['parCi', 'otherCi'], term: ['parTerm', 'otherTerm'] } },
+    // Canada: Statistics Canada 33-10-0227-01, life, health and medical insurance carriers, Canada-wide, C$ million, the same four
+    // quarters of 2025 as caComm (whose revenue vector this figure reuses: one owner). Alberta is not split out; no split by product.
+    caClaims: { src: 'scQfs', table: '33-10-0227-01', read: '2026-12-09', period: '2025',
+                vectors: { claims: 1146160828, reserves: 1146160847, investment: 1146160805 },
+                claims: [10344, 10323, 10578, 10482],     // "Claims and benefits (policyholder or certificate holder benefits incurred and paid)"
+                reserves: [5882, 1600, 8965, 771],        // "Increase or decrease in insurance and investment contract liabilities"
+                investment: [3912, 3957, 3963, 4805] }    // "Investment revenue"
   };
+  // Step 11: one IA column summed over a group of rows (field 'prem' or 'paid'; i = column, or every column when i is undefined).
+  function sumRows(h, group, field, i) {
+    return sum(h.groups[group].map(function (k) { var a = h.rows[k][field]; return i === undefined ? sum(a) : a[i]; }));
+  }
   // Percentage change from a to b, rounded to dp decimals. Computed by OpenInsurance from the block.
   function sum(a) { return a.reduce(function (t, x) { return t + x; }, 0); }
   // How much of b is a, per 100 of b, rounded to dp decimals. Computed by OpenInsurance from the block.
@@ -1028,6 +1058,71 @@
           en: 'How much money Canadian or Alberta policyholders get back, or lose, on lapse and surrender. Searched 2026-12-09: Statistics Canada’s insurer tables and the federal regulator OSFI publish no split of surrender payments, so there is no Canadian count to set beside Hong Kong’s; the sample policy above shows one product’s guaranteed values, not what policyholders actually received.',
           zh: '加拿大或者 Alberta 保單持有人斷供同退保攞返幾多、蝕幾多。2026-12-09 查過：加拿大統計局嘅保險公司數據表同聯邦監管機構 OSFI 都冇分拆退保支付，所以冇加拿大數字可以同香港對照；上面嘅樣本保單只係一個產品嘅保證價值，唔係保單持有人實際攞返幾多。' }
       ]
+    },
+    {
+      id: 'what-comes-back-as-claims', jur: ['hk', 'ab'], checked: '2026-12-09',
+      sources: [src('iaLt'), src('scQfs')],
+      en: {
+        title: 'How much comes back as claims?',
+        q: 'Of the premiums families pay in, how much do insurers pay back out in a year — as claims, and as everything else?',
+        gist: 'Hong Kong’s regulator counts both sides of a year: the premiums insurers received and the money they paid out. Set side by side, more than half comes back out in the same year, but most of it is policies being cashed in, surrendered or maturing; claims on death and illness are the smaller part. Medical cover pays most of its premiums back as claims within the year; critical-illness cover, mostly sold as savings-type policies, pays far less in the same year. Canada counts its life and health insurers’ claims and benefits against their insurance revenue. Neither is what one family’s policy returns.',
+        body: [
+          'The words: premiums are what policyholders pay in; benefits are what insurers pay out — claims on death, illness or hospital bills, but also maturity payments, annuity payments and the cash paid on lapse or surrender. Setting one against the other gives a claims ratio: a year’s money in against a year’s money out, across all policies, not what any one family gets back.',
+          'Hong Kong counts both sides: the Insurance Authority’s quarterly long-term statistics give the premiums received by kind of policy, and its lapse table gives the benefits paid on the same kinds, split by why they were paid (see figures). More than half of what comes in goes out again in the same year — but most of what goes out is policies ending through surrender, lapse or maturity, not claims on death or illness.',
+          'Protection and savings behave differently: for medical cover, most of what comes in goes out as claims within the year, because the cover is renewed and priced year by year on the claims expected. Critical-illness cover in Hong Kong is mostly sold as participating policies with a savings value, and a much smaller share of its premiums is paid out in the year: the rest is held for claims and cash values later.',
+          'Canada counts insurers, not policies: Statistics Canada’s quarterly survey of financial statements gives what Canada’s life, health and medical insurers paid in claims and benefits against their insurance revenue, and also what they set aside for future claims and what they earned on investments. Alberta is not split out, and there is no split by kind of policy.',
+          'Why one year’s ratio is not a verdict: premiums received this year pay for claims in later years; insurers hold reserves and earn investment income on them; a growing book of young policies pays out little at first. A low ratio in one year does not mean the money is never paid, and a high one does not make a product good value. Read the figures as where the money goes, not as a price.',
+          'For your own policy, ask which part of the premium buys cover and which part builds a value: the benefit illustration shows the guaranteed and non-guaranteed values year by year, and for medical cover the schedule of benefits shows what a claim can pay. Those, not a market average, decide what comes back to your family.'
+        ],
+        deeper: [
+          'The ratios are computed by OpenInsurance from the regulator’s and Statistics Canada’s own tables. In Hong Kong, premiums are the table’s “premiums receivable” (single, first-year and renewal) and payments its “benefit payments in the period”; both are direct business, before reinsurance. The retirement-scheme classes are left out, because the premium table counts them separately.',
+          'The investment-linked class is in the totals but not in the product figures: the payments table gives it only as one total, so the medical, critical-illness and term figures cover participating and other business only.',
+          'Canada’s figures are an accounting count: insurance revenue under the current accounting standard is not the cash premiums paid in that year, and claims and benefits include annuity and other payments, not only claims on death or illness.',
+          'Hong Kong’s 2025 tables are not yet in the government archive, so 2024 is the latest year read; the figures move to 2025 when the archive holds them.'
+        ]
+      },
+      zh: {
+        title: '保費有幾多以索償攞返？',
+        q: '一家人畀咗嘅保費，保險公司一年內畀返幾多出嚟——當中幾多係索償，幾多係其他？',
+        gist: '香港監管機構兩邊都數：一年內保險公司收咗幾多保費，同畀出幾多錢。擺埋一齊睇，同一年有超過一半畀返出嚟，但大部分係保單退保、斷供或者期滿；身故同疾病索償只係細嗰部分。醫療保障大部分保費同年以索償畀返；危疾保障多數以儲蓄型保單賣，同年畀返少好多。加拿大統計局點算人壽同健康保險公司嘅索償及利益，對照佢哋嘅保險收入。兩樣都唔係一個家庭嘅保單攞返幾多。',
+        body: [
+          '用字：保費係保單持有人畀入去嘅錢；利益係保險公司畀出嚟嘅錢——身故、疾病或者醫療賬單嘅索償，亦包括期滿、年金同斷供或者退保時畀嘅現金。兩樣對照就係索償率：一年入嘅錢對一年出嘅錢，所有保單混埋，唔係任何一個家庭攞返幾多。',
+          '香港兩邊都數：保險業監管局嘅季度長期業務統計，按保單種類列出收咗幾多保費；佢嘅斷供表按同樣種類列出畀出幾多利益，再按點解畀分開（見下面數據）。收入嚟嘅錢，同一年有超過一半畀返出去——但畀出去嘅大部分係保單因退保、斷供或者期滿而終止，唔係身故或者疾病索償。',
+          '保障同儲蓄唔同：醫療保障收入嚟嘅大部分同年以索償畀返，因為保障逐年續、逐年按預計索償定價。香港嘅危疾保障多數以有儲蓄價值嘅分紅保單賣，保費同年畀返嘅比例細好多：其餘留起，畀將來嘅索償同現金價值。',
+          '加拿大數公司，唔數保單：加拿大統計局嘅季度財務報表調查，列出加拿大人壽、健康及醫療保險公司畀出幾多索償及利益，對照佢哋嘅保險收入，亦列出佢哋為將來索償撥備幾多、投資賺幾多。冇分拆 Alberta，亦冇按保單種類分。',
+          '點解一年嘅比率唔係結論：今年收嘅保費，係畀之後幾年嘅索償；保險公司持有儲備，仲用嚟賺投資收入；大量新保單頭幾年畀出好少。一年比率低，唔代表啲錢永遠唔畀；比率高，亦唔代表產品抵。當呢啲數字係錢去咗邊，唔係價錢。',
+          '你自己張單，要問保費邊部分買保障、邊部分積價值：利益說明逐年列出保證同非保證價值；醫療保障就睇保障表，列明一次索償最多賠幾多。決定你屋企攞返幾多嘅係呢啲，唔係市場平均數。'
+        ],
+        deeper: [
+          '比率由 OpenInsurance 用監管局同加拿大統計局自己嘅數據表計算。香港嘅保費係表上嘅「premiums receivable」（應收保費：整付、首年同續期），支付係「benefit payments in the period」（期內利益支付）；兩樣都係直接業務，未計再保險。退休計劃類別唔計，因為保費表另外分開數。',
+          '投資相連類別計入總數，但唔計入產品數字：支付表只畀佢一個總數，所以醫療、危疾同定期數字只包括分紅同其他業務。',
+          '加拿大嘅數字係會計數：按現行會計準則嘅保險收入唔等於當年畀入去嘅現金保費；索償及利益包括年金同其他支付，唔止身故或者疾病索償。',
+          '香港 2025 年嘅數據表未入政府歷史檔案，所以最新讀到係 2024 年；檔案有咗就更新到 2025 年。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'iaLt',
+          en: 'Hong Kong Insurance Authority, provisional long-term statistics, 2024 (January to December), all direct long-term business except the retirement-scheme classes G and H: premiums receivable HK$501,697 million (table “LT QR (IF)”: single premiums HK$97,252 million, first-year HK$117,130 million, renewal HK$287,314 million); benefits paid in the year HK$315,940 million (table “LT QR (Lapse)”, its benefit-payment columns: lapse and surrender HK$141,041 million, maturity or expiry HK$67,499 million, death or dread disease HK$16,068 million, cash value options HK$82 million, other claims and benefits HK$91,249 million) — about 63 dollars paid out for every 100 received, and about 21 of them as death, dread disease and other claims (HK$107,317 million). Totals and shares computed by OpenInsurance; premiums and payments are counted in the same year but are not the same policies. Read 2026-12-09 from the government’s open-data archive (dataset ia-ialtb-lstatsq2024q4).',
+          zh: '香港保險業監管局，長期業務臨時統計，2024 年（一月至十二月），所有直接長期業務，退休計劃 G、H 類除外：應收保費 HK$501,697 million（百萬）（表「LT QR (IF)」：整付保費 HK$97,252 million、首年 HK$117,130 million、續期 HK$287,314 million）；同年支付利益 HK$315,940 million（表「LT QR (Lapse)」嘅利益支付欄：斷供及退保 HK$141,041 million、期滿或到期 HK$67,499 million、身故或嚴重疾病 HK$16,068 million、現金價值選項 HK$82 million、其他索償及利益 HK$91,249 million）——每收 100 蚊大約畀出 63 蚊，當中大約 21 蚊係身故、嚴重疾病同其他索償（HK$107,317 million）。總數同比例由 OpenInsurance 計算；保費同支付喺同一年點算，但唔係同一批保單。2026-12-09 喺政府資料一線通歷史檔案讀取（數據集 ia-ialtb-lstatsq2024q4）。' },
+        { label: 'official', src: 'iaLt',
+          en: 'The same tables, medical policies (accident and health — medical; participating and other business): premiums HK$25,458 million; paid HK$16,875 million, HK$15,044 million of it under “other claims and benefits” — about 66 dollars paid out for every 100 received, 59 of them under that column (computed by OpenInsurance).',
+          zh: '同樣嘅表，醫療保單（意外及健康——醫療；分紅同其他業務）：保費 HK$25,458 million；支付 HK$16,875 million，其中 HK$15,044 million 列喺「other claims and benefits」（其他索償及利益）——每收 100 蚊大約畀出 66 蚊，當中 59 蚊喺嗰欄（由 OpenInsurance 計算）。' },
+        { label: 'official', src: 'iaLt',
+          en: 'The same tables, critical-illness policies (accident and health — critical illness; participating and other business): premiums HK$56,668 million, about 94 of every 100 dollars of it on participating policies; paid HK$11,333 million, HK$5,655 million of it on death or dread disease — about 20 dollars paid out for every 100 received, 10 of them on death or dread disease (computed by OpenInsurance).',
+          zh: '同樣嘅表，危疾保單（意外及健康——危疾；分紅同其他業務）：保費 HK$56,668 million，每 100 蚊大約 94 蚊係分紅保單；支付 HK$11,333 million，其中 HK$5,655 million 係身故或嚴重疾病——每收 100 蚊大約畀出 20 蚊，當中 10 蚊係身故或嚴重疾病（由 OpenInsurance 計算）。' },
+        { label: 'official', src: 'iaLt',
+          en: 'The same tables, term policies (participating and other business): premiums HK$2,155 million — about 0.4 of every 100 premium dollars in the table; HK$688 million paid on death or dread disease — about 32 dollars for every 100 received (computed by OpenInsurance).',
+          zh: '同樣嘅表，定期保單（分紅同其他業務）：保費 HK$2,155 million——大約係表上每 100 蚊保費入面嘅 0.4 蚊；身故或嚴重疾病支付 HK$688 million——每收 100 蚊大約畀出 32 蚊（由 OpenInsurance 計算）。' },
+        { label: 'official', src: 'scQfs',
+          en: 'Statistics Canada, table 33-10-0227-01 (Quarterly Survey of Financial Statements), life, health and medical insurance carriers, Canada-wide, the four quarters of 2025: “claims and benefits (policyholder or certificate holder benefits incurred and paid)” C$41,727 million against “insurance revenue (net premiums)” C$57,734 million — about 72 dollars for every 100 of insurance revenue (computed by OpenInsurance). In the same year they set aside C$17,218 million more for future claims (“increase or decrease in insurance and investment contract liabilities”) and earned C$16,637 million of investment revenue. Alberta not split out; read 2026-12-09.',
+          zh: '加拿大統計局，表 33-10-0227-01（季度財務報表調查），人壽、健康及醫療保險公司，全加拿大，2025 年四個季度：「claims and benefits (policyholder or certificate holder benefits incurred and paid)」（索償及利益）C$41,727 million，對照「insurance revenue (net premiums)」（保險收入，淨保費）C$57,734 million——每 100 蚊保險收入大約 72 蚊（由 OpenInsurance 計算）。同年佢哋為將來索償多撥備 C$17,218 million（「increase or decrease in insurance and investment contract liabilities」），投資收入 C$16,637 million。冇分拆 Alberta；2026-12-09 讀取。' },
+        { label: 'unverified',
+          en: 'What share of premiums comes back as claims for one kind of policy in Canada or Alberta — medical, critical illness or term. Searched 2026-12-09: Statistics Canada’s insurer accounts count life, health and medical insurers together, Canada-wide, with no split by product or province, and no Canadian government table sets claims against premiums by product.',
+          zh: '加拿大或者 Alberta 某一種保單——醫療、危疾或者定期——保費有幾多以索償畀返。2026-12-09 查過：加拿大統計局嘅保險公司賬目將人壽、健康及醫療保險公司合埋點算，全加拿大，冇按產品或者省份分；加拿大冇政府數據表按產品將索償對照保費。' },
+        { label: 'unverified',
+          en: 'How much of what one family pays in over the life of a policy comes back to that family. Searched 2026-12-09: both places publish a year’s premiums and a year’s payments across all policies; no public table follows the same policies from the first premium to the last payment.',
+          zh: '一個家庭成張保單期內畀咗幾多、攞返幾多。2026-12-09 查過：兩地都只公布一年內所有保單嘅保費同支付；冇公開數據表由第一期保費到最後一筆支付追蹤同一批保單。' }
+      ]
     }
   ];
 
@@ -1118,8 +1213,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The fourteen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
-    zh: { contents: '十四篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
+    en: { contents: 'The fifteen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
+    zh: { contents: '十五篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -1182,7 +1277,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, perPolicy: perPolicy, sum: sum, dieBefore65: dieBefore65, pctChange: pctChange,
+    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
