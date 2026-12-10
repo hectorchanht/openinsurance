@@ -1651,7 +1651,7 @@
     });
     var uv = unverifiedList(now);
     h.push('<article class="card dx" id="d-not-verified"><h3><a class="anchor" href="#d-not-verified">' + esc(u.notVerified) + '</a></h3><p class="dx-gist">' + esc(u.notVerifiedLead) + '</p><ul class="dx-figs">');
-    uv.forEach(function (x) { h.push('<li data-label="unverified">' + pill('unverified', l) + '<span>' + esc(x.f[l]) + ' <a class="cite" href="#d-' + x.d.id + '">' + esc(x.d[l].title) + '</a></span></li>'); });
+    uv.forEach(function (x) { h.push('<li data-label="unverified">' + pill('unverified', l) + '<span>' + esc(x.f[l]) + ' <a class="cite cite-title" href="#d-' + x.d.id + '">' + esc(x.d[l].title) + '</a></span></li>'); });
     h.push('</ul></article>');
     return h.join('');
   }

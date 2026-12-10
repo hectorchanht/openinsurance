@@ -583,6 +583,14 @@ global.DawnSpace = loadShared();
   ok(/covers only the non-guaranteed part/.test(d.en.body[2]) && /只計非保證部分/.test(d.zh.body[2]), 'step 14 caveat: a fulfilment ratio covers only the non-guaranteed part, EN + 繁中');
 }
 
+// --- no horizontal scroll at 390 px: a dissection title cited in "Not verified" must be allowed to wrap (step 14's long title
+// overflowed the page to 479 px when every .cite was nowrap) -------------------------------------------------------------
+{
+  const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), nv = D.renderHTML('en', NOW).split('id="d-not-verified"')[1] || '';
+  const titleLinks = (nv.match(/<a class="[^"]*" href="#d-[^"]+">/g) || []).filter(x => !/class="anchor"/.test(x));
+  ok(titleLinks.length === D.unverifiedList(NOW).length && titleLinks.every(x => /class="cite cite-title"/.test(x)) && /\.cite-title\{white-space:normal;overflow-wrap:anywhere\}/.test(page), 'Not verified: every cited dissection title is a wrapping link (cite-title), so long titles never widen the page');
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
