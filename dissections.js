@@ -1,4 +1,4 @@
-/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) one on where the rest goes (step 12) and one on what happens if the insurer fails (step 13).
+/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) one on where the rest goes (step 12) one on what happens if the insurer fails (step 13) and one on bonuses promised and paid (step 14).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -43,8 +43,8 @@
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
                'assuris.ca', 'justice.gc.ca'],
-    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca'],
-    reported: ['alea.care', 'dlapiper.com']
+    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com'],
+    reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com']
   };
 
   var S = {
@@ -103,7 +103,20 @@
     assuris:  { url: 'https://assuris.ca/how-am-i-protected/', kind: 'official', title: 'Assuris (Canadian Life and Health Insurance Compensation Corporation, the life and health insurers’ protection body) — How am I protected? and its Memorandum of Operation, as amended and restated 20 May 2026, s. 3.02: its own coverage rules' },
     assurisMoo: { url: 'https://assuris.ca/wp-content/uploads/2024/05/Memorandum-of-Operation_Amended-and-restated-May-25-2023.pdf', kind: 'official', title: 'Assuris — Memorandum of Operation, as amended and restated 20 May 2026 (PDF), ss. 2.01, 3.02: who and what is covered, maximum protection per covered person per policy, separately for each member insurer' },
     wura:     { url: 'https://laws-lois.justice.gc.ca/eng/acts/w-11/FullText.html', kind: 'official', title: 'Winding-up and Restructuring Act, RSC 1985 c W-11 (Justice Laws, Canada) — Part III, ss. 161, 162: order of payment when an insurer is wound up, transfer or reinsurance of policies' },
-    abActFail: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 57, 182, 817–819: provisional liquidator, insolvent provincial companies, compensation associations' }
+    abActFail: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 57, 182, 817–819: provisional liquidator, insolvent provincial companies, compensation associations' },
+    // ---- step 14: bonuses promised and paid (read 2026-12-10) ----
+    aiaFr:    { url: 'https://www.aia.com.hk/en/products/further-product-information/participating-products/fulfillment-ratio', kind: 'market', title: 'AIA Hong Kong — Fulfillment ratios of participating products, reporting year 2025 (the page and the data file it reads, fulfillment-ratio.json): the insurer’s own published ratios' },
+    chubbFr:  { url: 'https://www.chubb.com/content/dam/chubb-sites/chubb/hk-en/pdf/historical-fulfillment-ratios_eng_2022-v2.6.pdf', kind: 'market', title: 'Chubb Life Hong Kong — Historical Fulfillment Ratios for Participating Insurance Plans, reporting year 2022 (PDF dated 31 March 2023): the insurer’s own published ratios' },
+    hsbcFr:   { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/insurance/misc/fulfullment-ratio-leaflet.pdf', kind: 'reported', title: 'HSBC Life (Hong Kong) — fulfillment ratio leaflet (PDF): an insurer’s own account of the Insurance Authority’s disclosure rule (GL16), read second-hand because ia.org.hk refuses automated reading' },
+    millimanFr: { url: 'https://media.milliman.com/v1/media/edge/images/millimaninc5660-milliman6442-prod27d5-0001/media/Milliman/PDFs/2026-Articles/5-1-26_The-Milliman-Fulfillment-Ratio-Index-2026.pdf', kind: 'reported', title: 'Milliman — The Milliman Fulfillment Ratio Index, 1 May 2026 (PDF): an actuarial consultancy’s average of ten Hong Kong insurers’ own published ratios, 2017–2024' },
+    icaDir:   { url: 'https://laws-lois.justice.gc.ca/eng/acts/I-11.8/page-15.html', kind: 'official', title: 'Insurance Companies Act, SC 1991 c 47 (Justice Laws, Canada, current to 29 Nov 2026) — s. 165(2)(e): the directors must set a policy for dividends and bonuses to participating policyholders' },
+    icaPar:   { url: 'https://laws-lois.justice.gc.ca/eng/acts/I-11.8/page-37.html', kind: 'official', title: 'Insurance Companies Act, SC 1991 c 47 (Justice Laws, Canada, current to 29 Nov 2026) — ss. 456–464: participating accounts, the actuary’s reports, dividends declared under the dividend policy' },
+    osfiE16:  { url: 'https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/participating-account-management-disclosure-participating-policyholders-adjustable-policyholders', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada) — Guideline E-16, Participating account management and disclosure to participating policyholders and adjustable policyholders (18 Jan 2023)' },
+    abActPar: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 300: dividends on participating policies of Alberta-incorporated insurers' },
+    osfiLf2:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, LF2 (Life Supervisory Quarterly Return), Total Canadian Life Companies: policyholder dividends and experience rating refunds, by province' },
+    eqDsir:   { url: 'https://cdn.equitable.ca/forms/unsecured/insurance/1505.pdf', kind: 'market', title: 'Equitable Life of Canada — Dividend scale interest rate, 30-year historical performance, 1991–2020 (form 1505, 2021/02/10): the insurer’s own series' },
+    eqDiv:    { url: 'https://www.equitable.ca/contact-us/dividend-information', kind: 'market', title: 'Equitable Life of Canada — Dividend information: the dividend scale for 1 July 2026 to 30 June 2027, and what an illustration is' },
+    clFacts:  { url: 'https://www.canadalife.com/content/dam/canadalife/documents/insurance/par-whole-life-insurance/en/canada-life-financial-facts.pdf', kind: 'market', title: 'Canada Life — Participating life insurance financial facts, 2025 (PDF): the insurer’s own dividend scale interest rate and its averages' }
   };
 
   // ---- Roadmap step 5: the real-data block. ONE owner of every table value the two real-data dissections quote,
@@ -316,8 +329,74 @@
     // amount or 90% of the benefit, whichever is higher", per covered person per policy, separately for each member insurer.
     assuris: { src: 'assuris', read: '2026-12-09', memo: '20 May 2026', memoMd5: 'b02c209b5615ad7768771ab344ea5267', pct: 90,
                limits: { death: 1000000, health: 250000, income: 5000, cash: 100000, accumulated: 100000, segregated: 100000 },
-               examples: [{ benefit: 750000, kept: 750000 }, { benefit: 1500000, kept: 1350000 }] }
+               examples: [{ benefit: 750000, kept: 750000 }, { benefit: 1500000, kept: 1350000 }] },
+    // ---- step 14: bonuses promised and paid (read 2026-12-10) ----
+    // Hong Kong, market: AIA's own fulfilment ratios, reporting year 2025, read from the data file its page loads (md5 pinned;
+    // `node test.js --live` re-reads it and recomputes the tally with fulfilTally). AD = annual dividends; `years` are the policy
+    // issue years the file groups policies by (policy year 1 = issued 2024). Rows are copied exactly as printed (footnote marks dropped).
+    hkFr: { src: 'aiaFr', read: '2026-12-10', reportYear: 2025, products: 81, withAD: 56,
+            json: 'https://www.aia.com.hk/content/dam/hk-wise/json/further-product-information/2026/fulfillment-ratio.json',
+            md5: 'f7b514a8b8c0673aac7298d56cbbb21c', kind: 'AD', upTo: 2019,
+            tally: { cells: 167, below: 145, at: 4, above: 18, min: 61, median: 82, max: 125 },
+            tallyAll: { cells: 240, below: 158, at: 44, above: 38, min: 61, median: 88, max: 140 },
+            years: ['2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015', 'Before 2015'],
+            rows: [{ en: 'Spring Income Insurance Plan', zh: '「活出精彩」入息保險計劃', ratios: ['100%', '100%', '100%', '100%', '98%', '95%', '95%', '95%', '94%', '94%', '94%'] },
+                   { en: 'Golden Years Income Insurance Plan', zh: '「年金寶」入息保險計劃', ratios: ['100%', '100%', '100%', '111%', '99%', '83%', '83%', '84%', '85%', '85%', '77%'] },
+                   { en: 'Excel Graded Premium Whole Life AP', zh: '「才雋之寶」終身壽險連額外保障計劃', ratios: ['Closed to sales', 'Closed to sales', 'N.A.', '112%', '125%', '125%', '125%', '124%', '122%', '119%', '112%'] }] },
+    // Hong Kong, market: Chubb Life's own PDF (reporting year 2022, dated 31 March 2023; newer editions are drawn by script and not
+    // readable here). Accumulated dividends and interest; columns are policies effective 2021 … 2012, then on or before 2011.
+    hkFrChubb: { src: 'chubbFr', read: '2026-12-10', reportYear: 2022, dated: '31 March 2023', md5: '030f1655b8a569da0882d52a32a54eec',
+                 rows: { cwlHKD: ['N/A', 'N/A', '100%', '99%', '99%', '99%', '86%', '86%', '88%', '87%', '88%'],
+                         cwlUSD: ['100%', '99%', '99%', '99%', '99%', '99%', '96%', '96%', '97%', '97%', '97%'],
+                         flexiHKD: ['100%', '65%', '64%', '66%', '67%', '73%', '76%', '61%', '61%', '63%', '69%'],
+                         flexiUSD: ['100%', '99%', '99%', '99%', '95%', '85%', '82%', '75%', '78%', '80%', '84%'] } },
+    // Hong Kong, reported: the IA's disclosure rule (GL16) as an insurer and a consultancy state it — ia.org.hk refuses automated
+    // reading (HTTP 403), so the rule's own text is not read here. Milliman's index: ten insurers, simple average, its own words.
+    hkFrRule: { read: '2026-12-10', hsbcMd5: 'a0d1cb349ce747da3461bd528a95298a', millimanMd5: 'e76a10bae663e9d859822ab2f4ed1e40',
+                hsbcQuote: 'insurance companies are required to disclose the annual fulfillment ratios of all their participating products as indications of past performance',
+                since: 'January 2017', insurers: 10, sharePct: 85, peak: 95, peakYear: 2019, y2023: 90, y2024: 89, capsFrom: '1 July 2025' },
+    // Canada / Alberta, official: what the law and OSFI say about dividends (phrases `--live` re-reads).
+    caPar: { read: '2026-12-10', icaCurrentTo: '2026-11-29', e16Date: '18 Jan 2023',
+             quotes: { s165: 'a policy for determining the dividends and bonuses to be paid to the participating policyholders',
+                       s464: 'in accordance with its dividend or bonus policy',
+                       s464b: 'fairness to participating policyholders',
+                       e16a: 'dividends cannot be guaranteed',
+                       e16b: 'dividends may be reduced',
+                       e16c: 'policy dividend and investment performance illustrations',
+                       ab300: 'may declare, and the company may pay or otherwise satisfy' } },
+    // Canada / Alberta, official: OSFI's LF2 open data, Total Canadian Life Companies (id 1000008), year to date at fiscal Q4,
+    // C$ thousand as the file holds them. The line includes group experience rating refunds — not participating dividends alone.
+    caDiv: { src: 'osfiLf2', read: '2026-12-10', id: '1000008',
+             csv: 'https://open.canada.ca/data/dataset/1358284b-26e7-4c69-abd8-398d3da2c270/resource/563aa4bf-dc3d-4ece-8669-dd68dd6c2fbf/download/life_insurance_companies_quarterly_lf2.csv',
+             points: { total: 'P9501085033', canada: 'P9501085023', alberta: 'P9501085009' },
+             years: { 2023: { total: 4629144, canada: 4612032, alberta: 437263 },
+                      2024: { total: 4841548.64, canada: 4820061.64, alberta: 557778.42 },
+                      2025: { total: 5026274, canada: 5002080, alberta: 606216 } } },
+    // Canada, market: Equitable Life's own dividend scale interest rate (form 1505, 1991–2020, md5 pinned) and its current scale
+    // (its page, phrases re-read); Canada Life's own rate and averages (2025 financial facts PDF, md5 pinned). A scale interest rate
+    // is one input to the dividend, not the dividend, and not a fulfilment ratio.
+    eqDsir: { src: 'eqDsir', read: '2026-12-10', md5: '9922406a5dacf6bf3878443057f134fe', form: '1505 (2021/02/10)', from: 1991,
+              rates: [11.3, 10.7, 10.7, 10.2, 10.2, 9.6, 10.0, 9.1, 8.8, 8.8, 8.8, 8.8, 8.4, 8.2, 8.2, 7.9, 7.9, 7.9, 7.4, 7.1, 7.1, 6.8, 6.8, 6.8, 6.8, 6.5, 6.5, 6.4, 6.2, 6.2],
+              now: 6.40, nowPeriod: '1 July 2026 to 30 June 2027',
+              quotes: { now: 'stay at 6.40%', illus: 'was not a projection or an estimate of future performance' } },
+    clDsir: { src: 'clFacts', read: '2026-12-10', md5: '149604d36e88ae89d5f977b40940327e', y2025: 5.75,
+              avg: { 5: 5.42, 10: 5.44, 20: 6.31, 30: 7.10, 60: 8.59 }, next: 6.00, nextFrom: '1 July 2026', paidBillion: 1.8 }
   };
+  // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
+  // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
+  function fulfilTally(j, kind, upTo) {
+    var v = [];
+    (j.pData || []).forEach(function (p) { (p[kind] || []).forEach(function (g) { (g.data || []).forEach(function (d) {
+      var y = d.year === 'Before 2015' ? 0 : +d.year;
+      var m = /^(\d+)%(\(\d+\))?$/.exec(String(d.ratio).replace(/<[^>]*>/g, '').trim());
+      if (m && (upTo === undefined || y <= upTo)) v.push(+m[1]);
+    }); }); });
+    v.sort(function (a, b) { return a - b; });
+    return { cells: v.length, below: v.filter(function (x) { return x < 100; }).length, at: v.filter(function (x) { return x === 100; }).length,
+             above: v.filter(function (x) { return x > 100; }).length, min: v[0], median: v[(v.length - 1) >> 1], max: v[v.length - 1] };
+  }
+  // Step 14: how a published rate moved from one year to the next (lowered / raised / unchanged). Computed by OpenInsurance.
+  function scaleMoves(r) { var m = { down: 0, up: 0, same: 0 }; for (var i = 1; i < r.length; i++) m[r[i] < r[i - 1] ? 'down' : r[i] > r[i - 1] ? 'up' : 'same']++; return m; }
   // Step 13: what a policyholder keeps under a "full up to X, then a share" rule, both computed by OpenInsurance from the block.
   // Proposed HK scheme (not law): 100% of the first `full`, `pct`% of the rest, never above `limit`.
   function ppsPays(amount, h) { return Math.min(h.limit, amount <= h.full ? amount : h.full + Math.round((amount - h.full) * h.beyondPct / 100)); }
@@ -1360,6 +1439,92 @@
           en: 'The capital ratios of Hong Kong’s insurers, one by one or as a market. Searched 2026-12-09: the Insurance Authority’s statistics are on ia.org.hk, which refuses automated reading (HTTP 403); data.gov.hk holds the IA’s premium, policy and payment tables and the industry balance sheet, but no capital-adequacy file. Insurers’ own public disclosures under the risk-based capital regime were not read here.',
           zh: '香港保險公司嘅資本比率，逐間或者全市場。2026-12-09 查過：保險業監管局嘅統計喺 ia.org.hk，網站拒絕自動讀取（HTTP 403）；data.gov.hk 有監管局嘅保費、保單同支付數據表同行業資產負債表，但冇資本充足檔案。呢度未讀保險公司按風險為本資本制度自己公開嘅資料。' }
       ]
+    },
+    {
+      id: 'bonuses-promised-and-paid', jur: ['hk', 'ab'], checked: '2026-12-10',
+      sources: [src('hsbcFr'), src('millimanFr'), src('aiaFr'), src('chubbFr'), src('icaDir'), src('icaPar'), src('osfiE16'), src('abActPar'), src('osfiLf2'), src('eqDsir'), src('eqDiv'), src('clFacts')],
+      en: {
+        title: 'Bonuses promised and paid: how much of the illustration comes true?',
+        q: 'The adviser showed us a table where the policy grows large over the years. How much of that is guaranteed, and how much have insurers actually paid on policies like it?',
+        gist: 'A savings-type (participating) policy has two parts: a guaranteed part the insurer must pay, and a non-guaranteed part — bonuses or dividends — that the insurer decides each year. The big numbers in the table at sale usually lean on the non-guaranteed part, worked out on the insurer’s own assumptions. In Hong Kong, insurers must publish each year how much of the illustrated non-guaranteed benefits they actually paid on past policies (the fulfilment ratio); most published ratios for policies that have run a few years are below the illustration, some are above, and they differ by product, currency and year of issue. In Canada the law lets directors declare dividends under a policy they set, the regulator requires the policyholder to be told dividends can be cut, and insurers publish the interest rate their dividend scale uses — which has fallen over decades — but no one publishes how much of the original illustrations was paid. Illustrations are not guarantees; past fulfilment is not a promise.',
+        body: [
+          'The words: a participating policy shares in the insurer’s results. Its guaranteed cash value is what the contract promises. Bonuses (Hong Kong: reversionary and terminal bonuses) or dividends (annual and terminal dividends) are extra amounts the insurer declares, depending on investment returns, claims, expenses and lapses — they can be higher or lower than shown. A benefit illustration is the table at sale: it shows what the policy would be worth if the insurer’s assumptions held. A fulfilment ratio compares what was actually declared or paid with what was illustrated for the same group of policies: 100 means paid as illustrated, below 100 means less.',
+          'Hong Kong: the Insurance Authority’s guideline on underwriting long-term insurance requires insurers to publish fulfilment ratios for their participating products every year (read here as insurers and a consultancy state it, because the regulator’s own site refuses automated reading — see figures). One consultancy’s average of the ten largest insurers’ ratios fell after 2019. One large insurer’s own 2025 file shows most annual-dividend ratios for policies issued in 2019 or earlier below 100, a few above; another insurer’s older file shows the same plan paying differently by currency and year of issue (see figures).',
+          'Read a fulfilment ratio with care. It covers only the non-guaranteed part, not the whole policy value, so a ratio above 100 does not mean the policy doubled. It pools many policies of one product, so your own policy can differ. Young policies often show 100 simply because little has been declared yet. Policies that lapsed drop out of some ratios. And one product’s ratio is not the company: the same insurer can pay well on one plan and poorly on another.',
+          'Canada / Alberta: federal law lets the directors of a life insurer declare dividends on participating policies under a dividend policy they set, after the actuary reports on its fairness — declared, not owed. Alberta’s Insurance Act says the same for insurers it incorporates. OSFI’s guideline requires insurers to tell policyholders each year that dividends cannot be guaranteed and may be reduced, and names point-of-sale illustrations as part of what policyholders are led to expect (see figures).',
+          'What Canadian insurers publish is the dividend scale interest rate — the investment rate their dividend scale assumes, smoothed over years — and the total paid. One insurer’s rate was lowered at fourteen of its twenty-nine yearly changes and raised once; a policy illustrated at an early scale would have paid less than its illustration if the scale had stayed at that level. A scale rate is one input, not the dividend, and no regulator or insurer checked here publishes illustrated-against-paid for Canadian policies (see figures).',
+          'What this means for you: read the guaranteed column first and ask whether the policy still makes sense on that alone. Treat the non-guaranteed column as one possible path. Before buying, look up the insurer’s published fulfilment ratios for that product (Hong Kong) or its dividend scale history (Canada), across all years of issue, not one good row. Past fulfilment is not a promise, one product’s ratio is not the company, and an illustration is not a guarantee. Education, never advice.'
+        ],
+        deeper: [
+          'How Hong Kong insurers define the ratio (their published notes): for annual dividends, accumulated dividends and interest actually credited against the amounts illustrated at sale, for the policies in force; for reversionary bonuses, the bonuses declared against those illustrated; for terminal dividends and bonuses, the amounts actually paid on policies that ended in the year against those illustrated. Ratios are shown by product series and year of issue, rounded, for products with new policies issued since 2010. Some insurers also publish a total ratio that includes the guaranteed part.',
+          'Why ratios moved: insurers set illustrations with their own long-term investment assumptions; when returns on bonds and Hong Kong shares fell short, declarations fell below the illustrations. A consultancy reports that caps on the rates insurers may use in illustrations took effect in 2025, which may raise future ratios simply by lowering what is illustrated — a higher ratio then would not mean more money.',
+          'Canada’s participating accounts are kept separate from the insurer’s other business, and the actuary must report on the fairness of how income and expenses are allocated to them and of each proposed dividend. OSFI also asks insurers to publish the current and the five-, ten- and twenty-year average dividend scale interest rate in their annual disclosure.',
+          'Market-wide, Canada’s life insurers report the dividends and experience refunds they pay each year, by province, to OSFI; that line includes group-insurance refunds, so it shows scale, not what participating policyholders were promised.'
+        ]
+      },
+      zh: {
+        title: '紅利承諾同實際派發：銷售時嘅預期有幾多真係兌現？',
+        q: '顧問畀我哋睇一張表，張單年年大好多。當中有幾多係保證？保險公司喺類似嘅保單實際派咗幾多？',
+        gist: '儲蓄型（分紅）保單有兩部分：保險公司一定要畀嘅保證部分，同保險公司每年決定嘅非保證部分——紅利或者分紅。銷售時張表入面嘅大數，通常靠非保證部分，按保險公司自己嘅假設計出嚟。香港保險公司每年要公布以往保單實際派咗銷售時預期嘅非保證利益幾多（分紅實現率）；生效咗幾年嘅保單，公布嘅實現率大部分低過預期，有啲高過，而且逐個產品、逐種貨幣、逐個發單年度唔同。加拿大法例准董事按佢哋自己定嘅政策宣布分紅，監管機構要求話畀保單持有人知分紅可以減，保險公司公布佢哋分紅表用嘅利率——幾十年嚟跌咗——但冇人公布當初嘅預期有幾多真係派咗。預期唔係保證；以往嘅實現率唔係承諾。',
+        body: [
+          '用字：分紅保單分享保險公司嘅業績。保證現金價值係合約承諾嘅數。紅利（香港：復歸紅利同終期紅利）或者分紅（週年分紅同終期分紅）係保險公司宣布嘅額外金額，視乎投資回報、索償、開支同斷供——可以高過或者低過張表顯示。利益說明係銷售時嗰張表：顯示如果保險公司嘅假設成立，張單會值幾多。分紅實現率將同一批保單實際宣布或者派發嘅，同預期嘅比較：100 即係照預期派，低過 100 即係少咗。',
+          '香港：保險業監管局嘅長期保險業務承保指引要求保險公司每年公布分紅產品嘅實現率（呢度經保險公司同一間顧問公司嘅講法讀，因為監管局網站拒絕自動讀取——見下面數據）。一間顧問公司將十大保險公司嘅實現率平均，2019 年之後跌咗。一間大保險公司自己 2025 年嘅檔案顯示，2019 年或者之前發出嘅保單，大部分週年分紅實現率低過 100，少數高過；另一間保險公司較舊嘅檔案顯示，同一個計劃按貨幣同發單年度派得唔同（見下面數據）。',
+          '睇實現率要小心。佢只計非保證部分，唔係成張單嘅價值，所以實現率高過 100 唔代表張單翻倍。佢將一個產品好多張單合埋計，你自己張單可以唔同。新保單好多時顯示 100，只係因為未宣布到幾多。斷咗嘅保單喺部分實現率入面唔計。仲有，一個產品嘅實現率唔代表間公司：同一間保險公司可以喺一個計劃派得好，另一個計劃派得差。',
+          '加拿大／Alberta：聯邦法例准人壽保險公司董事喺精算師報告公平性之後，按佢哋自己定嘅分紅政策宣布分紅保單嘅分紅——係宣布，唔係欠落。Alberta 保險法對喺 Alberta 註冊嘅保險公司講法一樣。OSFI 嘅指引要求保險公司每年話畀保單持有人知分紅唔能夠保證、可以減少，並指出銷售時嘅說明係保單持有人預期嘅來源之一（見下面數據）。',
+          '加拿大保險公司公布嘅係分紅表利率——佢哋分紅表假設嘅投資回報率，經多年平滑——同埋總共派咗幾多。一間保險公司二十九次轉年入面有十四次減利率、一次加；按早年分紅表做嘅說明，如果分紅表維持喺嗰個水平，實際就會派少過說明。分紅表利率只係其中一個因素，唔係分紅本身；呢度查過嘅監管機構同保險公司，都冇公布加拿大保單預期對照實際派發（見下面數據）。',
+          '對你嘅意思：先睇保證嗰欄，問自己單靠嗰欄張單仲啱唔啱。非保證嗰欄當係其中一個可能。買之前，搵保險公司公布嗰個產品嘅實現率（香港）或者分紅表歷史（加拿大），睇晒所有發單年度，唔好淨係睇一行好嘅。以往嘅實現率唔係承諾，一個產品嘅實現率唔代表間公司，利益說明唔係保證。教育，唔係建議。'
+        ],
+        deeper: [
+          '香港保險公司點樣定義實現率（佢哋公布嘅註釋）：週年分紅，係有效保單實際累積嘅分紅同利息，對照銷售時預期嘅金額；復歸紅利，係宣布嘅紅利對照預期；終期分紅同紅利，係年內終止嘅保單實際派發嘅金額對照預期。實現率按產品系列同發單年度列出，四捨五入，涵蓋 2010 年起有新保單嘅產品。有啲保險公司亦公布包括保證部分嘅總實現率。',
+          '點解實現率會變：保險公司用自己嘅長期投資假設做說明；債券同香港股票回報唔夠，宣布嘅金額就低過說明。一間顧問公司報道，限制說明可用利率嘅上限喺 2025 年生效，將來嘅實現率可能單純因為預期數調低而上升——到時實現率高咗，唔代表錢多咗。',
+          '加拿大嘅分紅賬戶同保險公司其他業務分開，精算師要報告收入同開支分配畀佢哋是否公平，同每次建議嘅分紅是否公平。OSFI 亦要求保險公司喺年度披露公布今年同五年、十年、二十年平均分紅表利率。',
+          '全市場方面，加拿大人壽保險公司每年按省份向 OSFI 申報派出嘅分紅同經驗退款；嗰行包括團體保險退款，所以只顯示規模，唔係分紅保單持有人當初獲承諾幾多。'
+        ]
+      },
+      figures: [
+        { label: 'reported', src: 'hsbcFr',
+          en: 'Hong Kong rule, as an insurer states it (HSBC Life’s leaflet; the Insurance Authority’s own site refuses automated reading, HTTP 403): under the IA’s Guidance Note on Underwriting Long Term Insurance Business (other than Class C Business) (GL16), “insurance companies are required to disclose the annual fulfillment ratios of all their participating products as indications of past performance”. The leaflet’s own warning: the non-guaranteed benefits on a proposal are projections, and the actual amounts paid can be higher or lower. Read 2026-12-10.',
+          zh: '香港規則，按一間保險公司嘅講法（滙豐人壽單張；保險業監管局網站拒絕自動讀取，HTTP 403）：根據監管局《承保長期保險業務（C 類業務除外）指引》（GL16），保險公司須披露所有分紅產品每年嘅分紅實現率，作為過往表現嘅指標（原文：“insurance companies are required to disclose the annual fulfillment ratios of all their participating products as indications of past performance”）。單張自己嘅提醒：建議書上嘅非保證利益係預測，實際派發可以高過或者低過。2026-12-10 讀取。' },
+        { label: 'reported', src: 'millimanFr',
+          en: 'Milliman (an actuarial consultancy), The Milliman Fulfillment Ratio Index, 1 May 2026: since January 2017 Hong Kong life insurers have been required by the Insurance Authority to publish fulfilment ratios for their participating products every year (GL16). Its index — a simple average of the ratios published by the 10 largest life insurers (more than 85% of in-force premiums in 2024) — rose to 95% in 2019 and has fallen since: 90% in 2023, 89% in 2024. Caps on the rates insurers may use in participating illustrations took effect on 1 July 2025, in its account. An average of averages, not any one policy; past fulfilment is not a promise.',
+          zh: 'Milliman（精算顧問公司），《Milliman 分紅實現率指數》，2026 年 5 月 1 日：由 2017 年 1 月起，保險業監管局要求香港人壽保險公司每年公布分紅產品嘅實現率（GL16）。佢嘅指數——10 間最大人壽保險公司公布嘅實現率簡單平均（2024 年佔有效保費超過 85%）——2019 年升到 95%，之後回落：2023 年 90%、2024 年 89%。按佢嘅講法，分紅產品說明可用利率嘅上限由 2025 年 7 月 1 日起生效。係平均數嘅平均，唔係任何一張單；以往嘅實現率唔係承諾。' },
+        { label: 'market', src: 'aiaFr',
+          en: 'AIA Hong Kong’s own fulfilment ratios for annual dividends, reporting year 2025 (the data file its page reads, read 2026-12-10): 81 product series listed, 56 with annual dividends. Of the 167 ratios for policies issued in 2019 or earlier (six years or more in force), 145 are below 100%, 4 at 100% and 18 above; the lowest 61%, the middle one 82%, the highest 125% (counted by OpenInsurance from the file: every product and currency, each ratio counted once, unweighted). All issue years: 240 ratios, 158 below 100%, 44 at 100%, 38 above. Three rows exactly as printed, policies issued 2024, 2023 … 2015, before 2015 — Spring Income Insurance Plan: 100%, 100%, 100%, 100%, 98%, 95%, 95%, 95%, 94%, 94%, 94%; Golden Years Income Insurance Plan: 100%, 100%, 100%, 111%, 99%, 83%, 83%, 84%, 85%, 85%, 77%; Excel Graded Premium Whole Life AP: Closed to sales, Closed to sales, N.A., 112%, 125%, 125%, 125%, 124%, 122%, 119%, 112%. AIA’s own note: the ratios are calculated on aggregate level and may not represent the situation of each individual participating policy. One company, one year; one product’s ratio is not the company.',
+          zh: '友邦香港自己公布嘅週年分紅實現率，申報年度 2025（佢網頁讀取嘅數據檔，2026-12-10 讀取）：列出 81 個產品系列，56 個有週年分紅。2019 年或者之前發出嘅保單（生效六年或以上）共 167 個實現率：145 個低過 100%、4 個等於 100%、18 個高過；最低 61%、中間 82%、最高 125%（OpenInsurance 由檔案點算：所有產品同貨幣，每個實現率計一次，冇加權）。所有發單年度：240 個實現率，158 個低過 100%、44 個等於 100%、38 個高過。三行照印，2024、2023……2015 年發出、2015 年之前——「活出精彩」入息保險計劃：100%、100%、100%、100%、98%、95%、95%、95%、94%、94%、94%；「年金寶」入息保險計劃：100%、100%、100%、111%、99%、83%、83%、84%、85%、85%、77%；「才雋之寶」終身壽險連額外保障計劃：已停售、已停售、N.A.、112%、125%、125%、125%、124%、122%、119%、112%。友邦自己嘅註釋：實現率按所有相關保單合計，未必反映每張分紅保單嘅情況。一間公司、一年；一個產品嘅實現率唔代表間公司。' },
+        { label: 'market', src: 'chubbFr',
+          en: 'Chubb Life Hong Kong’s own historical fulfilment ratios for accumulated dividends and interest, reporting year 2022 (PDF dated 31 March 2023), policies effective 2021, 2020 … 2012, then on or before 2011 — Custom Whole Life, HK$ policies: N/A, N/A, 100%, 99%, 99%, 99%, 86%, 86%, 88%, 87%, 88%; US$ policies: 100%, 99%, 99%, 99%, 99%, 99%, 96%, 96%, 97%, 97%, 97%. Flexi Savings, HK$ policies: 100%, 65%, 64%, 66%, 67%, 73%, 76%, 61%, 61%, 63%, 69%; US$ policies: 100%, 99%, 99%, 99%, 95%, 85%, 82%, 75%, 78%, 80%, 84%. The same plan paid differently by currency and year of issue. Chubb’s own words: historical fulfillment ratios should not be taken as indicator of future performance. Its newer editions are drawn on its site by script and could not be read here; this is the latest edition readable as a file. One company, one year.',
+          zh: '安達人壽香港自己公布嘅累積分紅及利息歷史實現率，申報年度 2022（PDF，2023 年 3 月 31 日），2021、2020……2012 年生效、2011 年或之前生效嘅保單——Custom Whole Life，港元保單：N/A、N/A、100%、99%、99%、99%、86%、86%、88%、87%、88%；美元保單：100%、99%、99%、99%、99%、99%、96%、96%、97%、97%、97%。Flexi Savings，港元保單：100%、65%、64%、66%、67%、73%、76%、61%、61%、63%、69%；美元保單：100%、99%、99%、99%、95%、85%、82%、75%、78%、80%、84%。同一個計劃，按貨幣同發單年度派得唔同。安達自己嘅講法：歷史實現率唔應該當係將來表現嘅指標。較新嘅版本喺佢網站由程式畫出，呢度讀唔到；呢份係讀得到嘅最新檔案。一間公司、一年。' },
+        { label: 'unverified',
+          en: 'The Insurance Authority’s own text of the fulfilment-ratio rule (GL16 and its notes on how to calculate and show the ratios), and any market-wide fulfilment ratio published by the Authority or the government. Searched 2026-12-10: ia.org.hk refuses automated reading (HTTP 403); data.gov.hk lists no fulfilment-ratio or dividend dataset. The only market-wide figure found is a consultancy’s average (above, reported).',
+          zh: '保險業監管局自己嘅實現率規則原文（GL16 同計算及展示實現率嘅註釋），同監管局或者政府公布嘅全市場實現率。2026-12-10 查過：ia.org.hk 拒絕自動讀取（HTTP 403）；data.gov.hk 冇實現率或者分紅數據集。搵到嘅全市場數字只有一間顧問公司嘅平均（見上，轉述）。' },
+        { label: 'official', src: 'icaDir',
+          en: 'Insurance Companies Act (Canada), s. 165(2)(e): the directors of a life company with participating policies must establish “a policy for determining the dividends and bonuses to be paid to the participating policyholders” before it issues any; the actuary must report on that policy’s fairness to participating policyholders, and at least once each financial year on its continuing fairness. Current to 29 Nov 2026.',
+          zh: '加拿大《保險公司法》第 165(2)(e) 條：發分紅保單嘅人壽保險公司董事，要喺發出分紅保單之前訂立「決定派畀分紅保單持有人嘅分紅同紅利嘅政策」（原文：“a policy for determining the dividends and bonuses to be paid to the participating policyholders”）；精算師要報告呢個政策對分紅保單持有人是否公平，並每個財政年度最少一次報告佢是否持續公平。現行至 2026 年 11 月 29 日。' },
+        { label: 'official', src: 'icaPar',
+          en: 'Insurance Companies Act (Canada), s. 464(1): the directors “may declare, and the company may pay or otherwise satisfy, a dividend, bonus or other benefit on those policies in accordance with its dividend or bonus policy”; s. 464(2): the actuary reports in writing on the fairness to participating policyholders of a proposed dividend, and the directors must consider it before declaring. Sections 456–460 keep participating accounts separate and require the actuary’s opinion that income and expenses are allocated to them fairly. “May”: a dividend is declared, not owed. Current to 29 Nov 2026.',
+          zh: '加拿大《保險公司法》第 464(1) 條：董事「可以宣布，而公司可以按其分紅或紅利政策，就嗰啲保單支付或者以其他方式履行分紅、紅利或其他利益」（原文：“may declare, and the company may pay or otherwise satisfy, a dividend, bonus or other benefit on those policies in accordance with its dividend or bonus policy”）；第 464(2) 條：精算師要以書面報告建議嘅分紅對分紅保單持有人是否公平（fairness to participating policyholders），董事宣布之前要考慮。第 456–460 條將分紅賬戶分開，並要精算師認為收入同開支分配公平。「可以」：分紅係宣布，唔係欠落。現行至 2026 年 11 月 29 日。' },
+        { label: 'official', src: 'osfiE16',
+          en: 'OSFI Guideline E-16 (18 Jan 2023): the insurer’s annual statement to participating policyholders should be clear that “since actual levels of experience cannot be known in advance, dividends cannot be guaranteed”, and that experience can deteriorate so that dividends may be reduced; policyholders’ reasonable expectations arise in part from information given at the point of sale, “such as policy dividend and investment performance illustrations”. Insurers must disclose the current year’s and the 5-, 10- and 20-year average dividend scale interest rate.',
+          zh: 'OSFI 指引 E-16（2023 年 1 月 18 日）：保險公司每年畀分紅保單持有人嘅說明要清楚講明，由於實際經驗事前唔能夠知道，分紅唔能夠保證（原文：“dividends cannot be guaranteed”），經驗可以轉差，所以分紅可以減少（“dividends may be reduced”）；保單持有人嘅合理預期部分來自銷售時提供嘅資料，例如保單分紅同投資表現說明（“policy dividend and investment performance illustrations”）。保險公司要披露今年同 5、10、20 年平均分紅表利率。' },
+        { label: 'official', src: 'abActPar',
+          en: 'Alberta Insurance Act, s. 300(1): the directors of an Alberta-incorporated company that issues participating policies “may declare, and the company may pay or otherwise satisfy” a dividend, bonus or other benefit in accordance with its dividend or bonus policy; s. 300(2): before declaring, they must consider the actuary’s written report on whether it is in accordance with that policy. Current as of 14 May 2026.',
+          zh: 'Alberta 保險法第 300(1) 條：喺 Alberta 註冊、有發分紅保單嘅公司，董事可以宣布，而公司可以按其分紅或紅利政策支付或者以其他方式履行分紅、紅利或其他利益（原文：“may declare, and the company may pay or otherwise satisfy”）；第 300(2) 條：宣布之前要考慮精算師書面報告，睇是否符合嗰個政策。現行至 2026 年 5 月 14 日。' },
+        { label: 'official', src: 'osfiLf2',
+          en: 'OSFI’s LF2 open data, Total Canadian Life Companies, “Policyholder/Certificateholder Dividends and Experience Rating Refunds – Direct”, fiscal year to Q4: 2025 C$5,026 million in total, C$5,002 million in Canada, of which Alberta C$606 million (about 12 of every 100 dollars paid in Canada, computed by OpenInsurance); 2024 C$4,842 million (Alberta C$558 million); 2023 C$4,629 million (Alberta C$437 million). The line includes group experience refunds, so it is not participating dividends alone, and it says what was paid, not what was illustrated. Read 2026-12-10.',
+          zh: 'OSFI LF2 開放數據，加拿大人壽保險公司總數，「保單／證書持有人分紅及經驗退款——直接業務」，財政年度至第四季：2025 年總共 C$5,026 million，加拿大境內 C$5,002 million，其中 Alberta C$606 million（加拿大境內每 100 蚊大約 12 蚊，OpenInsurance 計算）；2024 年 C$4,842 million（Alberta C$558 million）；2023 年 C$4,629 million（Alberta C$437 million）。呢行包括團體經驗退款，所以唔止分紅保單嘅分紅，而且只講派咗幾多，唔講當初預期幾多。2026-12-10 讀取。' },
+        { label: 'market', src: 'eqDsir',
+          en: 'Equitable Life of Canada’s own dividend scale interest rate (form 1505, 2021/02/10), as at 31 December each year, 1991 to 2020: 11.3%, 10.7%, 10.7%, 10.2%, 10.2%, 9.6%, 10.0%, 9.1%, 8.8%, 8.8%, 8.8%, 8.8%, 8.4%, 8.2%, 8.2%, 7.9%, 7.9%, 7.9%, 7.4%, 7.1%, 7.1%, 6.8%, 6.8%, 6.8%, 6.8%, 6.5%, 6.5%, 6.4%, 6.2%, 6.2% — lowered in 14 of the 29 changes of year, raised in 1 (counted by OpenInsurance). Its own words: dividends are not guaranteed and are paid at the sole discretion of the Board of Directors; the rate is just one factor used to determine dividends. One company.',
+          zh: 'Equitable Life of Canada 自己嘅分紅表利率（表格 1505，2021/02/10），每年 12 月 31 日，1991 至 2020 年：11.3%、10.7%、10.7%、10.2%、10.2%、9.6%、10.0%、9.1%、8.8%、8.8%、8.8%、8.8%、8.4%、8.2%、8.2%、7.9%、7.9%、7.9%、7.4%、7.1%、7.1%、6.8%、6.8%、6.8%、6.8%、6.5%、6.5%、6.4%、6.2%、6.2%——29 次轉年入面 14 次調低、1 次調高（OpenInsurance 點算）。佢自己嘅講法：分紅唔保證，由董事會全權決定；利率只係決定分紅嘅其中一個因素。一間公司。' },
+        { label: 'market', src: 'eqDiv',
+          en: 'Equitable Life of Canada’s dividend page (read 2026-12-10): the dividend scale interest rate will stay at 6.40% for 1 July 2026 to 30 June 2027. On illustrations, in its own words: the illustration given when the policy was bought “was not a projection or an estimate of future performance” — it shows how the policy would do if the dividend scale in the illustration stayed the same for the life of the policy. One company.',
+          zh: 'Equitable Life of Canada 分紅網頁（2026-12-10 讀取）：2026 年 7 月 1 日至 2027 年 6 月 30 日嘅分紅表利率維持 6.40%。講到利益說明，佢自己咁講：買單時嘅說明「唔係對將來表現嘅預測或者估計」（原文：“was not a projection or an estimate of future performance”）——只係顯示如果說明入面嘅分紅表成張單嘅年期都唔變，張單會點。一間公司。' },
+        { label: 'market', src: 'clFacts',
+          en: 'Canada Life’s own 2025 participating financial facts: dividend scale interest rate for in-force policies 5.75% in 2025; averages 5.42% over 5 years, 5.44% over 10, 6.31% over 20, 7.10% over 30 and 8.59% over 60 years (1966–2025); the rate for new policies issued after 1 Jan 2020 rises from 5.75% to 6.00% from 1 July 2026; C$1.8 billion of participating policyowner dividends distributed in 2025. Its own words: dividends are not guaranteed. One company.',
+          zh: 'Canada Life 自己嘅 2025 年分紅財務資料：有效保單分紅表利率 2025 年 5.75%；5 年平均 5.42%、10 年 5.44%、20 年 6.31%、30 年 7.10%、60 年（1966–2025）8.59%；2020 年 1 月 1 日後發出嘅新保單，利率由 2026 年 7 月 1 日起由 5.75% 升到 6.00%；2025 年派出分紅保單持有人分紅 C$1.8 billion。佢自己嘅講法：分紅唔保證。一間公司。' },
+        { label: 'unverified',
+          en: 'How much of the dividends illustrated at sale Canadian or Alberta participating policies were actually paid. Searched 2026-12-10: the Insurance Companies Act, OSFI Guideline E-16, OSFI’s LF2 open data, Statistics Canada table 33-10-0227-01 and three insurers’ dividend pages — none publishes illustrated against paid; insurers publish the scale interest rate and the total paid, which are not the same thing.',
+          zh: '加拿大或者 Alberta 分紅保單，銷售時預期嘅分紅實際派咗幾多。2026-12-10 查過：《保險公司法》、OSFI 指引 E-16、OSFI LF2 開放數據、加拿大統計局 33-10-0227-01 表同三間保險公司嘅分紅網頁——都冇公布預期對照實際；保險公司公布分紅表利率同總派發，兩樣都唔係同一回事。' }
+      ]
     }
   ];
 
@@ -1451,8 +1616,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The seventeen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
-    zh: { contents: '十七篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
+    en: { contents: 'The eighteen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
+    zh: { contents: '十八篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -1515,7 +1680,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps,
+    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
