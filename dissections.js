@@ -1,4 +1,4 @@
-/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) one on where the rest goes (step 12) one on what happens if the insurer fails (step 13) and one on bonuses promised and paid (step 14).
+/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) one on where the rest goes (step 12) one on what happens if the insurer fails (step 13) and one on bonuses promised and paid (step 14) and one on switching policies (step 15).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -42,7 +42,7 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com']
   };
@@ -116,7 +116,13 @@
     osfiLf2:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, LF2 (Life Supervisory Quarterly Return), Total Canadian Life Companies: policyholder dividends and experience rating refunds, by province' },
     eqDsir:   { url: 'https://cdn.equitable.ca/forms/unsecured/insurance/1505.pdf', kind: 'market', title: 'Equitable Life of Canada — Dividend scale interest rate, 30-year historical performance, 1991–2020 (form 1505, 2021/02/10): the insurer’s own series' },
     eqDiv:    { url: 'https://www.equitable.ca/contact-us/dividend-information', kind: 'market', title: 'Equitable Life of Canada — Dividend information: the dividend scale for 1 July 2026 to 30 June 2027, and what an illustration is' },
-    clFacts:  { url: 'https://www.canadalife.com/content/dam/canadalife/documents/insurance/par-whole-life-insurance/en/canada-life-financial-facts.pdf', kind: 'market', title: 'Canada Life — Participating life insurance financial facts, 2025 (PDF): the insurer’s own dividend scale interest rate and its averages' }
+    clFacts:  { url: 'https://www.canadalife.com/content/dam/canadalife/documents/insurance/par-whole-life-insurance/en/canada-life-financial-facts.pdf', kind: 'market', title: 'Canada Life — Participating life insurance financial facts, 2025 (PDF): the insurer’s own dividend scale interest rate and its averages' },
+    // ---- step 15: switching policies (read 2026-12-10) ----
+    hsbcRepl: { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/insurance/customer-protection-declaration.pdf', kind: 'reported', title: 'HSBC Life (Hong Kong) — policy replacement pack (PDF): the Insurance Authority’s leaflet “Life Insurance Policy Replacement – What you need to know” (June 2020) and the Important Facts Statement – Policy Replacement (IFS-PR) form, as the insurer reprints them; read second-hand because ia.org.hk refuses automated reading' },
+    hkmaRepl: { url: 'https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20201020-2-EN/20201020-2-EN.pdf', kind: 'official', title: 'Hong Kong Monetary Authority — circular “Life Insurance Policy Replacement” to all authorized institutions, 20 October 2020, Annex: practices observed and expected standards (it quotes the Insurance Authority’s Guideline GL27)' },
+    abRepl:   { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_127.pdf', kind: 'official', title: 'Alberta Replacement of Life Insurance Contracts Regulation, AR 127/2001 (King’s Printer; consolidated up to AR 27/2026) — ss. 1–10' },
+    abReplDecl: { url: 'https://www.alberta.ca/system/files/custom_downloaded_images/insurance-form-life-insurance-replacement-declaration.pdf', kind: 'official', title: 'Government of Alberta — Life Insurance Replacement Declaration (form approved under AR 127/2001 s. 5, October 2010)' },
+    abFpr:    { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_128.pdf', kind: 'official', title: 'Alberta Fair Practices Regulation, AR 128/2001 (King’s Printer; consolidated to AR 56/2026, current as of 25 Mar 2026) — s. 5: right to rescind a contract of life insurance' }
   };
 
   // ---- Roadmap step 5: the real-data block. ONE owner of every table value the two real-data dissections quote,
@@ -155,7 +161,8 @@
     // OLHI, Canada-wide, year ended 31 Mar 2026 (2026 Annual Report, pp. 14, 17, 19)
     olhi: { src: 'olhiAr', period: '2025-2026', complaints: 486, claim: 317,
             product: { disability: 124, life: 113, ehcDental: 98, travel: 67, accidentSickness: 48, retirement: 17, investment: 10, other: 9 },
-            inquiries: 6813, abInquiries: 565 },
+            inquiries: 6813, abInquiries: 565,
+            byFunction: { claim: 317, product: 77, service: 71, marketing: 10, underwriting: 10, unknown: 1 } }, // step 15: complaints by company function (p. 19); no replacement category
     // How fast medical costs rise. Three different measures, each from its owner:
     // price of care (consumer price index, health), total health spending (health accounts), spending through insurance.
     hkCpi: { src: 'csdCpi', table: '510-60003', health: { 2015: 84.0, 2024: 104.1, 2025: 105.7 }, yoy: { 2024: 2.7, 2025: 1.6 }, all: { 2015: 91.0, 2025: 108.9 } },
@@ -171,7 +178,9 @@
     hkSpread: { src: 'dlaIa', read: '2026-12-08', issued: '30 Jul 2025', effective: '1 January 2026', firstYearMaxPct: 70, spreadYears: 5 },
     // Alberta: the only commission-disclosure duty in AR 122/2001 (restricted certificates), and the province's own replacement form
     abPay: { src: 'abIaar', read: '2026-12-08', reg: 'AR 122/2001', section: 's. 15(4)', consolidatedTo: 'AR 209/2026' },
-    abForm: { src: 'abForm', read: '2026-12-08', quote: 'All new policies have some new costs, such as those for underwriting, administration and agent\'s commission.' },
+    abForm: { src: 'abForm', read: '2026-12-08', quote: 'All new policies have some new costs, such as those for underwriting, administration and agent\'s commission.',
+              md5: 'b4c675e938f31d6c6bf058f0124cf236', dated: 'May 2000', contest: 'usually two years', // step 15 (read 2026-12-10)
+              dontCancel: 'DO NOT CANCEL YOUR OLD INSURANCE POLICY UNTIL THE NEW ONE IS IN FORCE AND DELIVERED.' },
     ccir: { src: 'ccirFtc', read: '2026-12-08', published: 'Sep 2018', quote: 'from compensation structures, performance targets or performance management criteria' },
     // ---- step 8: money flows, part 2 — what commission costs in total (read 2026-12-08) ----
     // Canada: life, health and medical insurance carriers (NAICS 5241), Canada-wide, C$ million, the four quarters of 2025, not seasonally
@@ -380,7 +389,42 @@
               now: 6.40, nowPeriod: '1 July 2026 to 30 June 2027',
               quotes: { now: 'stay at 6.40%', illus: 'was not a projection or an estimate of future performance' } },
     clDsir: { src: 'clFacts', read: '2026-12-10', md5: '149604d36e88ae89d5f977b40940327e', y2025: 5.75,
-              avg: { 5: 5.42, 10: 5.44, 20: 6.31, 30: 7.10, 60: 8.59 }, next: 6.00, nextFrom: '1 July 2026', paidBillion: 1.8 }
+              avg: { 5: 5.42, 10: 5.44, 20: 6.31, 30: 7.10, 60: 8.59 }, next: 6.00, nextFrom: '1 July 2026', paidBillion: 1.8 },
+    // ---- step 15: switching policies (read 2026-12-10) ----
+    // Hong Kong, reported: the Insurance Authority's replacement leaflet (June 2020) and the IFS-PR form (GL27's form), as HSBC Life
+    // reprints them — ia.org.hk refuses automated reading (HTTP 403), so the IA's own copies are not read here. Phrases as printed.
+    hkRepl: { src: 'hsbcRepl', read: '2026-12-10', md5: '333903afe67694a04465906085399050', leaflet: 'June 2020', items: 10,
+              coolingOffDays: 21, coolingOffFrom: '1 February 2010', suicideWaitYears: 1,
+              quotes: { leaflet: 'You will normally suffer losses if you surrender an existing life insurance policy, particularly during the early years of the policy period',
+                        cv: 'In the first few years of a life insurance policy, the cash value is usually very small or insignificant compared to the premium paid',
+                        incont: 'The “Incontestability Clause” under your existing policy may already have taken effect to protect your interests',
+                        conflict: 'your insurance intermediary may have a conflict of interests in persuading you to replace your existing policy',
+                        ifs2: 'may be less than your total premium paid',
+                        ifs5: 'a substantial part of the initial premium may be used to pay for policy administration costs incurred by insurers and remuneration for the licensed insurance intermediaries',
+                        ifs7: 'You may lose the financial benefit accumulated over the years',
+                        ifs10: 'you may need to start a new waiting period in respect of certain benefits (e.g. medical, critical illness, suicide or incontestability)',
+                        lockIn: 'you will be subject to a new lock-in period to breakeven' } },
+    // Hong Kong, official: the HKMA's own circular to banks selling insurance (it states GL27's paragraph 5.5 and its own expectation).
+    hkmaRepl: { src: 'hkmaRepl', read: '2026-12-10', md5: '736fd96970f5338929f9265f6d5aa2e9', dated: '20 October 2020', lookbackMonths: 12,
+                quotes: { p55: 'taking account of the reduction in the total cash value or sum insured under the existing life insurance policy, and any other adverse consequences',
+                          lookback: 'for a period of at least 12 months immediately prior to the application date' } },
+    // Alberta, official: the Replacement of Life Insurance Contracts Regulation (days, per cent and phrases as enacted).
+    abRepl: { src: 'abRepl', read: '2026-12-10', md5: '5100839d503cc8aff37c96d16207c791', reg: 'AR 127/2001', consolidatedTo: 'AR 27/2026',
+              withdrawDays: 20, loanPct: 50, expires: 'April 30, 2036',
+              quotes: { s2: 'where it would be detrimental to the interests of the policyholder',
+                        s4: 'any values, credits or privileges in the existing contract are transferred',
+                        s9: 'withdraw the application within 20 days of the date on which the applicant signed the declaration statement' } },
+    // Alberta, official: the declaration form the superintendent approved under s. 5 (October 2010), phrases as printed.
+    abDecl: { src: 'abReplDecl', read: '2026-12-10', md5: '1f4cc932c4a800bde6e2fe9602839057', dated: 'October 2010',
+              quotes: { top: 'Do not cancel your existing policy until the new policy is in force and you accept it.',
+                        dividend: 'When is your next annual dividend paid?',
+                        periods: 'Examples are suicide and contestable periods and contractual exclusions.',
+                        charges: 'Are there cancellation charges on the new policy?' } },
+    // Alberta, official: any life policy can be rescinded within 10 days of receiving it, whole premium refunded (Fair Practices Reg s. 5).
+    abFpr: { src: 'abFpr', read: '2026-12-10', rescindDays: 10, currentAs: '25 Mar 2026',
+             quote: 'may rescind the contract within 10 days after receiving the insurance policy' },
+    // Alberta, official: the Insurance Act's two years (ss. 652–653) — the clock runs per contract.
+    abContest: { src: 'abAct', read: '2026-12-10', years: 2, quote: 'has been in effect for 2 years during the lifetime of the person whose life is insured' }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -396,6 +440,9 @@
              above: v.filter(function (x) { return x > 100; }).length, min: v[0], median: v[(v.length - 1) >> 1], max: v[v.length - 1] };
   }
   // Step 14: how a published rate moved from one year to the next (lowered / raised / unchanged). Computed by OpenInsurance.
+  // Step 15: what ending a policy in a given year leaves, from its own guaranteed values — premiums paid in by then, the guaranteed
+  // cash value back, and the shortfall. Computed by OpenInsurance (annual premiums, year counted from 1).
+  function replaceAt(cv, annual, year) { var paid = annual * year, back = cv[year - 1]; return { paid: paid, back: back, short: paid - back }; }
   function scaleMoves(r) { var m = { down: 0, up: 0, same: 0 }; for (var i = 1; i < r.length; i++) m[r[i] < r[i - 1] ? 'down' : r[i] > r[i - 1] ? 'up' : 'same']++; return m; }
   // Step 13: what a policyholder keeps under a "full up to X, then a share" rule, both computed by OpenInsurance from the block.
   // Proposed HK scheme (not law): 100% of the first `full`, `pct`% of the rest, never above `limit`.
@@ -1525,6 +1572,92 @@
           en: 'How much of the dividends illustrated at sale Canadian or Alberta participating policies were actually paid. Searched 2026-12-10: the Insurance Companies Act, OSFI Guideline E-16, OSFI’s LF2 open data, Statistics Canada table 33-10-0227-01 and three insurers’ dividend pages — none publishes illustrated against paid; insurers publish the scale interest rate and the total paid, which are not the same thing.',
           zh: '加拿大或者 Alberta 分紅保單，銷售時預期嘅分紅實際派咗幾多。2026-12-10 查過：《保險公司法》、OSFI 指引 E-16、OSFI LF2 開放數據、加拿大統計局 33-10-0227-01 表同三間保險公司嘅分紅網頁——都冇公布預期對照實際；保險公司公布分紅表利率同總派發，兩樣都唔係同一回事。' }
       ]
+    },
+    {
+      id: 'switching-policies', jur: ['hk', 'ab'], checked: '2026-12-10',
+      sources: [src('hsbcRepl'), src('hkmaRepl'), src('chubbGtps'), src('hklWp'), src('icbAr'), src('abRepl'), src('abReplDecl'), src('abForm'), src('abFpr'), src('abAct'), src('empireSol100'), src('olhiAr')],
+      en: {
+        title: 'Switching policies: what replacing one policy with another costs',
+        q: 'Someone says our old policy is out of date and we should cancel it and buy a better new one. What do we give up if we switch?',
+        gist: 'Replacing a life policy means ending (or cutting) the old one and starting a new one, and the costs land at the start. You give up what the old policy has built — cash value, bonuses or dividends on the way, years already counted towards its waiting periods and its contest window — and the new policy starts its own: new set-up costs and commission, new early surrender charges, a new wait before its guaranteed value catches up with what you pay, new waiting periods, and a price set at your age and health today. Both places make the seller explain this on a signed form before you apply, and both give you a short window to cancel the new policy for a refund. Switching is sometimes right; the costs are real and front-loaded. Education, never advice.',
+        body: [
+          'The words: a replacement is buying a new life policy while the old one is surrendered, lapsed, made paid-up, borrowed against heavily or otherwise cut. Both places define it widely — a heavy policy loan or stopping premiums counts, not only cancelling. Internal switches, to a new policy at the same insurer, count too.',
+          'What the old policy has already built and you give up: its cash value beyond what surrender pays (early on, often far less than you paid in, and sometimes nothing), bonuses or dividends that may be close to being declared, the years already run on its suicide and contest periods, its waiting periods already served, and riders or guarantees (guaranteed insurability, a fixed premium) the new one may not offer at your age and health.',
+          'What the new policy starts again: its own set-up costs, a large share of the first premiums going to the insurer’s costs and the seller’s commission; its own early surrender charges; its own wait before the guaranteed cash value reaches the premiums paid; a new contest window during which an innocent mistake on the application can let the insurer avoid the policy; new waiting periods for illness and medical benefits; and a premium priced on your age and health now (see figures).',
+          'Hong Kong: the Insurance Authority’s guideline on policy replacement (GL27) makes the seller assess whether switching is in your best interests, counting what the old policy loses, and go through a signed Important Facts Statement – Policy Replacement with you. The banking regulator expects banks that sell insurance to look back over the past year for signs a switch is under way. You can cancel a new policy within the cooling-off period for a refund (less any market value adjustment) — read here as the Authority’s leaflet and form are reprinted by an insurer, because the Authority’s own site refuses automated reading (see figures).',
+          'Alberta: a regulation forbids an agent or insurer to urge or recommend a switch that would hurt the policyholder, tells an agent who sees a policy needs changing to try first to change it with the same insurer so its values carry over, and requires a signed replacement declaration before the application. You can withdraw a replacement application in writing within a set number of days of signing, and rescind any new life policy within a set number of days of receiving it, for a refund (see figures). The Insurance Act’s two-year contest window runs per contract, so a new policy starts its own.',
+          'What this means for you: before agreeing to a switch, ask the old insurer what you would give up, ask the seller for the signed comparison the law requires, and consider changing or adding to the policy you have instead. Do not cancel the old policy until the new one is in force and you have accepted it. Switching is sometimes right — a policy that no longer fits, an unaffordable premium, cover that is missing — but the costs are real and front-loaded, and the person proposing the switch may be paid for it. Education, never advice.'
+        ],
+        deeper: [
+          'Why the costs come first: insurers recover what they paid to set up and sell a policy over many years, so early surrender values are low and charges high. Each new policy restarts that recovery. Two policies bought one after the other pay set-up costs twice; one policy kept pays them once.',
+          'Why the seller’s incentive matters: a new policy pays new commission, and the forms in both places name it among the new costs. The Hong Kong leaflet says in its own words that the person urging a switch may have a conflict of interest and that the existing insurer can give a balanced view; the Alberta declaration says to ask any agent, broker or an independent person for help.',
+          'The refund windows are not the same thing: a cooling-off or rescission period lets you cancel the new policy, but it does not bring back an old policy already surrendered. That is why both places tell you not to cancel the old one until the new one is in force.',
+          'How often people switch, and how often a switch goes wrong, is not published in either place in a form read here — see figures for what was searched.'
+        ]
+      },
+      zh: {
+        title: '轉保：用一張新單換走舊單要付出咩代價',
+        q: '有人話我哋張舊單過時，叫我哋退咗佢買過一張更好嘅新單。轉保會失去啲咩？',
+        gist: '轉保即係終止（或者削減）舊單、開一張新單，而代價集中喺開頭。你會失去舊單已經累積嘅嘢——現金價值、就快宣布嘅紅利或分紅、已經計咗入等候期同抗辯期嘅年份——而新單由頭計過：新嘅開單成本同佣金、新嘅早期退保費用、要再等保證價值追返已供保費、新嘅等候期，同埋按你今日年紀同健康定嘅保費。兩地都要求賣單嘅人喺你申請之前，用一張要簽名嘅表格講清楚呢啲，兩地亦都畀你一段短時間取消新單攞返錢。轉保有時係啱嘅；但代價係真嘅，而且集中喺開頭。教育，唔係建議。',
+        body: [
+          '用字：轉保即係買一張新人壽保單，同時退保、斷供、轉做減額繳清、大額借貸或者用其他方式削減舊單。兩地嘅定義都好闊——大額保單貸款或者停供都計，唔止取消。喺同一間保險公司轉新單，一樣計。',
+          '舊單已經累積、你會失去嘅：退保攞到之外嘅現金價值（頭幾年往往遠少過已供，有時係零）、可能就快宣布嘅紅利或分紅、自殺條款同抗辯期已經行咗嘅年份、已經等完嘅等候期，同埋新單按你而家年紀同健康未必再提供嘅附加保障或者保證（保證可保性、固定保費）。',
+          '新單由頭計過嘅：佢自己嘅開單成本，頭幾年保費好大部分用嚟支付保險公司成本同賣單嘅人嘅佣金；佢自己嘅早期退保費用；佢自己要等幾耐保證現金價值先追返已供保費；新嘅抗辯期，期內申請表上一個無心之失都可以令保險公司撤銷保單；疾病同醫療保障嘅新等候期；同埋按你而家年紀同健康定價嘅保費（見下面數據）。',
+          '香港：保險業監管局嘅轉保指引（GL27）要求賣單嘅人評估轉保係咪符合你最佳利益，計埋舊單會失去嘅，並同你逐項過一份要簽名嘅《重要資料聲明書——轉保》。銀行監管機構要求賣保險嘅銀行翻查過去一年嘅紀錄，睇有冇轉保跡象。你可以喺冷靜期內取消新單攞返保費（扣除適用嘅市值調整）——呢度經一間保險公司轉印監管局嘅單張同表格讀取，因為監管局網站拒絕自動讀取（見下面數據）。',
+          'Alberta：規例禁止 agent 或者保險公司慫恿或者建議會損害保單持有人嘅轉保；agent 見到保單要改，要先試下喺同一間保險公司改，等價值可以轉過去；申請之前要簽一份轉保聲明。你可以喺簽聲明之後指定日數內書面撤回轉保申請，亦可以喺收到任何新人壽保單之後指定日數內撤銷，攞返保費（見下面數據）。保險法嘅兩年抗辯期按每份合約計，所以新單由頭計過。',
+          '對你嘅意思：答應轉保之前，問舊保險公司你會失去啲咩，問賣單嘅人攞法例要求嘅簽名比較，並考慮改動或者加強你現有嗰張單。新單未生效、你未接受之前，唔好取消舊單。轉保有時係啱嘅——張單唔再適合、保費負擔唔起、缺少保障——但代價係真嘅，而且集中喺開頭，而建議你轉保嘅人可能因此收錢。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解代價喺開頭：保險公司開單同賣單嘅成本要好多年先收得返，所以早期退保價值低、費用高。每張新單都由頭再收過。一張接一張買，開單成本畀兩次；留住一張，只畀一次。',
+          '點解賣單嘅人嘅誘因重要：新單有新佣金，兩地嘅表格都將佢列入新成本。香港單張用自己嘅字講明，慫恿你轉保嘅人可能有利益衝突，現有保險公司可以畀平衡嘅意見；Alberta 聲明叫你搵任何 agent、經紀或者獨立人士幫手。',
+          '退款期唔係同一回事：冷靜期或者撤銷期畀你取消新單，但已經退咗嘅舊單唔會返嚟。所以兩地都叫你新單生效之前唔好取消舊單。',
+          '幾多人轉保、幾多次轉保出事，兩地都冇以呢度讀到嘅形式公布——查過啲咩，見下面數據。'
+        ]
+      },
+      figures: [
+        { label: 'reported', src: 'hsbcRepl',
+          en: 'Hong Kong, the Insurance Authority’s leaflet “Life Insurance Policy Replacement – What you need to know” (June 2020), as HSBC Life reprints it (the Authority’s own site refuses automated reading, HTTP 403): “You will normally suffer losses if you surrender an existing life insurance policy, particularly during the early years of the policy period”; “In the first few years of a life insurance policy, the cash value is usually very small or insignificant compared to the premium paid”; “The “Incontestability Clause” under your existing policy may already have taken effect to protect your interests”; a new policy usually has a waiting period — suicide, for example, is normally covered after 1 year from issue; and “your insurance intermediary may have a conflict of interests in persuading you to replace your existing policy”. Cooling-off: 21 days after delivery of the policy or of a notice, whichever is earlier, since 1 February 2010 (an industry self-regulatory measure, in the leaflet’s words). Read 2026-12-10.',
+          zh: '香港，保險業監管局單張《壽險轉保知多少》（2020 年 6 月），經滙豐人壽轉印（監管局網站拒絕自動讀取，HTTP 403）：投保人中途退保，特別係保單生效後首數年，通常會蒙受損失（原文：“You will normally suffer losses if you surrender an existing life insurance policy, particularly during the early years of the policy period”）；保單生效後首數年，現金價值同已付保費比通常微不足道（“In the first few years of a life insurance policy, the cash value is usually very small or insignificant compared to the premium paid”）；原有保單嘅不可爭議條款可能已經生效保障你（“The “Incontestability Clause” under your existing policy may already have taken effect to protect your interests”）；新保單通常有等候期——例如自殺保障通常喺保單發出 1 年後先生效；中介人游說你轉保可能有利益衝突（“your insurance intermediary may have a conflict of interests in persuading you to replace your existing policy”）。冷靜期：由 2010 年 2 月 1 日起，係交付保單或者發出通知書後 21 天，以較早者為準（按單張講法，係業界自律措施）。2026-12-10 讀取。' },
+        { label: 'reported', src: 'hsbcRepl',
+          en: 'Hong Kong, the Important Facts Statement – Policy Replacement (IFS-PR), the form the Insurance Authority’s guideline GL27 requires, as HSBC Life prints it (form INHK107W): 10 items the seller must explain and both sign. Among them: the cash value from surrender or lapse “may be less than your total premium paid”; “a substantial part of the initial premium may be used to pay for policy administration costs incurred by insurers and remuneration for the licensed insurance intermediaries”; “You may lose the financial benefit accumulated over the years” (loyalty bonus, dividends, terminal bonus); “you may need to start a new waiting period in respect of certain benefits (e.g. medical, critical illness, suicide or incontestability)”. Its supplementary note: “you will be subject to a new lock-in period to breakeven”. Read 2026-12-10.',
+          zh: '香港，《重要資料聲明書——轉保》（IFS-PR），即保險業監管局指引 GL27 要求嘅表格，按滙豐人壽印發嘅版本（表格 INHK107W）：賣單嘅人要解釋、雙方要簽名嘅 10 項。當中包括：退保或者斷供攞到嘅現金價值可能少過已付總保費（原文：“may be less than your total premium paid”）；首期保費好大部分可能用嚟支付保險公司嘅保單行政成本同持牌中介人嘅薪酬（“a substantial part of the initial premium may be used to pay for policy administration costs incurred by insurers and remuneration for the licensed insurance intermediaries”）；你可能失去多年累積嘅財務利益（“You may lose the financial benefit accumulated over the years”——忠誠紅利、分紅、終期紅利）；某啲保障可能要重新計等候期（“you may need to start a new waiting period in respect of certain benefits (e.g. medical, critical illness, suicide or incontestability)”）。補充說明：你會開始一個新嘅鎖定期先回本（“you will be subject to a new lock-in period to breakeven”）。2026-12-10 讀取。' },
+        { label: 'official', src: 'hkmaRepl',
+          en: 'Hong Kong Monetary Authority, circular to banks selling insurance, 20 October 2020: under paragraph 5.5 of GL27 the seller must assess and advise whether the new policy is in the customer’s best interests, “taking account of the reduction in the total cash value or sum insured under the existing life insurance policy, and any other adverse consequences”; the HKMA expects banks to check their records “for a period of at least 12 months immediately prior to the application date” for signs of a switch — surrender, policy loans, premium holidays, lapse, conversion to paid-up — including switches within the same insurer. It found cases where switches by surrender or lapse were not identified at the point of sale, so the implications were never explained.',
+          zh: '香港金融管理局致賣保險嘅銀行通函，2020 年 10 月 20 日：按 GL27 第 5.5 段，賣單嘅人要評估並建議新保單係咪符合客人最佳利益，並考慮舊人壽保單總現金價值或者保額減少，同埋其他不利後果（原文：“taking account of the reduction in the total cash value or sum insured under the existing life insurance policy, and any other adverse consequences”）；金管局要求銀行翻查申請日之前最少 12 個月嘅紀錄（“for a period of at least 12 months immediately prior to the application date”），睇有冇轉保跡象——退保、保單貸款、保費假期、斷供、轉做減額繳清——同一間保險公司內轉保都計。佢發現有啲以退保或者斷供轉保嘅個案，銷售時冇被識別，後果從來冇解釋過。' },
+        { label: 'market', src: 'chubbGtps',
+          en: 'What a Hong Kong policy you leave early can cost, from step 10’s brochure (Chubb Life’s Golden Touch Premier Saver, its own example: US$6,500 a year for 20 years): end it in year 3 and the surrender charge is US$9,100 against US$19,500 paid in; in year 5, US$6,825 against US$32,500 paid in (charges computed by OpenInsurance from the brochure’s own rates, the year-5 figure matching its own worked example). The charge is taken from the account value; a new policy of the same kind carries its own charges from its year 1. One company, one product.',
+          zh: '一張香港保單提早終止嘅代價，用第十步嘅小冊子（安達人壽香港 Golden Touch Premier Saver，佢自己嘅例子：每年 US$6,500，供 20 年）：第 3 年終止，退保費用 US$9,100，已供 US$19,500；第 5 年，US$6,825，已供 US$32,500（OpenInsurance 按小冊子自己嘅費率計算，第 5 年數字同佢自己嘅例子一樣）。費用喺戶口價值扣除；同類新保單由佢自己嘅第 1 年起又有自己嘅費用。一間公司、一個產品。' },
+        { label: 'market', src: 'hklWp',
+          en: 'Where a new Hong Kong policy starts, from step 10’s brochure (Hong Kong Life’s Wealth Prestige, single premium): its “Guaranteed Cash Value that starts from 83% of the premium paid” — on the guaranteed column alone, 83 of every 100 moved into it at the start, with non-guaranteed dividends only from the end of policy year 3. One company, one product.',
+          zh: '一張香港新保單由邊度開始，用第十步嘅小冊子（香港人壽 Wealth Prestige Savings Insurance Plan，一筆過繳費）：保證現金價值由已繳保費嘅 83% 開始（原文：“Guaranteed Cash Value that starts from 83% of the premium paid”）——單計保證嗰欄，轉入去嘅每 100 開頭得返 83，非保證分紅要第 3 個保單年度完先有。一間公司、一個產品。' },
+        { label: 'unverified',
+          en: 'How many Hong Kong policies are replaced, and how many replacement complaints there are. Searched 2026-12-10: the Insurance Authority’s own GL27 and cooling-off guideline (GL29) texts and its complaint statistics are on ia.org.hk, which refuses automated reading (HTTP 403); the Authority’s open-data tables on data.gov.hk read in steps 9 to 12 carry no replacement count; the Insurance Complaints Bureau adjudicates claims disputes only, and its 2025 report has no replacement category.',
+          zh: '香港有幾多保單被轉保、有幾多宗轉保投訴。2026-12-10 查過：保險業監管局自己嘅 GL27 同冷靜期指引（GL29）原文同投訴統計喺 ia.org.hk，網站拒絕自動讀取（HTTP 403）；第九至十二步讀過嘅監管局 data.gov.hk 開放數據表冇轉保數字；保險索償投訴局只處理索償爭議，佢 2025 年報告冇轉保類別。' },
+        { label: 'official', src: 'abRepl',
+          en: 'Alberta, Replacement of Life Insurance Contracts Regulation (AR 127/2001, consolidated up to AR 27/2026): a replacement includes a new purchase that makes an existing policy rescinded, lapsed, surrendered, paid-up, extended term, reduced, or borrowed against or drawn for more than 50% of its tabular cash value (s. 1). An insurer or agent must not induce or recommend a replacement “where it would be detrimental to the interests of the policyholder” (s. 2); an agent who sees a policy should change must try to have the same insurer amend or replace it so that “any values, credits or privileges in the existing contract are transferred” (s. 4); the agent must review a signed declaration with the applicant before taking the application (s. 5). The applicant may “withdraw the application within 20 days of the date on which the applicant signed the declaration statement” (s. 9), with premiums refunded (s. 10). Expires April 30, 2036 unless renewed.',
+          zh: 'Alberta《人壽保險合約轉保規例》（AR 127/2001，綜合至 AR 27/2026）：轉保包括買新單令現有保單被撤銷、斷供、退保、轉做繳清或者展期定期、削減，或者借貸或提取超過表列現金價值 50%（第 1 條）。保險公司或者 agent 唔可以喺損害保單持有人利益嘅情況下慫恿或者建議轉保（原文：“where it would be detrimental to the interests of the policyholder”，第 2 條）；agent 見到保單要改，要試下由同一間保險公司修改或者替換，等現有合約嘅價值、積存同權益可以轉過去（“any values, credits or privileges in the existing contract are transferred”，第 4 條）；agent 接申請之前要同申請人過一份簽咗名嘅聲明（第 5 條）。申請人可以喺簽聲明之日起 20 日內撤回申請（“withdraw the application within 20 days of the date on which the applicant signed the declaration statement”，第 9 條），退返保費（第 10 條）。除非續期，2036 年 4 月 30 日屆滿。' },
+        { label: 'official', src: 'abReplDecl',
+          en: 'Alberta, the Life Insurance Replacement Declaration (October 2010, the form approved under s. 5): “Do not cancel your existing policy until the new policy is in force and you accept it.” Its questions include “When is your next annual dividend paid?” and, on the new policy, “Examples are suicide and contestable periods and contractual exclusions.” and “Are there cancellation charges on the new policy?” The agent signs that the client also received a written explanation of the advantages and disadvantages of replacing, before the application.',
+          zh: 'Alberta《人壽保險轉保聲明》（2010 年 10 月，按第 5 條核准嘅表格）：新單未生效、你未接受之前，唔好取消現有保單（原文：“Do not cancel your existing policy until the new policy is in force and you accept it.”）。問題包括下次週年分紅幾時派（“When is your next annual dividend paid?”），講到新單：例如自殺同抗辯期同合約不保事項（“Examples are suicide and contestable periods and contractual exclusions.”），同埋新單有冇取消費用（“Are there cancellation charges on the new policy?”）。agent 要簽名確認申請之前客人亦收到轉保利弊嘅書面解釋。' },
+        { label: 'official', src: 'abForm',
+          en: 'Alberta, the Life Insurance Disclosure Form (May 2000, still listed by the government for replacements): “All new policies have some new costs, such as those for underwriting, administration and agent\'s commission.” It sets the old and the new policy side by side — premiums, death benefit, guaranteed cash value, suicide period and contestability period, which it says lasts “usually two years” — and warns: “DO NOT CANCEL YOUR OLD INSURANCE POLICY UNTIL THE NEW ONE IS IN FORCE AND DELIVERED.”',
+          zh: 'Alberta《人壽保險披露表格》（2000 年 5 月，政府仍然列作轉保用）：每張新單都有新成本，包括核保、行政同 agent 佣金（原文：“All new policies have some new costs, such as those for underwriting, administration and agent\'s commission.”）。佢將舊單同新單並排比較——保費、身故賠償、保證現金價值、自殺期同抗辯期（佢話通常兩年，“usually two years”）——並警告：新單未生效同交付之前唔好取消舊單（“DO NOT CANCEL YOUR OLD INSURANCE POLICY UNTIL THE NEW ONE IS IN FORCE AND DELIVERED.”）。' },
+        { label: 'official', src: 'abFpr',
+          en: 'Alberta Fair Practices Regulation (AR 128/2001, current as of 25 Mar 2026), s. 5: a buyer of a life or accident and sickness policy “may rescind the contract within 10 days after receiving the insurance policy” (or longer if the contract says so) and gets the whole premium back; it does not apply to segregated funds or annuities. This undoes the new policy only — not an old policy already surrendered.',
+          zh: 'Alberta《公平行事規例》（AR 128/2001，現行至 2026 年 3 月 25 日）第 5 條：買人壽或者意外及疾病保單嘅人，可以喺收到保單後 10 日內（或者合約訂明更長時間）撤銷合約（原文：“may rescind the contract within 10 days after receiving the insurance policy”），全數退回保費；分隔基金同年金不適用。呢個只係取消新單——已經退咗嘅舊單唔會返嚟。' },
+        { label: 'official', src: 'abAct',
+          en: 'Alberta Insurance Act ss. 652–653: non-disclosure stops making a life contract voidable once it “has been in effect for 2 years during the lifetime of the person whose life is insured”, unless there was fraud. The 2 years count per contract: an old policy past them is protected; a new policy that replaces it starts its own 2 years.',
+          zh: 'Alberta《保險法》第 652–653 條：人壽合約喺受保人在生期間生效滿 2 年（原文：“has been in effect for 2 years during the lifetime of the person whose life is insured”），除非涉及欺詐，未披露就唔再令合約可被撤銷。2 年按每份合約計：過咗 2 年嘅舊單受保護；取代佢嘅新單由頭計自己嘅 2 年。' },
+        { label: 'market', src: 'empireSol100',
+          en: 'What a Canadian permanent policy left early gives back, from step 10’s sample contract (Empire Life, C$3,340 a year, guaranteed values as printed; Alberta not split out): replaced in year 5, C$16,700 paid in and a guaranteed cash value of C$0; in year 10, C$33,400 paid in and C$10,550 back, C$22,850 short (computed by OpenInsurance). On this sample the guaranteed cash value first reaches the premiums paid in year 18 — a replacement policy of the same kind starts that wait again from year 1. One company, one product.',
+          zh: '一張加拿大終身保單提早終止攞返幾多，用第十步嘅樣本合約（Empire Life，每年 C$3,340，保證價值照印；冇分拆 Alberta）：第 5 年轉保，已供 C$16,700，保證現金價值 C$0；第 10 年，已供 C$33,400，攞返 C$10,550，少咗 C$22,850（OpenInsurance 計算）。呢個樣本嘅保證現金價值要第 18 年先追到已供保費——同類替換保單又由第 1 年重新等過。一間公司、一個產品。' },
+        { label: 'official', src: 'olhiAr',
+          en: 'OLHI (Canada’s life and health insurance ombudservice), 2026 Annual Report, year to 31 Mar 2026: of 486 complaints, 10 concerned marketing and 10 underwriting, 317 claims — it has no replacement category, so how many concerned a switch is not shown. A count of complaints that reached the ombudservice, not of switches.',
+          zh: 'OLHI（加拿大人壽及健康保險申訴專員服務），2026 年報，截至 2026 年 3 月 31 日：486 宗投訴入面，10 宗關於銷售推廣、10 宗關於核保、317 宗關於索償——冇轉保類別，所以睇唔到幾多宗同轉保有關。係去到申訴專員嘅投訴數，唔係轉保數。' },
+        { label: 'unverified',
+          en: 'How many Canadian or Alberta policies are replaced, and how many replacements are found to harm the policyholder. Searched 2026-12-10: the Alberta regulation makes the agent state on every application whether a replacement is intended, but no count from those statements is published; OLHI has no replacement category; the CCIR and CISRO fair-treatment guidance (Sep 2018) has no replacement section; the Alberta Insurance Council’s disciplinary decisions were not counted here.',
+          zh: '加拿大或者 Alberta 有幾多保單被轉保、幾多次轉保被認定損害保單持有人。2026-12-10 查過：Alberta 規例要求 agent 喺每份申請講明係咪轉保，但冇公布由呢啲聲明點出嚟嘅數字；OLHI 冇轉保類別；CCIR 同 CISRO 嘅公平對待客戶指引（2018 年 9 月）冇轉保章節；呢度未點算 Alberta 保險議會嘅紀律決定。' }
+      ]
     }
   ];
 
@@ -1616,8 +1749,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The eighteen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
-    zh: { contents: '十八篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
+    en: { contents: 'The nineteen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
+    zh: { contents: '十九篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -1680,7 +1813,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves,
+    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves, replaceAt: replaceAt,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
