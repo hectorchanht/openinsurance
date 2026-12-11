@@ -1,4 +1,4 @@
-/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) one on where the rest goes (step 12) one on what happens if the insurer fails (step 13) and one on bonuses promised and paid (step 14) and one on switching policies (step 15).
+/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) one on where the rest goes (step 12) one on what happens if the insurer fails (step 13) and one on bonuses promised and paid (step 14) and one on switching policies (step 15) and one on borrowing against a policy (step 16).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -43,7 +43,7 @@
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
                'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk'],
-    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com'],
+    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com']
   };
 
@@ -122,7 +122,13 @@
     hkmaRepl: { url: 'https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20201020-2-EN/20201020-2-EN.pdf', kind: 'official', title: 'Hong Kong Monetary Authority — circular “Life Insurance Policy Replacement” to all authorized institutions, 20 October 2020, Annex: practices observed and expected standards (it quotes the Insurance Authority’s Guideline GL27)' },
     abRepl:   { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_127.pdf', kind: 'official', title: 'Alberta Replacement of Life Insurance Contracts Regulation, AR 127/2001 (King’s Printer; consolidated up to AR 27/2026) — ss. 1–10' },
     abReplDecl: { url: 'https://www.alberta.ca/system/files/custom_downloaded_images/insurance-form-life-insurance-replacement-declaration.pdf', kind: 'official', title: 'Government of Alberta — Life Insurance Replacement Declaration (form approved under AR 127/2001 s. 5, October 2010)' },
-    abFpr:    { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_128.pdf', kind: 'official', title: 'Alberta Fair Practices Regulation, AR 128/2001 (King’s Printer; consolidated to AR 56/2026, current as of 25 Mar 2026) — s. 5: right to rescind a contract of life insurance' }
+    abFpr:    { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_128.pdf', kind: 'official', title: 'Alberta Fair Practices Regulation, AR 128/2001 (King’s Printer; consolidated to AR 56/2026, current as of 25 Mar 2026) — s. 5: right to rescind a contract of life insurance' },
+    // ---- step 16: borrowing against a policy (read 2026-12-10) ----
+    sunHkLoan: { url: 'https://www.sunlife.com.hk/en/client-support/policy-loan-rates/', kind: 'market', title: 'Sun Life Hong Kong — Policy loan rates (page, undated, read 2026-12-10): the insurer’s own loan interest rates for automatic premium loans and policy loans' },
+    hklLoan:  { url: 'https://www.hklife.com.hk/filemanager/en/25/Policy%20Loan%20Application%20Form%20PA-PLLV%20062020.pdf', kind: 'market', title: 'Hong Kong Life Insurance Limited — Policy Loan Application Form PA-PLLV (06/2020 edition, PDF): its loan terms and the rates printed as current' },
+    eqLoanQa: { url: 'https://cdn.equitable.ca/forms/unsecured/insurance/Policy-loan-QA.pdf', kind: 'market', title: 'Equitable Life of Canada — Equimax participating whole life: Policy loans, Advisor Educational Series (January 2020, PDF): how its policy loans charge and add interest, and when the policy lapses' },
+    abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
+    osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
   };
 
   // ---- Roadmap step 5: the real-data block. ONE owner of every table value the two real-data dissections quote,
@@ -288,8 +294,9 @@
     hkFin: { src: 'iaFin', dataset: 'ia-iaebs-ebsstatsq2024q4', unit: 'HK$ million', asAt: '31 Dec 2024', read: '2026-12-09',
              file: { url: 'https://www.ia.org.hk/en/infocenter/statistics/files/4q24_Industry_Financial_Info.xlsx', archived: '20250919-1218', md5: 'd3981cc8dc99a3c87fa3fac9cb3c409e' },
              longTerm: { assets: 4695723.001009, debt: 2399479.640143, equities: 1218700.969484, linked: 379761.942763,
-                         liabilities: 4074780.616481, insurance: 3651053.275985, net: 620942.384528 },
-             par: { assets: 2961275.243756, insurance: 2410619.243327 } },   // "Of which belongs to: long term business – participating business"
+                         liabilities: 4074780.616481, insurance: 3651053.275985, net: 620942.384528,
+                         loans: 68018.970553 },   // step 16: "Loans and advances" (policy loans are inside it, not split out)
+             par: { assets: 2961275.243756, insurance: 2410619.243327, loans: 56168.389372 } },   // "Of which belongs to: long term business – participating business"
     // Canada: the same Statistics Canada table and quarters as caComm / caClaims (whose claims, reserves, investment and commission
     // vectors this figure reuses: one owner). Income statement: the four quarters of 2025. Balance sheet: the last quarter of 2025.
     caRest: { src: 'scQfs', table: '33-10-0227-01', read: '2026-12-09', period: '2025',
@@ -403,11 +410,18 @@
                         ifs5: 'a substantial part of the initial premium may be used to pay for policy administration costs incurred by insurers and remuneration for the licensed insurance intermediaries',
                         ifs7: 'You may lose the financial benefit accumulated over the years',
                         ifs10: 'you may need to start a new waiting period in respect of certain benefits (e.g. medical, critical illness, suicide or incontestability)',
-                        lockIn: 'you will be subject to a new lock-in period to breakeven' } },
+                        lockIn: 'you will be subject to a new lock-in period to breakeven',
+                        // step 16: IFS-PR item 1 and item 3 (Policy Loan Interest), same pack
+                        ifs1: 'you will usually suffer loss, including by way of having to pay charges',
+                        ifs3a: 'may charge you interest starting from the loan drawdown date',
+                        ifs3b: 'may be terminated if the accumulated loan amount (and interest) exceeds a specified level of the account value/cash value' } },
     // Hong Kong, official: the HKMA's own circular to banks selling insurance (it states GL27's paragraph 5.5 and its own expectation).
     hkmaRepl: { src: 'hkmaRepl', read: '2026-12-10', md5: '736fd96970f5338929f9265f6d5aa2e9', dated: '20 October 2020', lookbackMonths: 12,
                 quotes: { p55: 'taking account of the reduction in the total cash value or sum insured under the existing life insurance policy, and any other adverse consequences',
-                          lookback: 'for a period of at least 12 months immediately prior to the application date' } },
+                          lookback: 'for a period of at least 12 months immediately prior to the application date',
+                          // step 16: the annex's footnote 1, what counts as a sign of replacement (same pinned annex)
+                          fnLoan: 'taking out of a policy loan (including automatic premium loan)',
+                          fnHoliday: 'exercising of premium holiday' } },
     // Alberta, official: the Replacement of Life Insurance Contracts Regulation (days, per cent and phrases as enacted).
     abRepl: { src: 'abRepl', read: '2026-12-10', md5: '5100839d503cc8aff37c96d16207c791', reg: 'AR 127/2001', consolidatedTo: 'AR 27/2026',
               withdrawDays: 20, loanPct: 50, expires: 'April 30, 2036',
@@ -424,7 +438,49 @@
     abFpr: { src: 'abFpr', read: '2026-12-10', rescindDays: 10, currentAs: '25 Mar 2026',
              quote: 'may rescind the contract within 10 days after receiving the insurance policy' },
     // Alberta, official: the Insurance Act's two years (ss. 652–653) — the clock runs per contract.
-    abContest: { src: 'abAct', read: '2026-12-10', years: 2, quote: 'has been in effect for 2 years during the lifetime of the person whose life is insured' }
+    abContest: { src: 'abAct', read: '2026-12-10', years: 2, quote: 'has been in effect for 2 years during the lifetime of the person whose life is insured' },
+    // ---- step 16: borrowing against a policy (read 2026-12-10) ----
+    // Hong Kong, market: two insurers' own published loan rates. Sun Life's page (undated; rate for traditional plans, APL and
+    // policy loans alike); Hong Kong Life's application form (06/2020 edition, md5 pinned; rates printed as current, compounding
+    // daily, the policy ends as a full surrender past 90% of the surrender value). Examples, never a recommendation.
+    hkLoanSun: { src: 'sunHkLoan', read: '2026-12-10', rate: 8,
+                 quotes: { rate: 'Automatic Premium Loan and Policy Loan^ 8% per annum', set: 'are set by Sun Life Hong Kong Limited and are subject to change from time to time' } },
+    hkLoanHkl: { src: 'hklLoan', read: '2026-12-10', md5: '86453a57ab3135cbfdf0e14af195414a', form: 'PA-PLLV', edition: '06/2020', rate: 7.5, perYear: 365, endPct: 90,
+                 example: { principal: 100000, years: [5, 10], startPct: 50 },
+                 quotes: { compound: 'Interest on the loan shall accrue and compound daily from the date of loan',
+                           unpaid: 'Any interest unpaid when due shall be added to the existing loan amount and shall bear interest at the same rate',
+                           notGuaranteed: 'The policy loan interest rates are not guaranteed and subject to change from time to time',
+                           end: 'the policy will be terminated as a full surrender' } },
+    // Canada, official: OSFI's old quarterly return 10Q, Total Canadian Life Companies (id 1000008), C$ thousand as the file holds
+    // them, fiscal Q4. Its last full year is 2022: from fiscal 2023 the large insurers report on LF1-LF3 (IFRS 17), which carry no
+    // policy-loan line (data dictionary md5 pinned). 10Q's Q4 2023 value covers the few filers left on it and is not used.
+    caLoans: { src: 'osfi10q', read: '2026-12-10', id: '1000008', unit: 'C$ thousand',
+               csv: 'https://open.canada.ca/data/dataset/1358284b-26e7-4c69-abd8-398d3da2c270/resource/023628c5-9596-400e-9187-721b849e58af/download/life_insurance_companies_quarterly_10q.csv',
+               dict: 'https://open.canada.ca/data/dataset/1358284b-26e7-4c69-abd8-398d3da2c270/resource/c2af08e5-919c-4b94-a326-45c031b9a3e5/download/data-dictionary-life-insurance-companies.xlsx',
+               dictMd5: 'a3441fa4357eb657d86704d187b8d581',
+               points: { loans: 'P2001020001', assets: 'P2001089901' },
+               loans: { 2014: 25579627, 2015: 25672673, 2016: 22429484, 2017: 21926349, 2018: 23655050, 2019: 23812082, 2020: 23326490, 2021: 23347969, 2022: 24735734 },
+               assets2022: 2851702292 },
+    // Canada, market: Equitable Life's own loan terms (advisor Q&A, January 2020, md5 pinned) and its current loan rate (its dividend
+    // page, the step-14 source, re-read live). The loan rate and the dividend scale interest rate are different things.
+    caLoanEq: { src: 'eqLoanQa', read: '2026-12-10', md5: '18ad418ab22f23adf4a9b1c440183ade', dated: 'January 2020', maxPct: 90,
+                rate: 6.5, rateSrc: 'eqDiv', perYear: 1, example: { principal: 10000, years: [5, 10] },
+                quotes: { daily: 'Interest is charged daily from the effective date of the policy loan',
+                          added: 'Any accrued interest will be added to the outstanding loan balance at the policy anniversary',
+                          lapse: 'exceeds the available cash value the policy will lapse and the insurance coverage will terminate',
+                          rate: 'The interest rate for most policy loans will remain at 6.50%',
+                          apl: 'This applies to both new and existing policy loans, and automatic premium loans' } },
+    // Canada, market: step 10's Empire Life sample contract (same pinned copy), its loan and automatic-premium-loan provisions.
+    caApl: { src: 'empireSol100', read: '2026-12-10',
+             quotes: { apl: 'The Company will automatically apply the Cash Value toward payment of the premium in default.',
+                       loan: 'will constitute a loan by the Company on the security of the contract',
+                       compound: 'Interest payable on Indebtedness will be compounded annually.',
+                       first: 'Indebtedness will be a first charge against the contract' } },
+    // Alberta, official: what the Insurance Act says about loans — a policy must set out any loan option (s. 643(2)(f)(ii)), and
+    // reinstatement repays the loans too (s. 658(3)(b)). It sets no loan interest rate or limit.
+    abLoanLaw: { src: 'abActLoan', read: '2026-12-10',
+                 quotes: { s643: 'of obtaining a loan or an advance payment of the insurance money',
+                           s658: 'all overdue premiums and other indebtedness under the contract together with interest' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -443,6 +499,10 @@
   // Step 15: what ending a policy in a given year leaves, from its own guaranteed values — premiums paid in by then, the guaranteed
   // cash value back, and the shortfall. Computed by OpenInsurance (annual premiums, year counted from 1).
   function replaceAt(cv, annual, year) { var paid = annual * year, back = cv[year - 1]; return { paid: paid, back: back, short: paid - back }; }
+  // Step 16: what an unpaid loan grows to — principal, a yearly rate (per cent) compounded perYear times a year, after `years`;
+  // and how many years until it reaches `ratio` times itself. Computed by OpenInsurance; nothing repaid, rate unchanged.
+  function loanBalance(p, ratePct, years, perYear) { return Math.round(p * Math.pow(1 + ratePct / 100 / perYear, perYear * years) * 100) / 100; }
+  function loanYears(ratio, ratePct, perYear) { return Math.round(Math.log(ratio) / (perYear * Math.log(1 + ratePct / 100 / perYear)) * 10) / 10; }
   function scaleMoves(r) { var m = { down: 0, up: 0, same: 0 }; for (var i = 1; i < r.length; i++) m[r[i] < r[i - 1] ? 'down' : r[i] > r[i - 1] ? 'up' : 'same']++; return m; }
   // Step 13: what a policyholder keeps under a "full up to X, then a share" rule, both computed by OpenInsurance from the block.
   // Proposed HK scheme (not law): 100% of the first `full`, `pct`% of the rest, never above `limit`.
@@ -1658,6 +1718,86 @@
           en: 'How many Canadian or Alberta policies are replaced, and how many replacements are found to harm the policyholder. Searched 2026-12-10: the Alberta regulation makes the agent state on every application whether a replacement is intended, but no count from those statements is published; OLHI has no replacement category; the CCIR and CISRO fair-treatment guidance (Sep 2018) has no replacement section; the Alberta Insurance Council’s disciplinary decisions were not counted here.',
           zh: '加拿大或者 Alberta 有幾多保單被轉保、幾多次轉保被認定損害保單持有人。2026-12-10 查過：Alberta 規例要求 agent 喺每份申請講明係咪轉保，但冇公布由呢啲聲明點出嚟嘅數字；OLHI 冇轉保類別；CCIR 同 CISRO 嘅公平對待客戶指引（2018 年 9 月）冇轉保章節；呢度未點算 Alberta 保險議會嘅紀律決定。' }
       ]
+    },
+    {
+      id: 'borrowing-against-a-policy', jur: ['hk', 'ab'], checked: '2026-12-10',
+      sources: [src('hsbcRepl'), src('hkmaRepl'), src('iaFin'), src('sunHkLoan'), src('hklLoan'), src('abActLoan'), src('abRepl'), src('osfi10q'), src('eqLoanQa'), src('eqDiv'), src('empireSol100')],
+      en: {
+        title: 'Borrowing against a policy: what policy loans, automatic premium loans and premium holidays cost',
+        q: 'Our savings policy has some cash value and money is tight. Can we borrow from it, or stop paying for a while — and what does that cost us?',
+        gist: 'A savings-type policy with cash value usually lets you borrow against it (a policy loan), and many pay a missed premium for you by lending it from that value (an automatic premium loan). Some plans let you pause premiums (a premium holiday) while charges keep coming out of the account. A policy loan is a loan: the insurer charges interest from the day you borrow, unpaid interest is added to the loan and charged interest in turn, so it compounds. If the loan and its interest grow past a set share of the cash value, the policy ends — and with it the cover the family bought it for. Whatever is owed comes off the death benefit or the surrender value. Both places treat heavy borrowing or stopping premiums as close to replacing a policy. Education, never advice.',
+        body: [
+          'The words: a policy loan is money the insurer lends you, with the policy’s cash value as security; an automatic premium loan is the insurer paying a premium you missed by lending it to you from that same value, so the policy does not lapse straight away; a premium holiday is a pause in premiums that some flexible plans allow, while their charges keep being taken from the account value. A pure protection policy, like term or medical, has no cash value to borrow against.',
+          'What it costs: the insurer sets the interest rate and can change it, for new and existing loans alike; interest runs from the day the loan is paid out; unpaid interest is added to the loan at each anniversary (or daily) and is charged interest in turn. Nothing has to be repaid on a schedule, which is why a loan can sit quietly for years while it grows (see figures).',
+          'How it ends the policy: each insurer sets a ceiling — a share of the cash or surrender value — and when the loan with its interest passes it, the policy is ended as a surrender and the cover stops. An automatic premium loan that keeps paying missed premiums borrows a little more every time, until the value runs out. Whatever is owed is taken first from any death benefit or surrender value paid out.',
+          'Hong Kong: the form a seller must go through before a replacement warns that borrowing, withdrawing or stopping premiums usually means a loss, that interest may run from the day the loan is drawn, and that the policy may be terminated once the loan and interest pass a set level of the value. The banking regulator counts a policy loan, an automatic premium loan or a premium holiday as a sign that a switch may be under way. The rate itself is each insurer’s own (see figures).',
+          'Alberta: the Insurance Act makes a life policy say whether it offers a loan, and a lapsed policy can only be reinstated by paying back overdue premiums and other debts on it with interest; it sets no loan rate or ceiling, which are the insurer’s. The replacement regulation counts borrowing more than a set share of a policy’s cash value as a replacement, with the same forms and duties (see figures).',
+          'What this means for you: a policy loan can bridge a short gap, and an automatic premium loan can keep cover going through a missed payment. But a policy loan is a loan — the interest compounds, it is taken from what the family receives, and left alone it can end the policy and the cover. Before borrowing, ask the insurer for the rate, the ceiling and a projection of the balance; ask whether repaying, reducing the cover or a paid-up option fits better. Education, never advice.'
+        ],
+        deeper: [
+          'Why insurers allow it: the loan is secured by money they already hold, so they carry little risk; the interest is income to them, and a participating fund counts it among the results that shape dividends.',
+          'Why it can be a trap: the loan does not show up as a bill. A family that stops looking at its yearly statement can find, years later, that the loan has caught up with the value and the policy has ended — the lapse this pack warns about, arriving slowly.',
+          'A premium holiday is not free: on a flexible plan the charges for the cover keep coming out of the account value while nothing goes in, and on a traditional plan a missed premium is usually turned into an automatic premium loan that charges interest.',
+          'How many families borrow against their policies, and how many policies end because a loan outgrew them, is not published in either place in a form read here — see figures for what was searched.'
+        ]
+      },
+      zh: {
+        title: '用保單借錢：保單貸款、自動墊繳保費同保費假期嘅代價',
+        q: '我哋張儲蓄保單有啲現金價值，而家手頭緊。可唔可以向佢借錢，或者停供一排——代價係咩？',
+        gist: '有現金價值嘅儲蓄型保單，通常可以用佢做抵押借錢（保單貸款），好多仲會喺你漏供時，用嗰筆價值借錢幫你交保費（自動墊繳保費）。有啲計劃准你暫停供款（保費假期），但收費照樣由戶口扣。保單貸款係一筆貸款：保險公司由你借錢嗰日起計利息，未付嘅利息會加落貸款再計利息，即係利疊利。如果貸款連利息超過現金價值嘅指定比例，保單就會終止——家庭買佢要嘅保障亦一齊冇埋。欠落嘅錢會喺身故賠償或者退保價值度扣除。兩地都將大額借貸或者停供視為接近轉保。教育，唔係建議。',
+        body: [
+          '用字：保單貸款即係保險公司借錢畀你，用保單嘅現金價值做抵押；自動墊繳保費即係你漏咗一期保費，保險公司由同一筆價值借錢幫你交，保單唔會即刻斷；保費假期係某啲彈性計劃准你暫停供款，期間收費繼續由戶口價值扣。純保障保單，例如定期或者醫療，冇現金價值可以借。',
+          '代價係咩：利率由保險公司定，可以改，新舊貸款一樣；利息由貸款發放嗰日起計；未付嘅利息每個保單週年（或者每日）加落貸款，再計利息。冇規定幾時要還，所以一筆貸款可以靜靜哋喺度擺好多年、越滾越大（見下面數據）。',
+          '點樣令保單終止：每間保險公司都定咗上限——現金價值或者退保價值嘅一個比例——貸款連利息一超過，保單就當退保處理，保障停止。自動墊繳保費每次幫你交漏咗嘅保費，都會再借多啲，直到價值用晒。欠落嘅錢會喺任何身故賠償或者退保價值度先扣。',
+          '香港：轉保之前賣單嘅人要同你過嘅表格警告，借錢、提取或者停供通常都會蒙受損失，利息可能由提取貸款嗰日起計，貸款連利息超過價值嘅指定水平，保單可能會終止。銀行監管機構將保單貸款、自動墊繳保費或者保費假期，視為可能轉保嘅跡象。利率本身由每間保險公司自己定（見下面數據）。',
+          'Alberta：保險法要求人壽保單講明有冇貸款選擇；斷咗嘅保單要復效，要還清欠交保費同保單其他欠款連利息；法例冇定貸款利率或者上限，嗰啲由保險公司定。轉保規例將借超過保單現金價值指定比例嘅貸款視為轉保，同樣要過表格、負同樣責任（見下面數據）。',
+          '對你嘅意思：保單貸款可以幫你過一段短時間，自動墊繳保費可以喺漏供時保住保障。但保單貸款係一筆貸款——利息利疊利，會喺家庭攞到嘅錢度扣，放住唔理可以令保單同保障一齊終止。借之前，問保險公司利率、上限同貸款結餘預測；問下還款、減保額或者轉做減額繳清會唔會更啱。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解保險公司肯借：貸款由佢哋本身已經持有嘅錢做抵押，風險好細；利息係佢哋嘅收入，分紅基金亦將佢計入影響分紅嘅結果。',
+          '點解會變陷阱：貸款唔會以帳單形式出現。一個家庭唔再睇每年結單，可能幾年後先發現貸款已經追上價值，保單已經終止——即係呢個內容包警告嘅斷供，慢慢咁嚟。',
+          '保費假期唔係免費：彈性計劃喺冇錢入嘅時候，保障收費照樣由戶口價值扣；傳統計劃漏咗一期保費，通常會變成一筆要計利息嘅自動墊繳保費貸款。',
+          '幾多家庭用保單借錢、幾多保單因為貸款追上價值而終止，兩地都冇以呢度讀到嘅形式公布——查過啲咩，見下面數據。'
+        ]
+      },
+      figures: [
+        { label: 'reported', src: 'hsbcRepl',
+          en: 'Hong Kong, the Important Facts Statement – Policy Replacement (IFS-PR), the form the Insurance Authority’s guideline GL27 requires, as HSBC Life prints it (the Authority’s own site refuses automated reading, HTTP 403). Item 1: if you take out a policy loan, withdraw values, or stop or reduce premiums, particularly in the early years, “you will usually suffer loss, including by way of having to pay charges”. Item 3, Policy Loan Interest: the insurer “may charge you interest starting from the loan drawdown date”, and your policy “may be terminated if the accumulated loan amount (and interest) exceeds a specified level of the account value/cash value”.',
+          zh: '香港，《重要資料聲明書——轉保》（IFS-PR），即保險業監管局指引 GL27 要求嘅表格，按滙豐人壽印發嘅版本（監管局網站拒絕自動讀取，HTTP 403）。第 1 項：如果你提取保單貸款、提取價值、停供或者減少保費，特別係頭幾年，通常會蒙受損失，包括要付費用（原文：“you will usually suffer loss, including by way of having to pay charges”）。第 3 項，保單貸款利息：保險公司可能由提取貸款嗰日起收利息（“may charge you interest starting from the loan drawdown date”），貸款連利息超過戶口價值或者現金價值嘅指定水平，保單可能會終止（“may be terminated if the accumulated loan amount (and interest) exceeds a specified level of the account value/cash value”）。' },
+        { label: 'official', src: 'hkmaRepl',
+          en: 'Hong Kong Monetary Authority, circular to banks selling insurance, 20 October 2020, footnote 1 — signs that a policy is being replaced include “taking out of a policy loan (including automatic premium loan)”, using it as collateral for a loan, stopping premiums, “exercising of premium holiday”, reducing premiums, lapse and conversion to paid-up or extended term insurance. Borrowing against a policy is treated as close to giving it up.',
+          zh: '香港金融管理局致賣保險嘅銀行通函，2020 年 10 月 20 日，註腳 1——轉保跡象包括提取保單貸款，包括自動墊繳保費（原文：“taking out of a policy loan (including automatic premium loan)”）、用保單做抵押借錢、停供、行使保費假期（“exercising of premium holiday”）、減少保費、斷供，同埋轉做減額繳清或者展期定期保險。用保單借錢，被當作接近放棄保單。' },
+        { label: 'market', src: 'sunHkLoan',
+          en: 'Hong Kong, Sun Life Hong Kong’s own policy loan rates page (undated, read 2026-12-10): for traditional life insurance plans, “Automatic Premium Loan and Policy Loan^ 8% per annum” (policies issued before 1985: ask the insurer); universal life plans at their crediting rate plus a margin. The rates “are set by Sun Life Hong Kong Limited and are subject to change from time to time”. One company; a rate, not a recommendation.',
+          zh: '香港，永明金融香港自己嘅保單貸款利率網頁（冇日期，2026-12-10 讀取）：傳統人壽保險計劃，自動墊繳保費同保單貸款年利率 8%（原文：“Automatic Premium Loan and Policy Loan^ 8% per annum”；1985 年前發出嘅保單要問保險公司）；萬用壽險計劃按派息率加一個差額。利率由永明金融香港定，會不時更改（“are set by Sun Life Hong Kong Limited and are subject to change from time to time”）。一間公司；係一個利率，唔係建議。' },
+        { label: 'market', src: 'hklLoan',
+          en: 'Hong Kong, Hong Kong Life’s Policy Loan Application Form (PA-PLLV, 06/2020 edition): current rate printed as 7.5% a year, HKD and USD; “Interest on the loan shall accrue and compound daily from the date of loan”; “Any interest unpaid when due shall be added to the existing loan amount and shall bear interest at the same rate”; “The policy loan interest rates are not guaranteed and subject to change from time to time”; if the loan exceeds 90% of the surrender value, “the policy will be terminated as a full surrender”. Left unpaid at that rate, HK$100,000 borrowed grows to HK$145,493.54 after 5 years and HK$211,683.69 after 10; a loan of 50% of the value passes 90% in 7.8 years if the value stood still (computed by OpenInsurance, compounding daily as the form says, nothing repaid, rate unchanged). One company; the form is dated, so its rate may have moved.',
+          zh: '香港，香港人壽嘅保單貸款申請表（PA-PLLV，2020 年 6 月版）：印明現行年利率 7.5%，港元同美元；貸款利息由貸款日起每日累計及複息計算（原文：“Interest on the loan shall accrue and compound daily from the date of loan”）；到期未付嘅利息會加落現有貸款，按同一利率計息（“Any interest unpaid when due shall be added to the existing loan amount and shall bear interest at the same rate”）；保單貸款利率唔保證，會不時更改（“The policy loan interest rates are not guaranteed and subject to change from time to time”）；貸款超過退保發還金額 90%，保單會當全數退保終止（“the policy will be terminated as a full surrender”）。按呢個利率唔還，借 HK$100,000，5 年後變 HK$145,493.54，10 年後 HK$211,683.69；一筆等於價值 50% 嘅貸款，如果價值唔變，7.8 年就超過 90%（OpenInsurance 計算，按表格講嘅每日複息，冇還款、利率不變）。一間公司；表格有日期，利率可能已經變咗。' },
+        { label: 'official', src: 'iaFin',
+          en: 'Hong Kong, Insurance Authority, provisional industry balance sheet at 31 Dec 2024 (step 12’s file, same pinned copy): long-term business held HK$68,019 million in “Loans and advances”, 1.45 of every 100 of its HK$4,695,723 million assets (computed by OpenInsurance); HK$56,168 million of it in participating business. Policy loans sit inside this line and are not split out, so how much families have borrowed against their policies is not shown.',
+          zh: '香港，保險業監管局，2024 年 12 月 31 日臨時業界資產負債（第十二步嘅檔案，同一份固定副本）：長期業務「貸款及墊款」HK$68,019 million，佔佢 HK$4,695,723 million 資產每 100 有 1.45（OpenInsurance 計算）；其中 HK$56,168 million 屬分紅業務。保單貸款喺呢一行入面，冇分拆，所以睇唔到家庭用保單借咗幾多。' },
+        { label: 'unverified',
+          en: 'How many Hong Kong policies carry a policy loan or an automatic premium loan, how much is owed, and how many policies end because the loan outgrew the value; and any Insurance Authority rule on loan interest. Searched 2026-12-10: the Authority’s balance sheet on data.gov.hk counts loans and advances together; its lapse table read in steps 9 and 10 counts lapses and surrenders but not their cause; its own statistics and guidance are on ia.org.hk, which refuses automated reading (HTTP 403); no insurer read publishes a count.',
+          zh: '香港有幾多保單有保單貸款或者自動墊繳保費、欠幾多、幾多保單因為貸款追上價值而終止；同埋保險業監管局有冇貸款利息規則。2026-12-10 查過：監管局喺 data.gov.hk 嘅資產負債表將貸款及墊款合埋計；第九、十步讀過嘅斷供表數斷供同退保，但唔分原因；佢自己嘅統計同指引喺 ia.org.hk，網站拒絕自動讀取（HTTP 403）；讀過嘅保險公司都冇公布數字。' },
+        { label: 'official', src: 'abActLoan',
+          en: 'Alberta Insurance Act: a life policy must set out its options, if any, “of obtaining a loan or an advance payment of the insurance money” (s. 643(2)(f)(ii)); a policy that lapsed can be reinstated within 2 years only by paying “all overdue premiums and other indebtedness under the contract together with interest” and showing good health (s. 658(3)) — not once the cash surrender value has been paid (s. 658(4)). The Act sets no loan interest rate or ceiling.',
+          zh: 'Alberta《保險法》：人壽保單要列明佢有冇（原文）“of obtaining a loan or an advance payment of the insurance money”嘅選擇，即借錢或者預支保險金（第 643(2)(f)(ii) 條）；斷咗嘅保單要喺 2 年內復效，就要還清欠交保費同保單其他欠款連利息（“all overdue premiums and other indebtedness under the contract together with interest”），並證明健康良好（第 658(3) 條）——已經攞咗退保現金價值就唔得（第 658(4) 條）。法例冇定貸款利率或者上限。' },
+        { label: 'official', src: 'abRepl',
+          en: 'Alberta, Replacement of Life Insurance Contracts Regulation (AR 127/2001, s. 1): buying a new policy while borrowing against or drawing on an existing one for more than 50% of its tabular cash value counts as a replacement — the declaration, the duty not to recommend a harmful switch and the withdrawal window of step 15 all apply.',
+          zh: 'Alberta《人壽保險合約轉保規例》（AR 127/2001，第 1 條）：買新單嘅同時，向現有保單借貸或者提取超過表列現金價值 50%，就算轉保——第十五步講嘅聲明、唔可以建議有害轉保嘅責任同撤回期全部適用。' },
+        { label: 'official', src: 'osfi10q',
+          en: 'Canada, OSFI’s quarterly return 10Q, Total Canadian Life Companies (worldwide business, not Alberta alone): policy and certificate loans of C$25,580 million at fiscal year-end 2014 and C$24,736 million at year-end 2022, 0.87 of every 100 of C$2,851,702 million total assets (millions and share computed by OpenInsurance from the C$ thousand OSFI publishes). 2022 is the last full year: from fiscal 2023 the large insurers report on returns LF1–LF3, whose data dictionary has no policy-loan line.',
+          zh: '加拿大，OSFI 季度報表 10Q，加拿大人壽保險公司總計（全球業務，唔係單計 Alberta）：保單及證書貸款 2014 財政年度年底 C$25,580 million，2022 年底 C$24,736 million，佔 C$2,851,702 million 總資產每 100 有 0.87（million 同比例係 OpenInsurance 計算，按 OSFI 公布嘅 C$ 千元）。2022 係最後一個完整年度：由 2023 財政年度起，大型保險公司改用 LF1–LF3 報表，佢哋嘅數據字典冇保單貸款一行。' },
+        { label: 'market', src: 'eqLoanQa',
+          en: 'Canada, Equitable Life’s own policy-loan terms for its participating whole life (advisor Q&A, January 2020): “Interest is charged daily from the effective date of the policy loan”; “Any accrued interest will be added to the outstanding loan balance at the policy anniversary”; if the balance with interest “exceeds the available cash value the policy will lapse and the insurance coverage will terminate”; loans currently up to 90% of the available cash value. Its dividend page today: “The interest rate for most policy loans will remain at 6.50%” — “This applies to both new and existing policy loans, and automatic premium loans”; its dividend scale interest rate stays at 6.40%, a different rate and not a return. Left unpaid at 6.5%, C$10,000 borrowed grows to C$13,700.87 after 5 years and C$18,771.37 after 10 (computed by OpenInsurance, added once a year as the Q&A says, nothing repaid, rate unchanged). One company.',
+          zh: '加拿大，Equitable Life 自己分紅終身壽險嘅保單貸款條款（顧問問答，2020 年 1 月）：利息由保單貸款生效日起每日計（原文：“Interest is charged daily from the effective date of the policy loan”）；累計利息喺保單週年加落未還貸款（“Any accrued interest will be added to the outstanding loan balance at the policy anniversary”）；結餘連利息超過可用現金價值，保單會斷、保障終止（“exceeds the available cash value the policy will lapse and the insurance coverage will terminate”）；而家最多借可用現金價值 90%。佢今日嘅分紅網頁：大部分保單貸款利率維持 6.50%（“The interest rate for most policy loans will remain at 6.50%”），新舊保單貸款同自動墊繳保費都適用（“This applies to both new and existing policy loans, and automatic premium loans”）；分紅表利率維持 6.40%，係另一個利率，唔係回報。按 6.5% 唔還，借 C$10,000，5 年後變 C$13,700.87，10 年後 C$18,771.37（OpenInsurance 計算，按問答講每年加一次，冇還款、利率不變）。一間公司。' },
+        { label: 'market', src: 'empireSol100',
+          en: 'Canada, step 10’s Empire Life sample contract (same pinned copy): if a premium is still unpaid 31 days after it was due and there is cash value, “The Company will automatically apply the Cash Value toward payment of the premium in default.” — an amount that “will constitute a loan by the Company on the security of the contract”; “Interest payable on Indebtedness will be compounded annually.”; “Indebtedness will be a first charge against the contract”, ahead of any beneficiary. On this sample the guaranteed cash value is C$0 in years 1 to 9, so there is nothing for an automatic premium loan to draw on and the grace period alone applies; in year 10 its C$10,550 covers 3 full annual premiums of C$3,340 before interest (computed by OpenInsurance). One company, one product.',
+          zh: '加拿大，第十步嘅 Empire Life 樣本合約（同一份固定副本）：保費到期 31 日後仍未交，而保單有現金價值，公司會自動用現金價值交欠交保費（原文：“The Company will automatically apply the Cash Value toward payment of the premium in default.”）——呢筆錢會成為公司以合約做抵押嘅貸款（“will constitute a loan by the Company on the security of the contract”）；欠款利息每年複息（“Interest payable on Indebtedness will be compounded annually.”）；欠款係合約嘅第一押記（“Indebtedness will be a first charge against the contract”），排喺任何受益人之前。呢個樣本第 1 至 9 年保證現金價值係 C$0，自動墊繳保費冇嘢可以借，只得寬限期；第 10 年嘅 C$10,550，未計利息夠交 3 期 C$3,340 嘅全年保費（OpenInsurance 計算）。一間公司、一個產品。' },
+        { label: 'unverified',
+          en: 'How many Canadian or Alberta policies carry a loan, how much is owed since 2022, and how many policies lapse because a loan outgrew them. Searched 2026-12-10: OSFI’s returns LF1, LF2 and LF3 (fiscal 2023 on) and their data dictionary have no policy-loan line; the old 10Q return stops with fiscal 2022 and never split Alberta out; the Alberta Insurance Act sets no loan rate and requires no count; no regulator read publishes lapses by cause.',
+          zh: '加拿大或者 Alberta 有幾多保單有貸款、2022 年之後欠幾多、幾多保單因為貸款追上價值而斷。2026-12-10 查過：OSFI 嘅 LF1、LF2、LF3 報表（2023 財政年度起）同佢哋嘅數據字典冇保單貸款一行；舊 10Q 報表去到 2022 財政年度為止，從來冇分拆 Alberta；Alberta《保險法》冇定貸款利率，亦冇要求點數；讀過嘅監管機構都冇按原因公布斷供數字。' }
+      ]
     }
   ];
 
@@ -1749,8 +1889,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The nineteen dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
-    zh: { contents: '十九篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
+    en: { contents: 'The twenty dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
+    zh: { contents: '二十篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -1813,7 +1953,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves, replaceAt: replaceAt,
+    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves, replaceAt: replaceAt, loanBalance: loanBalance, loanYears: loanYears,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
