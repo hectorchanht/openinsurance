@@ -1052,12 +1052,33 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
   ok(threw && typeof blocked.removeItem === 'function', 'blocked localStorage: the Space gets a storage that throws, so it can say nothing is kept');
 }
 
+// Justice Laws refuses automated reading (HTTP 403, 2026-12-13), so --live re-reads its sections from Justice Canada's XML by act
+// code: every justice.gc.ca source must name an act the XML path can be built from, and be one of the re-read ones (a new one
+// added without a re-read turns this red).
+{
+  const jl = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []).filter(s => /justice\.gc\.ca/.test(s.url));
+  ok(jl.length > 0 && jl.every(s => /^https:\/\/laws-lois\.justice\.gc\.ca\/eng\/acts\/[A-Za-z0-9.-]+\//.test(s.url)), 'every Justice Laws source names an act code the XML re-read can use: ' + jl.map(s => s.url).join(' '));
+  ok(jl.every(s => ['wura', 'icaDir', 'icaPar'].includes(s.id)), 'every Justice Laws source is re-read by --live through Justice Canada XML: ' + jl.map(s => s.id).join(', '));
+}
+
 // --- live --------------------------------------------------------------------------------
 async function live() {
   const md5 = b => crypto.createHash('md5').update(b).digest('hex');
   // a fetch retried up to 3 times on a network error or a non-2xx answer (one "fetch failed" used to abort the whole live suite,
   // seen 2026-12-09); the last answer is returned, so a real outage still turns the check red
   const rfetch = async (u, o) => { let last; for (let i = 0; i < 3; i++) { try { const r = await fetch(u, o); if (r.ok) return r; last = r; } catch (e) { last = e; } } if (last instanceof Error) throw last; return last; };
+  // Justice Laws (laws-lois.justice.gc.ca) refuses automated clients: every page, and its own XML endpoint, answer HTTP 403
+  // (seen 2026-12-13, any User-Agent). Its sections are re-read instead from Justice Canada's own XML publication
+  // (github.com/justicecanada/laws-lois-xml: same publisher, same consolidated text); the cited page must still answer,
+  // 200 or 403 (= refuses bots), anything else is a dead citation. justice(url) -> { st, body, current } for the act the url cites.
+  const JL_XML = 'https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/';
+  const justice = async url => {
+    const act = ((url.match(/^https:\/\/laws-lois\.justice\.gc\.ca\/eng\/acts\/([A-Za-z0-9.-]+)\//) || [])[1] || '').toUpperCase();
+    let st = 0; for (let k = 0; k < 3 && st !== 200 && st !== 403; k++) { try { st = (await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } })).status; } catch (e) {} }
+    let xml = ''; if (act) for (let k = 0; k < 3 && !xml; k++) { try { const r = await fetch(JL_XML + act + '.xml', { cache: 'no-store' }); if (r.ok) xml = await r.text(); } catch (e) {} }
+    const body = xml.replace(/<[^>]*>/g, ' ').replace(/&#8217;|&rsquo;/g, '’').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+    return { act, st, body, current: (xml.match(/lims:current-date="([\d-]+)"/) || [, '?'])[1] };
+  };
   const base = 'https://openinsurance.dawnstudio.app/';
   for (const f of ['index.html', 'dissections.js', 'space.js', 'calc.js', 'GRILLING.md']) {
     const r = await rfetch(base + (f === 'index.html' ? '' : f) + '?v=' + Date.now(), { cache: 'no-store' });
@@ -1312,8 +1333,9 @@ async function live() {
     ok(licat.includes('Supervisory Target Total Ratio of ' + L.targetTotal + '% and a Supervisory Target Core Ratio of ' + L.targetCore + '%') && licat.includes('Total Ratio of ' + L.minTotal + '% and a Core Ratio of ' + L.minCore + '%') && licat.includes('$' + L.floor / 1e6 + ' million') && licat.includes('(CTE) of ' + L.cte + '%'), 'live OSFI LICAT ch. 1 still states min ' + L.minTotal + '/' + L.minCore + ', targets ' + L.targetTotal + '/' + L.targetCore + ', floor, CTE ' + L.cte);
     const A = R.assuris, as = await page(S13('assuris').url), C = v => '$' + v.toLocaleString('en-US');
     ok([C(A.limits.death), C(A.limits.health), C(A.limits.income) + '/month', C(A.limits.cash), A.pct + '%'].every(s => as.includes(s)), 'live Assuris page still states its limits (' + [A.limits.death, A.limits.health, A.limits.income, A.limits.cash].join(' / ') + ', ' + A.pct + '%)');
-    const wu = await page(S13('wura').url);
-    ok(wu.includes('claims of policyholders of the company ranking as follows') && wu.includes('without the consent of the policyholders, arrange for the transfer or reinsurance'), 'live Justice Laws WURA still holds s. 161(1)(c) and s. 162(1)');
+    const wu = await justice(S13('wura').url);
+    ok(wu.st === 200 || wu.st === 403, 'live step-13 source wura (Justice Laws) answers (200, or 403 = refuses bots): ' + wu.st);
+    ok(wu.body.includes('claims of policyholders of the company ranking as follows') && wu.body.includes('without the consent of the policyholders, arrange for the transfer or reinsurance'), 'live Justice Canada XML ' + wu.act + ' (current to ' + wu.current + ') still holds WURA s. 161(1)(c) and s. 162(1)');
     const Q = R.caLcq; let csv = '';
     for (let i = 0; i < 3 && !csv; i++) { try { const r = await fetch(Q.csv, { cache: 'no-store' }); if (r.ok) csv = await r.text(); } catch (e) {} }
     const rows = csv.replace(/^﻿/, '').split(/\r?\n/).map(l => (l.match(/"([^"]*)"/g) || []).map(s => s.slice(1, -1)));
@@ -1341,9 +1363,10 @@ async function live() {
       const b = await bytes(S14(id).url);
       ok(!!b && md5(b) === want, 'live step-14 source ' + id + ' is the copy read 2026-12-10 (md5 ' + (b && md5(b)) + ')');
     }
-    const K = R.caPar.quotes, i15 = await text(S14('icaDir').url), i37 = await text(S14('icaPar').url), e16 = await text(S14('osfiE16').url), eqp = await text(S14('eqDiv').url);
-    ok(i15.includes(K.s165), 'live Justice Laws ICA still holds s. 165(2)(e) (' + (i15.match(/current to \d{4}-\d{2}-\d{2}/) || ['?'])[0] + ')');
-    ok(i37.includes(K.s464) && i37.includes(K.s464b + ' of a proposed dividend'), 'live Justice Laws ICA still holds s. 464(1) and (2)');
+    const K = R.caPar.quotes, i15 = await justice(S14('icaDir').url), i37 = await justice(S14('icaPar').url), e16 = await text(S14('osfiE16').url), eqp = await text(S14('eqDiv').url);
+    for (const [id, j] of [['icaDir', i15], ['icaPar', i37]]) ok(j.st === 200 || j.st === 403, 'live step-14 source ' + id + ' (Justice Laws) answers (200, or 403 = refuses bots): ' + j.st);
+    ok(i15.body.includes(K.s165), 'live Justice Canada XML ' + i15.act + ' (current to ' + i15.current + ') still holds ICA s. 165(2)(e)');
+    ok(i37.body.includes(K.s464) && i37.body.includes(K.s464b + ' of a proposed dividend'), 'live Justice Canada XML ' + i37.act + ' (current to ' + i37.current + ') still holds ICA s. 464(1) and (2)');
     ok([K.e16a, K.e16b, K.e16c].every(q => e16.includes(q)), 'live OSFI E-16 still holds the quoted phrases');
     ok(eqp.includes(R.eqDsir.quotes.now) && eqp.includes(R.eqDsir.quotes.illus), 'live Equitable dividend page still says the scale ' + R.eqDsir.quotes.now + ' and that an illustration is not a projection');
     const ab = await bytes(S14('abActPar').url);
