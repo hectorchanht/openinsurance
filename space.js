@@ -45,10 +45,10 @@
     ],
     strings: {
       en: {
-        privacy: 'Your Space lives only in this browser. Nothing you tick, write or enter here is sent to Dawn or anyone else — not even to our anonymous page analytics. No account needed.',
+        privacy: 'Private to this browser — nothing you enter here is sent anywhere.', // full text: index.html L.k24, behind <details> (design lint T7)
         progress: 'worked through', of: 'of', notePh: 'What this means for our family…', noteLabel: 'Family note',
         done: 'We have worked through this',
-        numbers: 'Our numbers (private)', numbersLead: 'A private notebook for the figures the dissections ask about. The teaching calculator below works the pack’s method through them, here in this browser — a teaching example, never a verdict. This is not advice.',
+        numbers: 'Our numbers (private)', numbersLead: 'Worked through by the calculator below. A teaching example, not advice.', // full text: L.k25
         currency: 'Currency',
         tools: 'Keep or move your Space', exp: 'Download a copy', imp: 'Load a copy', forget: 'Forget everything on this device',
         forgetConfirm: 'Erase your Space from this browser? Download a copy first if you want to keep it.',
@@ -56,13 +56,13 @@
         noStorage: 'This browser is not keeping data (private mode or blocked storage). Your entries last until you close the tab — download a copy to keep them.',
         badStore: 'The Space saved in this browser could not be read, so it was left untouched and nothing new is saved over it. Load a copy, or forget it to start fresh.',
         badFile: 'That file is not an OpenInsurance Space copy: ', orphans: 'entries kept for dissections no longer published',
-        bridges: 'Next, in the continuity triad', account: 'One Dawn account to carry your Space across devices is planned, not built. Until then, move it with a downloaded copy.'
+        bridges: 'Next, in the continuity triad', account: 'Across devices: a Dawn account is planned — move a copy until then.' // full text: L.k26
       },
       zh: {
-        privacy: '你嘅 Space 只存喺呢個瀏覽器。你喺度剔嘅、寫嘅、填嘅，一樣都唔會傳去 Dawn 或者任何人——連我哋匿名嘅網頁分析都唔會收到。唔使開帳戶。',
+        privacy: '只存喺呢個瀏覽器，乜都唔會傳出去。',
         progress: '已經睇通', of: '／', notePh: '對我哋屋企嚟講代表乜……', noteLabel: '家庭筆記',
         done: '我哋已經睇通呢篇',
-        numbers: '我哋嘅數字（私人）', numbersLead: '拆解會問到嘅數字，喺呢度私人記低。下面嘅教學計算機會喺呢個瀏覽器入面，用內容包嘅計法逐行計——係教學例子，唔係結論。呢個唔係建議。',
+        numbers: '我哋嘅數字（私人）', numbersLead: '下面計算機逐行計。教學例子，唔係建議。',
         currency: '貨幣',
         tools: '保存或者搬走你嘅 Space', exp: '下載一份副本', imp: '載入副本', forget: '喺呢部機忘記晒',
         forgetConfirm: '喺呢個瀏覽器刪走你嘅 Space？想保留嘅話，先下載一份副本。',
@@ -70,7 +70,7 @@
         noStorage: '呢個瀏覽器唔保存資料（私密模式或者儲存被封鎖）。你填嘅嘢只保留到閂分頁為止——想保留就下載副本。',
         badStore: '呢個瀏覽器入面存咗嘅 Space 讀唔到，所以冇郁佢，亦唔會將新嘢蓋落去。載入副本，或者忘記佢重新開始。',
         badFile: '呢個檔案唔係 OpenInsurance Space 副本：', orphans: '條記錄屬於已下架嘅拆解，照樣保留',
-        bridges: '延續三合一嘅下一步', account: '用一個 Dawn 帳戶喺唔同裝置帶住你嘅 Space——已計劃，未起好。未有之前，用下載副本搬。'
+        bridges: '延續三合一嘅下一步', account: '跨裝置 Dawn 帳戶：已計劃，未有之前用副本搬。'
       }
     }
   });

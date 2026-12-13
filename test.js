@@ -1055,6 +1055,67 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
   ok(threw && typeof blocked.removeItem === 'function', 'blocked localStorage: the Space gets a storage that throws, so it can say nothing is kept');
 }
 
+// --- Space explanations behind <details> (design-lint T7, conv-427): the surface beside the inputs carries
+// one short line each (the privacy promise stays visible); the full text sits in details.sp-about ---
+{
+  const weight = s => [...s].reduce((n, ch) => n + (/[　-鿿豈-﫿]/.test(ch) ? 2 : 1), 0);
+  const L = JSON.parse(page.match(/const L=(\{.*?\});/s)[1]);
+  const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
+  for (const k of ['privacy', 'numbersLead', 'account']) {
+    const vals = [...spSrc.matchAll(new RegExp('\\b' + k + ": '([^']*)'", 'g'))].map(m => m[1]);
+    ok(vals.length === 2 && vals.every(v => v && weight(v) < 80), 'T7: Space surface line "' + k + '" is short in EN and 繁中 (' + vals.map(weight).join(', ') + ' < 80 weighted chars)');
+  }
+  ok(L.k22.every(v => weight(v) < 80), 'T7: the Space lead on the surface is one short line');
+  const sec = (page.match(/<section class="block" id="space">[\s\S]*?<\/section>/) || [''])[0];
+  ok(/<details class="sp-about"><summary data-i="k23"><\/summary>(<p data-i="k(17|24|25|26)"><\/p>){4}<\/details><div id="sp"><\/div>/.test(sec), 'T7: the full Space intro, privacy, numbers and account text sit in one closed details.sp-about before the Space');
+  ok(/\.sp-about:not\(\[open\]\)>:not\(summary\)\{display:none\}/.test(page), 'T7: a closed details.sp-about body is display:none (not measured as visible)');
+  ok(/not even to our anonymous page analytics/.test(L.k24[0]) && /匿名嘅網頁分析/.test(L.k24[1]) && /not advice/.test(L.k25[0]) && /唔係建議/.test(L.k25[1]) && /planned, not built/.test(L.k26[0]), 'T7: no disclosure was lost — full privacy, not-advice and account text kept behind the details');
+  ok(/nothing you enter here is sent anywhere/.test(spSrc) && /乜都唔會傳出去/.test(spSrc), 'privacy promise stays on the surface beside the inputs, in both languages');
+}
+
+// --- installable icons (design-lint T3, conv-411): art centred on opaque black, a maskable icon of its own ---
+{
+  // minimal PNG reader: 8-bit RGB / RGBA, non-interlaced (what scripts/icons.mjs writes through Chrome)
+  function png(file) {
+    const b = fs.readFileSync(file), w = b.readUInt32BE(16), h = b.readUInt32BE(20), depth = b[24], type = b[25];
+    if (depth !== 8 || (type !== 2 && type !== 6) || b[28] !== 0) throw new Error(file + ': not 8-bit RGB/RGBA non-interlaced');
+    const parts = []; for (let o = 8; o < b.length;) { const n = b.readUInt32BE(o), t = b.toString('ascii', o + 4, o + 8); if (t === 'IDAT') parts.push(b.subarray(o + 8, o + 8 + n)); o += 12 + n; }
+    const raw = require('zlib').inflateSync(Buffer.concat(parts)), bpp = type === 6 ? 4 : 3, stride = w * bpp, px = Buffer.alloc(h * stride);
+    for (let y = 0; y < h; y++) {
+      const f = raw[y * (stride + 1)], src = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
+      for (let x = 0; x < stride; x++) {
+        const a = x >= bpp ? px[y * stride + x - bpp] : 0, up = y ? px[(y - 1) * stride + x] : 0, c = y && x >= bpp ? px[(y - 1) * stride + x - bpp] : 0;
+        const p = a + up - c, pa = Math.abs(p - a), pb = Math.abs(p - up), pc = Math.abs(p - c);
+        px[y * stride + x] = (src[x] + [0, a, up, (a + up) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? up : c][f]) & 255;
+      }
+    }
+    return { w, h, at: (x, y) => { const o = y * stride + x * bpp; return [px[o], px[o + 1], px[o + 2], bpp === 4 ? px[o + 3] : 255]; } };
+  }
+  // ring: share of the outer 4% band that is opaque near-black; cover: art bounding box / side; offset from centre
+  function judge(img) {
+    const dark = p => p[3] >= 250 && 0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2] <= 48, band = Math.max(1, Math.round(img.w * 0.04));
+    let n = 0, d = 0, x0 = img.w, y0 = img.h, x1 = -1, y1 = -1;
+    for (let y = 0; y < img.h; y++) for (let x = 0; x < img.w; x++) {
+      const p = img.at(x, y);
+      if (x < band || y < band || x >= img.w - band || y >= img.h - band) { n++; if (dark(p)) d++; }
+      if (!dark(p)) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    }
+    return { ring: d / n, cover: Math.max((x1 - x0 + 1) / img.w, (y1 - y0 + 1) / img.h), offset: Math.max(Math.abs((x0 + x1) / 2 - (img.w - 1) / 2) / img.w, Math.abs((y0 + y1) / 2 - (img.h - 1) / 2) / img.h) };
+  }
+  const man = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.webmanifest'), 'utf8'));
+  const mask = man.icons.filter(i => /maskable/.test(i.purpose || '')), any = man.icons.filter(i => !/maskable/.test(i.purpose || ''));
+  ok(mask.length >= 1 && mask.every(m => !any.some(a => a.src === m.src)), 'manifest lists a maskable icon of its own (not the regular icon file)');
+  ok(any.some(i => i.sizes === '512x512') && any.some(i => i.sizes === '192x192'), 'manifest lists 192 and 512 regular icons');
+  ok(/<link rel="manifest" href="\/site\.webmanifest">/.test(page) && /<link rel="apple-touch-icon" href="\/apple-touch-icon\.png"/.test(page), 'page links the manifest and the apple-touch-icon');
+  for (const ic of man.icons.concat([{ src: '/apple-touch-icon.png', sizes: '180x180', purpose: 'any' }])) {
+    const file = path.join(__dirname, ic.src), m = /maskable/.test(ic.purpose || '');
+    if (!fs.existsSync(file)) { ok(false, ic.src + ' exists'); continue; }
+    const img = png(file), j = judge(img), [lo, hi] = m ? [0.35, 0.8] : [0.5, 0.82];
+    ok(img.w + 'x' + img.h === ic.sizes, ic.src + ' is ' + ic.sizes + ' as the manifest says (' + img.w + 'x' + img.h + ')');
+    ok(j.ring >= 0.97 && j.cover >= lo && j.cover <= hi && j.offset <= 0.08, ic.src + ': art on opaque black (' + (j.ring * 100).toFixed(0) + '%), covers ' + (j.cover * 100).toFixed(0) + '% (' + lo * 100 + '–' + hi * 100 + '%), off-centre ' + (j.offset * 100).toFixed(1) + '%');
+  }
+}
+
 // --- live --------------------------------------------------------------------------------
 async function live() {
   const md5 = b => crypto.createHash('md5').update(b).digest('hex');
