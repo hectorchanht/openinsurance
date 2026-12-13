@@ -1889,8 +1889,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The twenty dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source' },
-    zh: { contents: '二十篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源' }
+    en: { contents: 'The twenty dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '二十篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -1910,6 +1910,8 @@
         '<span>' + esc(u.checked) + ' <time datetime="' + d.checked + '">' + d.checked + '</time></span></p>');
       h.push('<p class="dx-q">' + esc(t.q) + '</p>');
       h.push('<p class="dx-gist">' + esc(t.gist) + '</p>');
+      // preview = title, meta, question, gist; the rest opens in place (T17, conv-463: a card shows ≤12 lines, full text behind open)
+      h.push('<details class="dx-more"><summary>' + esc(u.more) + '</summary>');
       h.push('<ul class="dx-body">' + t.body.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>');
       h.push('<h4>' + esc(u.figures) + '</h4><ul class="dx-figs">');
       d.figures.forEach(function (f) {
@@ -1920,12 +1922,12 @@
       h.push('</ul>');
       h.push('<details><summary>' + esc(u.deeper) + '</summary><ul class="dx-body">' + t.deeper.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>');
       h.push('<h4>' + esc(u.sources) + '</h4><ol class="dx-src">' + d.sources.map(function (s) { return '<li><a href="' + esc(s.url) + '" rel="noopener">' + esc(s.title) + '</a></li>'; }).join('') + '</ol>');
-      h.push('</article>');
+      h.push('</details></article>');
     });
     var uv = unverifiedList(now);
-    h.push('<article class="card dx" id="d-not-verified"><h3><a class="anchor" href="#d-not-verified">' + esc(u.notVerified) + '</a></h3><p class="dx-gist">' + esc(u.notVerifiedLead) + '</p><ul class="dx-figs">');
+    h.push('<article class="card dx" id="d-not-verified"><h3><a class="anchor" href="#d-not-verified">' + esc(u.notVerified) + '</a></h3><p class="dx-gist">' + esc(u.notVerifiedLead) + '</p><details class="dx-more"><summary>' + esc(u.allNv.replace('{n}', uv.length)) + '</summary><ul class="dx-figs">');
     uv.forEach(function (x) { h.push('<li data-label="unverified">' + pill('unverified', l) + '<span>' + esc(x.f[l]) + ' <a class="cite cite-title" href="#d-' + x.d.id + '">' + esc(x.d[l].title) + '</a></span></li>'); });
-    h.push('</ul></article>');
+    h.push('</ul></details></article>');
     return h.join('');
   }
 

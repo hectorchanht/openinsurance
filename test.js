@@ -591,6 +591,21 @@ global.DawnSpace = loadShared();
   ok(titleLinks.length === D.unverifiedList(NOW).length && titleLinks.every(x => /class="cite cite-title"/.test(x)) && /\.cite-title\{white-space:normal;overflow-wrap:anywhere\}/.test(page), 'Not verified: every cited dissection title is a wrapping link (cite-title), so long titles never widen the page');
 }
 
+// --- T17 preview truncation (conv-463): a dissection card shows a preview, the full text opens in place ---------------
+{
+  const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  for (const l of ['en', 'zh']) {
+    const arts = D.renderHTML(l, NOW).split('<article class="card dx"').slice(1);
+    const pre = arts.map(a => a.split('<details class="dx-more">')[0]);
+    ok(arts.length === PACK + 1 && arts.every(a => (a.match(/<details class="dx-more"><summary>/g) || []).length === 1 && /<\/details><\/article>$/.test(a)), l + ': every dissection card (and Not verified) ends in one dx-more <details> that holds the rest');
+    ok(pre.slice(0, PACK).every(x => /<h3>/.test(x) && /class="dx-meta"/.test(x) && /class="dx-q"/.test(x) && /class="dx-gist"/.test(x) && !/dx-body|dx-figs|dx-src|<h4>/.test(x)), l + ': a closed card shows only title, meta, question and gist (body, figures, Go deeper and sources sit behind dx-more)');
+    ok(/class="dx-gist"/.test(pre[PACK]) && !/dx-figs/.test(pre[PACK]) && new RegExp('<summary>[^<]*' + D.unverifiedList(NOW).length + '[^<]*</summary><ul class="dx-figs">').test(arts[PACK]), l + ': Not verified shows its lead; its list, counted in the summary, opens behind dx-more');
+  }
+  ok(/\.dx:has\(>\.dx-more:not\(\[open\]\)\)>\.dx-q\{[^}]*line-clamp:3[^}]*overflow:hidden\}/.test(page) && /\.dx:has\(>\.dx-more:not\(\[open\]\)\)>\.dx-gist\{[^}]*line-clamp:4[^}]*overflow:hidden\}/.test(page), 'closed card clamps the question to 3 lines and the gist to 4 (≤12 lines at 360px), opened card shows them whole');
+  ok(/function reveal\(h,scroll\)\{[^}]*querySelector\('details\.dx-more'\)[^}]*m\.open=true/.test(page) && /addEventListener\('click',[^;]*a\[href\^="#d-"\][^;]*;if\(a\)reveal\(/.test(page) && /addEventListener\('hashchange',\(\)=>reveal\(location\.hash,true\)\)/.test(page), 'a #d- link, a hashchange or a load with #d- opens the target card before scrolling to it');
+  ok((page.match(/data-design-lint="skip"/g) || []).length === 1 && /<!-- design-lint T17 skip: [^>]+-->\n<section class="block" data-design-lint="skip"><h2 data-i="k8">/.test(page), 'the only design-lint opt-out is the principles section, with its reason beside it');
+}
+
 // --- roadmap step 15: switching policies, one owner (REAL_DATA) ----------------------------------------------
 {
   const R = D.REAL_DATA, d = D.DISSECTIONS.find(x => x.id === 'switching-policies'), n = v => v.toLocaleString('en-US');
@@ -993,7 +1008,7 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
   const m = /<script>(const L=[\s\S]*?)<\/script>/.exec(page);
   ok(!!m, 'page inline script found');
   const boot = (search, hash, storage) => {
-    const els = {}, el = id => (els[id] = els[id] || { id, attrs: {}, innerHTML: '', scrolled: false, setAttribute(k, v) { this.attrs[k] = String(v); }, scrollIntoView() { this.scrolled = true; } });
+    const els = {}, el = id => (els[id] = els[id] || { id, attrs: {}, innerHTML: '', scrolled: false, more: { open: false }, parentElement: null, querySelector(q) { return q === 'details.dx-more' ? this.more : null; }, setAttribute(k, v) { this.attrs[k] = String(v); }, scrollIntoView() { this.scrolled = true; } });
     ['b-en', 'b-zh', 'dx', 'sp', 'calc', 'd-term-vs-whole'].forEach(el);
     const texts = [{ dataset: { i: 'k14' }, textContent: '' }, { dataset: { i: 'nope' }, textContent: 'keep' }];
     const mounts = [], replaced = [], calcs = [];
@@ -1024,6 +1039,7 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
   const zh = boot('?lang=zh', '#d-term-vs-whole', {});
   ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '二十篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
   ok(zh.els['d-term-vs-whole'].scrolled, '#d-<id> deep link scrolls into view');
+  ok(zh.els['d-term-vs-whole'].more.open && !en.els['d-term-vs-whole'].more.open, '#d-<id> deep link opens that card\'s full text (T17: closed by default)');
   ok(boot('?lang=fr', '', {}).doc.documentElement.lang === 'en', 'unknown ?lang= falls back to English');
   ok(!boot('', '#d-missing', {}).els['d-term-vs-whole'].scrolled, 'a deep link to a missing id does not throw or scroll elsewhere');
   zh.els['b-en'].onclick();
