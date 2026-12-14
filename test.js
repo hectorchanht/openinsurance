@@ -1504,6 +1504,70 @@ async function live() {
   }
 }
 
+// --- coverage burn 2026-12-14: the pure helpers' edges, fulfilTally offline, the Space's no-module fallback ---
+// See .planning/audits/coverage-2026-12-14.md. known() lines are bugs found, product code untouched.
+{
+  // fulfilTally ran only under --live (network); its parsing rules never ran in CI. A synthetic file in AIA's layout:
+  const aia = { pData: [
+    { div: [{ data: [{ year: 'Before 2015', ratio: '95%' }, { year: '2015', ratio: '<b>100%</b>' }, { year: '2019', ratio: ' 103%(1) ' }, { year: '2020', ratio: '88%' }] },
+            { data: [{ year: '2016', ratio: 'N/A' }, { year: '2017', ratio: '-' }, { year: '2018', ratio: '80%' }] }],
+      rev: [{ data: [{ year: '2015', ratio: '120%' }] }] },
+    { div: [{}] }, {}
+  ] };
+  const t = D.fulfilTally(aia, 'div', 2019);
+  ok(t.cells === 4 && t.below === 2 && t.at === 1 && t.above === 1 && t.min === 80 && t.max === 103, 'fulfilTally: "Before 2015" counts as early, tags stripped, "103%(1)" footnote kept, N/A / - skipped, upTo drops 2020: ' + JSON.stringify(t));
+  ok(t.median === 95, 'fulfilTally: median of an even count is the lower middle (80, 95 | 100, 103)');
+  const all = D.fulfilTally(aia, 'div');
+  ok(all.cells === 5 && all.below === 3 && all.median === 95 && all.max === 103, 'fulfilTally: no upTo counts every year; odd count takes the middle (80, 88, 95, 100, 103): ' + JSON.stringify(all));
+  ok(D.fulfilTally(aia, 'rev').cells === 1 && D.fulfilTally(aia, 'rev').above === 1, 'fulfilTally: each kind is counted on its own');
+  const empty = D.fulfilTally({}, 'div');
+  ok(empty.cells === 0 && empty.below === 0 && empty.min === undefined && empty.median === undefined, 'fulfilTally: a file with no pData counts nothing, never throws');
+  known(D.fulfilTally({ pData: [{ div: [{ data: [{ year: '2015', ratio: '97.5%' }] }] }] }, 'div').cells === 1,
+    'fulfilTally drops a decimal ratio ("97.5%") silently — the regex takes whole per cents only, so a file that starts printing decimals undercounts with no error (the --live tally compare would catch a changed AIA file, but not one read for the first time)');
+
+  // the money helpers: documented contracts at their edges
+  ok(D.breakevenYear([500, 1000, 1600], 500) === 1 && D.breakevenYear([400, 1000], 500) === 2 && D.breakevenYear([100, 200], 500) === 0 && D.breakevenYear([], 500) === 0, 'breakevenYear: equal counts as reached; none in the table → 0');
+  ok(JSON.stringify(D.replaceAt([100, 300, 900], 400, 3)) === JSON.stringify({ paid: 1200, back: 900, short: 300 }) && D.replaceAt([100, 300], 50, 2).short === -200, 'replaceAt: year counted from 1; a cash value above premiums gives a negative shortfall');
+  known(Number.isFinite(D.replaceAt([100, 300], 400, 3).short) || D.replaceAt([100, 300], 400, 3).back !== undefined,
+    'replaceAt past the end of the table (or year 0) returns back: undefined, short: NaN instead of refusing — a figure built from it would print "NaN"');
+  const h = { limit: 1000000, full: 100000, beyondPct: 80 };
+  ok(D.ppsPays(100000, h) === 100000 && D.ppsPays(100001, h) === 100001 && D.ppsPays(200000, h) === 180000 && D.ppsPays(5e6, h) === 1000000 && D.ppsPays(0, h) === 0, 'ppsPays: whole up to full, share above, never above the limit');
+  ok(D.assurisKeeps(50000, 60000, 85) === 50000 && D.assurisKeeps(60000, 60000, 85) === 60000 && D.assurisKeeps(100000, 60000, 85) === 85000 && D.assurisKeeps(70000, 60000, 85) === 60000, 'assurisKeeps: never more than the benefit; the higher of limit and the share');
+  ok(D.loanBalance(1000, 0, 10, 12) === 1000 && D.loanBalance(1000, 12, 1, 1) === 1120 && D.loanBalance(1000, 12, 1, 12) === 1126.83, 'loanBalance: zero rate keeps the principal; monthly compounding beats yearly, cents kept');
+  ok(D.loanYears(2, 8, 1) === 9 && D.loanYears(1, 8, 1) === 0, 'loanYears: doubling at 8% yearly takes 9.0 years; ratio 1 takes none');
+  known(Number.isFinite(D.loanYears(2, 0, 12)), 'loanYears at a 0% rate returns Infinity (log(1) = 0 divides) — a figure would print "Infinity years"');
+  ok(JSON.stringify(D.scaleMoves([])) === '{"down":0,"up":0,"same":0}' && JSON.stringify(D.scaleMoves([5])) === '{"down":0,"up":0,"same":0}' && JSON.stringify(D.scaleMoves([5, 4, 4, 6, 3])) === '{"down":2,"up":1,"same":1}', 'scaleMoves: one comparison per step; an empty or one-year scale has none');
+  ok(D.per100(1, 3) === 33 && D.per100(1, 3, 1) === 33.3 && D.per100(2, 3, 2) === 66.67 && D.pctChange(100, 110) === 10 && D.pctChange(3, 2, 1) === -33.3, 'per100 / pctChange: dp rounding, a fall is negative');
+  ok(D.millions(1499) === 1 && D.millions(1500) === 2 && D.times(10, 4) === 3 && D.perPolicy(1, 3) === 333 && D.sum([]) === 0 && D.sum([1, 2, 3]) === 6, 'millions / times / perPolicy / sum: half rounds up, empty sum is 0');
+  ok(JSON.stringify(D.per100k([0.000123, 0.5])) === '[12,50000]' && D.dieBefore65({ l40: { m: 100000 }, l65: { m: 88000 } }, 'm') === 12, 'per100k / dieBefore65: per 100,000 and 1 − l65/l40 as whole numbers');
+
+  // coverGap: never coerces, never guesses
+  const W = D.WORKED_FAMILY;
+  ok(D.coverGap(null).missing.length === 6 && D.coverGap(undefined).missing.length === 6, 'coverGap: no input → every input listed missing, no throw');
+  ok(D.coverGap(Object.assign({}, W, { income: '420000' })).missing.join() === 'income', 'coverGap: a number as text is missing, not coerced');
+  ok(D.coverGap(Object.assign({}, W, { years: NaN, debts: Infinity, cover: -1 })).missing.join() === 'years,debts,cover', 'coverGap: NaN, Infinity and negative are missing');
+  ok(D.coverGap(Object.assign({}, W, { income: 0, years: 0, debts: 0, education: 0, savings: 0, cover: 0 })).gap === 0, 'coverGap: all zeros is a real answer (gap 0), not missing');
+
+  // calc.js: a gap of exactly zero (needs == has) — renders "-0" and calls it "more"
+  const C = require('./calc.js');
+  const even = { numbers: { income: 100000, years: 1, debts: 0, education: 0, savings: 100000, cover: 0 }, currency: 'HKD' };
+  ['en', 'zh'].forEach(l => {
+    const say = C.renderHTML(l, even, { D, SP }).split('<details')[0];
+    ok(say.includes('<strong>HKD 100,000</strong>'), l + ': calculator, needs == has: totals still shown');
+    known(!/HKD -0\b/.test(say), l + ': calculator, gap exactly 0 prints "HKD -0" (money(-g.gap) of 0 is -0, and toLocaleString keeps the sign) and says the family holds that much "more" than needed — calc.js renderHTML has no gap === 0 branch');
+  });
+
+  // space.js with no shared module: the fallback runs (it was checked by source regex only)
+  const vm = require('vm');
+  const spSrc2 = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
+  const el = { innerHTML: '' }, mod = { exports: {} };
+  vm.runInNewContext(spSrc2, { window: { document: { getElementById: id => (id === 'sp' ? el : null) } }, module: mod });
+  ok(/could not load/.test(el.innerHTML) && /role="status"/.test(el.innerHTML) && /載入唔到/.test(el.innerHTML), 'space.js, shared module missing: #sp says the Space could not load, in EN and 繁中');
+  ok(Object.keys(mod.exports).length === 0, 'space.js, shared module missing: exports nothing (no half-made Space)');
+  let threw = false; try { vm.runInNewContext(spSrc2, { window: { document: { getElementById: () => null } }, module: { exports: {} } }); vm.runInNewContext(spSrc2, { window: null, module: { exports: {} } }); } catch (e) { threw = true; }
+  ok(!threw, 'space.js, shared module missing and no #sp (or no window): no throw');
+}
+
 (process.argv.includes('--live') ? live() : Promise.resolve()).catch(e => ok(false, 'live: ' + e.message)).then(() => {
   console.log(passed + ' passed, ' + failed + ' failed' + (knownBugs ? ', ' + knownBugs + ' known bugs (not failing)' : ''));
   process.exit(failed ? 1 : 0);
