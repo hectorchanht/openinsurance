@@ -1568,6 +1568,150 @@ async function live() {
   ok(!threw, 'space.js, shared module missing and no #sp (or no window): no throw');
 }
 
+// --- coverage burn 2026-12-21: the page's analytics script and its live listeners, executed ---------------
+// Until now nothing ran the analytics <script>; a leak or a dead opt-out there would ship silently. No network: the
+// beacon is a stub. See .planning/audits/coverage-2026-12-21.md. known() lines are bugs found, product code untouched.
+{
+  const vm = require('vm');
+  const src = (/<script>(\s*\/\* Dawn Game Analytics[\s\S]*?)<\/script>/.exec(page) || [])[1];
+  ok(!!src, 'analytics script found in the page');
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  // o: { store, dnt, beacon: 'ok' | 'refuses' | 'none', blocked, url }
+  const run = (o = {}) => {
+    const store = o.store || {}, sent = [], fetched = [], on = {}, clock = { now: Date.parse('2026-12-21T00:00:00Z') };
+    const add = (t, f) => (on[t] = on[t] || []).push(f);
+    const loc = new URL(o.url || 'https://openinsurance.dawnstudio.app/?lang=zh&token=SECRETQ#d-term-vs-whole');
+    const ls = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
+    class FakeDate extends Date { constructor(...a) { super(...(a.length ? a : [clock.now])); } static now() { return clock.now; } }
+    const document = { documentElement: { lang: 'en' }, visibilityState: 'visible', addEventListener: add };
+    const crypto = { randomUUID: require('crypto').randomUUID };
+    const window = { innerWidth: 1200, addEventListener: add, crypto, get localStorage() { if (o.blocked) throw new Error('SecurityError'); return ls; } };
+    const navigator = { doNotTrack: o.dnt ? '1' : null };
+    if (o.beacon !== 'none') navigator.sendBeacon = (url, blob) => { if (o.beacon === 'refuses') return false; sent.push({ url, body: JSON.parse(blob.parts[0]) }); return true; };
+    const timers = [];
+    vm.runInNewContext(src, {
+      get DA() { return window.DA; }, // a window property is a global in a browser
+      window, document, navigator, crypto, URL, location: loc, Date: FakeDate,
+      Blob: class { constructor(parts) { this.parts = parts; } },
+      fetch: (url, init) => { fetched.push({ url, body: JSON.parse(init.body) }); return Promise.resolve(); },
+      setInterval: f => timers.push(f), clearInterval: id => { timers[id - 1] = null; }
+    });
+    const fire = (t, e) => (on[t] || []).forEach(f => f(e));
+    const events = () => sent.concat(fetched).flatMap(s => s.body.batch);
+    return { DA: window.DA, store, sent, fetched, fire, on, events, clock, document, window, tick: () => timers.forEach(f => f && f()), names: () => events().map(e => e.event).join() };
+  };
+  const link = href => { const a = { href, getAttribute: () => null, parentNode: null }; a.closest = () => a; return a; };
+
+  // what a visit sends
+  const v = run(); v.tick();
+  ok(v.names() === 'session_start,pageview' && v.sent[0].url === 'https://us.i.posthog.com/batch/', 'analytics: a first visit sends session_start + pageview, nothing else');
+  ok(v.events().every(e => e.properties.$ip === '0.0.0.0' && e.properties.$geoip_disable === true && e.properties.$process_person_profile === false && UUID.test(e.distinct_id)), 'analytics: every event blanks the IP, makes no person profile and carries only a random ID');
+  ok(v.events()[1].properties.page === '/' && v.events()[0].properties.game === 'openinsurance' && v.events()[0].properties.product_type === 'site' && !/SECRETQ|d-term/.test(JSON.stringify(v.sent)), 'analytics: the page path is sent without its query or #hash');
+  v.tick(); ok(v.sent.length === 1, 'analytics: an empty queue sends nothing');
+
+  // off switches
+  const dnt = run({ dnt: true }); dnt.tick(); dnt.fire('pagehide'); dnt.fire('error', { message: 'x', error: null });
+  ok(!dnt.events().length && !Object.keys(dnt.store).length, 'analytics: Do-Not-Track sends nothing and stores no ID');
+  const off = run({ store: { 'dawn-analytics-off': '1' } }); off.tick(); off.fire('pagehide');
+  ok(!off.events().length && !off.store['dawn-anon-id'], 'analytics: a stored opt-out sends nothing and makes no ID');
+  const out = run(); out.DA.setOptOut(true); const nOut = out.events().length;
+  out.DA.track('later', {}); out.tick(); out.fire('pagehide'); out.fire('unhandledrejection', { reason: 'x' }); out.DA.flush();
+  ok(/analytics_optout$/.test(out.names()) && out.events().length === nOut && !out.store['dawn-anon-id'] && out.store['dawn-analytics-off'] === '1', 'analytics: opting out sends one last event, erases the ID, then nothing more');
+  ok(out.DA.resetId() === '' && !out.store['dawn-anon-id'], 'analytics: resetId after opt-out makes no new ID');
+  out.DA.setOptOut(false); ok(!('dawn-analytics-off' in out.store), 'analytics: opting back in clears the flag');
+  const other = run(); other.tick(); const nTab = other.events().length;
+  other.store['dawn-analytics-off'] = '1'; other.fire('pagehide'); // opted out in another tab, then this one closes
+  known(other.events().length === nTab, 'analytics: opt-out made in another tab: this tab still sends session_end when it closes (endSession and flush check state.enabled, never optedOut())');
+  known(/setOptOut\s*\(/.test(page.replace(src, '')) || /data-(dawn-)?opt-?out/.test(page.replace(src, '')), 'analytics: the page comment says "opt-out in footer/settings", but index.html has no control that calls DA.setOptOut: a visitor can only opt out through Do-Not-Track');
+
+  // identity
+  const old = run({ store: { 'dawn-anon-id': 'old-id', 'dawn-last-visit': String(Date.parse('2026-12-18T00:00:00Z')) } }); old.tick();
+  ok(old.names() === 'session_start,return_visit,pageview' && old.events()[1].properties.days_since_last === 3 && old.events()[0].distinct_id === 'old-id' && old.events()[0].properties.is_returning === true, 'analytics: a returning visit keeps its random ID and counts whole days');
+  old.DA.track('before', {}); const fresh = old.DA.resetId(); old.DA.track('after', {}); old.tick();
+  const by = n => old.events().find(e => e.event === n);
+  ok(UUID.test(fresh) && by('before').distinct_id === 'old-id' && by('after').distinct_id === fresh && old.store['dawn-anon-id'] === fresh, 'analytics: resetId sends what was pending under the old ID, then only the new one');
+  const smug = run(); smug.DA.track('x', { $ip: '1.2.3.4', $set: { email: 'a' }, fine: 1 }); smug.tick();
+  const sp = smug.events().find(e => e.event === 'x').properties;
+  ok(sp.$ip === '0.0.0.0' && !('$set' in sp) && sp.fine === 1, 'analytics: caller props cannot override the IP blank or set a person');
+
+  // error capture: one event, scrubbed
+  const err = run(); err.tick();
+  const errs = () => err.events().filter(e => e.event === 'error').map(e => e.properties);
+  const boom = (message, filename, lineno) => err.fire('error', { message, filename, lineno, colno: 2 });
+  boom('Uncaught Bad "my note" for me@home.com at https://x.org/p?token=abc income 420000', 'https://openinsurance.dawnstudio.app/calc.js?v=1#z', 7);
+  ok(errs().length === 1 && errs()[0].message === 'Bad "..." for [email] at https://x.org/p income #' && errs()[0].source === '/calc.js' && errs()[0].line === 7 && errs()[0].page_path === '/', 'analytics: an error is sent at once with quotes, e-mail, URL query and long numbers stripped: ' + JSON.stringify(errs()[0]));
+  boom('Uncaught Bad "other" for me@home.com at https://x.org/p?token=abc income 999999', 'https://openinsurance.dawnstudio.app/calc.js', 7);
+  err.fire('error', {}); err.fire('error', { message: '', error: null });
+  ok(errs().length === 1, 'analytics: the same error once; a bare resource-load Event is not an error');
+  err.fire('unhandledrejection', { reason: { name: 'TypeError', message: 'no' } }); err.fire('unhandledrejection', { reason: { secret: 'note' } });
+  ok(errs()[1].message === 'TypeError: no' && errs()[2].message === 'non-error rejection' && errs()[1].error_kind === 'rejection', 'analytics: a rejection sends name + message; an arbitrary object is never serialised');
+  for (let i = 0; i < 9; i++) boom('e' + i, '', i);
+  ok(errs().length === 5, 'analytics: at most 5 errors per page load');
+  // a real JSON.parse message quotes the text it read, that text's own quotes included (V8: whole when short, else
+  // about 10 characters each side of the fault). Both the engine's own error and V8's wording of it, for other engines.
+  const leak = run(); let real; try { JSON.parse('{"a":"Mum","b":x}'); } catch (e) { real = e; }
+  ok(real instanceof SyntaxError, 'fixture: that text really fails JSON.parse');
+  leak.fire('error', { message: real.message, error: real });
+  leak.fire('error', { message: 'Unexpected token \'x\', "{"a":"Mum","b":x}" is not valid JSON' });
+  known(!/Mum/.test(JSON.stringify(leak.events())), 'analytics: scrub() leaks short text that itself holds quotes: the JSON.parse message for {"a":"Mum","b":x} pairs the wrong quotes and sends Mum (latent: only an uncaught parse error reaches it)');
+  const comma = run(); comma.fire('error', { message: 'bad amount 2,400,000' });
+  known(!/2,400,000/.test(JSON.stringify(comma.events())), 'analytics: scrub() keeps a grouped amount ("2,400,000"): only runs of 5+ digits are stripped, though its comment says amounts go');
+
+  // delivery
+  const end = run(); end.clock.now += 120000; end.fire('pagehide'); end.fire('pagehide');
+  ok(end.names() === 'session_start,pageview,session_end' && end.events()[2].properties.duration_bucket === '60-300', 'analytics: leaving sends the queue and one session_end with a coarse duration');
+  const hide = run(); hide.fire('visibilitychange'); const n0 = hide.sent.length; hide.document.visibilityState = 'hidden'; hide.fire('visibilitychange');
+  ok(n0 === 0 && hide.sent.length === 1, 'analytics: hiding the tab flushes, showing it does not');
+  ['refuses', 'none'].forEach(b => { const f = run({ beacon: b }); f.tick(); ok(!f.sent.length && f.fetched.length === 1, 'analytics: beacon ' + b + ' → one fetch instead, not both'); });
+  let threw = false; try { const b = run({ blocked: true }); b.tick(); ok(b.names() === 'session_start,pageview', 'analytics: blocked storage still counts the visit'); } catch (e) { threw = true; }
+  ok(!threw, 'analytics: blocked storage never throws into the page');
+
+  // clicks
+  const c = run(); c.tick(); const base = c.events().length;
+  c.fire('click', { target: link('https://openinsurance.dawnstudio.app/#d-how-much-cover') }); c.fire('click', { target: link('mailto:someone@home.com') }); c.fire('click', { target: null }); c.tick();
+  ok(c.events().length === base, 'analytics: a same-site or mailto click sends nothing');
+  c.fire('click', { target: link('https://www.ia.org.hk/en/file.html?q=private') });
+  const btn = { getAttribute: k => (k === 'data-cta' ? 'go' : null), parentNode: null };
+  c.fire('click', { target: { getAttribute: () => null, parentNode: btn } }); c.tick();
+  const got = c.events().slice(base);
+  ok(got.length === 2 && got[0].event === 'outbound' && got[0].properties.dest === 'www.ia.org.hk' && !/private/.test(JSON.stringify(got)) && got[1].properties.cta_id === 'go', 'analytics: an outbound click sends the host only; a data-cta is found from a child');
+  const sc = run(); // the Space's inputs: typing is never listened to
+  ok(!['input', 'change', 'keydown', 'keyup', 'submit', 'paste'].some(t => sc.on[t]), 'analytics: no listener on typing, so the Space\'s "not even to our analytics" promise holds');
+}
+{
+  // the page's own #d- click and hashchange listeners, executed (they were checked by source regex only)
+  const vm = require('vm');
+  const src = /<script>(const L=[\s\S]*?)<\/script>/.exec(page)[1], on = {};
+  const add = (t, f) => { on[t] = f; };
+  const outer = { tagName: 'DETAILS', open: false, parentElement: null };
+  const card = { more: { open: false }, scrolled: 0, parentElement: outer, querySelector() { return this.more; }, scrollIntoView() { this.scrolled++; } };
+  const btn = () => ({ setAttribute() {} }), els = { 'b-en': btn(), 'b-zh': btn(), 'd-lapse': card };
+  const location = { href: 'https://openinsurance.dawnstudio.app/', search: '', hash: '', pathname: '/' };
+  vm.runInNewContext(src, { window: { addEventListener: add }, URL, URLSearchParams, Date, location, history: {}, document: { documentElement: {}, querySelectorAll: () => [], getElementById: id => els[id] || null, addEventListener: add } });
+  ok(!card.more.open, 'page boots with the pack, Space and calculator scripts all missing: no throw, cards closed');
+  on.click({ target: { closest: () => ({ getAttribute: () => '#d-lapse' }) } });
+  ok(card.more.open && outer.open && card.scrolled === 0, 'a click on a #d- link opens the card and any details around it; the browser does the scroll');
+  card.more.open = false; location.hash = '#d-lapse'; on.hashchange();
+  ok(card.more.open && card.scrolled === 1, 'back / forward to #d-<id> opens the card and scrolls to it');
+  let threw = false; try { on.click({ target: { closest: () => null } }); on.click({}); location.hash = '#gone'; on.hashchange(); location.hash = ''; on.hashchange(); } catch (e) { threw = true; }
+  ok(!threw && card.scrolled === 1, 'other clicks, an unknown hash or no hash: nothing opens, nothing throws');
+}
+{
+  // calc.js in a browser: it must follow a Space that is redrawn whole (load a copy / forget), not only typing
+  const vm = require('vm'), observers = [];
+  const window = { MutationObserver: class { constructor(f) { this.f = f; } observe(el, opt) { observers.push({ f: this.f, el, opt }); } } };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'calc.js'), 'utf8'), { window });
+  let vals = { income: '100', years: '2', debts: '0', education: '0', savings: '0', cover: '0' };
+  const spEl = { addEventListener() {}, querySelectorAll: () => Object.entries(vals).map(([k, value]) => ({ getAttribute: () => k, value })), querySelector: () => ({ value: 'CAD' }) };
+  const el = { innerHTML: '' }, yours = () => el.innerHTML.split('<details')[0];
+  window.OpenInsuranceCalc.mount(el, 'en', spEl, { D, SP });
+  ok(yours().includes('<strong>CAD 200</strong>') && observers.length === 1 && observers[0].el === spEl && observers[0].opt.childList === true, 'calculator: exposed on window and watches the Space element for redraws');
+  vals = {}; observers[0].f();
+  ok(!yours().includes('200') && yours().includes('is-missing'), 'calculator: after "Forget everything" the old numbers leave the screen');
+  window.OpenInsuranceCalc.mount(el, 'zh', spEl, { D, SP }); vals = { income: '7' }; observers[0].f();
+  ok(observers.length === 1 && yours().includes('CAD 7') && yours().includes('教學例子'), 'calculator: after a language switch the one observer redraws in the new language');
+}
+
 (process.argv.includes('--live') ? live() : Promise.resolve()).catch(e => ok(false, 'live: ' + e.message)).then(() => {
   console.log(passed + ' passed, ' + failed + ' failed' + (knownBugs ? ', ' + knownBugs + ' known bugs (not failing)' : ''));
   process.exit(failed ? 1 : 0);
