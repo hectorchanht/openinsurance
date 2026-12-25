@@ -718,7 +718,7 @@ global.DawnSpace = loadShared();
   ok(!!d && d.jur.join() === 'hk,ab' && d.checked === '2026-12-25' && D.live(NOW).includes(d), 'step 17 dissection premium-financing is published, Hong Kong + Alberta, checked 2026-12-25');
   const fig = s => d.figures.filter(f => f.src === s), both = (f, xs) => !!f && xs.every(x => f.en.includes(x) && f.zh.includes(x)), quoted = (f, b) => both(f, Object.values(b.quotes));
   const srcOf = id => d.sources.find(x => x.id === id), anySrc = id => D.DISSECTIONS.filter(x => x !== d).flatMap(x => x.sources).find(x => x.id === id);
-  const kinds = { iaIfsPf: 'official', iaPf26: 'official', hkmaPf25: 'official', hkmaPfIns: 'official', hkmaHibor: 'official', gpbPf: 'reported', hsbcPf: 'market', hsbcPfKfs: 'market', ccbPfKfs: 'market', hklWp: 'market', itaIns: 'official', fcacLev: 'official', clIfa: 'market', tdIfa: 'market', eqbCsv: 'market', empireSol100: 'market' };
+  const kinds = { iaIfsPf: 'official', iaPf26: 'official', hkmaPf25: 'official', hkmaPfIns: 'official', hkmaHibor: 'official', gpbPf: 'reported', hsbcPf: 'market', hsbcPfKfs: 'market', ccbPfKfs: 'market', hklWp: 'market', itaIns: 'official', fcacLev: 'official', abActAssign: 'official', abFpr: 'official', clIfa: 'market', tdIfa: 'market', eqbCsv: 'market', empireSol100: 'market' };
   ok(Object.entries(kinds).every(([id, k]) => srcOf(id) && srcOf(id).kind === k && fig(id).length === 1 && fig(id)[0].label === k) && d.sources.length === Object.keys(kinds).length, 'step 17 labels: regulators and law official, banks and insurers market, the press figure reported; every source cited once');
   ok(['hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca'].every(h => D.hostAllowed('https://www.' + h + '/x', 'market') && !D.hostAllowed('https://www.' + h + '/x', 'official')) && D.hostAllowed('https://globalprivatebanker.net/x', 'reported') && !D.hostAllowed('https://globalprivatebanker.net/x', 'official'), 'step 17 hosts: lenders are market only, the trade press reported only');
   ok(['hklWp', 'empireSol100'].every(id => anySrc(id).url === srcOf(id).url), 'step 17 reuses the step 10 brochure and sample contract (same URLs, one owner)');
@@ -745,6 +745,10 @@ global.DawnSpace = loadShared();
   ok(quoted(tx, R.caPfTax) && both(tx, ['20(1)(e.2)']) && /not the whole premium/.test(tx.en) && /唔係成筆保費/.test(tx.zh), 'step 17 ITA s. 20(1)(e.2) conditions quoted, and the deduction is not the whole premium');
   ok(both(fc, [R.caPfFcac.quote]) && quoted(cl, R.caPfCl) && quoted(td, R.caPfTd) && both(td, R.caPfTd.csvPct.map(x => x + '%')) && td.en.includes(R.caPfTd.dated), 'step 17 FCAC, Canada Life and TD words == block');
   ok(quoted(eb, E) && both(eb, [E.rate + '%']) && /10 December 2026/.test(eb.en) && /2026 年 12 月 10 日/.test(eb.zh), 'step 17 Equitable Bank reference rate, its date and its closed door == block');
+  const [aa] = fig('abActAssign'), [af] = fig('abFpr'), AL = R.abPfLaw;
+  ok(quoted(aa, AL.act) && aa.en.includes('s. 670') && aa.zh.includes('第 670 條') && srcOf('abActAssign').url === anySrc('abActKeep').url && srcOf('abFpr').url === anySrc('abFpr').url, 'step 17 Alberta Act s. 670 (a policy assigned as security) quoted from the block, EN + 繁中, from the one Act PDF');
+  ok(quoted(af, AL.fpr) && af.en.includes('s. 4(b)') && af.zh.includes('第 4(b) 條') && /binds insurers that lend; it does not name banks/.test(af.en) && /冇提到銀行/.test(af.zh), 'step 17 AR 128/2001 s. 4(b) (no policy as the price of an insurer’s loan) quoted, and the copy says it does not name banks');
+  ok(d.figures.some(f => f.label === 'unverified' && /never use the words “premium financing”/.test(f.en) && /完全冇出現“premium financing”/.test(f.zh)), 'step 17 says the Act and AR 128/2001 were read and never name premium financing');
   const b1 = D.borrowedPremiums(cv.annual, E.rate, E.years), b2 = D.borrowedPremiums(cv.annual, E.rate + E.up, E.years), v10 = cv.cv[E.years - 1];
   ok(b1 === 43987 && b2 === 49238 && both(em, [cv.annual, b1, b2, v10, b1 - v10].map(v => 'C$' + n(v)).concat('C$0', E.rate + '%')), 'step 17 premiums borrowed for ' + E.years + ' years: C$' + b1 + ' owed against C$' + v10 + ' of guaranteed value');
   const u = d.figures.filter(f => f.label === 'unverified');
@@ -1629,6 +1633,12 @@ async function live() {
     const hp = text17(got.hsbcPf); ok(Object.values(R.hkPfHsbc.quotes).every(q => hp.includes(q)), 'live HSBC page still shows its worked example and rate formulas');
     const cp = text17(got.clIfa); ok(Object.values(R.caPfCl.quotes).every(q => cp.includes(q)), 'live Canada Life page still says what happens past the loan margins');
     const eb = got.eqbCsv ? got.eqbCsv.toString('utf8') : ''; ok(Object.values(R.caPfEqb.quotes).every(q => eb.includes(q)), 'live Equitable Bank page still closes insurance lending to new applicants and says rates can change');
+    // Alberta: the King's Printer's own Act and AR 128/2001 must be the consolidations read; a new one turns this red: re-read s. 670 and
+    // s. 4(b), and search it again for "premium financing". The archived copy of AR 128/2001 keeps the words readable in an outage.
+    const [act17, fpr17, fprA] = await Promise.all([get17(S17('abActAssign')), get17(S17('abFpr')), get17(R.abPfLaw.fprArchived)]);
+    ok(!!act17 && md5(act17) === R.abKeep.md5, 'live step-17 source abActAssign (Alberta Insurance Act) is the consolidation read (md5 ' + (act17 && md5(act17)) + ')');
+    ok(!!fpr17 && md5(fpr17) === R.abPfLaw.fprMd5, 'live step-17 source abFpr (AR 128/2001) is the consolidation read (md5 ' + (fpr17 && md5(fpr17)) + ')');
+    ok(!!fprA && md5(fprA) === R.abPfLaw.fprMd5, 'live archived copy of AR 128/2001 is the one read 2026-12-25 (md5 ' + (fprA && md5(fprA)) + ')');
     const it = await justice(S17('itaIns'));
     ok((it.st === 200 || it.st === 403) && Object.values(R.caPfTax.quotes).every(q => it.body.includes(q)), 'live Justice Canada XML ' + it.act + ' (current to ' + it.current + ', page ' + it.st + ') still holds ITA s. 20(1)(e.2) as quoted');
   }
