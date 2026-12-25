@@ -42,10 +42,10 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
                'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com'],
-    reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca']
+    reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk']
   };
 
   var S = {
@@ -369,6 +369,17 @@
     mibGuide: { url: 'https://www.mib.com/webcontent/consumer_guide_french.pdf', kind: 'market', title: 'MIB — A Consumer’s Guide to MIB’s Underwriting Services, for Canadian residents (PDF in English and French, 27 Aug 2021)' },
     mibFile:  { url: 'https://www.mib.com/request_your_record.html', kind: 'market', title: 'MIB — Request your MIB Consumer File (page, read 2026-12-25)' },
     mibFix:   { url: 'https://www.mib.com/how_to_dispute_your_consumer_file.html', kind: 'market', title: 'MIB — How to dispute your MIB Consumer File (page, read 2026-12-25)' },
+    // step 36: when two policies cover the same bill
+    ccPhi:    { url: 'https://www.consumer.org.hk/f/initiative_detail/301160/Medical_Insurance_Report_Final_v2.pdf', kind: 'official', title: 'Consumer Council (Hong Kong) — Creating Sustainable Value for Private Health Insurance Market in Hong Kong, “Double Insurance”, pp. 80–81 (PDF, May 2019)' },
+    ifecMed:  { url: 'https://www.ifec.org.hk/web/en/financial-products/insurance/product-types/medical-insurance.page', kind: 'official', title: 'Investor and Financial Education Council (Hong Kong) — Medical insurance (page, read 2026-12-25)' },
+    ifecCi:   { url: 'https://www.ifec.org.hk/web/en/financial-products/insurance/product-types/critical-illness-insurance.page', kind: 'official', title: 'Investor and Financial Education Council (Hong Kong) — Critical illness insurance (page, read 2026-12-25)' },
+    clicTwo:  { url: 'https://www.clic.org.hk/en/topics/insurance/general_matters_concerning_all_types_of_insurance/q6', kind: 'reported', title: 'Community Legal Information Centre (Hong Kong) — Several insurance policies covering the same risk, question 6 (page, read 2026-12-25)' },
+    abActTwo: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 513, 544 (sharing a loss, not for accident and sickness insurance); Part 5, Subpart 6 (accident and sickness insurance)' },
+    clhiaG4:  { url: 'https://www.clhia.ca/en-ca/Industry/clhia-guidelines/g04-coordination-of-benefits-group-health-and-dental', kind: 'market', title: 'Canadian Life and Health Insurance Association (the insurers’ trade body) — Guideline G4, Coordination of Benefits, Group Health and Dental (2016; PDF linked on the page)' },
+    clhiaCob: { url: 'https://www.clhia.ca/en-ca/Consumers/Understanding-the-Coordination-of-Benefits', kind: 'market', title: 'Canadian Life and Health Insurance Association (the insurers’ trade body) — Understanding the Coordination of Benefits (page, read 2026-12-25)' },
+    abHcia:   { url: 'https://kings-printer.alberta.ca/documents/Acts/A20.pdf', kind: 'official', title: 'Alberta Health Care Insurance Act, RSA 2000 c A-20 (King’s Printer, current as of 1 Oct 2026; read in the Internet Archive’s copy of 14 Dec 2026) — ss. 26, 77' },
+    caDentalAb: { url: 'https://www.canada.ca/en/services/benefits/dental/dental-care-plan/providers/fact-sheet-ab.html', kind: 'official', title: 'Government of Canada — Canadian Dental Care Plan and Alberta’s dental programs: who pays first (page, read 2026-12-25)' },
+    fcacHealth: { url: 'https://www.canada.ca/en/financial-consumer-agency/services/insurance/health.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Health insurance (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1170,7 +1181,29 @@
     caKnowPipeda: { src: 'pipeda', read: '2026-12-25', act: 'P-8.6', days: 30, quotes: { cost: 'at minimal or no cost to the individual', codes: 'uses abbreviations or codes to record information, an explanation shall be provided', doctor: 'make sensitive medical information available through a medical practitioner' } },
     caKnowMib: { src: 'mibGuide', read: '2026-12-25', md5: '682b1b13f7a9f2b45dea19a4a6369146', years: 7, quotes: { ask: 'without first providing you notice and obtaining your written authorization', alone: 'No adverse underwriting decision can be made solely on the basis of the information in your MIB' } },
     caKnowMibFile: { src: 'mibFile', read: '2026-12-25', quotes: { free: 'once a year at no charge' } },
-    caKnowMibFix: { src: 'mibFix', read: '2026-12-25', days: 45, quotes: { fix: 'There is no charge for submitting a dispute' } }
+    caKnowMibFix: { src: 'mibFix', read: '2026-12-25', days: 45, quotes: { fix: 'There is no charge for submitting a dispute' } },
+    // ---- step 36: when two policies cover the same bill (read 2026-12-25) ----
+    // Group cover and leaving a job stay in `cover-through-work`; disputes in `when-a-claim-is-refused`.
+    // Pins with another owner: the VHIS template's in `hkVhisGrace`, the Alberta Insurance Act's in `abKeep`, the staff handbook's in `abGov`.
+    hkTwoVhis: { src: 'vhisTpl', read: '2026-12-25', section: 18, quotes: { either: 'the right to claim under any such other insurance coverage or this Certified Plan', rest: 'not compensated by any such other insurance coverage', actual: 'on a reimbursement basis of the actual amounts' } },
+    hkTwoCc: { src: 'ccPhi', read: '2026-12-25', year: 2019, md5: 'a473caa85badb72b53edcf3437d9dea4', policies: 18, excess: 14, others: 3, none: 1,
+               quotes: { nothing: 'may obtain no reimbursement from any policies at all for the same risk', unclear: 'The law on double insurance is unclear', more: 'more than what he/she has actually lost' } },
+    hkTwoCash: { src: 'ifecMed', read: '2026-12-25', quotes: { fixed: 'a fixed cash benefit for every single day you stay in a hospital' } },
+    hkTwoCi: { src: 'ifecCi', read: '2026-12-25', quotes: { lump: 'pays out a lump-sum upon confirmed medical diagnosis', direct: 'They pay health providers directly for the treatment costs' } },
+    hkTwoClic: { src: 'clicTwo', read: '2026-12-25', limit: 10000, bill: 15000, quotes: { all: 'a policyholder can claim under all of his insurance policies', life: 'regardless of there being other policies under which claims could also be made' } },
+    hkTwoFraud: { src: 'hkfiFile', read: '2026-12-25', quotes: { twice: 'the common ones are duplicated claims and fabricating the loss' } },
+    abTwoAct: { src: 'abActTwo', read: '2026-12-25', share: 544, scope: 513, quotes: { share: 'rateable proportion of the loss' } },
+    caTwoG4: { src: 'clhiaG4', read: '2026-12-25', year: 2016, md5: '7730b9940c39814bdea7d9a097fc7a1f', pdf: 'https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Guidelines/en/G4.pdf',
+               quotes: { cap: 'cannot exceed 100% of the Eligible Medical Expense or Eligible Dental Expense', less: 'may be less than the submitted amount', child: 'The Group Plan of the parent with the earlier birthdate (month/day)', same: 'the alphabetical order of the parents’ first names',
+                         custody: 'The Group Plan of the parent with custody of the Dependent Child', paper: 'a complete Explanation of Benefits (EOB)' } },
+    caTwoCob: { src: 'clhiaCob', read: '2026-12-25', quotes: { better: 'insurers would not change the order of payers based on which plan offers better coverage', own: 'individual plans are generally considered secondary to group plans', step: 'stepparent plans do not override the birthday rule' } },
+    abTwoGov: { src: 'abGovPlan', read: '2026-12-25', quotes: { own: 'should submit claims under your own benefit plan first', child: 'the plan of the parent with the birthday earliest in the calendar year' } },
+    abTwoLast: { src: 'abHcia', read: '2026-12-25', md5: 'b402a3a0a3706a7235fd8bfdddb53e1f', archived: 'https://web.archive.org/web/20261214054536id_/https://kings-printer.alberta.ca/documents/Acts/A20.pdf', from: '2026-10-01', last: 77, ban: 26,
+                 quotes: { none: 'no drug and supplemental benefit shall be paid under a public drug and supplemental benefits plan', rest: 'not paid by the alternative payor', ban: 'indemnification for all or part of the cost of any basic health services' } },
+    abTwoTell: { src: 'abNonGroup', read: '2026-12-25', quotes: { first: 'where private or other coverage is available, it pays first', tell: 'required to inform their pharmacy about all drug and supplemental health benefit coverage' } },
+    caTwoDental: { src: 'caDental', read: '2026-12-25', quotes: { not: 'you cannot have access to private dental insurance or coverage', enroll: 'you decided not to enroll in it', part: 'it does not cover the full cost of your dental care' } },
+    caTwoDentalAb: { src: 'caDentalAb', read: '2026-12-25', quotes: { first: 'The CDCP will be the primary payor for Alberta’s low-income health benefits programs', never: 'providers must not submit their claims to the CDCP' } },
+    caTwoCi: { src: 'fcacHealth', read: '2026-12-25', quotes: { lump: 'a one-time lump-sum payment if you’re diagnosed with a critical illness' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -1215,6 +1248,9 @@
   }
   // Step 22: the most a deduction can save, at one tax rate; and the part of a cash-in or policy loan that is over the adjusted
   // cost basis (never below zero). Both computed by OpenInsurance.
+  // Step 36: two plans that each pay a share of one bill, coordinated as CLHIA Guideline G4 (section 6) sets out: the first pays as if alone;
+  // the second pays the lesser of what it would have paid as the first and what the first left unpaid.
+  function secondPays(bill, firstPct, secondPct) { var a = bill * firstPct / 100; return { first: a, second: Math.min(bill * secondPct / 100, bill - a) }; }
   function taxSaved(deduction, ratePct) { return Math.round(deduction * ratePct / 100); }
   function policyGain(received, acb) { return Math.max(0, received - acb); }
   function scaleMoves(r) { var m = { down: 0, up: 0, same: 0 }; for (var i = 1; i < r.length; i++) m[r[i] < r[i - 1] ? 'down' : r[i] > r[i - 1] ? 'up' : 'same']++; return m; }
@@ -4469,6 +4505,127 @@
           en: 'Alberta: a page that says plainly which privacy law covers an insurer licensed by the federal government, and how many people ask to see or correct their insurance file. We found neither. Searched 2026-12-25.',
           zh: 'Alberta：有冇網頁清楚講明，由聯邦政府發牌嘅保險公司用邊條私隱法例，同埋有幾多人要求睇或者更正自己嘅保險檔案。兩樣都搵唔到。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-two-policies-cover-the-same-bill', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('vhisTpl'), src('ccPhi'), src('ifecMed'), src('ifecCi'), src('clicTwo'), src('hkfiFile'), src('abActTwo'), src('clhiaG4'), src('clhiaCob'), src('abGovPlan'), src('abHcia'), src('abNonGroup'), src('caDental'), src('caDentalAb'), src('fcacHealth')],
+      en: {
+        title: 'When two policies cover the same bill',
+        q: 'We have cover through work and a policy of our own. When a hospital or dental bill comes, which one pays first, can both pay, and what do we have to tell them?',
+        gist: 'Policies that pay back what you spent will not pay the same cost twice: one pays, and the other may pay what is left. Policies that pay a fixed sum usually pay on their own. Tell each insurer about the other, and never claim the same cost twice. Amounts change. Education, never advice.',
+        body: [
+          'Some policies pay back what you spent, such as hospital, dental and drug cover. Others pay a fixed sum when something happens, such as life cover, critical illness cover or daily hospital cash. That difference decides nearly everything here, so find out which kind each of your policies is.',
+          'Two policies that pay back costs do not double the money. One pays first. The other may pay some or all of what is left, up to its own limits. Together they should not pay more than the bill, and you can still be left with a part to pay.',
+          'A fixed sum does not depend on the size of a bill, so holding a second policy does not usually reduce it. Check the terms all the same: a policy can set its own limits.',
+          'Who pays first? In Hong Kong we found no official order for medical policies, so the terms of each policy decide. In Alberta insurers follow a shared guideline for plans through work, and since October 2026 a private plan pays before the government’s own drug plans.',
+          'Claim in order. Send the first insurer the full claim and ask for a written statement of what it paid. Then send the second insurer that statement with copies of the bills. Each has its own deadline, so ask both on the same day and do not let one wait for the other.',
+          'Two policies for one bill can mean two premiums and one payment. Before you renew, ask what the second policy would really have added. But be slow to drop your own cover because work gives you some: cover through work can end with the job.',
+          'What this means for you: list your policies, mark each one “pays back costs” or “pays a fixed sum”, and keep the list where the family can find it. Tell each insurer about the other, and never claim the same cost twice. Amounts and rules change, so read the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Why cover often leaves you a share: Kenneth Arrow asked in 1963 why so much of the cost of medical care was not insured. Mark Pauly replied in 1968 that people use more care when it costs them nothing, and that everybody’s premium then pays for it. He called this “rational economic behavior”, not bad character.',
+          'What that explains here: the share you pay yourself is partly there on purpose. A second policy that fills the gap removes it. That is one likely reason why insurers ask about your other cover and stop at the full bill. This is our reading, not a line from either paper.',
+          'A short note that works: “I also have cover with another insurer. Its name and my policy number are below. Do you pay first or second? Which papers do you need, and by what date?” Keep proof of the day you sent it.',
+          'Keep the original bills safe. One insurer may ask for originals while the other accepts copies. Ask before you hand them over, and keep a clear copy of every page.',
+          'Where to read on: for what a plan at work gives and what ends with the job, see “Cover through work”. If one insurer says that the other should pay and you are stuck in between, see “When a claim is refused”. To look for cover you pay for twice, see “Checking your cover each year”.'
+        ]
+      },
+      zh: {
+        title: '兩份保單保同一張單',
+        q: '公司有醫保，自己又買咗一份。收到醫院或者牙醫張單，邊份先賠？可唔可以兩份都賠？又要同佢哋講啲乜？',
+        gist: '實報實銷嘅保單，唔會為同一筆錢賠兩次：一份賠咗，另一份可能賠剩低嗰部分。賠固定金額嘅保單，通常各賠各。要話俾每間保險公司知你有另一份保單，同一筆錢千祈唔好索償兩次。金額會變。教育，唔係建議。',
+        body: [
+          '有啲保單係你使幾多就賠返幾多，例如住院、牙科同藥費保障。有啲係發生咗某件事就賠一筆固定嘅錢，例如人壽、危疾或者每日住院現金。呢個分別差唔多決定晒之後所有嘢，所以先搞清楚你每份保單係邊一種。',
+          '兩份實報實銷嘅保單，唔會令筆錢變雙倍。一份先賠，另一份可能賠剩低嘅一部分或者全部，但唔會超過佢自己嘅上限。兩份加埋唔應該多過張單，而你自己仲可能要俾一部分。',
+          '固定金額同張單幾大冇關係，所以有第二份保單，通常唔會令佢賠少咗。不過都要睇條款，因為保單可以有自己嘅限制。',
+          '邊份先賠？香港嘅醫療保單，我哋搵唔到官方次序，所以要睇每份保單嘅條款。Alberta 嘅保險公司對公司計劃有一份共同指引；而由 2026 年 10 月開始，私人計劃要賠先過政府自己嘅藥物計劃。',
+          '跟次序索償。將成份申請交俾第一間保險公司，叫佢書面列明賠咗幾多。之後將呢份結算書同單據副本，交俾第二間。兩間各有限期，所以同一日問清楚兩邊，唔好等完一間先理另一間。',
+          '兩份保單保同一張單，可能係俾兩份保費，但只係賠一次。續保之前，問清楚第二份其實會多賠幾多。但唔好因為公司有保障，就急住取消自己嗰份：公司嘅保障可能會跟份工一齊完結。',
+          '對你嘅意思：列晒你有嘅保單，逐份寫低係「實報實銷」定「固定金額」，放喺屋企人搵到嘅地方。要話俾每間保險公司知你有另一份保單，同一筆錢千祈唔好索償兩次。金額同規則會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解保障成日要你自己俾一部分：Kenneth Arrow 喺 1963 年問，點解咁多醫療開支都冇保險保。Mark Pauly 喺 1968 年回應話，睇醫生唔使自己俾錢，人就會用多啲，而筆錢最後由所有人嘅保費分擔。佢話呢種係理性嘅經濟行為（“rational economic behavior”），唔係人品差。',
+          '同呢度有咩關係：要你自己俾嗰部分，某程度上係特登咁設計。第二份保單填返個窿，呢個設計就冇咗作用。保險公司會問你有冇其他保障，又最多只賠到成張單，呢個好可能係其中一個原因。呢個係我哋嘅理解，唔係兩篇論文嘅原文。',
+          '一封有用嘅短信：「我喺另一間保險公司都有保障，公司名同保單號碼寫喺下面。你哋係先賠定後賠？要啲乜文件？限期係幾時？」寄出嗰日嘅證明要留底。',
+          '單據正本要收好。可能一間要正本，另一間收副本。交出去之前問清楚，每一頁都留一份清晰嘅副本。',
+          '可以再睇：公司計劃俾到啲乜、離職之後咩會完結，見「公司提供嘅保障：份工俾到啲乜，走嗰日剩返啲乜」。一間話應該由另一間賠，你夾喺中間，見「索償俾人拒絕」。想搵下有冇重複俾錢嘅保障，見「每年檢查一次保障」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, a certified plan under the Voluntary Health Insurance Scheme (Standard Plan template, Part 2, s. 18): if you have other cover, you have “the right to claim under any such other insurance coverage or this Certified Plan”. If another policy has already paid all or part of the expenses, this one pays only the eligible part “not compensated by any such other insurance coverage”. So you may choose where to start.',
+          zh: '香港，自願醫保認可產品（標準計劃範本第 2 部第 18 條）：你有其他保障，可以揀向另一份或者呢份索償（“the right to claim under any such other insurance coverage or this Certified Plan”）。如果另一份已經賠咗全部或者部分開支，呢份只會賠未獲補償嘅合資格部分（“not compensated by any such other insurance coverage”）。所以由邊份開始，你可以揀。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, why the same plan cannot pay twice: its benefits are paid “on a reimbursement basis of the actual amounts” of eligible expenses, up to the policy’s limits (Part 1). Part 7 also leaves out expenses already reimbursed under any law, medical program or insurance policy.',
+          zh: '香港，點解同一份計劃唔會賠兩次：佢按合資格開支嘅實際金額實報實銷（“on a reimbursement basis of the actual amounts”），以保單上限為限（第 1 部）。第 7 部亦列明，已經由法例、醫療計劃或者保險賠返嘅開支唔保。' },
+        { label: 'reported', src: 'clicTwo',
+          en: 'Hong Kong, a worked example from the Community Legal Information Centre: two medical policies, each with a limit of HK$10,000, and a bill of HK$15,000. One pays HK$10,000 and the other HK$5,000, not HK$10,000 each. It says that “a policyholder can claim under all of his insurance policies”, but the terms may adjust what each one pays.',
+          zh: '香港，社區法網嘅例子：兩份醫療保單，每份上限 HK$10,000，張單係 HK$15,000。一份賠 HK$10,000，另一份賠 HK$5,000，唔係每份都賠 HK$10,000。佢話你可以向所有保單索償（“a policyholder can claim under all of his insurance policies”），但條款可能會調整每份賠幾多。' },
+        { label: 'official', src: 'ccPhi',
+          en: 'Hong Kong, what the small print usually says: the Consumer Council read 18 medical policies for a report in 2019. In 14 of them the “other insurance” clause pays only what another policy does not cover. Another 3 use a different rule: no payment if another policy pays, or only a share. 1 has no such clause.',
+          zh: '香港，細字通常點寫：消費者委員會 2019 年嘅報告睇咗 18 份醫療保單。其中 14 份嘅「其他保險」條款，只賠另一份保單冇賠到嘅部分。另外 3 份用其他規則：另一份有賠就唔賠，或者只賠一個比例。有 1 份冇呢類條款。' },
+        { label: 'official', src: 'ccPhi',
+          en: 'Hong Kong, the worst case, from the same 2019 report: when two policies each point to the other, a policyholder “may obtain no reimbursement from any policies at all for the same risk”. It says “The law on double insurance is unclear” and that each case turns on its own facts. In no case will you get “more than what he/she has actually lost”. So read both clauses before you buy a second policy.',
+          zh: '香港，最壞嘅情況，出自同一份 2019 年報告：兩份保單互相推俾對方，投保人可能一份都賠唔到（“may obtain no reimbursement from any policies at all for the same risk”）。報告話雙重保險嘅法律並唔清晰（“The law on double insurance is unclear”），要逐單睇。無論點，你都唔會攞到多過實際損失嘅錢（“more than what he/she has actually lost”）。所以買第二份之前，兩份嘅條款都要睇。' },
+        { label: 'official', src: 'ifecMed',
+          en: 'Hong Kong, daily hospital cash is a different kind of cover: the Investor and Financial Education Council describes “a fixed cash benefit for every single day you stay in a hospital”. It counts days, not the bill.',
+          zh: '香港，每日住院現金係另一種保障：投資者及理財教育委員會形容為住院每一日賠一筆固定現金（“a fixed cash benefit for every single day you stay in a hospital”）。佢計日數，唔係計張單。' },
+        { label: 'official', src: 'ifecCi',
+          en: 'Hong Kong, critical illness cover “pays out a lump-sum upon confirmed medical diagnosis”. But read which type you have. Some insurers sell another form: “They pay health providers directly for the treatment costs”. That form follows the bill, so it can overlap with your medical policy.',
+          zh: '香港，危疾保險係確診之後賠一筆過（“pays out a lump-sum upon confirmed medical diagnosis”）。但要睇清楚你嗰份係邊一種。有啲保險公司有另一種形式，直接將治療費俾醫療機構（“They pay health providers directly for the treatment costs”）。呢種跟住張單行，所以可能同你份醫療保單重疊。' },
+        { label: 'reported', src: 'clicTwo',
+          en: 'Hong Kong, life cover: the Community Legal Information Centre says that if nothing is wrong with the claim, such as fraud, a life insurer pays in full “regardless of there being other policies under which claims could also be made”. So two life policies can both pay.',
+          zh: '香港，人壽保險：社區法網話，只要索償冇詐騙一類問題，人壽保險公司就會全數賠償，唔理你有冇其他保單可以索償（“regardless of there being other policies under which claims could also be made”）。所以兩份人壽保單可以兩份都賠。' },
+        { label: 'official', src: 'hkfiFile',
+          en: 'Hong Kong, claiming the same cost twice: the Hong Kong Federation of Insurers says of insurance fraud that “the common ones are duplicated claims and fabricating the loss”, and that its shared claims database is there to find them. Asking a second insurer for the unpaid part, with the first one’s statement attached, is open. Hiding the first payment is not.',
+          zh: '香港，同一筆錢索償兩次：香港保險業聯會話，常見嘅保險詐騙係重複索償同虛報損失（“the common ones are duplicated claims and fabricating the loss”），而佢哋共用嘅索償資料庫就係用嚟搵呢啲個案。附上第一間嘅結算書，向第二間索償未賠嘅部分，係公開透明；隱瞞第一間已經賠咗，就唔係。' },
+        { label: 'official', src: 'abActTwo',
+          en: 'Alberta, what the Insurance Act says: for insurance such as home cover, s. 544 makes insurers that cover the same loss each pay a “rateable proportion of the loss”. But s. 513 keeps that part of the Act away from life and from accident and sickness insurance. We found no rule in the accident and sickness part on which policy pays first. So for health and dental bills the order comes from the policies and the industry’s guideline.',
+          zh: 'Alberta，Insurance Act 點講：家居保險一類，第 544 條要保障同一損失嘅保險公司按比例分擔（“rateable proportion of the loss”）。但第 513 條列明，嗰部分唔適用於人壽，亦唔適用於意外及疾病保險。喺意外及疾病嗰部分，我哋搵唔到邊份保單先賠嘅規則。所以醫療同牙科單嘅次序，係跟保單條款同業界指引。' },
+        { label: 'market', src: 'clhiaG4',
+          en: 'Canada, the insurers’ own guideline for plans through work (CLHIA Guideline G4, 2016): the plan where you are the employee pays first, and the plan where you are covered as a spouse or child pays second. With two jobs, full-time comes before part-time, and part-time before a retiree plan. The payments together “cannot exceed 100% of the Eligible Medical Expense or Eligible Dental Expense”, and “may be less than the submitted amount”.',
+          zh: '加拿大，保險公司自己為公司計劃定嘅指引（CLHIA Guideline G4，2016 年）：你以僱員身份受保嗰份先賠，以配偶或者子女身份受保嗰份後賠。有兩份工，全職先過兼職，兼職先過退休計劃。加埋唔可以超過合資格開支嘅 100%（“cannot exceed 100% of the Eligible Medical Expense or Eligible Dental Expense”），亦可能少過你交嘅金額（“may be less than the submitted amount”）。' },
+        { label: 'market', src: 'clhiaG4',
+          en: 'Canada, the birthday rule for a child covered by both parents’ plans (same guideline): first comes “The Group Plan of the parent with the earlier birthdate (month/day)” in the calendar year. The year of birth does not matter. If the birthdays are the same, it goes by “the alphabetical order of the parents’ first names”. If only one parent has custody, first comes “The Group Plan of the parent with custody of the Dependent Child”.',
+          zh: '加拿大，仔女同時受父母兩份計劃保障，用生日規則（同一份指引）：一年之中生日較早嗰位家長嘅計劃先賠（“The Group Plan of the parent with the earlier birthdate (month/day)”），只睇月日，唔睇出生年份。同一日生日，就按父母名字嘅字母次序（“the alphabetical order of the parents’ first names”）。如果只有一方有撫養權，就由有撫養權嗰方嘅計劃先賠（“The Group Plan of the parent with custody of the Dependent Child”）。' },
+        { label: 'illustrative',
+          en: 'Teaching example with made-up numbers: a C$1,000 dental bill, all of it eligible. The first plan pays 70%, so C$700. The second plan pays 80% when it is alone, which would be C$800, but only C$300 is left, so it pays C$300. Together they pay C$1,000, not C$1,500. If the second plan paid only 20%, it would add C$200 and you would pay C$100.',
+          zh: '教學示範，數字係編出嚟：一張 C$1,000 牙科單，全部合資格。第一份計劃賠 70%，即係 C$700。第二份單獨計會賠 80%，即係 C$800，但只剩返 C$300 未賠，所以佢賠 C$300。兩份加埋賠 C$1,000，唔係 C$1,500。如果第二份只賠 20%，就會多賠 C$200，你自己俾 C$100。' },
+        { label: 'market', src: 'clhiaCob',
+          en: 'Canada, three questions families ask, answered by the insurers’ trade body. You cannot pick the better plan to go first: “insurers would not change the order of payers based on which plan offers better coverage”. A policy you bought yourself usually comes after the plan at work: “individual plans are generally considered secondary to group plans”, but its own wording decides. After a remarriage with joint custody, “stepparent plans do not override the birthday rule”.',
+          zh: '加拿大，三條家庭常問嘅問題，由業界組織解答。你唔可以揀保障好啲嗰份先賠（“insurers would not change the order of payers based on which plan offers better coverage”）。自己買嘅保單通常排喺公司計劃之後（“individual plans are generally considered secondary to group plans”），但要睇佢自己嘅條款。再婚而又共同撫養，繼父母嘅計劃唔會改變生日規則（“stepparent plans do not override the birthday rule”）。' },
+        { label: 'market', src: 'clhiaG4',
+          en: 'Canada, the paper that links the two claims: under the same guideline the first plan gives you “a complete Explanation of Benefits (EOB)” with the charges and what it paid. The second plan asks for that and copies of the receipts. If you claim online or at the clinic, it is your job to name every plan you have.',
+          zh: '加拿大，連住兩次索償嘅文件：按同一份指引，第一份計劃會俾一份完整嘅賠償說明（“a complete Explanation of Benefits (EOB)”），列明收費同賠咗幾多。第二份計劃會要呢份文件同收據副本。如果喺網上或者診所直接索償，你有責任講出你有嘅每一份計劃。' },
+        { label: 'official', src: 'abGovPlan',
+          en: 'Alberta, a real plan that works this way: the Government of Alberta’s own staff handbook says that you and your spouse “should submit claims under your own benefit plan first”, then send what is left to the other plan. For children it is “the plan of the parent with the birthday earliest in the calendar year”.',
+          zh: 'Alberta，一份真係咁運作嘅計劃：Alberta 政府嘅員工手冊話，你同配偶應該先向自己嗰份計劃索償（“should submit claims under your own benefit plan first”），剩低嘅再交俾另一份。仔女就先用一年之中生日最早嗰位家長嘅計劃（“the plan of the parent with the birthday earliest in the calendar year”）。' },
+        { label: 'official', src: 'abHcia',
+          en: 'Alberta, a new order since 1 October 2026 (Alberta Health Care Insurance Act, s. 77): the government’s own drug and supplemental plans now pay last. If you can claim from a private plan, “no drug and supplemental benefit shall be paid under a public drug and supplemental benefits plan” until you have claimed there. After that the public plan may pay, by its own rules, no more than the part “not paid by the alternative payor”. Older guides may still show the government paying first.',
+          zh: 'Alberta，由 2026 年 10 月 1 日起嘅新次序（Alberta Health Care Insurance Act 第 77 條）：政府自己嘅藥物同補充保障計劃，而家排最後。你可以向私人計劃索償嘅話，未索償之前公共計劃唔會賠（“no drug and supplemental benefit shall be paid under a public drug and supplemental benefits plan”）。之後公共計劃可以按自己嘅規則賠，但唔會多過私人計劃冇賠嘅部分（“not paid by the alternative payor”）。舊指南可能仲寫住政府先賠。' },
+        { label: 'official', src: 'abNonGroup',
+          en: 'Alberta, what that asks of you at the pharmacy: the government’s Non-Group Coverage page says that “where private or other coverage is available, it pays first”. Albertans are “required to inform their pharmacy about all drug and supplemental health benefit coverage” they have. So bring every benefit card.',
+          zh: 'Alberta，去藥房要做啲乜：政府嘅 Non-Group Coverage 網頁話，有私人或者其他保障，就由佢先賠（“where private or other coverage is available, it pays first”）。你必須話俾藥房知你有嘅所有藥物同補充醫療保障（“required to inform their pharmacy about all drug and supplemental health benefit coverage”）。所以每張保障卡都要帶去。' },
+        { label: 'official', src: 'abHcia',
+          en: 'Alberta, doctors and hospitals (same Act, s. 26): an insurer may not sell residents “indemnification for all or part of the cost of any basic health services”, which include the doctor and hospital services the health plan insures. There are exceptions, such as costs outside Alberta above what the plan pays. So a private plan here mostly sits beside the public one and does not pay the same bill.',
+          zh: 'Alberta，睇醫生同住院（同一條法例第 26 條）：保險公司唔可以賣保障，賠居民基本醫療服務嘅全部或者部分費用（“indemnification for all or part of the cost of any basic health services”），當中包括公共醫療計劃保嘅醫生同醫院服務。有例外，例如喺 Alberta 以外、超出公共計劃賠償嘅費用。所以呢度嘅私人計劃，多數係補公共計劃冇包嘅嘢，唔係賠同一張單。' },
+        { label: 'official', src: 'caDental',
+          en: 'Canada, the federal dental plan does not sit beside a private one: to join, “you cannot have access to private dental insurance or coverage”. That holds even if “you decided not to enroll in it” or “it does not cover the full cost of your dental care”. So check a plan at work before you apply.',
+          zh: '加拿大，聯邦牙科計劃唔可以同私人計劃並存：要參加，就唔可以有私人牙科保障可用（“you cannot have access to private dental insurance or coverage”）。就算你自己揀咗唔參加（“you decided not to enroll in it”），或者嗰份保障賠唔晒（“it does not cover the full cost of your dental care”），都一樣。所以申請之前，先查清楚公司有冇牙科計劃。' },
+        { label: 'official', src: 'caDentalAb',
+          en: 'Alberta, the federal dental plan (CDCP) and the province’s dental help: “The CDCP will be the primary payor for Alberta’s low-income health benefits programs” and for its seniors’ dental program, and Alberta’s program may pay some of the rest. For patients with a private plan, “providers must not submit their claims to the CDCP”.',
+          zh: 'Alberta，聯邦牙科計劃（CDCP）同省政府嘅牙科資助：低收入醫療福利計劃同長者牙科計劃，都係 CDCP 先賠（“The CDCP will be the primary payor for Alberta’s low-income health benefits programs”），Alberta 嘅計劃可能再賠一部分。病人有私人計劃，牙醫就唔可以向 CDCP 索償（“providers must not submit their claims to the CDCP”）。' },
+        { label: 'official', src: 'fcacHealth',
+          en: 'Canada, critical illness cover is usually a fixed sum: the federal consumer agency describes “a one-time lump-sum payment if you’re diagnosed with a critical illness”. It is not tied to a bill, so the order above, which is for health and dental plans, does not deal with it.',
+          zh: '加拿大，危疾保險通常係固定金額：聯邦消費者機構形容為確診危疾之後一次過賠一筆錢（“a one-time lump-sum payment if you’re diagnosed with a critical illness”）。佢唔跟張單行，所以上面嗰個次序只係講醫療同牙科計劃，唔包佢。' },
+        { label: 'unverified',
+          en: 'Hong Kong: an official order for which medical policy pays first, and how many families pay for two policies that cover the same bill. We found neither. The Insurance Authority’s pages refuse automated reading, so we could not check what they say. The Consumer Council’s count is from 2019, so policy wording may have changed since. Searched 2026-12-25.',
+          zh: '香港：邊份醫療保單先賠嘅官方次序，同埋有幾多家庭俾緊兩份保費去保同一張單。兩樣都搵唔到。保險業監管局嘅網頁拒絕自動讀取，所以我哋核對唔到佢點講。消費者委員會嘅統計係 2019 年，之後保單條款可能有變。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many families hold two plans, and how much goes unclaimed because nobody sent the rest to the second one. We found no official count. The insurers’ guideline dates from 2016 and says that government plans usually pay first unless a law says otherwise; Alberta’s law now does, for its drug and supplemental plans. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多家庭有兩份計劃，又有幾多錢因為冇人將剩低嘅單交俾第二份而冇索償到。搵唔到官方統計。業界指引係 2016 年出，話政府計劃通常先賠，除非法例另有規定；Alberta 嘅藥物同補充保障計劃，而家法例就係另有規定。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -4560,8 +4717,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The thirty-nine dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '三十九篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The forty dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '四十篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -4626,7 +4783,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    financeCase: financeCase, daysInterest: daysInterest, yearlyGrowth: yearlyGrowth, borrowedPremiums: borrowedPremiums, keepCase: keepCase, taxSaved: taxSaved, policyGain: policyGain,
+    financeCase: financeCase, daysInterest: daysInterest, yearlyGrowth: yearlyGrowth, borrowedPremiums: borrowedPremiums, keepCase: keepCase, taxSaved: taxSaved, secondPays: secondPays, policyGain: policyGain,
     REAL_DATA: REAL_DATA, per100k: per100k, bankLoanPrice: bankLoanPrice, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves, replaceAt: replaceAt, loanBalance: loanBalance, loanYears: loanYears,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
