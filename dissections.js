@@ -42,9 +42,9 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
-               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com'],
+               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca']
   };
 
@@ -356,6 +356,19 @@
     aicComp:  { url: 'https://www.abcouncil.ab.ca/complaints-enforcement/make-a-complaint/', kind: 'official', title: 'Alberta Insurance Council — Make a complaint (page, read 2026-12-25)' },
     abGhost:  { url: 'https://www.alberta.ca/system/files/tbf-consumer-protection-alert-ghost-brokers.pdf', kind: 'official', title: 'Government of Alberta — Notice of fraudulent auto insurance from “ghost brokers” (PDF, October 2024)' },
     abNames:  { url: 'https://www.alberta.ca/system/files/sartr-tokio-investment-and-insurance.pdf', kind: 'official', title: 'Government of Alberta — Consumer alert on an unlicensed insurance agency (PDF, on Superintendent of Insurance Notice 09-2026 of 10 November 2026)' },
+    // step 35: what the insurer can know about you
+    hkCap486: { url: 'https://www.elegislation.gov.hk/hk/cap486', kind: 'official', title: 'Personal Data (Privacy) Ordinance (Cap. 486), Hong Kong e-Legislation — ss. 2(3), 18, 19, 22, 23, 28, 35G, 37, 39, 59, 66 and Schedule 1 (version of 1 Oct 2022; text read through the Hong Kong Legal Information Institute’s copy of the same consolidated version)' },
+    pcpdIns:  { url: 'https://www.pcpd.org.hk/english/resources_centre/publications/files/GN_insurance_e.pdf', kind: 'official', title: 'Privacy Commissioner for Personal Data (Hong Kong) — Guidance on the Proper Handling of Customers’ Personal Data for the Insurance Industry (PDF, November 2012; read in the Internet Archive’s copy of 4 Oct 2025)' },
+    hkfiFile: { url: 'https://ifpcd.hkfi.org.hk/whatsnew', kind: 'official', title: 'The Hong Kong Federation of Insurers — Insurance Fraud Prevention Claims Database, questions and answers (page, read 2026-12-25; the industry stating its own rules)' },
+    hkfiFileGov: { url: 'https://ifpcd.hkfi.org.hk/governance', kind: 'official', title: 'The Hong Kong Federation of Insurers — Insurance Fraud Prevention Claims Database, governance and data privacy (page, read 2026-12-25; the industry stating its own rules)' },
+    opcProv:  { url: 'https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/r_o_p/prov-pipeda/', kind: 'official', title: 'Office of the Privacy Commissioner of Canada — Provincial laws that may apply instead of PIPEDA (page, read 2026-12-25)' },
+    opcFind:  { url: 'https://www.priv.gc.ca/en/report-a-concern/leg_info_201405/', kind: 'official', title: 'Office of the Privacy Commissioner of Canada — Find the right organization to contact about your privacy issue (page, read 2026-12-25)' },
+    abPipa:   { url: 'https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf', kind: 'official', title: 'Alberta Personal Information Protection Act, SA 2003 c P-6.5 (King’s Printer, current as of 1 Sep 2025; read in the Internet Archive’s copy of 9 Dec 2026) — ss. 7 to 9, 14, 24, 25, 28, 32, 35, 46, 47' },
+    abHia:    { url: 'https://kings-printer.alberta.ca/documents/Acts/H05.pdf', kind: 'official', title: 'Alberta Health Information Act, RSA 2000 c H-5 (King’s Printer, current as of 2 July 2026; read in the Internet Archive’s copy of 21 Dec 2026) — ss. 1, 7, 12, 34' },
+    pipeda:   { url: 'https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html', kind: 'official', title: 'Personal Information Protection and Electronic Documents Act (Canada), SC 2000 c 5 — s. 8 and Schedule 1, clause 4.9' },
+    mibGuide: { url: 'https://www.mib.com/webcontent/consumer_guide_french.pdf', kind: 'market', title: 'MIB — A Consumer’s Guide to MIB’s Underwriting Services, for Canadian residents (PDF in English and French, 27 Aug 2021)' },
+    mibFile:  { url: 'https://www.mib.com/request_your_record.html', kind: 'market', title: 'MIB — Request your MIB Consumer File (page, read 2026-12-25)' },
+    mibFix:   { url: 'https://www.mib.com/how_to_dispute_your_consumer_file.html', kind: 'market', title: 'MIB — How to dispute your MIB Consumer File (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1134,7 +1147,30 @@
     abSellComp: { src: 'aicComp', read: '2026-12-25', quotes: { sum: 'a summary of your concerns, including the names of companies or individuals involved', not: 'complaints about insurance companies are not investigated by AIC' } },
     abSellGhost: { src: 'abGhost', read: '2026-12-25', md5: 'd9ce139c203e2e47846728fe9bdf2be7', quotes: { pay: 'payment in cash, personal accounts, or non-traditional methods like bitcoin or gift cards', confirm: 'to confirm the policy number is valid', stop: 'stop all contact immediately' } },
     abSellNames: { src: 'abNames', read: '2026-12-25', md5: '9c52de7366508e98c64848ee3fb6903b', quotes: { exact: 'The names must match exactly' } },
-    caSellFcac: { src: 'fcacGet', read: '2026-12-25', quotes: { agent: 'someone who represents an insurance company and sells its insurance products', broker: 'sells the products of several insurance companies', confirm: 'Confirm that they are before dealing with them' } }
+    caSellFcac: { src: 'fcacGet', read: '2026-12-25', quotes: { agent: 'someone who represents an insurance company and sells its insurance products', broker: 'sells the products of several insurance companies', confirm: 'Confirm that they are before dealing with them' } },
+    // ---- step 35: what the insurer can know about you (read 2026-12-25) ----
+    // What you must disclose and genetic tests stay in `when-you-already-have-an-illness`; disputes over a claim in `when-a-claim-is-refused`.
+    // pcpd.org.hk answers a script, not the file, and the King's Printer answered 503: those three documents are read, and pinned, in archived copies.
+    hkKnowLaw: { src: 'hkCap486', read: '2026-12-25', cap: 486, version: { id: 55502, date: '2022-10-01' }, days: 40, passMonths: 12, lateYears: 2,
+                 quotes: { enough: 'adequate but not excessive', whom: 'the classes of persons to whom the data may be transferred', consent: 'the express consent of the person given voluntarily', back: 'withdrawn by notice in writing',
+                           kept: 'not kept longer than is necessary', copy: 'within 40 days after receiving the request', fee: 'No fee imposed for complying with a data access request shall be excessive', harm: 'likely to cause serious harm to the physical or mental health',
+                           ads: 'may, at any time, require a data user to cease', feel: 'injury to feelings' } },
+    hkKnowGuide: { src: 'pcpdIns', read: '2026-12-25', year: 2012, md5: '7668c50b22049c0317a0c387040242bf', archived: 'https://web.archive.org/web/20251004152701id_/https://www.pcpd.org.hk//english/resources_centre/publications/files/GN_insurance_e.pdf', keepYears: 7, noMoneyYears: 2,
+                   quotes: { knee: 'it may not be necessary to collect medical data about a surgery on his knee ten years ago', keep: 'not more than seven years after the end of the business relationship', two: 'a retention period of two years will generally suffice',
+                             report: 'pre-insurance medical check-up report', spy: 'reasonable suspicion of a fraudulent insurance claim' } },
+    hkKnowFile: { src: 'hkfiFile', read: '2026-12-25', quotes: { claim: 'no data will be transferred to the IFPCD unless there is a claim', not: 'prohibiting insurance companies from using data in the IFPCD for underwriting', person: 'must be made in person at our office' } },
+    hkKnowFileGov: { src: 'hkfiFileGov', read: '2026-12-25', years: 7, quotes: { keep: 'limited to 7 years' } },
+    caKnowWhich: { src: 'opcProv', read: '2026-12-25', quotes: { each: 'must be done on a case-by-case basis', border: 'transactions involving personal information transferred across borders' } },
+    caKnowFind: { src: 'opcFind', read: '2026-12-25', quotes: { ins: 'retail store, service, hotel, restaurant, insurance, entertainment', sim: 'collected, used and disclosed entirely within that province' } },
+    abKnowPipa: { src: 'abPipa', read: '2026-12-25', md5: '1a2c58540a61c0d3617c3ae0a5b2a72b', archived: 'https://web.archive.org/web/20261209000238id_/https://kings-printer.alberta.ca/documents/Acts/P06P5.pdf', days: 45, reviewDays: 30,
+                  quotes: { need: 'beyond what is necessary to provide the product or service', source: 'from a source other than the individual', family: 'is not the applicant for the policy, plan or contract', stop: 'at any time withdraw or vary consent',
+                            probe: 'reasonable for the purposes of an investigation or a legal proceeding', keep: 'only for as long as the organization reasonably requires', names: 'the names of the persons to whom', opinion: 'shall not correct or otherwise alter an opinion' } },
+    abKnowHia: { src: 'abHia', read: '2026-12-25', md5: 'c4e89e57cea0d20ac46c5748b9bbdf60', archived: 'https://web.archive.org/web/20261221070103id_/https://kings-printer.alberta.ca/documents/Acts/H05.pdf', days: 30,
+                 quotes: { risks: 'the risks and benefits to the individual of consenting or refusing to consent', revoke: 'the right to revoke the consent at any time', own: 'a right of access to any record containing health information about the individual' } },
+    caKnowPipeda: { src: 'pipeda', read: '2026-12-25', act: 'P-8.6', days: 30, quotes: { cost: 'at minimal or no cost to the individual', codes: 'uses abbreviations or codes to record information, an explanation shall be provided', doctor: 'make sensitive medical information available through a medical practitioner' } },
+    caKnowMib: { src: 'mibGuide', read: '2026-12-25', md5: '682b1b13f7a9f2b45dea19a4a6369146', years: 7, quotes: { ask: 'without first providing you notice and obtaining your written authorization', alone: 'No adverse underwriting decision can be made solely on the basis of the information in your MIB' } },
+    caKnowMibFile: { src: 'mibFile', read: '2026-12-25', quotes: { free: 'once a year at no charge' } },
+    caKnowMibFix: { src: 'mibFix', read: '2026-12-25', days: 45, quotes: { fix: 'There is no charge for submitting a dispute' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -4308,6 +4344,131 @@
           en: 'Alberta: how many families bought a policy from someone unlicensed, and how many check a licence before they buy. We found no official count. Searched 2026-12-25.',
           zh: 'Alberta：有幾多家庭向無牌嘅人買咗保單，又有幾多人買之前查過牌。搵唔到官方統計。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'what-the-insurer-can-know-about-you', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('hkCap486'), src('pcpdIns'), src('hkfiFile'), src('hkfiFileGov'), src('opcProv'), src('opcFind'), src('abPipa'), src('abHia'), src('pipeda'), src('mibGuide'), src('mibFile'), src('mibFix')],
+      en: {
+        title: 'What the insurer can know about you',
+        q: 'The form asks about our health and wants permission to ask our doctors. What may the insurer find out, how long does it keep it, and can we see it?',
+        gist: 'An insurer may ask for what it needs, and usually asks you to sign so it can check with others. Read a consent before you sign it, and never hide an answer the form asks for. You can ask to see what is held about you, and to correct what is wrong. Amounts change. Education, never advice.',
+        body: [
+          'An insurer sets a price on your risk, so it asks about your health, your work and your habits. The law in both places lets it ask, but only for what the purpose needs. If a question looks far from the policy you want, ask why it is there.',
+          'The big step is the consent, the paragraph that lets the insurer ask your doctor, your hospital or a shared file. Before you sign, look for four things: who may be asked, what they may hand over, what it is for, and who else will receive it. Keep a copy.',
+          'You may say no, or take a consent back later. That is your right, but it has a price: the insurer may then be unable to offer you cover or to pay a claim. Ask what will happen before you decide.',
+          'You can ask to see your own file. Ask the insurer in writing for a copy of what it holds about you, including any medical report it paid for. If a fact is wrong, ask in writing for it to be corrected, and send the proof. A wrong note can follow you to the next form.',
+          'Saying no to a consent is one thing. Hiding an answer is another. If the form asks, answer fully and truthfully. An answer left out can undo the policy when your family needs it: see “When you already have an illness”.',
+          'What this means for you: read a consent before you sign it, keep a copy, and ask for your file when a decision surprises you. Never hide an answer the form asks for. Amounts and time limits change, so read the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Why insurers ask so much: Michael Rothschild and Joseph Stiglitz showed in 1976 what can happen when an insurer cannot tell high risks from low ones. It may offer choices that make people sort themselves, and careful, healthy people can end up with less cover than they want. Honest answers help to avoid that.',
+          'Why more knowledge is not always better: Jack Hirshleifer pointed out in 1971 that news can destroy insurance. If everybody already knows whose house will burn, nobody can share that risk any more. So there is a reason for limits on what may be asked, and not only for the sake of privacy.',
+          'A short letter that works: “Please send me a copy of all personal data you hold about me, including medical reports, notes on my application, and the names of anyone you gave it to.” Add your full name, policy or application number and date. Keep proof of the day you sent it.',
+          'Look at your medical records before you apply, not after. If a note is wrong or unclear, talk to the clinic first. The insurer may read the same page, and it does not know what you meant.',
+          'Where to read on: for what you must tell and for genetic tests, see “When you already have an illness”. If a claim was refused because of something in your file, see “When a claim is refused”. For the pages to read before you sign, see “Reading a policy before you sign”.'
+        ]
+      },
+      zh: {
+        title: '保險公司可以知你幾多嘢',
+        q: '張表問我哋嘅健康，仲要我哋准佢去問醫生。保險公司可以查到啲乜、會留幾耐，我哋又可唔可以睇返？',
+        gist: '保險公司可以問佢需要知嘅嘢，通常會叫你簽名，等佢可以向其他人查證。簽同意書之前要睇清楚，張表問到嘅嘢千祈唔好隱瞞。你可以要求睇返佢存咗你啲乜資料，錯嘅可以要求改。金額會變。教育，唔係建議。',
+        body: [
+          '保險公司要為你嘅風險定價，所以會問你嘅健康、工作同習慣。兩個地方嘅法例都准佢問，但只限達到目的所需要嘅資料。如果有條問題同你想買嘅保單好似冇乜關係，就問佢點解要問。',
+          '最重要係同意書，即係准保險公司去問你醫生、醫院或者業界共用資料庫嗰段字。簽之前睇四樣嘢：可以問邊個、對方可以交出啲乜、用嚟做乜、仲有邊個會收到。自己要留一份副本。',
+          '你可以唔同意，亦可以之後收回同意。呢個係你嘅權利，但係有代價：保險公司可能因此批唔到保單，或者賠唔到俾你。決定之前，先問清楚會有咩後果。',
+          '你可以要求睇返自己嘅檔案。書面向保險公司攞一份佢持有嘅個人資料副本，包括佢出錢做嘅驗身報告。如果有事實寫錯，就書面要求更正，並附上證明。一句寫錯嘅紀錄，可能會跟住你去到下一張申請表。',
+          '唔同意俾人查係一件事，隱瞞答案係另一件事。張表問到，就要完整同老實咁答。漏咗一個答案，可能喺屋企人最需要嗰陣令份保單作廢：見「本身已經有病」。',
+          '對你嘅意思：簽同意書之前要睇清楚，留副本；保險公司嘅決定令你意外，就攞返自己嘅檔案嚟睇。張表問到嘅嘢千祈唔好隱瞞。金額同期限會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解保險公司問咁多：Michael Rothschild 同 Joseph Stiglitz 喺 1976 年指出，保險公司分唔到高風險同低風險嘅人，會發生咩事。佢可能會推出唔同選擇，等啲人自己分類，結果小心又健康嘅人，買到嘅保障可能少過佢哋想要嘅。老實答問題，有助避免呢種情況。',
+          '點解知得多唔一定好：Jack Hirshleifer 喺 1971 年指出，消息可以令保險消失。如果人人都已經知道邊間屋會火燭，就再冇人可以一齊分擔呢個風險。所以限制保險公司可以問啲乜，唔單止係為咗私隱。',
+          '一封有用嘅短信：「請將貴公司持有關於我嘅所有個人資料副本寄俾我，包括醫療報告、我份申請嘅筆記，同埋你哋曾經將資料交俾邊啲人。」寫埋全名、保單或者申請編號同日期。寄出嗰日嘅證明要留底。',
+          '申請之前就睇自己嘅醫療紀錄，唔好等到之後。如果有紀錄寫錯或者唔清楚，先同診所傾。保險公司可能會睇到同一頁，而佢唔會知道你當時嘅意思。',
+          '可以再睇：要講啲乜，同埋基因測試，見「本身已經有病」。因為檔案入面嘅嘢而俾人拒賠，見「索償俾人拒絕」。簽之前要睇邊幾頁，見「簽之前點樣睇一份保單」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'hkCap486',
+          en: 'Hong Kong, what an insurer may ask (Personal Data (Privacy) Ordinance, Schedule 1): the data must be needed for its purpose and be “adequate but not excessive”. When it collects from you, it must tell you what the data is for, whether you have to answer and what happens if you do not, and “the classes of persons to whom the data may be transferred”.',
+          zh: '香港，保險公司可以問啲乜（《個人資料（私隱）條例》附表 1）：資料要係達到目的所需要，足夠但唔可以超乎適度（“adequate but not excessive”）。向你收集嗰陣，要話你知用嚟做乜、係咪一定要答、唔答會點，同埋資料可能會轉交俾邊類人（“the classes of persons to whom the data may be transferred”）。' },
+        { label: 'official', src: 'pcpdIns',
+          en: 'Hong Kong, an example of asking too much, from the Privacy Commissioner’s 2012 guidance for insurers: for a claim about having your tonsils out, “it may not be necessary to collect medical data about a surgery on his knee ten years ago”, unless the insurer can show why it matters to the claim.',
+          zh: '香港，問得太多嘅例子，出自私隱專員 2012 年俾保險業嘅指引：你索償割扁桃腺嘅費用，保險公司未必需要收集你十年前膝頭做手術嘅資料（“it may not be necessary to collect medical data about a surgery on his knee ten years ago”），除非佢講得出同索償有咩關係。' },
+        { label: 'official', src: 'hkCap486',
+          en: 'Hong Kong, asking your doctor: using your data for a new purpose needs your “prescribed consent”, which means “the express consent of the person given voluntarily” (s. 2(3), Schedule 1). It no longer counts once “withdrawn by notice in writing”, but what was already done stays done. The law has some exemptions, for example for crime prevention and legal proceedings.',
+          zh: '香港，向你醫生查問：將你嘅資料用喺新目的，要有你嘅「訂明同意」，即係你自願俾嘅明示同意（“the express consent of the person given voluntarily”，第 2(3) 條同附表 1）。你書面撤回之後就唔再有效（“withdrawn by notice in writing”），但之前已經做咗嘅嘢唔會取消。法例有啲豁免，例如防止罪案同法律程序。' },
+        { label: 'official', src: 'pcpdIns',
+          en: 'Hong Kong, how long it may keep your data: the law gives no number of years. The Privacy Commissioner’s 2012 guidance says in general “not more than seven years after the end of the business relationship”, shorter or longer if there is a reason. If your application was refused and no money changed hands, “a retention period of two years will generally suffice”; if money was paid, generally no more than 7 years.',
+          zh: '香港，資料可以留幾耐：法例冇寫明幾多年。私隱專員 2012 年嘅指引話，一般唔多過業務關係完結後 7 年（“not more than seven years after the end of the business relationship”），有理由就可以短啲或者長啲。申請俾人拒絕，又冇金錢往來，通常留 2 年就夠（“a retention period of two years will generally suffice”）；有俾過錢，一般唔應該超過 7 年。' },
+        { label: 'official', src: 'hkCap486',
+          en: 'Hong Kong, the rule behind it (Schedule 1): personal data must be “not kept longer than is necessary” for its purpose. You can ask an insurer how long it keeps the file of someone it turned down.',
+          zh: '香港，背後嘅規則（附表 1）：個人資料唔可以留得耐過達到目的所需要嘅時間（“not kept longer than is necessary”）。你可以問保險公司，申請俾佢拒絕咗嘅人，檔案會留幾耐。' },
+        { label: 'official', src: 'hkCap486',
+          en: 'Hong Kong, seeing your own file (ss. 18, 19, 28): ask in writing, and the insurer must answer and give you a copy “within 40 days after receiving the request”, or tell you in writing by then why it cannot. “No fee imposed for complying with a data access request shall be excessive”. Health data can be held back if giving it would be “likely to cause serious harm to the physical or mental health” of you or someone else (s. 59).',
+          zh: '香港，睇返自己嘅檔案（第 18、19、28 條）：書面提出，保險公司要喺收到要求後 40 日內回覆同俾副本你（“within 40 days after receiving the request”），做唔到就要喺限期內書面講原因。收費唔可以過高（“No fee imposed for complying with a data access request shall be excessive”）。如果交出健康資料好可能會嚴重損害你或者其他人嘅身心健康（“likely to cause serious harm to the physical or mental health”），就可以唔俾（第 59 條）。' },
+        { label: 'official', src: 'pcpdIns',
+          en: 'Hong Kong, the medical check-up the insurer paid for: the same guidance says that an insurer generally may not refuse you a copy of your data in a “pre-insurance medical check-up report” just because the doctor’s name is in it, and may not charge you for the check-up itself. It can black out other people’s details.',
+          zh: '香港，保險公司出錢做嘅驗身：同一份指引話，保險公司一般唔可以因為報告有醫生個名，就拒絕俾你投保前驗身報告（“pre-insurance medical check-up report”）入面你自己嘅資料，亦唔可以向你收返驗身嘅費用。佢可以遮住其他人嘅資料。' },
+        { label: 'official', src: 'hkCap486',
+          en: 'Hong Kong, correcting it (ss. 22, 23): once you have your copy, you can ask for wrong data to be corrected. If the insurer agrees that it is wrong, it must correct it within 40 days, send you the corrected copy, and take all practicable steps to send it to anyone it gave the data to in the last 12 months who may still be using it.',
+          zh: '香港，更正資料（第 22、23 條）：攞到副本之後，可以要求更正錯誤嘅資料。保險公司同意係錯，就要喺 40 日內改好、俾返更正後嘅副本你，並採取所有切實可行嘅步驟，將更正版本交俾過去 12 個月收過資料而可能仲用緊嘅人。' },
+        { label: 'official', src: 'hkfiFile',
+          en: 'Hong Kong, a file the insurers share: the Hong Kong Federation of Insurers runs an Insurance Fraud Prevention Claims Database (IFPCD). It holds claims, not applications: “no data will be transferred to the IFPCD unless there is a claim”. The federation says its code of practice has a rule “prohibiting insurance companies from using data in the IFPCD for underwriting”, that is, for deciding on a new application. You can ask to see your data there, but the request “must be made in person at our office”.',
+          zh: '香港，保險公司共用嘅檔案：香港保險業聯會有一個「保險詐騙偵測系統」（Insurance Fraud Prevention Claims Database，IFPCD）。入面係索償，唔係投保申請：冇索償就唔會有資料交過去（“no data will be transferred to the IFPCD unless there is a claim”）。聯會話佢嘅實務守則禁止保險公司用呢啲資料做核保（“prohibiting insurance companies from using data in the IFPCD for underwriting”），即係唔可以用嚟決定批唔批新申請。你可以要求睇自己嘅資料，但要親身去辦事處申請（“must be made in person at our office”）。' },
+        { label: 'official', src: 'hkfiFileGov',
+          en: 'Hong Kong, how long that shared file lasts, and what is in it: the federation says data is “limited to 7 years”. It lists policy numbers, dates of accident and treatment, your name, identity number and date of birth, and who treated you. These are the industry’s own rules.',
+          zh: '香港，呢個共用檔案留幾耐、有啲乜：聯會話資料最多留 7 年（“limited to 7 years”）。入面有保單號碼、意外同治療日期、你嘅姓名、身份證號碼同出生日期，同埋邊個幫你醫。呢啲係業界自己嘅規則。' },
+        { label: 'official', src: 'pcpdIns',
+          en: 'Hong Kong, being watched during a claim: the guidance says an insurer may use a private investigator, but by lawful and fair means, and answers for what they do. Following someone may be justified if there is “reasonable suspicion of a fraudulent insurance claim” and no realistic other way to get the evidence. Your private life outside the claim should not be collected.',
+          zh: '香港，索償期間俾人跟：指引話保險公司可以請私家偵探，但手法要合法同公平，而且佢要為偵探做嘅嘢負責。有合理懷疑係詐騙索償（“reasonable suspicion of a fraudulent insurance claim”），又冇其他實際方法攞證據，跟蹤先可能有理由。同索償冇關嘅私生活唔應該收集。' },
+        { label: 'official', src: 'hkCap486',
+          en: 'Hong Kong, sales calls and complaints. You “may, at any time, require a data user to cease” using your data for marketing, free of charge (s. 35G). You can complain to the Privacy Commissioner, who may turn a complaint down if you knew about the matter for more than 2 years (ss. 37, 39). If a breach harmed you, you can claim compensation in the District Court, and that can include “injury to feelings” (s. 66).',
+          zh: '香港，推銷電話同投訴：你可以隨時叫佢停止用你嘅資料做推銷（“may, at any time, require a data user to cease”），唔使俾錢（第 35G 條）。你可以向私隱專員投訴；如果件事你知道咗超過 2 年，專員可以唔受理（第 37、39 條）。違規令你受損，可以去區域法院索償，包括感情受到嘅傷害（“injury to feelings”，第 66 條）。' },
+        { label: 'official', src: 'opcFind',
+          en: 'Alberta, which privacy law covers an insurer: the federal Privacy Commissioner’s finder lists insurance with ordinary businesses (“retail store, service, hotel, restaurant, insurance, entertainment”). For those, Alberta’s own act may apply instead of the federal one when the information is “collected, used and disclosed entirely within that province”.',
+          zh: 'Alberta，邊條私隱法例管保險公司：聯邦私隱專員嘅查詢頁將保險同一般生意放埋一齊（“retail store, service, hotel, restaurant, insurance, entertainment”）。呢類生意，如果資料嘅收集、使用同披露全部喺省內（“collected, used and disclosed entirely within that province”），就可能係用 Alberta 自己嘅法例，而唔係聯邦嗰條。' },
+        { label: 'official', src: 'opcProv',
+          en: 'Canada, when the federal act (PIPEDA) comes in: it still applies in Alberta to “transactions involving personal information transferred across borders”, and to federal businesses such as banks. Working out which law applies “must be done on a case-by-case basis”. So ask the insurer’s privacy officer which law it follows; the rights below look much alike.',
+          zh: '加拿大，幾時用聯邦法例（PIPEDA）：喺 Alberta，資料跨境轉移（“transactions involving personal information transferred across borders”），同埋銀行一類聯邦管嘅生意，都仲係用佢。用邊條法例要逐單睇（“must be done on a case-by-case basis”）。所以直接問保險公司嘅私隱主任跟邊條；下面嘅權利兩邊都差唔多。' },
+        { label: 'official', src: 'abPipa',
+          en: 'Alberta, what a consent may cover (Personal Information Protection Act, ss. 7, 9): an organization needs your consent to collect information from you or “from a source other than the individual”, such as your doctor. It may not make you agree to anything “beyond what is necessary to provide the product or service”. With reasonable notice you may “at any time withdraw or vary consent”, but not so as to block a legal duty between you and the insurer.',
+          zh: 'Alberta，同意書可以包啲乜（Personal Information Protection Act 第 7、9 條）：機構向你或者向其他來源（“from a source other than the individual”，例如你嘅醫生）收集資料，都要你同意。佢唔可以要你同意超出提供產品或者服務所需要嘅嘢（“beyond what is necessary to provide the product or service”）。你俾合理通知，就可以隨時收回或者更改同意（“at any time withdraw or vary consent”），但唔可以因此妨礙你同保險公司之間嘅法律責任。' },
+        { label: 'official', src: 'abPipa',
+          en: 'Alberta, when it does not need your consent: the Act treats you as having agreed when you are covered by someone else’s policy or plan, that is, when you have an interest in it and the person “is not the applicant for the policy, plan or contract” (s. 8). An organization may also collect without consent if that is “reasonable for the purposes of an investigation or a legal proceeding” (s. 14). So a partner’s work plan can hold your data without your signature.',
+          zh: 'Alberta，幾時唔使你同意：如果你係受其他人嘅保單或者計劃保障，而你唔係申請人（“is not the applicant for the policy, plan or contract”），法例當你已經同意（第 8 條）。為咗調查或者法律程序而合理需要（“reasonable for the purposes of an investigation or a legal proceeding”），亦可以唔使同意就收集（第 14 條）。所以伴侶公司嘅計劃，可以冇你簽名都有你嘅資料。' },
+        { label: 'official', src: 'abHia',
+          en: 'Alberta, what a hospital, pharmacy or clinic under the Act must tell you before it hands over your records with your consent (Health Information Act, s. 34): which information, what for, to whom, “the risks and benefits to the individual of consenting or refusing to consent”, the dates it runs, and that you have “the right to revoke the consent at any time”. This Act binds those who hold health records, such as hospitals and pharmacies; insurers are not on its list.',
+          zh: 'Alberta，受法例管嘅醫院、藥房或者診所，喺你同意之下交出紀錄之前，要話你知啲乜（Health Information Act 第 34 條）：交邊啲資料、用嚟做乜、交俾邊個、同意或者拒絕有咩風險同好處（“the risks and benefits to the individual of consenting or refusing to consent”）、有效日期，同埋你可以隨時撤回（“the right to revoke the consent at any time”）。呢條法例管持有健康紀錄嘅機構，例如醫院同藥房；保險公司唔喺佢張名單。' },
+        { label: 'official', src: 'abHia',
+          en: 'Alberta, your own medical records: you have “a right of access to any record containing health information about the individual”, meaning you, held by a hospital, pharmacy or other body under the Act (s. 7), with some exceptions. It must make every reasonable effort to answer within 30 days (s. 12). A fee may apply.',
+          zh: 'Alberta，你自己嘅醫療紀錄：醫院、藥房或者其他受呢條法例管嘅機構持有關於你嘅健康紀錄，你有權查閱（“a right of access to any record containing health information about the individual”，第 7 條），但有啲例外。佢要盡合理努力喺 30 日內回覆（第 12 條）。可能要收費。' },
+        { label: 'official', src: 'abPipa',
+          en: 'Alberta, seeing and correcting your file at the insurer (Personal Information Protection Act): ask in writing and it must respond within 45 days, unless the time is extended (s. 28). You can also ask for “the names of the persons to whom” your data was given (s. 24). It may charge a reasonable fee for access after a written estimate, and nothing for a correction (s. 32). It “shall not correct or otherwise alter an opinion” (s. 25), so a doctor’s opinion stays; if it refuses a correction, it must note your request on the file.',
+          zh: 'Alberta，喺保險公司睇同更正檔案（Personal Information Protection Act）：書面提出，佢要喺 45 日內回覆，除非延期（第 28 條）。你亦可以問資料交咗俾邊啲人（“the names of the persons to whom”，第 24 條）。查閱可以收合理費用，但要先俾書面估價；更正唔收錢（第 32 條）。佢唔可以改意見（“shall not correct or otherwise alter an opinion”，第 25 條），所以醫生嘅意見會留低；佢唔肯更正，就要喺檔案註明你要求過。' },
+        { label: 'official', src: 'abPipa',
+          en: 'Alberta, how long it may keep your data, and where to complain: “only for as long as the organization reasonably requires” it for legal or business purposes, with no number of years (s. 35). If it refuses to show or correct your file, you can ask Alberta’s Information and Privacy Commissioner in writing for a review within 30 days of being told (ss. 46, 47).',
+          zh: 'Alberta，資料可以留幾耐、去邊度投訴：只可以留到法律或者業務上合理需要為止（“only for as long as the organization reasonably requires”），冇寫明幾多年（第 35 條）。佢唔肯俾你睇或者更正，你可以喺收到通知後 30 日內，書面要求 Alberta 嘅 Information and Privacy Commissioner 覆核（第 46、47 條）。' },
+        { label: 'official', src: 'pipeda',
+          en: 'Canada, if the federal act applies instead (PIPEDA): an answer within 30 days, which can be extended, “at minimal or no cost to the individual”. If the file “uses abbreviations or codes to record information, an explanation shall be provided”. The insurer may choose to “make sensitive medical information available through a medical practitioner”, so the answer may come through your doctor.',
+          zh: '加拿大，如果用聯邦法例（PIPEDA）：30 日內回覆，可以延期，收費極少或者免費（“at minimal or no cost to the individual”）。檔案用咗縮寫或者代碼，就要解釋（“uses abbreviations or codes to record information, an explanation shall be provided”）。敏感嘅醫療資料，佢可以選擇經醫生交俾你（“make sensitive medical information available through a medical practitioner”）。' },
+        { label: 'market', src: 'mibGuide',
+          en: 'Canada, a file the insurers share when you apply: MIB, a body owned by its member insurers, keeps coded notes about health and risky hobbies from applications for life, disability, critical illness and similar cover. By its own guide a member cannot search or report “without first providing you notice and obtaining your written authorization”. It says that “No adverse underwriting decision can be made solely on the basis of the information in your MIB” record, and that notes are removed after 7 years, unless a law says otherwise.',
+          zh: '加拿大，投保嗰陣保險公司共用嘅檔案：MIB 由會員保險公司擁有，將人壽、傷殘、危疾一類投保申請入面嘅健康同高危嗜好資料，用代碼記低。佢自己嘅指引話，會員要先通知你同攞到你書面授權，先可以查或者報資料（“without first providing you notice and obtaining your written authorization”）。佢話唔可以淨係憑 MIB 紀錄就做對你不利嘅核保決定（“No adverse underwriting decision can be made solely on the basis of the information in your MIB”），而紀錄 7 年後會刪除，除非法例另有規定。' },
+        { label: 'market', src: 'mibFile',
+          en: 'Canada, seeing your MIB file: you can ask for it “once a year at no charge”. You may have none: MIB says there is a file only if you applied to a member in the last 7 years and something that matters to the risk was found. It is an American company, so your data can cross the border.',
+          zh: '加拿大，睇返自己嘅 MIB 檔案：每年可以免費攞一次（“once a year at no charge”）。你可能根本冇檔案：MIB 話，要過去 7 年向會員公司投保過，又搵到影響風險嘅資料，先至會有。佢係美國公司，所以你嘅資料可能會跨境。' },
+        { label: 'market', src: 'mibFix',
+          en: 'Canada, fixing your MIB file: say which item is wrong and why. “There is no charge for submitting a dispute”, and MIB says it may take up to 45 days. Do this before your next application if you can.',
+          zh: '加拿大，更正 MIB 檔案：講明邊項錯、點解錯。提出爭議唔收費（“There is no charge for submitting a dispute”），MIB 話可能要最多 45 日。可以嘅話，下次投保之前搞掂佢。' },
+        { label: 'unverified',
+          en: 'Hong Kong: whether insurers share a file about people who apply, as MIB does in Canada, and how many people ask to see their insurance file. We found no official page on either. The Privacy Commissioner’s website does not serve its files to automated reading, so its guidance was read in an archived copy; it dates from 2012 and may have been updated. Searched 2026-12-25.',
+          zh: '香港：保險公司有冇好似加拿大 MIB 咁，共用一份投保人檔案，同埋有幾多人要求睇返自己嘅保險檔案。兩樣都搵唔到官方網頁。私隱專員嘅網站唔俾自動讀取檔案，所以份指引係喺存檔副本睇嘅；佢係 2012 年出，之後可能有更新。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: a page that says plainly which privacy law covers an insurer licensed by the federal government, and how many people ask to see or correct their insurance file. We found neither. Searched 2026-12-25.',
+          zh: 'Alberta：有冇網頁清楚講明，由聯邦政府發牌嘅保險公司用邊條私隱法例，同埋有幾多人要求睇或者更正自己嘅保險檔案。兩樣都搵唔到。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -4399,8 +4560,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The thirty-eight dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '三十八篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The thirty-nine dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '三十九篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
