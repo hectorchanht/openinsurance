@@ -206,6 +206,22 @@
     craT4130: { url: 'https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4130/employers-guide-taxable-benefits-allowances.html', kind: 'official', title: 'Canada Revenue Agency — T4130, Employers’ Guide, Taxable Benefits and Allowances (page, read 2026-12-25)' },
     craWage: { url: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-10400-other-employment-income.html', kind: 'official', title: 'Canada Revenue Agency — Line 10400, Other employment income: wage-loss replacement plans (page, read 2026-12-25)' },
     abPremTax: { url: 'https://www.alberta.ca/insurance-premiums-tax', kind: 'official', title: 'Government of Alberta — Insurance premiums tax, under the Alberta Corporate Tax Act s. 87 (page, read 2026-12-25)' },
+    // step 23: moving with a policy
+    sunMove: { url: 'https://www.sunlife.com.hk/en/client-support/faq/', kind: 'market', title: 'Sun Life Hong Kong — Frequently asked questions, “Residing Overseas” (page, read 2026-12-25)' },
+    btMove: { url: 'https://www.bowtie.com.hk/learn/change-of-residence-clause/', kind: 'market', title: 'Bowtie (Hong Kong) — Change of Residency Clause (page, terms effective 28 May 2022, read 2026-12-25)' },
+    btTermProv: { url: 'https://www.bowtie.com.hk/assets/product/term-life/Policy-Provision-03-EN.pdf', kind: 'market', title: 'Bowtie (Hong Kong) — Term Life policy provisions, ss. 5.3.1–5.3.4 (2022, PDF)' },
+    haElig: { url: 'https://www.ha.org.hk/visitor/fees_and_charges.asp?lang=ENG', kind: 'official', title: 'Hospital Authority (Hong Kong) — Fees and Charges, with the definitions of Eligible and Non-eligible Persons (page, read 2026-12-25)' },
+    abMoveTo: { url: 'https://www.alberta.ca/ahcip-moving-to-alberta', kind: 'official', title: 'Government of Alberta — Apply for health care coverage if you move to Alberta (page, read 2026-12-25)' },
+    abElig: { url: 'https://www.alberta.ca/ahcip-eligibility', kind: 'official', title: 'Government of Alberta — Eligibility for Alberta Health Care Insurance Plan coverage (page, read 2026-12-25)' },
+    abAway: { url: 'https://www.alberta.ca/ahcip-absence-from-alberta', kind: 'official', title: 'Government of Alberta — Leaving Alberta affects health care coverage (page, read 2026-12-25)' },
+    abCancel: { url: 'https://www.alberta.ca/ahcip-cancel-card', kind: 'official', title: 'Government of Alberta — Cancel your health card (page, read 2026-12-25)' },
+    abHcir: { url: 'https://kings-printer.alberta.ca/documents/Regs/2006_076.pdf', kind: 'official', title: 'Alberta Health Care Insurance Regulation, AR 76/2006 (King’s Printer; read in an archived copy, current as of 16 Nov 2022) — s. 8(5): cover after moving outside Canada' },
+    craArrive: { url: 'https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/newcomers-canada-immigrants/completing-return-newcomers.html', kind: 'official', title: 'Canada Revenue Agency — Completing your return for newcomers (page, read 2026-12-25)' },
+    craT1135: { url: 'https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/foreign-reporting/questions-answers-about-form-t1135.html', kind: 'official', title: 'Canada Revenue Agency — Questions and answers about Form T1135, foreign property (page, read 2026-12-25)' },
+    craLeave: { url: 'https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/individuals-leaving-entering-canada-non-residents/dispositions-property.html', kind: 'official', title: 'Canada Revenue Agency — Dispositions of property for emigrants of Canada (page, read 2026-12-25)' },
+    itaMove: { url: 'https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-128.1.html', kind: 'official', title: 'Income Tax Act (Canada), RSC 1985 c 1 (5th Supp) — s. 128.1(4), (10): what is treated as sold on leaving Canada; s. 138(12): “life insurance policy in Canada”' },
+    itaNonres: { url: 'https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-115.html', kind: 'official', title: 'Income Tax Act (Canada), RSC 1985 c 1 (5th Supp) — s. 115(1)(a)(vi): a non-resident’s income from a life insurance policy in Canada' },
+    pmCiAbroad: { url: 'https://www.policyme.com/legal/policyme-critical-illness-insurance-sample-policy', kind: 'market', title: 'PolicyMe (Canada) — Critical illness insurance sample policy, s. 1.9 Coverage outside of Canada (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -751,7 +767,28 @@
     caTaxWage: { src: 'craWage', read: '2026-12-25', quotes: { taxed: 'must be reported as income on your return', own: 'If you pay the entire cost of the plan, the amounts you receive are not taxable' } },
     // Alberta, official. The rate is also in the Alberta Corporate Tax Act, RSA 2000 c A-15, s. 87(1.1) (King's Printer file, read in the Internet Archive's copy: the King's Printer answers 503).
     abTaxPrem: { src: 'abPremTax', read: '2026-12-25', lifePct: 3, otherPct: 4, md5Act: '7f5dce102e9016107af693ed1be42f02', actArchived: 'https://web.archive.org/web/20261130162445id_/https://kings-printer.alberta.ca/documents/Acts/A15.pdf',
-                 quotes: { life: '3% on premiums receivable on contracts of life, accident and sickness insurance' } }
+                 quotes: { life: '3% on premiums receivable on contracts of life, accident and sickness insurance' } },
+    // ---- step 23: moving with a policy (read 2026-12-25) ----
+    // Hong Kong. The VHIS template's md5 has one owner, `hkVhisGrace`; the public ward charge for an eligible person has one owner, `hkPubFees`.
+    hkMoveVhis: { src: 'vhisTpl', read: '2026-12-25', quotes: { world: 'shall be applicable worldwide', psych: 'during Confinement in Hong Kong', abode: 'legally has the right of abode' } },
+    hkMoveSun: { src: 'sunMove', read: '2026-12-25', quotes: { world: 'Our policy provides you with worldwide coverage', keep: 'You need not transfer your insurance policy to our overseas offices' } },
+    hkMoveBt: { src: 'btMove', read: '2026-12-25', quotes: { keep: 'None of Bowtie’s policies will be cancelled due to a change of residency', late: 'Bowtie may adjust the post-relocation premium when the policyholder makes a claim' } },
+    hkMoveBtProv: { src: 'btTermProv', read: '2026-12-25', md5: 'ced27ff75d522ccd1c3c052ccca5c1ec', noticeDays: 30, quotes: { load: 'the application of any new Premium Loading' } },
+    hkMoveMpf: { src: 'mpfaEarly', read: '2026-12-25', quotes: { leave: 'to reside elsewhere with no intention of returning for employment or to resettle in Hong Kong as a permanent resident', proof: 'permitted to reside in a place outside Hong Kong', once: 'will not be paid MPF again for all subsequent applications on the same grounds' } },
+    hkMoveHa: { src: 'haElig', read: '2026-12-25', nepDay: 7400, nepAe: 2100, childUnder: 11, quotes: { card: 'holders of Hong Kong Identity Card issued under the Registration of Persons Ordinance', lapsed: 'such permission has expired or ceased to be valid' } },
+    // Alberta, official. The regulation is read in the Internet Archive's copy (the King's Printer answers 503): a 2022 consolidation, and the figure says so.
+    abMoveIn: { src: 'abMoveTo', read: '2026-12-25', applyMonths: 3, quotes: { start: 'you might be eligible for coverage from the date you established residency', apply: 'You must apply within 3 months of establishing residency' } },
+    abMoveElig: { src: 'abElig', read: '2026-12-25', days: 183, quotes: { days: 'physically present in Alberta for at least 183 days in any 12-month period', other: 'not claiming residency or obtaining benefits under a claim of residency in another province, territory or country' } },
+    abMoveAway: { src: 'abAway', read: '2026-12-25', months: 6, workMonths: 48, quotes: { abroad: 'staying outside Canada for less than 6 consecutive months' } },
+    abMoveOut: { src: 'abCancel', read: '2026-12-25', quotes: { cancel: 'If you are leaving Alberta permanently, you must cancel' } },
+    abMoveReg: { src: 'abHcir', read: '2026-12-25', md5: '66d397c676132631e59c7c27da43d0c5', archived: 'https://web.archive.org/web/20240330123619id_/https://kings-printer.alberta.ca/documents/Regs/2006_076.pdf', quotes: { months: 'ending one, 2 or 3 months, as prescribed by the Minister' } },
+    // Canada, official: the Income Tax Act is read in Justice Canada's own XML (current to 12 Nov 2026). C$.
+    caMoveArrive: { src: 'craArrive', read: '2026-12-25', quotes: { fmv: 'immediately reacquired it at a cost equal to the fair market value' } },
+    caMoveForeign: { src: 'craT1135', read: '2026-12-25', over: 100000, quotes: { yes: 'a life insurance policy issued by a foreign issuer meets the definition of specified foreign property' } },
+    caMoveLeave: { src: 'craLeave', read: '2026-12-25', over: 25000, quotes: { sold: 'deemed to have disposed of certain types of property at their fair market value' } },
+    caMoveLaw: { src: 'itaMove', read: '2026-12-25', months: 60, quotes: { out: 'an interest of the individual in a life insurance policy in Canada', means: 'on the life of a person resident in Canada at the time the policy was issued or effected' } },
+    caMoveNonres: { src: 'itaNonres', read: '2026-12-25', quotes: { inc: 'income in respect of a life insurance policy in Canada' } },
+    caMovePm: { src: 'pmCiAbroad', read: '2026-12-25', quotes: { records: 'complete medical records are made available to us', same: 'the same diagnosis would have been made' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -2668,6 +2705,110 @@
           en: 'Canada and Alberta: how many families are surprised by a tax bill after cashing in a policy or borrowing against it, and how much of Alberta’s premium tax ends up in what a family pays. Searched 2026-12-25: the federal and Alberta pages cited here give rules and rates, no counts and no share.',
           zh: '加拿大同 Alberta：幾多家庭套現或者用保單借錢之後，先發現要交稅，同埋 Alberta 嘅保費稅有幾多最後計咗入家庭俾嘅價錢。2026-12-25 查過：本篇引用嘅聯邦同 Alberta 網頁只講規則同稅率，冇人數，亦冇比例。' }
       ]
+    },
+
+    {
+      id: 'moving-with-a-policy', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('vhisTpl'), src('sunMove'), src('btMove'), src('btTermProv'), src('mpfaEarly'), src('haElig'), src('abMoveTo'), src('abElig'), src('abAway'), src('abCancel'), src('abHcir'), src('pmCiAbroad'), src('craArrive'), src('craT1135'), src('craLeave'), src('itaMove'), src('itaNonres')],
+      en: {
+        title: 'Moving with a policy',
+        q: 'We are moving between Hong Kong and Alberta. What happens to the cover we already have, and when does the new place start to cover us?',
+        gist: 'A policy you own usually moves with you; cover through a job or a government usually does not. Read your own policy, and ask the insurer in writing before you move. Do not cancel old cover before the new cover has started. Rules change, so check the official pages again close to the date. Education, never advice.',
+        body: [
+          'Sort your cover into three piles. A policy you own is a contract, and moving does not by itself end it. Cover through a job usually ends with the job (see “Cover through work”). Public cover follows where you live, or which card you hold, and each place has its own test. The gap between the old and the new is where a family is exposed.',
+          'Hong Kong to Alberta, public cover. Alberta’s health plan can cover a newcomer from abroad from the day residency is established, but only if you apply in time and bring the right immigration papers. Apply late and the start date is decided later. The plan does not pay for everything: drugs at home, ambulances and most dental care are left out (see “What public cover already gives”).',
+          'Hong Kong to Alberta, your policies. The government’s template for a standard VHIS plan covers treatment worldwide, apart from psychiatric care, which must be in Hong Kong. But it pays up to Hong Kong limits, so a bill abroad may be much larger than the benefit. Two life insurers we read say cover goes on after a move. Both ask to be told, and one may charge more. Other insurers may differ.',
+          'Alberta to Hong Kong, public cover. You must cancel the Alberta plan when you leave for good. In Hong Kong, the lower public hospital charges are tied to holding a valid Hong Kong Identity Card, with a few other groups. A family member without one can be charged the full visitor rate. Check every person in the family, one by one, before you book the flight.',
+          'Alberta to Hong Kong, your policies. We found no official page that says how a Canadian insurer must treat a policy after the owner moves away. One critical illness policy we read pays for a diagnosis made abroad only if extra conditions are met. Ask your insurer about claims from abroad, how to pay premiums, and what changes you can still make.',
+          'What this means for you: before you move, ask the insurer in writing three things. Does the cover go on in the new place? Will the price or terms change? How do we claim from there? Do not cancel old cover before the new cover has started, because a new insurer can ask about your health again. Rules change, so check the official pages close to the date, and ask an accountant about tax. Education, never advice.'
+        ],
+        deeper: [
+          'Why some protection travels and some does not: the economists Robert Holzmann and Johannes Koettl, in work first published in 2011, separated the parts of a social benefit. Money you have saved up can move with you. Being part of a shared pool, and help paid for by local taxpayers, are much harder to carry. That is why MPF savings can leave with you and a public hospital place cannot.',
+          'Why a new insurer asks about your health again: Michael Rothschild and Joseph Stiglitz showed in 1976 what happens when buyers know their own risk better than the insurer does. A family that has been ill since it bought its old policy may find the old one impossible to replace. That is the strongest reason not to let it go in the rush of packing.',
+          'Taking MPF out when leaving Hong Kong for good is a sworn statement, not a form. You declare that you do not intend to come back to work or to settle, and you show that another place allows you to live there. It can be done on this ground only once. A false statement is an offence.',
+          'Tax, arriving in Canada with a Hong Kong policy. Canada treats certain property as bought at its market value on the day you become resident. A policy from a foreign insurer counts as foreign property, which may have to be reported once the total is large enough. Growth inside a policy that does not meet Canada’s “exempt” test can be taxed each year (see “Insurance and tax”). A Hong Kong insurer may never have run that test. Ask it, and ask an accountant, before the first tax return.',
+          'Tax, leaving Canada. Many things you own are treated as sold on the day you leave. A life policy issued while the insured person lived in Canada is an exception, apart from any part invested in segregated funds. Cash it in later, from Hong Kong, and Canada can still tax the gain. A policy bought elsewhere is not covered by that exception, though people who lived in Canada only a few years have a separate one.'
+        ]
+      },
+      zh: {
+        title: '帶住保單搬屋：香港同 Alberta 之間',
+        q: '我哋要喺香港同 Alberta 之間搬屋。手上嘅保障會點？新地方幾時先開始保我哋？',
+        gist: '自己買嘅保單通常可以跟住你走；公司或者政府提供嘅保障，通常唔會。睇清楚自己份保單，搬之前用書面問保險公司。新保障未開始之前，唔好取消舊保障。規則會變，臨近出發要再睇一次官方網頁。教育，唔係建議。',
+        body: [
+          '先將保障分做三疊。自己買嘅保單係一份合約，搬屋本身唔會令佢終止。公司提供嘅保障，通常同份工一齊完（見「公司提供嘅保障」）。公共保障就睇你住喺邊、或者持有邊張證件，兩地各有準則。舊保障同新保障之間嘅空檔，就係一家人最冇遮掩嘅時候。',
+          '香港搬去 Alberta，公共保障。由外地嚟嘅新居民，Alberta 醫療計劃可以由確立居民身分嗰日開始保，但要準時申請，亦要帶齊入境文件。遲咗申請，生效日期就要等處理嗰陣先決定。計劃唔係樣樣都包：喺屋企食嘅處方藥、救護車同大部分牙科都唔包（見「公共保障本身已經俾到啲乜」）。',
+          '香港搬去 Alberta，自己嘅保單。政府嘅自願醫保標準計劃範本，保障全球適用，精神科治療除外，嗰樣一定要喺香港住院。但賠償上限係按香港嘅水平定，外地張單可以遠高過賠到嘅錢。我哋讀過嘅兩間人壽保險公司都話搬走之後保障繼續；兩間都要你通知佢，其中一間可能加保費。其他公司可以唔同。',
+          'Alberta 搬去香港，公共保障。永久離開就一定要取消 Alberta 嘅醫療計劃。喺香港，公立醫院嘅較低收費，主要跟住有效嘅香港身份證，另加少數其他類別。冇身份證嘅家人，可能要俾非符合資格人士嘅全費。訂機票之前，全家逐個人查清楚。',
+          'Alberta 搬去香港，自己嘅保單。我哋搵唔到官方網頁講明，保單持有人搬走之後，加拿大保險公司要點樣處理份保單。我哋讀過嘅一份危疾保單，喺外地確診要符合額外條件先賠。要問保險公司：喺外地點樣索償、點樣交保費、仲可以改啲乜。',
+          '對你嘅意思：搬之前，用書面問保險公司三樣嘢。喺新地方保障係咪繼續？價錢或者條款會唔會變？喺嗰邊點樣索償？新保障未開始之前，唔好取消舊保障，因為新保險公司可以重新問你嘅健康狀況。規則會變，臨近出發要再睇官方網頁，稅務就問會計師。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解有啲保障帶得走，有啲帶唔走：經濟學家 Robert Holzmann 同 Johannes Koettl 喺 2011 年首次發表嘅研究，將社會福利拆開幾部分。你自己儲落嘅錢可以跟你走；大家夾份分擔風險嘅部分，同埋由當地納稅人資助嘅部分，就難帶走好多。所以強積金嘅積蓄可以跟你離開，公立醫院嘅資格就唔可以。',
+          '點解新保險公司要重新問健康：Michael Rothschild 同 Joseph Stiglitz 喺 1976 年指出，當買家比保險公司更清楚自己嘅風險，市場會點樣。買咗舊保單之後先生病嘅家庭，可能再買唔返一份同樣嘅。所以執行李最亂嗰陣，最唔應該放棄嘅就係佢。',
+          '永久離開香港而提取強積金，係宣誓聲明，唔係填張表咁簡單。你要聲明無意返嚟工作或者定居，亦要證明另一個地方准你居住。用呢個理由只可以攞一次。作虛假聲明係犯法。',
+          '稅務，帶住香港保單去加拿大。加拿大會將某啲財產，當成你喺成為居民嗰日用市價買入。外地保險公司發出嘅保單算係外地財產，總額夠大就可能要申報。保單如果唔符合加拿大嘅「豁免」測試，入面嘅增長可能年年要交稅（見「保險同稅」）。香港嘅保險公司可能從來冇做過呢個測試。第一次報稅之前，要問保險公司，亦要問會計師。',
+          '稅務，離開加拿大。你擁有嘅好多嘢，會當成喺離開嗰日賣咗。受保人住喺加拿大嗰陣發出嘅人壽保單係例外，投資喺獨立基金（segregated fund）嘅部分除外。之後喺香港先套現，加拿大仍然可以向收益徵稅。喺其他地方買嘅保單唔屬於呢個例外，不過只喺加拿大住過幾年嘅人另有一個例外。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, the government’s VHIS Standard Plan template: apart from psychiatric treatment, all benefits “shall be applicable worldwide”; psychiatric treatment is covered only “during Confinement in Hong Kong”. An insurer may keep an optional right to assess the insured person again at renewal after a change of residence, if it said so when you applied. In the template, residence means a place where a person “legally has the right of abode”; permission to study, work or holiday somewhere does not count.',
+          zh: '香港，政府嘅自願醫保標準計劃範本：除咗精神科治療，所有保障全球適用（“shall be applicable worldwide”）；精神科治療只保喺香港住院（“during Confinement in Hong Kong”）。保險公司可以選擇保留權利，喺居住地改變後嘅續保時重新核保，但要喺你投保時講明。範本所講嘅居住地，係指合法擁有居留權嘅地方（“legally has the right of abode”）；只係獲准讀書、工作或者度假嘅地方唔計。' },
+        { label: 'market', src: 'sunMove',
+          en: 'Hong Kong, one insurer, Sun Life: “Our policy provides you with worldwide coverage” and “You need not transfer your insurance policy to our overseas offices”. It asks for your new address, and lets you pay premiums at its offices in Canada. A general answer on its website; your own policy decides.',
+          zh: '香港，其中一間保險公司 Sun Life：保單提供全球保障（“Our policy provides you with worldwide coverage”），唔使轉去海外辦事處（“You need not transfer your insurance policy to our overseas offices”）。佢要你通知新地址，亦可以喺加拿大嘅辦事處交保費。呢個係網站上嘅一般答案，最後以你自己份保單為準。' },
+        { label: 'market', src: 'btMove',
+          en: 'Hong Kong, another insurer, Bowtie: “None of Bowtie’s policies will be cancelled due to a change of residency”, except for places under sanctions. Forget to tell it, and “Bowtie may adjust the post-relocation premium when the policyholder makes a claim”. For its medical plan it asks to be told at renewal.',
+          zh: '香港，另一間保險公司 Bowtie：唔會因為改變居住地而取消保單（“None of Bowtie’s policies will be cancelled due to a change of residency”），受制裁地區除外。如果冇通知，索償嗰陣可能要調整搬走之後嘅保費（“Bowtie may adjust the post-relocation premium when the policyholder makes a claim”）。醫療計劃就要喺續保時通知。' },
+        { label: 'market', src: 'btTermProv',
+          en: 'Hong Kong, the contract behind it: Bowtie’s 2022 term life provisions ask for at least 30 days’ notice before the next renewal, and allow “the application of any new Premium Loading” for the new place of residence. If the new place is under sanctions or at war, the insurer may decide not to renew.',
+          zh: '香港，背後嘅合約：Bowtie 2022 年嘅定期人壽條款要求喺下次續保前最少 30 日通知，並容許因應新居住地加收附加保費（“the application of any new Premium Loading”）。新居住地如果受制裁或者有戰事，保險公司可以決定唔續保。' },
+        { label: 'official', src: 'mpfaEarly',
+          en: 'Hong Kong, taking MPF out before 65 on leaving for good: you make a statutory declaration that you have left or will leave “to reside elsewhere with no intention of returning for employment or to resettle in Hong Kong as a permanent resident”, and show you are “permitted to reside in a place outside Hong Kong”. Only once: people who used this ground before “will not be paid MPF again for all subsequent applications on the same grounds”.',
+          zh: '香港，65 歲前因永久離開而提取強積金：要作法定聲明，講明已經或者將會離港到其他地方居住，無意返港工作或者以永久性居民身分定居（“to reside elsewhere with no intention of returning for employment or to resettle in Hong Kong as a permanent resident”），並證明獲准喺香港以外居住（“permitted to reside in a place outside Hong Kong”）。只限一次：用過呢個理由嘅人，之後再申請唔會再獲發（“will not be paid MPF again for all subsequent applications on the same grounds”）。' },
+        { label: 'official', src: 'haElig',
+          en: 'Hong Kong, who gets the lower public hospital charges: “holders of Hong Kong Identity Card issued under the Registration of Persons Ordinance”, unless the card came from a permission to stay and “such permission has expired or ceased to be valid”; children under 11 who are Hong Kong residents; and others the Hospital Authority approves. A general ward costs an eligible person HK$300 a day and anyone else HK$7,400 a day, about 25 times as much (computed by OpenInsurance). An emergency visit costs anyone else HK$2,100.',
+          zh: '香港，邊個可以用較低嘅公立醫院收費：香港身份證持有人（“holders of Hong Kong Identity Card issued under the Registration of Persons Ordinance”），但身份證如果係憑逗留許可取得，而許可已經過期或者失效（“such permission has expired or ceased to be valid”）就唔計；未滿 11 歲嘅香港居民兒童；同埋醫管局批准嘅其他人。普通病房，符合資格人士每日 HK$300，其他人每日 HK$7,400，大約 25 倍（OpenInsurance 計算）。其他人睇一次急症 HK$2,100。' },
+        { label: 'official', src: 'abMoveTo',
+          en: 'Alberta, arriving from outside Canada: “you might be eligible for coverage from the date you established residency”. “You must apply within 3 months of establishing residency” with your documents; after that, the start date is decided when the application is processed. The page says “might”, so keep other cover until the province confirms yours.',
+          zh: 'Alberta，由加拿大以外搬入：有機會由確立居民身分嗰日起受保（“you might be eligible for coverage from the date you established residency”）。要喺 3 個月內連同文件申請（“You must apply within 3 months of establishing residency”）；過咗期，生效日期就喺處理申請時先決定。網頁寫嘅係「有機會」，所以未收到省政府確認之前，要保留其他保障。' },
+        { label: 'official', src: 'abElig',
+          en: 'Alberta, who counts as a resident for the health plan: someone legally entitled to be in Canada who makes a permanent home in Alberta, is committed to being “physically present in Alberta for at least 183 days in any 12-month period”, and is “not claiming residency or obtaining benefits under a claim of residency in another province, territory or country”.',
+          zh: 'Alberta，醫療計劃點樣先算居民：合法留喺加拿大、以 Alberta 為永久居所、承諾喺任何 12 個月內最少有 183 日身處 Alberta（“physically present in Alberta for at least 183 days in any 12-month period”），並且冇喺其他省、地區或者國家以居民身分申領福利（“not claiming residency or obtaining benefits under a claim of residency in another province, territory or country”）。' },
+        { label: 'official', src: 'abAway',
+          en: 'Alberta, going away for a while: you can keep the health plan while “staying outside Canada for less than 6 consecutive months”, if you then return to a permanent home in Alberta. Longer absences may be allowed, up to 48 months for work, but you must contact the plan first.',
+          zh: 'Alberta，暫時離開：喺加拿大以外連續逗留少過 6 個月（“staying outside Canada for less than 6 consecutive months”），之後返嚟 Alberta 嘅永久居所，可以保留醫療計劃。更長時間亦可能獲准，因工作最長 48 個月，但要先聯絡計劃。' },
+        { label: 'official', src: 'abCancel',
+          en: 'Alberta, leaving for good: “If you are leaving Alberta permanently, you must cancel” your health plan coverage, at a registry agent or by contacting the plan. The page gives an end date only for a move inside Canada, not for a move abroad.',
+          zh: 'Alberta，永久離開：一定要取消醫療計劃（“If you are leaving Alberta permanently, you must cancel”），可以去 registry agent 辦理或者聯絡計劃。網頁只有講搬去加拿大其他地方嘅終止日期，冇講搬去外國嘅。' },
+        { label: 'official', src: 'abHcir',
+          en: 'Alberta, the regulation on moving abroad (AR 76/2006, s. 8(5)): a resident who tells the Minister they wish to stay covered can be, for a period “ending one, 2 or 3 months, as prescribed by the Minister” after the month they stop being a resident. We could read only an archived copy, current as of 16 November 2022. Ask the plan for your own end date, in writing.',
+          zh: 'Alberta，搬去外國嘅規例（AR 76/2006 第 8(5) 條）：居民如果通知部長想繼續受保，可以保到唔再係居民嗰個月之後嘅 1、2 或者 3 個月，由部長訂明（“ending one, 2 or 3 months, as prescribed by the Minister”）。我哋只讀到存檔版本，更新至 2022 年 11 月 16 日。自己嘅終止日期，要用書面問計劃。' },
+        { label: 'market', src: 'pmCiAbroad',
+          en: 'Canada, one critical illness policy, PolicyMe’s sample: a diagnosis made outside Canada is paid only if “complete medical records are made available to us” and the insurer is satisfied that “the same diagnosis would have been made” in Canada, among other conditions. A sample from one company; read your own.',
+          zh: '加拿大，其中一份危疾保單，PolicyMe 嘅樣本：喺加拿大以外確診，要交齊醫療紀錄（“complete medical records are made available to us”），而保險公司信納喺加拿大亦會有同樣診斷（“the same diagnosis would have been made”），再加其他條件，先會賠。呢個係一間公司嘅樣本，要睇返你自己嗰份。' },
+        { label: 'official', src: 'craArrive',
+          en: 'Canada, arriving: for certain property you already owned, the tax office treats you as having sold it and “immediately reacquired it at a cost equal to the fair market value” on the day you became a resident. So ask your Hong Kong insurer for the policy’s value on that date, in writing.',
+          zh: '加拿大，抵達：你本身擁有嘅某啲財產，稅務局當你喺成為居民嗰日賣咗，再即刻用市價買返（“immediately reacquired it at a cost equal to the fair market value”）。所以要用書面問香港嘅保險公司，份保單喺嗰日值幾多。' },
+        { label: 'official', src: 'craT1135',
+          en: 'Canada, a policy from abroad: “a life insurance policy issued by a foreign issuer meets the definition of specified foreign property”. If all such property cost more than C$100,000 in total at any time in the year, it must be reported on Form T1135. For a new resident the cost is the market value on arrival, and no form is due for the year of arrival.',
+          zh: '加拿大，外地保單：外地公司發出嘅人壽保單屬於指明外地財產（“a life insurance policy issued by a foreign issuer meets the definition of specified foreign property”）。如果一年內任何時間，全部呢類財產嘅成本合共超過 C$100,000，就要用 T1135 表格申報。新居民嘅成本以抵達時嘅市價計，抵達嗰年唔使交呢張表。' },
+        { label: 'official', src: 'craLeave',
+          en: 'Canada, leaving: you are “deemed to have disposed of certain types of property at their fair market value” on the day you leave. If everything you own is worth more than C$25,000, apart from some excluded items, you also list it on Form T1161.',
+          zh: '加拿大，離開：稅務上當你喺離開嗰日，用市價賣咗某啲財產（“deemed to have disposed of certain types of property at their fair market value”）。如果你擁有嘅財產總值超過 C$25,000（部分項目唔計），仲要用 T1161 表格列出。' },
+        { label: 'official', src: 'itaMove',
+          en: 'Canada, the exception for life policies (Income Tax Act, s. 128.1): the sale on leaving does not reach “an interest of the individual in a life insurance policy in Canada”, segregated fund parts apart. That means a policy “on the life of a person resident in Canada at the time the policy was issued or effected”. A separate rule spares property someone already owned on arrival, if they lived in Canada for 60 months or less in the last ten years.',
+          zh: '加拿大，人壽保單嘅例外（《所得稅法》第 128.1 條）：離開時當作賣出嘅規則，唔適用於加拿大人壽保單嘅權益（“an interest of the individual in a life insurance policy in Canada”），獨立基金部分除外。意思係發出保單時，受保人係加拿大居民（“on the life of a person resident in Canada at the time the policy was issued or effected”）。另一條規則豁免抵達時已經擁有嘅財產，條件係過去十年喺加拿大居住唔超過 60 個月。' },
+        { label: 'official', src: 'itaNonres',
+          en: 'Canada, cashing in after you have left (Income Tax Act, s. 115): a non-resident is still taxed on “income in respect of a life insurance policy in Canada”, worked out as if they had stayed. Ask the insurer what it must hold back and which forms are due.',
+          zh: '加拿大，離開之後先套現（《所得稅法》第 115 條）：非居民嘅加拿大人壽保單收入仍然要交稅（“income in respect of a life insurance policy in Canada”），計法同仍然係居民一樣。要問保險公司會預扣幾多、要交邊啲表格。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many families keep, lose or pay more for their policies after moving abroad, and any official rule on how an insurer must treat a life policy when its owner emigrates. Searched 2026-12-25: the pages cited here and a web search. Two insurers’ own terms are not a rule for all.',
+          zh: '香港：幾多家庭移居之後保單繼續、失效或者加價，同埋有冇官方規則講明保單持有人移民之後，保險公司要點樣處理人壽保單。2026-12-25 查過：本篇引用嘅網頁，加網上搜尋。兩間保險公司自己嘅條款，唔代表全部。' },
+        { label: 'unverified',
+          en: 'Alberta: which of the one, two or three months the Minister has set for people moving abroad, and any official page on what a Canadian insurer must do when a policy owner leaves the country. Searched 2026-12-25: the Alberta and federal pages cited here and a web search.',
+          zh: 'Alberta：搬去外國嘅人，部長訂明嘅係 1、2 定 3 個月，同埋有冇官方網頁講明保單持有人離開加拿大之後，保險公司要點做。2026-12-25 查過：本篇引用嘅 Alberta 同聯邦網頁，加網上搜尋。' }
+      ]
     }
   ];
 
@@ -2759,8 +2900,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The twenty-six dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '二十六篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The twenty-seven dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '二十七篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
