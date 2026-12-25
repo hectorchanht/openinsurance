@@ -42,7 +42,7 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk', 'td.gov.hk', 'mibhk.com.hk', 'immd.gov.hk', 'travel.gc.ca'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk', 'td.gov.hk', 'mibhk.com.hk', 'immd.gov.hk', 'travel.gc.ca', 'landsd.gov.hk', 'had.gov.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
                'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk', 'tdinsurance.com', 'qbe.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk']
@@ -485,6 +485,17 @@
     ahcipClaim: { url: 'https://www.alberta.ca/ahcip-submit-claim', kind: 'official', title: 'Government of Alberta — Submit a claim for insured health services (page, read 2026-12-25)' },
     gacTrip: { url: 'https://travel.gc.ca/travelling/documents/travel-insurance', kind: 'official', title: 'Government of Canada — Trip interruption and travel health insurance (2 Sep 2026; page read 2026-12-25)' },
     tdTrip: { url: 'https://www.td.com/content/dam/tdinsurance/document/pdf/products-services/tdaff-multi-trip-medical-plan-policy-en.pdf', kind: 'market', title: 'TD Insurance (Canada) — Multi-Trip Medical Plan, the policy (PDF, read 2026-12-25)' },
+    // step 44: when disaster hits your home
+    ifecHome: { url: 'https://www.ifec.org.hk/web/en/financial-products/insurance/product-types/home-insurance.page', kind: 'official', title: 'Investor and Financial Education Council (Hong Kong) — Home insurance: contents and building (page, read 2026-12-25)' },
+    ifecAsk: { url: 'https://www.ifec.org.hk/web/en/blog/2019/09/know-more-about-home-insurance.page', kind: 'official', title: 'Investor and Financial Education Council (Hong Kong) — Five common questions about home insurance (13 Sep 2023; page read 2026-12-25)' },
+    axaFire: { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/insurance/home/fire/the-policy.pdf', kind: 'market', title: 'AXA General Insurance Hong Kong, sold by HSBC — Fire Insurance, the policy (wording PFL1023, PDF)' },
+    landsdErf: { url: 'https://www.landsd.gov.hk/doc/en/publication/payment_schedule_e_2026.pdf', kind: 'official', title: 'Lands Department (Hong Kong) — Emergency Relief Fund payment schedule, sections B and D(1), from 1 Apr 2026 (PDF)' },
+    erfReport: { url: 'https://www.swd.gov.hk/storage/asset/section/108/en/2025-26_ERF%20Annual%20Report_Eng.pdf', kind: 'official', title: 'Social Welfare Department (Hong Kong) — Emergency Relief Fund, annual report for the year ended 31 Mar 2026 (PDF)' },
+    hadShelter: { url: 'https://www.had.gov.hk/en/public_services/emergency_services/emergency.htm', kind: 'official', title: 'Home Affairs Department (Hong Kong) — Emergency relief services and temporary shelters (page, read 2026-12-25)' },
+    harpPage: { url: 'https://www.alberta.ca/hazard-assistance-and-resilience-program', kind: 'official', title: 'Government of Alberta — Hazard Assistance and Resilience Program (page, read 2026-12-25)' },
+    abInsDis: { url: 'https://www.alberta.ca/insurance-and-disasters', kind: 'official', title: 'Government of Alberta — Insurance and disasters (page, read 2026-12-25)' },
+    harpIns: { url: 'https://open.alberta.ca/dataset/7616157d-5e08-417c-94a6-724861639706/resource/b7fe7c72-8b54-4748-bfd5-5fc4a5e5d9f9/download/pses-harp-interpretation-bulletin-no5-2026-07.pdf', kind: 'official', title: 'Government of Alberta — Hazard Assistance and Resilience Program, Interpretation Bulletin No. 5: 2026 insurance (Jul 2026, PDF)' },
+    abEvac: { url: 'https://www.alberta.ca/emergency', kind: 'official', title: 'Government of Alberta — Emergency evacuation payments (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1437,7 +1448,26 @@
     abTripIn: { src: 'ahcipIn', read: '2026-12-25', quotes: { free: 'there is no cost to you', quebec: 'you may have to pay up front', rest: 'does not cover food, travel, accommodation' } },
     abTripClaim: { src: 'ahcipClaim', read: '2026-12-25', days: 365, quotes: { late: 'from outside Alberta must be submitted within', words: 'must be translated into English' } },
     caTripGov: { src: 'gacTrip', read: '2026-12-25', quotes: { bills: 'will not pay your medical bills', front: 'It will never pay your bills up front', small: 'none, or only a small part', void: 'null and void' } },
-    caTripTd: { src: 'tdTrip', read: '2026-12-25', md5: '379fc57990257947736c7891f77dbaae', stable: [90, 365], callPct: 80, callMost: 25000, birthWeeks: 9, paperDays: 90, formAge: 60, quotes: { call: 'prior to seeking treatment', change: 'no change in treatment or change in medication', ski: 'outside marked trails' } }
+    caTripTd: { src: 'tdTrip', read: '2026-12-25', md5: '379fc57990257947736c7891f77dbaae', stable: [90, 365], callPct: 80, callMost: 25000, birthWeeks: 9, paperDays: 90, formAge: 60, quotes: { call: 'prior to seeking treatment', change: 'no change in treatment or change in medication', ski: 'outside marked trails' } },
+    // ---- step 44: when disaster hits your home (read 2026-12-25) ----
+    hkDisIfec: { src: 'ifecHome', read: '2026-12-25', quotes: { build: 'replacing the building structure or rebuilding due to damage caused by fire or typhoon', whole: 'has procured fire insurance for the whole building' } },
+    hkDisAsk: { src: 'ifecAsk', read: '2026-12-25', emptyDays: 30, quotes: { window: 'considered as part of the original structure', wait: 'some plans impose a waiting period' } },
+    // `first`: storm and flood; `slide`: the first HK$ or the share of the loss, whichever is more
+    hkDisFire: { src: 'axaFire', read: '2026-12-25', md5: '478d7c38af1994c2f3e48aca38a10361', first: 3000, slide: 10000, slidePct: 10, quotes: { rain: 'rain entering the building other than through openings', hail: 'hail, whether wind driven or not' } },
+    // what is paid first on water damage is owned by hkRentAxa (`first`, `old`)
+    hkDisAxa: { src: 'axaHome', read: '2026-12-25', md5: 'bb452f948d4290860ed9bcfe8206ec19', cutHours: 24, stayDays: 5, quotes: { open: 'in the open generally', illegal: 'loss or damage to illegal structures' } },
+    hkDisQbe: { src: 'qbeHome', read: '2026-12-25', md5: 'd304f0b4933065d5f686a08d0df56a3d', openPct: 10, quotes: { open: 'in the open air', move: 'any natural slope or landform', works: 'any unauthorized structures' } },
+    // HK$; `lost`: item 5, one person and a family of four; `move4`: item 1(ii)(c); `equip`: a family of two, then each further member
+    hkDisFund: { src: 'landsdErf', read: '2026-12-25', md5: '0ef5b618666466b50259934812f16c50', lost: [3930, 9700], lostWorkDays: 30, move4: 25330, equip: [3860, 1290], moveMonths: 6, quotes: { illegal: 'only re-equipment grant is payable' } },
+    // HK$ million, year to 31 March 2026; `homes` is section B
+    hkDisRep: { src: 'erfReport', read: '2026-12-25', md5: 'e7df3e4cac351a611e9d1e9720a180bb', all: 18.36, homes: 0.385, quotes: { relief: 'intended for relief rather than compensation', repay: 'required to repay the amount of the grants received' } },
+    hkDisShelter: { src: 'hadShelter', read: '2026-12-25', quotes: { open: 'suitable temporary shelter(s) will be open as and when needed' } },
+    // `pays`: the province's share for a first, second and third program at one address; `most` is the 2026 figure
+    abDisHarp: { src: 'harpPage', read: '2026-12-25', pays: [90, 70, 50], most: 523263, applyDays: 90, approved: 'February 17, 2026', quotes: { not: 'does not cover costs, damage or losses that could have been covered by insurance', self: 'bear the risk if a disaster happens' } },
+    abDisIns: { src: 'abInsDis', read: '2026-12-25', quotes: { easy: 'readily and reasonably available', sewer: 'Albertans are expected to maintain this type of insurance coverage', flood: 'not considered adequate and available under standard insurance policies' } },
+    abDisRule: { src: 'harpIns', read: '2026-12-25', md5: '01072cce10dd4fb2e669c34aed7befc9', quotes: { none: 'no financial assistance is available if an applicant has chosen not to purchase insurance', top: 'does not top-up a shortfall', land: 'Landslides, land shifting, and erosion are not eligible' } },
+    abDisEvac: { src: 'abEvac', read: '2026-12-25', adult: 1250, child: 500, days: 7, applyDays: 60, quotes: { plus: 'in addition to any insurance coverage', stay: 'choose not to leave your home community' } },
+    caDisTd: { src: 'tdHome', read: '2026-12-25', md5: '7e5b69c4a830dcae2a376e4b3495aceb', evacDays: 30, quotes: { hail: 'WE DO NOT INSURE loss or damage caused by hail', only: 'only if hail is covered under your policy', flood: 'caused directly or indirectly by flood' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -5612,6 +5642,105 @@
           en: 'Alberta: how many Albertans leave Canada without travel medical insurance, and how large their unpaid hospital bills are. The surveys we found were private, mostly from sellers of insurance, and they disagree widely. We found no official count. Searched 2026-12-25.',
           zh: 'Alberta：有幾多 Alberta 人冇買旅遊醫療保險就離開加拿大，同埋佢哋要自己承受嘅醫院賬單有幾大。搵到嘅都係私人調查，多數由賣保險嘅公司做，結果相差好遠。搵唔到官方統計。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-disaster-hits-your-home', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('ifecHome'), src('ifecAsk'), src('axaFire'), src('axaHome'), src('qbeHome'), src('landsdErf'), src('erfReport'), src('hadShelter'), src('harpPage'), src('abInsDis'), src('harpIns'), src('abEvac'), src('tdHome')],
+      en: {
+        title: 'When disaster hits your home',
+        q: 'A typhoon, a flood, a hailstorm or a wildfire damages our home. What should be insured before it happens, what does a home policy leave out, and what will public help pay afterwards?',
+        gist: 'Public help after a disaster is not insurance. In Hong Kong it is a small relief grant. In Alberta it does not pay for damage that insurance could have covered. So check two things while the sky is clear: is the building insured as well as the things inside it, and is each danger named in the policy? Read what the policy leaves out. Amounts change. Education, never advice.',
+        body: [
+          'Split the loss into three. The building: walls, original windows, pipes, the roof. The things inside. Somewhere to stay while you cannot live at home. Each can sit in a different policy, or in none. For each one, ask: if the storm came tonight, who would pay?',
+          'Hong Kong, two policies: home insurance usually covers the things inside. Damage to the building itself, such as walls and original windows, belongs to building insurance, often called fire insurance. A bank asks for it with a mortgage. Without a mortgage nobody may remind you. Ask the building’s manager whether there is one policy for the whole building, and what it leaves to you.',
+          'Hong Kong, what is often left out: landslide may be a separate item from typhoon and flood. Rain that comes in through an old gap may not be paid, while rain that comes in through a hole the storm has just made may be. Things on a balcony or roof, and unauthorised building works, are common gaps. You also pay the first part of each claim yourself.',
+          'Hong Kong, public help: the Emergency Relief Fund gives grants to people in need after a natural disaster. The government says they are relief, not compensation. The amount depends on the size of the family and on what happened to the home, not on what you lost. The time limits are short. The government can also open temporary shelters.',
+          'Alberta, what to insure: the province treats wildfire, wind, hail and sewer backup as dangers that a normal policy can cover, and expects you to have that cover. Flood water that flows over the ground is different: the province says that cover is not yet widely enough available. Policies differ, so ask about hail, wind, flood and sewer backup one by one.',
+          'Alberta, public help: the Disaster Recovery Program is now called the Hazard Assistance and Resilience Program. It pays only for dangers the province counts as uninsurable, and only after your municipality has applied and been approved. It pays for basic repairs, not full value, and an owner carries a share that grows each time the same address claims. Choosing not to insure means carrying that loss yourself.',
+          'What this means for you: public help after a disaster is not insurance. This week, find your policy and look for the building, the contents, each danger by name, the part you pay first, and somewhere to stay. Read what the policy leaves out. Do it before the storm season, because cover may not start at once. Amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Why people skip this cover: Howard Kunreuther and Mark Pauly argued in 2004 that finding out how likely a rare disaster is takes effort, and that the effort alone can stop people from insuring, even at a good price. We read the abstract, not the full paper. It is a theory, and it is not about Hong Kong or Alberta.',
+          'Why public help can make it worse: Paul Raschky and Hannelore Weck-Hannemann wrote in 2007 about “charity hazard”. People who expect help from the government or from charity may not insure, and are then left with whatever help comes. We read the abstract, not the full paper. It starts from the floods in Europe in 2002, not from Hong Kong or Alberta.',
+          'Insure for the full cost of rebuilding. The Hong Kong fire policy we read cuts every claim in proportion if the sum insured is too low. If the home is insured for half its value, even a small claim is paid at about half. The market price of a flat includes the land, so ask the insurer for the cost of rebuilding.',
+          'After the damage: make sure everyone is safe first. Take photos before you throw anything away. Tell the insurer at once and keep every receipt. In Alberta, ask the insurer for a letter that says what is covered and what is not, because the public program asks for it. In Hong Kong, ask about the relief fund in the same week, because one of the time limits is counted in working days.',
+          'Flood and sewer backup can arrive together, and that is where claims go wrong. Some Canadian policies refuse a sewer backup when flood caused it. Alberta says such mixed damage can qualify for its program, less what the insurer pays. Ask your insurer in writing: if both happen on the same night, what do you pay?',
+          'Where to read on: if you rent, see “When you rent your home”. What a bank asks for is in “When you take a mortgage”. For a car damaged by hail or flood, see “When you drive”. How to check the wording is in “Reading a policy before you sign”. If the insurer says no, see “When a claim is refused”.'
+        ]
+      },
+      zh: {
+        title: '屋企遇上天災',
+        q: '颱風、水浸、冰雹或者山火整壞咗屋企。事前應該保啲乜？家居保單唔包啲乜？事後公共援助會俾幾多？',
+        gist: '災後嘅公共援助唔係保險。喺香港，佢係一筆細額嘅救濟金。喺 Alberta，本來可以買保險嘅損失，佢唔會賠。所以要趁好天查清楚兩樣嘢：除咗屋入面嘅財物，樓宇本身有冇保？每種天災有冇寫喺保單度？要睇清楚保單唔包啲乜。金額會變。教育，唔係建議。',
+        body: [
+          '將損失拆成三份。樓宇：牆、原裝窗、喉管、屋頂。屋入面嘅財物。住唔返屋企嗰陣暫住嘅地方。三樣可能喺唔同嘅保單，亦可能一份都冇。逐樣問：如果今晚打風，邊個俾錢？',
+          '香港，兩種保單：家居保險通常保屋入面嘅財物。樓宇本身嘅損壞，例如牆同原裝窗，屬於樓宇保險，好多人叫火險。做按揭，銀行會要求你買。冇按揭，可能冇人提你。要問管理處，成座大廈有冇一份保單，同埋佢留低啲乜要你自己負責。',
+          '香港，通常唔包嘅：山泥傾瀉可能同颱風、水浸分開，係另一個項目。雨水由舊裂縫入屋，可能唔賠；由風暴啱啱整穿嘅窿入屋，就可能賠。露台或者天台嘅嘢，同埋僭建物，都係常見嘅窿。每次索償，你仲要自己先俾一部分。',
+          '香港，公共援助：緊急救援基金會俾錢天災之後有需要嘅人。政府講明係救濟，唔係賠償。金額睇家庭人數同屋企損毀成點，唔係睇你蝕咗幾多。申請期限好短。政府亦可以開放臨時庇護中心。',
+          'Alberta，要保啲乜：省政府將山火、大風、冰雹同污水倒灌，當成普通保單可以保嘅天災，並且預期你有買。由地面湧入屋嘅洪水就唔同：省政府話，呢種保障仲未夠普及。每份保單都唔同，所以冰雹、大風、水浸同污水倒灌要逐樣問。',
+          'Alberta，公共援助：以前嘅 Disaster Recovery Program，而家叫 Hazard Assistance and Resilience Program。佢只賠省政府認為買唔到保險嘅天災，而且要你嘅市政府申請咗、獲批咗先有。佢俾嘅係基本維修，唔係全數；業主要自己負責一部分，同一個地址每申請多一次，嗰部分就越大。揀咗唔買保險，嗰筆損失就要自己承受。',
+          '對你嘅意思：災後嘅公共援助唔係保險。今個星期就搵返份保單，睇樓宇、財物、每種天災嘅名、自己要先俾嘅部分，同埋暫住嘅地方。要睇清楚保單唔包啲乜。要喺風季之前做，因為保障未必即刻生效。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解人哋唔買：Howard Kunreuther 同 Mark Pauly 喺 2004 年指出，要搞清楚一場罕見嘅天災有幾大機會發生，係要花工夫嘅；淨係呢份工夫，就可以令人唔買保險，就算價錢好抵都一樣。我哋讀嘅係摘要，唔係全文。佢係一個理論，亦唔係講香港或者 Alberta。',
+          '點解公共援助可能令情況更差：Paul Raschky 同 Hannelore Weck-Hannemann 喺 2007 年寫過「慈善風險」（“charity hazard”）。預咗政府或者慈善團體會幫手嘅人，可能就唔買保險，到時有幾多幫助就得幾多。我哋讀嘅係摘要，唔係全文。佢由 2002 年歐洲嘅水災講起，唔係講香港或者 Alberta。',
+          '要保足重建嘅成本。我哋讀過嘅香港火險保單，如果投保額太低，每次索償都會按比例減。間屋只保咗一半價值，就算好細嘅索償，都只係賠大約一半。樓價包埋地價，所以要問保險公司，重建要幾多錢。',
+          '出事之後：先確保人人安全。掉嘢之前要影相。即刻通知保險公司，留低所有收據。喺 Alberta，要問保險公司攞一封信，寫明包啲乜、唔包啲乜，因為公共計劃會要。喺香港，同一個星期就要問緊急救援基金，因為其中一個期限係用工作天計。',
+          '洪水同污水倒灌可以一齊嚟，索償就係喺呢度出問題。有啲加拿大保單，如果污水倒灌係洪水引起，就唔賠。Alberta 話呢類混合損失可以申請佢嘅計劃，再減去保險公司賠咗嘅錢。要用書面問保險公司：如果兩樣同一晚發生，你哋賠啲乜？',
+          '想睇多啲：如果你租屋住，見「租屋住嗰陣」。銀行要求啲乜，見「借錢買樓嗰陣」。架車俾冰雹或者水浸整壞，見「揸車嗰陣」。點樣睇保單條文，見「簽之前點樣睇一份保單」。如果保險公司唔賠，見「索償俾人拒絕」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'ifecHome',
+          en: 'Hong Kong, the building is a separate question: the Investor and Financial Education Council says a home owner should also consider building insurance, for “replacing the building structure or rebuilding due to damage caused by fire or typhoon”. Contents insurance is for the things inside. The Council says to check whether the building’s management “has procured fire insurance for the whole building”.',
+          zh: '香港，樓宇係另一條問題：投資者及理財教育委員會話，業主亦應該考慮樓宇保險，用嚟應付火災或者颱風之後更換結構或者重建嘅開支（“replacing the building structure or rebuilding due to damage caused by fire or typhoon”）。財物保險保嘅係屋入面嘅嘢。委員會話，要查下大廈管理處有冇為成座大廈買火險（“has procured fire insurance for the whole building”）。' },
+        { label: 'official', src: 'ifecAsk',
+          en: 'Hong Kong, windows and timing (the same Council, September 2023): a window that came with the flat is “considered as part of the original structure” and belongs to fire insurance. One you put in when you refurbished belongs to home insurance. If the home stays empty for longer than the policy allows, for example 30 days in a row, storm damage may not be paid. Do not wait for the storm signal: “some plans impose a waiting period”.',
+          zh: '香港，窗同時間（同一個委員會，2023 年 9 月）：單位原裝嘅窗，會當係原有結構嘅一部分（“considered as part of the original structure”），屬於火險。裝修嗰陣自己換嘅窗，就屬於家居保險。屋企空置得耐過保單容許嘅日數，例如連續 30 日，風暴造成嘅損失可能唔賠。唔好等到掛風球先買：有啲計劃設有等候期（“some plans impose a waiting period”）。' },
+        { label: 'market', src: 'axaFire',
+          en: 'Hong Kong, one fire policy (AXA, sold by HSBC): fire, lightning and gas explosion are the core. Other dangers count only if your schedule names them, and landslide is a separate item from typhoon and flood. For storm and flood you pay the first HK$3,000. For landslide you pay the first HK$10,000 or 10% of the loss, whichever is more. The storm item leaves out “rain entering the building other than through openings” that the storm itself made, and “hail, whether wind driven or not”. An example, never a recommendation.',
+          zh: '香港，其中一份火險保單（安盛，滙豐銷售）：核心係火災、閃電同煤氣爆炸。其他天災，要寫咗喺你嘅承保表先算；山泥傾瀉同颱風、水浸係分開嘅項目。風暴同水浸，你要先俾頭 HK$3,000。山泥傾瀉，你要先俾頭 HK$10,000 或者損失嘅 10%，邊個多計邊個。風暴嗰項唔包唔係由風暴整穿嘅窿入屋嘅雨水（“rain entering the building other than through openings”），亦唔包冰雹（“hail, whether wind driven or not”）。只作例子，唔係推介。' },
+        { label: 'market', src: 'axaHome',
+          en: 'Hong Kong, one home policy (AXA’s ResidenceSurance, sold by HSBC): on Plans 1 to 4, if a No. 8 signal or a black rainstorm cuts your power or water for 24 hours in a row, it pays for somewhere to stay, up to 5 days a year. For water damage you pay the first HK$1,000, or HK$10,000 in a building 41 to 60 years old. It leaves out things on balconies, roofs and “in the open generally”, and “loss or damage to illegal structures”. An example, never a recommendation.',
+          zh: '香港，其中一份家居保單（安盛嘅 ResidenceSurance，滙豐銷售）：計劃 1 至 4，如果八號風球或者黑雨令你屋企連續 24 小時停電或者停水，佢會賠暫住開支，每年最多 5 日。水損，你要先俾頭 HK$1,000；樓齡 41 至 60 年就係 HK$10,000。露台、天台同露天地方嘅嘢（“in the open generally”），同埋非法構築物嘅損失（“loss or damage to illegal structures”），都唔包。只作例子，唔係推介。' },
+        { label: 'market', src: 'qbeHome',
+          en: 'Hong Kong, a second home policy (QBE, Home Plus): it covers contents, and the building if you choose that section, against typhoon, flood and storm surge. Things “in the open air” are covered up to 10% of the contents limit, but not against storm, flood or rain. It leaves out damage from the movement of “any natural slope or landform”, whatever the cause, so ask about landslide. It also leaves out damage caused by “any unauthorized structures”. An example, never a recommendation.',
+          zh: '香港，第二份家居保單（昆士蘭聯保，Home Plus）：佢保財物；揀咗樓宇嗰部分，就連樓宇都保，包括颱風、水浸同風暴潮。露天地方嘅嘢（“in the open air”）最多賠財物保額嘅 10%，但風暴、水浸同雨水造成嘅就唔賠。天然斜坡或者地貌移動造成嘅損失（“any natural slope or landform”），無論原因都唔包，所以要問清楚山泥傾瀉。僭建物造成嘅損失（“any unauthorized structures”）亦唔包。只作例子，唔係推介。' },
+        { label: 'official', src: 'landsdErf',
+          en: 'Hong Kong, what the relief fund pays (from 1 April 2026): if the home is not badly damaged but you lose appliances, furniture and belongings, HK$3,930 for one person or HK$9,700 for a family of four; apply within 30 working days. If the home can no longer be lived in and you move to other housing, a family of four gets HK$25,330 to resettle, and HK$6,440 more if belongings were lost (added up by OpenInsurance); apply within 6 months. For an unauthorised home, “only re-equipment grant is payable”, and only if belongings were lost.',
+          zh: '香港，緊急救援基金俾幾多（2026 年 4 月 1 日起）：間屋冇嚴重損毀，但你冇咗電器、傢俬同財物，一個人 HK$3,930，四人家庭 HK$9,700；要喺 30 個工作天內申請。間屋住唔返，要搬去其他房屋，四人家庭有 HK$25,330 安置，如果冇咗財物再加 HK$6,440（由 OpenInsurance 加總）；要喺 6 個月內申請。僭建嘅居所，只可以攞重新添置嘅津貼（“only re-equipment grant is payable”），而且要冇咗財物先有。' },
+        { label: 'official', src: 'erfReport',
+          en: 'Hong Kong, how the fund sees itself: its report for the year to March 2026 says grants are “intended for relief rather than compensation”, for people who appear to be in need. For home grants, having insurance does not stop you from applying, but if the insurer pays later you may be “required to repay the amount of the grants received”. In that year the fund paid HK$18.36 million in all. HK$0.385 million of it was for homes and belongings.',
+          zh: '香港，基金點樣睇自己：截至 2026 年 3 月嘅年報話，津貼係救濟，唔係賠償（“intended for relief rather than compensation”），對象係睇嚟有需要嘅人。家居嗰類津貼，有保險都可以申請，但如果保險公司之後賠咗，你可能要退還（“required to repay the amount of the grants received”）。嗰年基金總共俾咗 HK$18.36 million（百萬港元），其中 HK$0.385 million 係俾住屋同財物。' },
+        { label: 'official', src: 'hadShelter',
+          en: 'Hong Kong, a place for the night: the Home Affairs Department says that in an emergency “suitable temporary shelter(s) will be open as and when needed”. Its emergency centre runs day and night when a No. 8 signal or above, a landslip warning, or a red or black rainstorm warning is in force. A shelter is for the first nights, not for the months a repair can take.',
+          zh: '香港，當晚住邊：民政事務總署話，緊急情況下會按需要開放臨時庇護中心（“suitable temporary shelter(s) will be open as and when needed”）。八號或以上風球、山泥傾瀉警告、紅色或者黑色暴雨警告生效嗰陣，佢嘅緊急事故協調中心日夜運作。庇護中心係應付頭幾晚，唔係應付維修嗰幾個月。' },
+        { label: 'illustrative',
+          en: 'Teaching example with made-up losses. Hong Kong: a storm ruins HK$80,000 of furniture and appliances. A family of four with no insurance gets HK$9,700 from the relief fund, so HK$70,300 is left. A landslide does HK$200,000 of damage to a flat insured for its full value under a policy like the first one above: the family pays 10%, HK$20,000, and the insurer HK$180,000. Alberta: a flood causes C$80,000 of damage that the public program accepts. The first time it pays 90%, C$72,000. The second time at the same address it pays 70%, C$56,000, and the owner carries C$24,000. Hail ruins a roof, C$25,000, and nobody insured it: the program pays nothing.',
+          zh: '教學示範，損失係編出嚟。香港：風暴整壞咗 HK$80,000 嘅傢俬同電器。冇保險嘅四人家庭，喺基金攞到 HK$9,700，仲差 HK$70,300。山泥傾瀉令一個單位損失 HK$200,000，單位已經按上面第一份嗰類保單足額投保：屋企人俾 10%，即係 HK$20,000，保險公司俾 HK$180,000。Alberta：水浸造成 C$80,000 損失，公共計劃全部接納。第一次賠 90%，即係 C$72,000。同一個地址第二次就賠 70%，即係 C$56,000，業主自己負責 C$24,000。冰雹整爛屋頂，C$25,000，冇買保險：計劃一蚊都唔賠。' },
+        { label: 'official', src: 'harpPage',
+          en: 'Alberta, the public program: it “does not cover costs, damage or losses that could have been covered by insurance”. Someone who could have insured and chose not to must “bear the risk if a disaster happens”. For an owner’s main home it pays 90% of accepted costs the first time, 70% the second and 50% the third, if the agreed protective work was done; there is no fourth. The most for 2026 is C$523,263, or less if the building’s assessed value or the repair costs less. Residents have 90 days to apply once a program is approved. Programs for disasters in 2025 were approved on 17 February 2026.',
+          zh: 'Alberta，公共計劃：本來可以買保險嘅開支同損失，佢唔包（“does not cover costs, damage or losses that could have been covered by insurance”）。可以買而揀咗唔買嘅人，要自己承擔風險（“bear the risk if a disaster happens”）。業主嘅主要居所，第一次賠接納開支嘅 90%，第二次 70%，第三次 50%，前提係做咗議定嘅防護工程；冇第四次。2026 年上限係 C$523,263；如果樓宇嘅評估價值或者維修費低過呢個數，就以低嗰個為準。計劃獲批之後，居民有 90 日申請。2025 年天災嘅計劃，喺 2026 年 2 月 17 日先獲批。' },
+        { label: 'official', src: 'abInsDis',
+          en: 'Alberta, what the province expects you to insure: fire, wind and hail insurance is “readily and reasonably available”. For sewer backup, “Albertans are expected to maintain this type of insurance coverage”. Overland flood cover is “not considered adequate and available under standard insurance policies”, so flood damage may qualify for public help. The province says most home and tenant policies pay evacuation costs, and that the part of a claim you pay yourself is never refunded by the program.',
+          zh: 'Alberta，省政府預期你自己保啲乜：火災、大風同冰雹嘅保險好容易買到（“readily and reasonably available”）。污水倒灌，省政府預期居民一直有保（“Albertans are expected to maintain this type of insurance coverage”）。地面洪水嘅保障，標準保單未算足夠同普及（“not considered adequate and available under standard insurance policies”），所以洪水損失可能有公共援助。省政府話，大部分家居同租客保單都會賠疏散開支；而索償嗰陣你自己要先俾嘅部分，計劃唔會補返。' },
+        { label: 'official', src: 'harpIns',
+          en: 'Alberta, the fine print for 2026: for wildfire, hail, wind and other dangers on its insurable list, “no financial assistance is available if an applicant has chosen not to purchase insurance” or has too little. The program “does not top-up a shortfall” when the insurer pays less than you hoped. “Landslides, land shifting, and erosion are not eligible” either. You must show the insurer’s statement before any money is paid.',
+          zh: 'Alberta，2026 年嘅細則：山火、冰雹、大風同其他列為可以投保嘅天災，如果申請人揀咗唔買保險或者買得唔夠，就冇援助（“no financial assistance is available if an applicant has chosen not to purchase insurance”）。保險公司賠少過你預期，計劃唔會補差額（“does not top-up a shortfall”）。山泥傾瀉、土地移動同侵蝕亦唔合資格（“Landslides, land shifting, and erosion are not eligible”）。要先交保險公司嘅索償結算書，先會有錢。' },
+        { label: 'official', src: 'abEvac',
+          en: 'Alberta, if you are ordered out: when a mandatory evacuation lasts 7 days or more, the province makes a one-time payment of C$1,250 for each adult and C$500 for each child under 18. Apply within 60 days of the start of the order. It is “in addition to any insurance coverage”. You do not qualify if you “choose not to leave your home community”. It comes only after the first week, so keep the receipts for those days and ask your insurer.',
+          zh: 'Alberta，如果收到疏散令：強制疏散維持 7 日或以上，省政府會一次過俾每個成人 C$1,250，每個未滿 18 歲嘅子女 C$500。要喺疏散令開始後 60 日內申請。呢筆錢係保險以外另加嘅（“in addition to any insurance coverage”）。揀咗唔離開嘅人冇得攞（“choose not to leave your home community”）。呢筆錢過咗頭一個星期先有，所以嗰幾日嘅收據要留低，再問保險公司。' },
+        { label: 'market', src: 'tdHome',
+          en: 'Canada, one homeowner policy (TD Insurance): the main wording says “WE DO NOT INSURE loss or damage caused by hail”, and the same for windstorm. Elsewhere it speaks of hail “only if hail is covered under your policy”, so look at your own coverage summary. It leaves out loss “caused directly or indirectly by flood”, sewers that back up, and landslide; an extra water endorsement exists. If the authorities order you out, it pays extra living costs for up to 30 days. An example, never a recommendation. Ask the insurer what an Alberta policy says.',
+          zh: '加拿大，其中一份業主保單（TD Insurance）：主要條文寫明唔保冰雹造成嘅損失（“WE DO NOT INSURE loss or damage caused by hail”），風暴亦一樣。另一處就提到，要你份保單有包冰雹先算（“only if hail is covered under your policy”），所以要睇返自己嘅保障摘要。水浸直接或者間接造成嘅損失（“caused directly or indirectly by flood”）、污水渠倒灌同山泥傾瀉都唔包；另外有附加嘅水損條款。政府下令疏散，佢會賠額外生活開支，最多 30 日。只作例子，唔係推介。要問保險公司 Alberta 嘅保單點寫。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many homes have insurance for the building against storm, flood and landslide, and how many have only contents cover. We found surveys paid for by insurers, but no official count. The Insurance Authority’s page on home insurance refused automated reading. Searched 2026-12-25.',
+          zh: '香港：有幾多住宅嘅樓宇有保風暴、水浸同山泥傾瀉，又有幾多淨係保咗財物。搵到保險公司出錢做嘅調查，但搵唔到官方統計。保險業監管局講家居保險嘅網頁拒絕自動讀取。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many homes have overland flood cover, how many policies limit what they pay for a roof hit by hail, and what that cover costs. We found no official count for Alberta. A Statistics Canada article on homes in flood areas refused automated reading. Ask your insurer. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多住宅有地面洪水保障，有幾多保單限制冰雹打爛屋頂嘅賠償，同埋呢啲保障要幾多錢。搵唔到 Alberta 嘅官方統計。Statistics Canada 一篇講水浸區住宅嘅文章拒絕自動讀取。要問保險公司。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -5703,8 +5832,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The forty-seven dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '四十七篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The forty-eight dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '四十八篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
