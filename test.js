@@ -41,6 +41,13 @@ ok(D.hostAllowed('https://www.vhis.gov.hk/x', 'official') && !D.hostAllowed('htt
 const PACK = 32; // eight seed (step 1) + two real-data (step 5) + one (step 6) + one money-flows (step 7) + one on lapse (step 9) + one on what a lapse costs (step 10) + one on what comes back as claims (step 11) + one on where the rest goes (step 12) + one on if the insurer fails (step 13) + one on bonuses promised and paid (step 14) + one on switching policies (step 15) + one on borrowing against a policy (step 16) + one on premium financing (step 17) + one on keeping cover when money is tight (step 18) + one on finding and claiming a policy (step 19) + one on cover through work (step 20) + one on what public cover already gives (step 21) + one on insurance and tax (step 22) + one on moving with a policy (step 23) + one on when parents grow old (step 24) + one on cover for a child (step 25) + one on when a marriage ends (step 26) + one on when you work for yourself (step 27) + one on when you take a mortgage (step 28); STATUS and the index heading say thirty-two
 ok(D.DISSECTIONS.length === PACK, 'pack has the thirty-two dissections (STATUS says thirty-two): ' + D.DISSECTIONS.length);
 D.DISSECTIONS.forEach(d => ok(D.dissectionProblems(d, NOW).length === 0, 'dissection ' + d.id + ' valid: ' + D.dissectionProblems(d, NOW).join('; ')));
+// A key written twice in an object literal is legal JavaScript and the last one silently wins: step 28 once took over a step 19 source that way.
+{
+  const twice = (text, open) => { const from = text.indexOf(open); if (from < 0) return null; const keys = [...text.slice(from, text.indexOf('\n  };', from)).matchAll(/^    (\w+):/gm)].map(m => m[1]); return { n: keys.length, dup: keys.filter((k, i) => keys.indexOf(k) !== i) }; };
+  const pack = fs.readFileSync(path.join(__dirname, 'dissections.js'), 'utf8');
+  [['source', '  var S = {', 200], ['REAL_DATA', '  var REAL_DATA = {', 200]].forEach(([what, open, least]) => { const r = twice(pack, open); ok(!!r && r.n >= least && !r.dup.length, 'no ' + what + ' key is defined twice (' + (r ? r.n + ' keys read; twice: ' + (r.dup.join(', ') || 'none') : 'block not found') + ')'); });
+  ok(twice('  var S = {\n    a: 1,\n    b: 2,\n    a: 3\n  };', '  var S = {').dup.join() === 'a', 'the duplicate-key guard bites on a key written twice');
+}
 const ids = D.DISSECTIONS.map(d => d.id);
 ok(new Set(ids).size === ids.length, 'dissection ids unique');
 ['hk', 'ab'].forEach(j => ok(D.DISSECTIONS.some(d => d.jur.includes(j)), 'jurisdiction ' + j + ' is covered'));
@@ -1109,7 +1116,7 @@ global.DawnSpace = loadShared();
     lcqOwn: [[n(H.withLoan) + ' of the ' + n(H.owners) + ' households', n(H.owners) + ' 個住自己物業'], [n(H.withLoan), '有 ' + n(H.withLoan) + ' 個'], ['in ' + H.year, H.year + ' 年'], ['about ' + share(H), '約 ' + share(H)], ['computed by OpenInsurance', '由 OpenInsurance 計算']],
     scMort: [[n(A.withLoan) + ' of ' + n(A.owners) + ' owner households', n(A.owners) + ' 個自置居所家庭'], [n(A.withLoan), '有 ' + n(A.withLoan) + ' 個'], ['the ' + A.year + ' census', A.year + ' 年人口普查'], ['about ' + share(A), '約 ' + share(A)], ['computed by OpenInsurance', '由 OpenInsurance 計算']],
     hkmaMort: [[R.hkMortMip.maxLtvPct + '% of the home’s value', '樓價嘅 ' + R.hkMortMip.maxLtvPct + '%']],
-    hsbcDeath: [['up to ' + R.hkMortBank.months + ' months', '最多 ' + R.hkMortBank.months + ' 個月']],
+    hsbcMortDeath: [['up to ' + R.hkMortBank.months + ' months', '最多 ' + R.hkMortBank.months + ' 個月']],
     hsbcMpp: [['ages ' + P.from + ' to ' + P.to, P.from + ' 至 ' + P.to + ' 歲'], ['charged ' + P.assumedPct + '% interest', '收 ' + P.assumedPct + '% 利息']],
     cmhcMli: [['less than ' + R.caMortMli.downPct + '%', '少過 ' + R.caMortMli.downPct + '%']],
     tdMort: [['up to C$' + n(T.max), '最多 C$' + n(T.max)]],

@@ -297,7 +297,7 @@
     hkmaMort: { url: 'https://www.hkma.gov.hk/eng/smart-consumers/mortgages/', kind: 'official', title: 'Hong Kong Monetary Authority — Smart Consumers: Mortgages, Mortgage Insurance Programme (page, read 2026-12-25)' },
     bankCode: { url: 'https://brdr.hkma.gov.hk/chi/doc-ldg/docId/getPdf/20231207-1-EN/20231207-1-EN.pdf', kind: 'official', title: 'Code of Banking Practice (Hong Kong Association of Banks and DTC Association, endorsed by the HKMA, December 2023, PDF) — s. 25, Residential Mortgage Lending' },
     hkCap10m: { url: 'https://www.elegislation.gov.hk/hk/cap10', kind: 'official', title: 'Probate and Administration Ordinance (Cap. 10), Hong Kong e-Legislation — s. 64: charges to be paid primarily out of the property charged (version of 18 Dec 2025; text read through the Hong Kong Legal Information Institute’s copy)' },
-    hsbcDeath: { url: 'https://www.hsbc.com.hk/help/bereavement/hsbc-accounts/', kind: 'market', title: 'HSBC (Hong Kong) — Bereavement, Sorting out any HSBC accounts: mortgages (page, read 2026-12-25)' },
+    hsbcMortDeath: { url: 'https://www.hsbc.com.hk/help/bereavement/hsbc-accounts/', kind: 'market', title: 'HSBC (Hong Kong) — Bereavement, Sorting out any HSBC accounts: mortgages (page, read 2026-12-25)' },
     hsbcMpp: { url: 'https://www.hsbc.com.hk/insurance/products/life/mortgage-protection/', kind: 'market', title: 'HSBC Life (Hong Kong) — Mortgage Protection Plan (page, read 2026-12-25)' },
     scMort: { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810025501', kind: 'official', title: 'Statistics Canada — table 98-10-0255-01, tenure including presence of mortgage payments (Alberta, 2021 Census)' },
     cmhcMli: { url: 'https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers/what-is-mortgage-loan-insurance', kind: 'official', title: 'Canada Mortgage and Housing Corporation — What is CMHC mortgage loan insurance? (page, read 2026-12-25)' },
@@ -979,7 +979,7 @@
     hkMortCode: { src: 'bankCode', read: '2026-12-25', md5: 'cba2b9ca74f332554e1a78edaa4509f0', quotes: { choose: 'they may employ insurers not on the approved lists of institutions' } },
     hkMortLaw: { src: 'hkCap10m', read: '2026-12-25', cap: 10, version: 52018, quotes: { flat: 'be primarily liable for the payment of the charge' } },
     // Hong Kong, market. Examples, never a recommendation.
-    hkMortBank: { src: 'hsbcDeath', read: '2026-12-25', months: 12, quotes: { runs: 'The mortgage loan will not be frozen and the outstanding balance will continue to accrue interest', full: 'in full (and not just their own share)' } },
+    hkMortBank: { src: 'hsbcMortDeath', read: '2026-12-25', months: 12, quotes: { runs: 'The mortgage loan will not be frozen and the outstanding balance will continue to accrue interest', full: 'in full (and not just their own share)' } },
     hkMortPlan: { src: 'hsbcMpp', read: '2026-12-25', assumedPct: 8, from: 19, to: 60, quotes: { gap: 'The sum insured may not match the outstanding mortgage amount' } },
     // Alberta and Canada, official.
     abMortCount: { src: 'scMort', read: '2026-12-25', product: 98100255, year: 2021, withLoan: 726935, owners: 1133135, coords: { withLoan: '4125.1.1.1.1.3.0.0.0.0', owners: '4125.1.1.1.1.2.0.0.0.0' } },
@@ -3470,7 +3470,7 @@
 
     {
       id: 'when-you-take-a-mortgage', jur: ['hk', 'ab'], checked: '2026-12-25',
-      sources: [src('lcqOwn'), src('hkmaMort'), src('bankCode'), src('hkCap10m'), src('hsbcDeath'), src('hsbcMpp'), src('scMort'), src('cmhcMli'), src('fcacMort'), src('fcacCredit'), src('fcacTied'), src('fcacRelief'), src('abDeceased'), src('tdMort'), src('policyme')],
+      sources: [src('lcqOwn'), src('hkmaMort'), src('bankCode'), src('hkCap10m'), src('hsbcMortDeath'), src('hsbcMpp'), src('scMort'), src('cmhcMli'), src('fcacMort'), src('fcacCredit'), src('fcacTied'), src('fcacRelief'), src('abDeceased'), src('tdMort'), src('policyme')],
       en: {
         title: 'When you take a mortgage',
         q: 'You borrow for a home over twenty or thirty years. If the earner dies or cannot work, who pays the loan, and whom does the bank’s own insurance protect?',
@@ -3524,7 +3524,7 @@
         { label: 'official', src: 'hkCap10m',
           en: 'Hong Kong, a mortgaged flat in an estate (Cap. 10, s. 64): between the people who inherit, the flat itself shall “be primarily liable for the payment of the charge”, unless the person who died said otherwise in a will, deed or other document. A general wish that “my debts be paid” is not enough. The bank keeps its own right to be paid.',
           zh: '香港，遺產入面仲有按揭嘅樓（第 10 章第 64 條）：喺承繼人之間，筆按揭首先由層樓自己承擔（“be primarily liable for the payment of the charge”），除非死者喺遺囑、契據或者其他文件另有講明。淨係寫「還清我嘅債」並唔足夠。銀行追數嘅權利不變。' },
-        { label: 'market', src: 'hsbcDeath',
+        { label: 'market', src: 'hsbcMortDeath',
           en: 'Hong Kong, what one bank does after a death (HSBC): “The mortgage loan will not be frozen and the outstanding balance will continue to accrue interest”, but the dead person’s own account that paid it is frozen. Someone else may be allowed to pay for a time, typically up to 12 months. Surviving joint owners should keep paying “in full (and not just their own share)”. Someone who inherits usually has to apply for a new mortgage. An example, never a recommendation.',
           zh: '香港，一間銀行喺客人過身之後點做（滙豐）：筆按揭唔會凍結，利息照計（“The mortgage loan will not be frozen and the outstanding balance will continue to accrue interest”），但死者自己用嚟供款嘅戶口會凍結。銀行可能容許其他人暫時代供，通常最多 12 個月。在生嘅聯名業主要繼續供足全數，唔係淨係供自己嗰份（“in full (and not just their own share)”）。承繼人通常要重新申請按揭。只係例子，唔係推介。' },
         { label: 'market', src: 'hsbcMpp',
