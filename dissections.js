@@ -42,10 +42,10 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
                'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca'],
-    reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net']
+    reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca']
   };
 
   var S = {
@@ -222,6 +222,40 @@
     itaMove: { url: 'https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-128.1.html', kind: 'official', title: 'Income Tax Act (Canada), RSC 1985 c 1 (5th Supp) — s. 128.1(4), (10): what is treated as sold on leaving Canada; s. 138(12): “life insurance policy in Canada”' },
     itaNonres: { url: 'https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-115.html', kind: 'official', title: 'Income Tax Act (Canada), RSC 1985 c 1 (5th Supp) — s. 115(1)(a)(vi): a non-resident’s income from a life insurance policy in Canada' },
     pmCiAbroad: { url: 'https://www.policyme.com/legal/policyme-critical-illness-insurance-sample-policy', kind: 'market', title: 'PolicyMe (Canada) — Critical illness insurance sample policy, s. 1.9 Coverage outside of Canada (page, read 2026-12-25)' },
+    // step 24: when parents grow old
+    vhisRules: { url: 'https://www.vhis.gov.hk/doc/en/information_centre/e_product_compliance_rules.pdf', kind: 'official', title: 'VHIS (Health Bureau, Hong Kong) — Product compliance rules, r. 2.11: ages a Standard Plan must consider (PDF, read 2026-12-25)' },
+    btVhisStd: { url: 'https://www.bowtie.com.hk/assets/product/vhis-standard/Premium-Schedule-Standard-05.pdf', kind: 'market', title: 'Bowtie (Hong Kong) — VHIS Standard, standard premium schedule (effective 29 Dec 2025, PDF)' },
+    btSenior: { url: 'https://www.bowtie.com.hk/learn/senior-life-insurance-hong-kong/', kind: 'market', title: 'Bowtie (Hong Kong) — A Complete Guide to Senior Life Insurance in Hong Kong (page, read 2026-12-25)' },
+    swdOalaLimit: { url: 'https://www.swd.gov.hk/en/pubsvc/socsecu/ssallowance/ssaec/ssaec_oala/ssaec_oala_limit/', kind: 'official', title: 'Social Welfare Department (Hong Kong) — Income and Asset Limits for Old Age Living Allowance (page, limits from 1 Feb 2026)' },
+    hcvBg: { url: 'https://www.hcv.gov.hk/en/hcvs/background.html', kind: 'official', title: 'Health Care Voucher (Department of Health, Hong Kong) — Background of the Elderly Health Care Voucher Scheme (page, read 2026-12-25)' },
+    swdHome: { url: 'https://www.swd.gov.hk/en/pubsvc/elderly/cat_residentcare/subrcheplace/index.html', kind: 'official', title: 'Social Welfare Department (Hong Kong) — Subsidised Place of Residential Care Home, with monthly fees (page, read 2026-12-25)' },
+    swdWait: { url: 'https://www.swd.gov.hk/storage/asset/section/1022/en/CWL/LTC%20statistics_HP-EN(202607).pdf', kind: 'official', title: 'Social Welfare Department (Hong Kong) — Waiting list for subsidised residential care services for the elderly (as at 31 July 2026, PDF)' },
+    swdVoucher: { url: 'https://www.swd.gov.hk/en/pubsvc/elderly/cat_residentcare/psrcsv/index.html', kind: 'official', title: 'Social Welfare Department (Hong Kong) — Residential Care Service Voucher Scheme for the Elderly (page, values from 1 Apr 2026)' },
+    swdCopay: { url: 'https://www.swd.gov.hk/storage/asset/section/361/Co%20Payment%20Table%20for%20RCSV_C%26A_wef%201_4_2026_English.pdf', kind: 'official', title: 'Social Welfare Department (Hong Kong) — Residential care voucher, table on co-payment levels, care and attention place (from 1 Apr 2026, PDF)' },
+    swdDir: { url: 'https://www.elderlyinfo.swd.gov.hk/en/search-result', kind: 'official', title: 'Social Welfare Department (Hong Kong) — Elderly Information Website, directory of residential care homes with monthly basic fees (read 2026-12-25)' },
+    abSeniors: { url: 'https://www.alberta.ca/coverage-for-seniors-program', kind: 'official', title: 'Government of Alberta — Coverage for Seniors Program (page, read 2026-12-25)' },
+    abCareFee: { url: 'https://www.alberta.ca/continuing-care-accommodation-charges', kind: 'official', title: 'Government of Alberta — Continuing care, resident accommodation charges (page, charges from 1 Aug 2026)' },
+    abAsb: { url: 'https://www.alberta.ca/alberta-seniors-benefit', kind: 'official', title: 'Government of Alberta — Alberta Seniors Benefit (page, amounts from 1 Jul 2026)' },
+    caOas: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html', kind: 'official', title: 'Government of Canada — Old Age Security payment amounts, with the Guaranteed Income Supplement (page, October to December 2026)' },
+    pmTerm: { url: 'https://www.policyme.com/term-life-insurance-policy-details', kind: 'market', title: 'PolicyMe (Canada) — Term life insurance policy details: issue ages, renewal, conversion (page, read 2026-12-25)' },
+    ipLtc: { url: 'https://insurance-portal.ca/article/long-term-care-limited-choices-in-a-growing-target-market/', kind: 'reported', title: 'Insurance Portal (Canadian trade press) — Long-Term Care: Limited choices in a growing target market (21 Apr 2026)' },
+    // step 25: cover for a child
+    fhsFee: { url: 'https://www.fhs.gov.hk/english/main_ser/child_health/child_health.html', kind: 'official', title: 'Family Health Service (Department of Health, Hong Kong) — Child Health Service, with its fees (page, read 2026-12-25)' },
+    dhStudent: { url: 'https://www.dh.gov.hk/english/useful/useful_fee/useful_fee_shs.html', kind: 'official', title: 'Department of Health (Hong Kong) — Fees and charges, Student Health Service (page dated 1 Sep 2026)' },
+    dhDental: { url: 'https://www.dh.gov.hk/english/useful/useful_fee/useful_fee_sdcs.html', kind: 'official', title: 'Department of Health (Hong Kong) — Fees and charges, School Dental Care Service (page dated 1 Sep 2026)' },
+    btKidCi: { url: 'https://www.bowtie.com.hk/assets/product/bb-ci/Terms-and-Conditions-Children-Growth-Term-Critical-Illness-01-EN.pdf', kind: 'market', title: 'Bowtie (Hong Kong) — Children’s Growth Term Critical Illness Insurance Plan, terms and conditions (2025, PDF)' },
+    hsbcKidEdu: { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/insurance/life/goal-access-universal-education/product-brochure.pdf', kind: 'market', title: 'HSBC Life (Hong Kong) — Goal Access Universal Life Plan (Education), product brochure (July 2018 edition, linked from the plan’s page on 2026-12-25, PDF)' },
+    hkUgcFee: { url: 'https://www.info.gov.hk/gia/general/202406/20/P2024062000250.htm', kind: 'official', title: 'Hong Kong Government press release — Tuition fee levels of UGC-funded universities, 2025/26 to 2027/28 (20 Jun 2024)' },
+    ahcipCovered: { url: 'https://www.alberta.ca/ahcip-what-is-covered', kind: 'official', title: 'Government of Alberta — Alberta Health Care Insurance Plan, what is covered: optometry for children (page, read 2026-12-25)' },
+    abChildHealth: { url: 'https://www.alberta.ca/alberta-child-health-benefit', kind: 'official', title: 'Government of Alberta — Alberta Child Health Benefit (page, benefit year 1 Oct 2026 to 30 Sep 2027)' },
+    caDental: { url: 'https://www.canada.ca/en/services/benefits/dental/dental-care-plan/qualify.html', kind: 'official', title: 'Government of Canada — Canadian Dental Care Plan, who can qualify (page, read 2026-12-25)' },
+    craCcb: { url: 'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/how-much.html', kind: 'official', title: 'Canada Revenue Agency — Canada child benefit, how much you can get (page, July 2026 to June 2027)' },
+    abChildBenefit: { url: 'https://www.alberta.ca/alberta-child-and-family-benefit', kind: 'official', title: 'Government of Alberta — Alberta Child and Family Benefit (page, July 2026 to June 2027)' },
+    caRespAdd: { url: 'https://www.canada.ca/en/services/benefits/education/education-savings/estimating-amounts.html', kind: 'official', title: 'Government of Canada — How much money benefits could add to the Registered Education Savings Plan: Canada Education Savings Grant and Canada Learning Bond (page, read 2026-12-25)' },
+    caRespManage: { url: 'https://www.canada.ca/en/services/benefits/education/education-savings/managing-plan.html', kind: 'official', title: 'Government of Canada — Managing the Registered Education Savings Plan, taxes and transfers (page, read 2026-12-25)' },
+    caRespPay: { url: 'https://www.canada.ca/en/services/benefits/education/education-savings/paying-education.html', kind: 'official', title: 'Government of Canada — Pay for education using the Registered Education Savings Plan (page, read 2026-12-25)' },
+    pmKid: { url: 'https://www.policyme.com/life-insurance/family-life-insurance-plans/life-insurance-for-kids-page', kind: 'market', title: 'PolicyMe (Canada) — Life insurance for kids: what parents need to know (page, updated 3 Dec 2026)' },
+    clKid: { url: 'https://www.canadalife.com/blog/starting-a-family/budgeting-for-baby/should-i-buy-life-insurance-for-my-child.html', kind: 'market', title: 'Canada Life — Should I buy life insurance for my child? (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -788,7 +822,56 @@
     caMoveLeave: { src: 'craLeave', read: '2026-12-25', over: 25000, quotes: { sold: 'deemed to have disposed of certain types of property at their fair market value' } },
     caMoveLaw: { src: 'itaMove', read: '2026-12-25', months: 60, quotes: { out: 'an interest of the individual in a life insurance policy in Canada', means: 'on the life of a person resident in Canada at the time the policy was issued or effected' } },
     caMoveNonres: { src: 'itaNonres', read: '2026-12-25', quotes: { inc: 'income in respect of a life insurance policy in Canada' } },
-    caMovePm: { src: 'pmCiAbroad', read: '2026-12-25', quotes: { records: 'complete medical records are made available to us', same: 'the same diagnosis would have been made' } }
+    caMovePm: { src: 'pmCiAbroad', read: '2026-12-25', quotes: { records: 'complete medical records are made available to us', same: 'the same diagnosis would have been made' } },
+    // ---- step 24: when parents grow old (read 2026-12-25) ----
+    // Hong Kong. HK$. The VHIS template's md5 has one owner, `hkVhisGrace`; the allowance pamphlet's, `hkPubDa`. What a hospital charges stays in `hkPubFees`.
+    hkOldRules: { src: 'vhisRules', read: '2026-12-25', md5: '5a50db7676543b29caa3b6da8a1c555f', fromDays: 15, toAge: 80, quotes: { consider: 'required to consider applications' } },
+    hkOldRenew: { src: 'vhisTpl', read: '2026-12-25', toAge: 100, quotes: { health: 'guaranteed renewal rights, despite changes to the health conditions of the insured' } },
+    hkOldPrice: { src: 'btVhisStd', read: '2026-12-25', md5: '39a6ebf70651e87e0dde175e8246b314', toAge: 80, ages: [60, 70, 80], men: [464, 782, 1066], women: [446, 731, 997], quotes: { start: 'For Insured Persons from age 0 to 80 years at Policy commencement' } },
+    hkOldLife: { src: 'btSenior', read: '2026-12-25', term: 65, whole: 75, quotes: { term: 'most insurance companies set the maximum age for application at 65 years old', whole: 'some companies accepting seniors up to 75 years old' } },
+    hkOldAllow: { src: 'swdSsa', read: '2026-12-25', oaa: 70, oala: 65, years: 7, quotes: { cash: 'cash value of insurance schemes are excluded' } },
+    hkOldAmt: { src: 'swdSsaAmt', read: '2026-12-25', oaa: 1675, oala: 4345 },
+    hkOldLimit: { src: 'swdOalaLimit', read: '2026-12-25', single: { income: 10900, assets: 415000 }, couple: { income: 16680, assets: 630000 } },
+    hkOldWaiver: { src: 'haWaiver', read: '2026-12-25', age: 75, quotes: { who: 'Old Age Living Allowance (OALA) recipients aged 75 or above' } },
+    hkOldVoucher: { src: 'hcvBg', read: '2026-12-25', year: 2000, max: 8000, age: 65, quotes: { care: 'primary care services including both curative and preventive care' } },
+    hkOldHome: { src: 'swdHome', read: '2026-12-25', low: 1660, high: 2060, bought: 1763, quotes: { who: 'assessed and recommended' } },
+    hkOldWait: { src: 'swdWait', read: '2026-12-25', md5: '7b5e9d2217011b7a9fe4be59cf9a3cd3', people: 19196, inactive: 38104, subvented: 20, bought: 6, overall: 11, nursing: 8 },
+    hkOldCare: { src: 'swdVoucher', read: '2026-12-25', care: 17015, nursing: 21982, topUpPct: 150, quotes: { who: 'waitlisting for care and attention places or nursing home places' } },
+    hkOldCopay: { src: 'swdCopay', read: '2026-12-25', md5: '95dc7942cffd730554baeb8e949f38e2', topPct: 75, top: 12761, assets: 582000 },
+    // Counted by OpenInsurance over every page of the directory: homes listed, homes that print a fee, and the medians of the lower and upper end of the printed fees.
+    hkOldDir: { src: 'swdDir', read: '2026-12-25', homes: 867, priced: 717, lowMedian: 8500, highMedian: 13000 },
+    // Alberta and Canada. C$. OAS and GIS move every quarter, the Alberta amounts in July, August or April: --live prints a NOTE for a changed amount.
+    abOldCover: { src: 'abSeniors', read: '2026-12-25', age: 65, copayPct: 30, copayMax: 35, quotes: { free: 'premium-free coverage', ambulance: 'do not receive a bill for ambulance services', travel: 'does not include travel insurance' } },
+    abOldFee: { src: 'abCareFee', read: '2026-12-25', shared: 71.85, priv: 83.05, suite: 99.45, days: 30, left: 373, quotes: { care: 'publicly funded at no cost to residents', max: 'sets the maximum resident accommodation charge' } },
+    abOldBenefit: { src: 'abAsb', read: '2026-12-25', single: 32690, couple: 53800, home: 3946, care: 12466, backMonths: 11, quotes: { defer: 'you are not eligible for seniors financial assistance programs' } },
+    caOldOas: { src: 'caOas', read: '2026-12-25', oas65: 762.50, oas75: 838.75, gis: 1138.90, gisIncome: 23112, minYears: 10, fullYears: 40, quotes: { sponsor: 'you are not currently under a sponsorship agreement' } },
+    caOldTerm: { src: 'pmTerm', read: '2026-12-25', issueTo: 75, renewTo: 85, convertTo: 69, quotes: { health: 'No new medical underwriting is required, even if your health has changed' } },
+    caOldLtc: { src: 'ipLtc', read: '2026-12-25', before: 6, fromAge: 45, quotes: { one: 'Only one insurer still offers this product as a standalone policy', keep: 'long-term care policyholders remain protected by their policies as long as they do not cancel them' } },
+    // ---- step 25: cover for a child (read 2026-12-25) ----
+    // Hong Kong. HK$ (the HSBC plan is in US$, its charges are shares). Pins with another owner: the VHIS template's in `hkVhisGrace`, Bowtie's price table's in `hkOldPrice`.
+    // The parent's side of each life table (age 40) stays in `hkLife` and `abLife`; only the child's age is here.
+    kidAge: 10,
+    hkKidLife: { src: 'csdLife', read: '2026-12-25', qx: { m: 0.00009208, f: 0.00004501 } },
+    hkKidClinic: { src: 'fhsFee', read: '2026-12-25', toAge: 5, nep: 365, quotes: { free: 'free of charge to Eligible Persons' } },
+    hkKidStudent: { src: 'dhStudent', read: '2026-12-25', nep: 680, quotes: { free: 'Annual fee for each student enrolled for student health service No charge' } },
+    hkKidDental: { src: 'dhDental', read: '2026-12-25', year: 45, nep: 970, quotes: { fee: 'Annual fee for each student enrolled for school dental care service' } },
+    hkKidVhis: { src: 'vhisTpl', read: '2026-12-25', age: 8, quotes: { born: 'manifested or been diagnosed before the Insured Person attained the Age of eight (8) years' } },
+    hkKidPrice: { src: 'btVhisStd', read: '2026-12-25', ages: [0, 5, 10], boys: [146, 121, 96], girls: [155, 110, 95] },
+    hkKidCi: { src: 'btKidCi', read: '2026-12-25', md5: '87f29a42708e90dacd0e28a2dd4fb5d4', max: 500000, mid: 150000, death: 20000, waitDays: 90, toAge: 18, quotes: { convert: 'we may offer an option to convert' } },
+    hkKidEdu: { src: 'hsbcKidEdu', read: '2026-12-25', md5: 'b76acb5d30d84194f7caa077aea0abea', premiumPct: 6, surrenderPct: [55, 22, 15, 10, 6, 4, 2, 1], floorPct: 2, floorYears: 8, laterPct: 0, toAge: 22, waiveTo: 65, quotes: { deposit: 'The Plan is not equivalent or similar to any kind of deposit' } },
+    hkKidFee: { src: 'hkUgcFee', read: '2026-12-25', y2026: 47000, y2027: 49500, years: 4, quotes: { need: 'will not be denied access to higher education because of financial difficulties' } },
+    // Alberta and Canada. C$. The child benefits move every July, the health benefit's income limits every October: --live prints a NOTE for a changed amount.
+    abKidLife: { src: 'scLife', read: '2026-12-25', qx: { m: 0.00010, f: 0.00010 }, qxVectors: { m: 123311453, f: 123311454 } },
+    abKidEyes: { src: 'ahcipCovered', read: '2026-12-25', toAge: 18, quotes: { exam: 'one oculo-visual assessment (complete routine eye exam)' } },
+    abKidHealth: { src: 'abChildHealth', read: '2026-12-25', one: 26023, couple2: 36634, toAge: 18, quotes: { who: 'health benefits for children in low-income households' } },
+    caKidDental: { src: 'caDental', read: '2026-12-25', income: 90000, quotes: { none: 'you cannot have access to private dental insurance or coverage' } },
+    caKidCcb: { src: 'craCcb', read: '2026-12-25', young: 8157, older: 6883, full: 38237, quotes: { tax: 'not taxable' } },
+    abKidBenefit: { src: 'abChildBenefit', read: '2026-12-25', base: 1529, working: 782, earn: 2760, quotes: { auto: 'automatically considered for the ACFB when you file your annual tax return' } },
+    caKidGrant: { src: 'caRespAdd', read: '2026-12-25', pct: 20, onFirst: 2500, year: 500, life: 7200, toAge: 17, bond: 2000, bondFirst: 500, bondYear: 100, bondIncome: 58523, quotes: { bond: 'No contributions to the RESP are needed to get the CLB' } },
+    caKidResp: { src: 'caRespManage', read: '2026-12-25', life: 50000, openYears: 35, quotes: { back: 'a withdrawal of contributions will require a repayment of the CESG' } },
+    caKidUnused: { src: 'caRespPay', read: '2026-12-25', extraPct: 20, quotes: { extra: 'plus an additional 20%' } },
+    caKidPm: { src: 'pmKid', read: '2026-12-25', free: 10000, quotes: { most: "Life insurance for kids typically isn't necessary for most Canadian families", first: 'Most parents should prioritize their own life insurance' } },
+    caKidCl: { src: 'clKid', read: '2026-12-25', funeral: 10000, quotes: { later: 'potential future health issues may make it harder for them to get life insurance later on' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -2809,6 +2892,232 @@
           en: 'Alberta: which of the one, two or three months the Minister has set for people moving abroad, and any official page on what a Canadian insurer must do when a policy owner leaves the country. Searched 2026-12-25: the Alberta and federal pages cited here and a web search.',
           zh: 'Alberta：搬去外國嘅人，部長訂明嘅係 1、2 定 3 個月，同埋有冇官方網頁講明保單持有人離開加拿大之後，保險公司要點做。2026-12-25 查過：本篇引用嘅 Alberta 同聯邦網頁，加網上搜尋。' }
       ]
+    },
+
+    {
+      id: 'when-parents-grow-old', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('vhisRules'), src('vhisTpl'), src('btVhisStd'), src('btSenior'), src('swdSsa'), src('swdSsaAmt'), src('swdOalaLimit'), src('haWaiver'), src('hcvBg'), src('swdHome'), src('swdWait'), src('swdVoucher'), src('swdCopay'), src('swdDir'), src('abSeniors'), src('abCareFee'), src('abAsb'), src('caOas'), src('pmTerm'), src('ipLtc')],
+      en: {
+        title: 'When parents grow old',
+        q: 'Mum and Dad are getting older. What cover can they still get, what should they hold on to, and who pays if they need daily care?',
+        gist: 'New cover gets scarce and dear with age, so the policy a parent already has may be the best one they will ever hold. Do not cancel an old policy before asking what it would cost to replace. Daily care is mostly paid from public help and family money, not insurance. Amounts change, and older people are a target for sales pressure. Education, never advice.',
+        body: [
+          'Start with what they already have. List every policy, the insurer, the premium and what it pays. Then ask each insurer, in writing, how long the cover can go on and whether the price can rise. Do not cancel an old policy before asking what it would cost to replace: at their age the honest answer may be that nobody will replace it.',
+          'What they can still buy in Hong Kong. Insurers selling the government’s standard medical plan must consider applications up to the age of eighty, but considering is not accepting. Health problems can bring a higher price, an exclusion or a refusal. Once a parent is in, renewal is guaranteed to one hundred even if their health gets worse. New life cover usually closes much earlier.',
+          'What they can still buy in Canada. Term life cover is sold to a later age than many people think, at a price to match, and some existing policies can be renewed without new health questions. Insurance made for long-term care has almost vanished from the shops: the trade press counts one insurer still selling it on its own. Parents who already own such a policy keep it as long as they do not cancel.',
+          'Public help in Hong Kong. There is an allowance from seventy with no means test, a larger one from sixty-five with limits on income and savings, and yearly vouchers for clinics. A subsidised care home place is cheap but needs an assessment and a wait. A home you pay for yourself is outside that waiting list and costs several times more, often more than the larger allowance pays.',
+          'Public help in Alberta. From sixty-five a parent gets drug cover without a premium and is not billed for ambulances. In a public continuing care home, care is free and the resident pays for the room and meals, up to a maximum set by the province. The federal pension and its supplement cover much of that for someone with little else, and a provincial benefit can fill the rest. Newcomers and sponsored parents may not qualify for the federal part.',
+          'What this means for you: sit down with your parents while everyone is well. Write down the policies, the public help they could claim today, and who would pay for a care home. Amounts change, so check the official pages on the day. Watch for sales pressure: nobody should sign on the spot, or alone, and a policy that must be bought today can wait until tomorrow. Education, never advice.'
+        ],
+        deeper: [
+          'Why so few people insure long-term care: Jeffrey Brown and Amy Finkelstein asked this about the United States in 2007. Policies were poor value on average, but that alone did not explain the empty market. In related work they showed how public help for people with little money makes private cover less worth buying. The same question fits any place where the state pays once savings run low.',
+          'Why many economists think the state has to be involved: in 2010 Nicholas Barr argued that long-term care suits social insurance. A person of forty cannot know what care will cost in forty years, and neither can an insurer, so a private promise that long is hard to price. Canada’s sellers leaving one by one fits that story, though it does not prove it.',
+          'A policy’s cash value can count in one test and not in another. In Hong Kong the Old Age Living Allowance leaves the cash value of insurance out of a parent’s assets, while CSSA counts it (see “What public cover already gives”). So cashing in a policy can turn something that did not count into savings that do. Ask the social security office before, not after.',
+          'Selling on fear is easy with older people. A common pattern is to be told that the old policy is out of date and should be swapped. A swap restarts waiting periods and brings new health questions, and it usually pays the seller (see “Switching policies”). If money is the problem, there are steps short of cancelling (see “Keeping cover when money is tight”).',
+          'Moving a parent to live with you changes everything at once. Public cover follows residence or papers, not family ties, and a parent may be too old to buy new private cover in the new place. Read “Moving with a policy” before the tickets are booked. Powers of attorney and wills belong to OpenLaw, and are best done while a parent can still decide.'
+        ]
+      },
+      zh: {
+        title: '父母年紀大',
+        q: '爸爸媽媽年紀愈來愈大。佢哋仲買到咩保障？邊啲應該留住？要人長期照顧嘅話，邊個俾錢？',
+        gist: '年紀愈大，新保障愈少愈貴，所以父母手上嗰份，可能已經係佢哋一世買到最好嘅一份。未問清楚重新買要幾多錢之前，唔好取消舊保單。長期照顧主要靠公共援助同屋企嘅錢，唔係靠保險。金額會變，而長者好容易成為硬銷對象。教育，唔係建議。',
+        body: [
+          '由佢哋已經有嘅開始。逐份保單列出保險公司、保費同保啲乜，再用書面問每間公司：保障可以去到幾多歲、價錢會唔會升。未問清楚重新買要幾多錢之前，唔好取消舊保單：以佢哋嘅年紀，老實嘅答案可能係冇人肯再保。',
+          '喺香港仲買到啲乜。賣政府標準醫保計劃嘅保險公司，要考慮八十歲或以下嘅申請，但「考慮」唔等於「接受」。健康有問題，可能要加價、唔保某啲病，或者被拒絕。一旦受保，就算之後健康變差，都保證續保到一百歲。新嘅人壽保障，通常早好多就唔再收。',
+          '喺加拿大仲買到啲乜。定期人壽賣到嘅年紀，遲過好多人想像，價錢亦跟住高；有啲現有保單可以續保而唔使再答健康問題。專為長期護理而設嘅保險就差唔多絕跡：行業媒體數過，淨返一間公司仲有單獨出售。已經有呢種保單嘅父母，只要唔取消就保得住。',
+          '香港嘅公共援助。七十歲起有一份唔使審查入息資產嘅津貼；六十五歲起有一份多啲錢、但入息同積蓄有上限嘅津貼；另外每年有醫療券睇醫生。資助院舍收費平，但要評估，亦要輪候。自費嘅院舍唔使排呢條隊，但收費貴幾倍，好多時多過嗰份較大嘅津貼。',
+          'Alberta 嘅公共援助。六十五歲起，父母有唔使交保費嘅藥物保障，救護車亦唔會收到賬單。住公營持續護理院，護理免費，住客只俾住宿同膳食，上限由省政府定。冇乜其他收入嘅人，聯邦養老金連補助可以俾到大部分，省政府福利可以補返其餘。新移民同受擔保嘅父母，聯邦嗰份未必有資格。',
+          '對你嘅意思：趁大家身體好，同父母坐低傾。寫低有邊啲保單、今日可以申請邊啲公共援助、住院舍嘅話邊個俾錢。金額會變，要即日睇返官方網頁。小心硬銷：任何人都唔應該當場簽，或者自己一個人簽；話今日一定要買嘅保單，等到聽日都得。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解咁少人為長期護理買保險：Jeffrey Brown 同 Amy Finkelstein 喺 2007 年研究過美國嘅情況。保單平均嚟講唔抵買，但單憑呢點解釋唔到市場咁細。佢哋另一份相關研究指出，政府幫助冇乜錢嘅人，會令私人保險冇咁值得買。凡係積蓄用得七七八八就由政府接手嘅地方，都可以問同一條問題。',
+          '點解好多經濟學家認為政府一定要參與：Nicholas Barr 喺 2010 年提出，長期護理適合用社會保險處理。四十歲嘅人冇可能知道四十年後護理要幾多錢，保險公司都唔知，所以咁長嘅私人承諾好難定價。加拿大嘅賣家一間接一間離場，同呢個講法吻合，但唔算係證明。',
+          '保單嘅現金價值，喺一個審查入面計，喺另一個可以唔計。香港嘅長者生活津貼唔會將保險現金價值計入父母資產，綜援就會計（見「公共保障本身已經俾到啲乜」）。所以套現一份保單，可能將本來唔計嘅嘢變成要計嘅積蓄。套現之前先問社會保障辦事處，唔好之後先問。',
+          '對住長者，用恐懼嚟銷售好容易。常見手法係話份舊保單過時，要換過份新嘅。轉保會重新計等候期，要再答健康問題，而賣家通常有錢收（見「轉保」）。如果問題係錢，未到取消之前仲有其他做法（見「手頭緊嗰陣點樣保住保障」）。',
+          '接父母過嚟同住，會一次過改變晒所有嘢。公共保障跟居留或者證件，唔係跟親屬關係；父母去到新地方，亦可能已經過咗可以買新私人保障嘅年紀。買機票之前，先睇「帶住保單搬屋」。授權書同遺囑屬於 OpenLaw，最好趁父母仲可以自己作決定嗰陣做。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'vhisRules',
+          en: 'Hong Kong, who can apply for a standard medical plan: companies offering the VHIS Standard Plan are “required to consider applications” for Hong Kong residents aged between 15 days and 80 years. To consider is not to accept: the insurer may still add to the price, exclude an illness or say no.',
+          zh: '香港，邊個可以申請標準醫保計劃：提供自願醫保標準計劃嘅公司，要考慮 15 日至 80 歲香港居民嘅申請（“required to consider applications”）。考慮唔等於接受：保險公司仍然可以加價、唔保某種病，或者拒絕。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, why an old medical policy is worth keeping: the Standard Plan template promises “guaranteed renewal rights, despite changes to the health conditions of the insured”, up to the age of 100. The premium still rises with age.',
+          zh: '香港，點解舊醫療保單值得留住：標準計劃範本承諾，就算受保人健康有變都保證續保（“guaranteed renewal rights, despite changes to the health conditions of the insured”），直至 100 歲。保費仍然會跟年齡上升。' },
+        { label: 'market', src: 'btVhisStd',
+          en: 'Hong Kong, one insurer’s price for that standard plan, Bowtie, per month, non-smoker, effective 29 December 2025: men HK$464 at 60, HK$782 at 70, HK$1,066 at 80; women HK$446, HK$731 and HK$997. At 80 it costs about 2 times the price at 60 (computed by OpenInsurance). “For Insured Persons from age 0 to 80 years at Policy commencement”; after that, renewal only. The levy and any loading for health are extra. An example, never a recommendation.',
+          zh: '香港，其中一間保險公司 Bowtie 嘅標準計劃月費，非吸煙，2025 年 12 月 29 日生效：男 60 歲 HK$464、70 歲 HK$782、80 歲 HK$1,066；女分別係 HK$446、HK$731 同 HK$997。80 歲大約係 60 歲嘅 2 倍（OpenInsurance 計算）。投保時要 0 至 80 歲（“For Insured Persons from age 0 to 80 years at Policy commencement”），之後只限續保。徵費同因健康而加嘅保費另計。只作例子，唔係推介。' },
+        { label: 'market', src: 'btSenior',
+          en: 'Hong Kong, new life cover, as one insurer, Bowtie, counted a handful of companies’ terms: for term life, “most insurance companies set the maximum age for application at 65 years old”; for whole life, “some companies accepting seniors up to 75 years old”. A seller’s own comparison, not a market count.',
+          zh: '香港，新買人壽保障，按其中一間保險公司 Bowtie 比較幾間公司條款嘅結果：定期人壽，大部分公司最高投保年齡係 65 歲（“most insurance companies set the maximum age for application at 65 years old”）；終身人壽，有啲公司收到 75 歲（“some companies accepting seniors up to 75 years old”）。係賣家自己做嘅比較，唔係全市場統計。' },
+        { label: 'official', src: 'swdSsa',
+          en: 'Hong Kong, two allowances for older people: the Old Age Allowance from 70, with no means test, and the Old Age Living Allowance from 65, with limits on income and assets. A person can receive only one, and must have been a Hong Kong resident for at least 7 years. For the Living Allowance, the home the person lives in and the “cash value of insurance schemes are excluded” from assets.',
+          zh: '香港，兩種長者津貼：高齡津貼由 70 歲起，唔使審查入息資產；長者生活津貼由 65 歲起，入息同資產有上限。只可以攞其中一種，而且要做咗香港居民最少 7 年。長者生活津貼計資產嗰陣，自住物業同保險計劃嘅現金價值都唔計（“cash value of insurance schemes are excluded”）。' },
+        { label: 'official', src: 'swdSsaAmt',
+          en: 'Hong Kong, what they pay a month since 1 February 2026: Old Age Allowance HK$1,675; Old Age Living Allowance HK$4,345. The rates are usually revised every February.',
+          zh: '香港，2026 年 2 月 1 日起每月金額：高齡津貼 HK$1,675；長者生活津貼 HK$4,345。金額通常每年 2 月調整。' },
+        { label: 'official', src: 'swdOalaLimit',
+          en: 'Hong Kong, the limits for the Old Age Living Allowance since 1 February 2026: a single person, income up to HK$10,900 a month and assets up to HK$415,000; a married couple, HK$16,680 and HK$630,000.',
+          zh: '香港，長者生活津貼 2026 年 2 月 1 日起嘅上限：單身人士，每月入息 HK$10,900、資產 HK$415,000；夫婦，HK$16,680 同 HK$630,000。' },
+        { label: 'official', src: 'haWaiver',
+          en: 'Hong Kong, public hospital bills: “Old Age Living Allowance (OALA) recipients aged 75 or above” have public medical fees waived. Younger recipients can still ask for a waiver, which is assessed.',
+          zh: '香港，公立醫院賬單：75 歲或以上嘅長者生活津貼受惠人（“Old Age Living Allowance (OALA) recipients aged 75 or above”）豁免公共醫療收費。未夠歲數嘅受惠人仍然可以申請豁免，但要經評估。' },
+        { label: 'official', src: 'hcvBg',
+          en: 'Hong Kong, health care vouchers: HK$2,000 a year from the age of 65, and unused amounts can build up to HK$8,000. They are for “primary care services including both curative and preventive care” from private providers who have joined.',
+          zh: '香港，醫療券：65 歲起每年 HK$2,000，用剩可以累積到 HK$8,000。用嚟俾已參加計劃嘅私營服務提供者嘅基層醫療服務，包括治療同預防（“primary care services including both curative and preventive care”）。' },
+        { label: 'official', src: 'swdHome',
+          en: 'Hong Kong, a subsidised care home place: HK$1,660 to HK$2,060 a month in a subvented home, HK$2,060 in a contract home or a purchased nursing home place, HK$1,763 for a place the government buys in a private home. Only for people “assessed and recommended” for that level of care.',
+          zh: '香港，資助院舍宿位：津助院舍每月 HK$1,660 至 HK$2,060，合約院舍同買位護養院 HK$2,060，政府向私營院舍買嘅宿位 HK$1,763。只限經評估並獲建議接受該級護理嘅人（“assessed and recommended”）。' },
+        { label: 'official', src: 'swdWait',
+          en: 'Hong Kong, the wait for one: 19,196 people were on the list on 31 July 2026. The average wait was 11 months for a care and attention place (20 months in subvented and contract homes, 6 months for a bought place in a private home) and 8 months for a nursing home place. Another 38,104 applications were marked inactive, for example because the person took home-based care instead.',
+          zh: '香港，輪候情況：2026 年 7 月 31 日有 19,196 人輪候。護理安老宿位平均等 11 個月（津助同合約院舍 20 個月，私營院舍買位 6 個月），護養院宿位平均等 8 個月。另外有 38,104 宗申請列為非活躍，例如當事人改用咗社區照顧服務。' },
+        { label: 'official', src: 'swdVoucher',
+          en: 'Hong Kong, a voucher instead of waiting for a place: since 1 April 2026 it is worth up to HK$17,015 a month for a care and attention place and HK$21,982 for a nursing home place. It is for people already assessed and “waitlisting for care and attention places or nursing home places”. A family may add up to 150% of the voucher value for extra services, so ask the home for the whole bill.',
+          zh: '香港，用服務券代替等宿位：2026 年 4 月 1 日起，護理安老宿位每月最多值 HK$17,015，護養院宿位 HK$21,982。只限已經評估、正在輪候嘅人（“waitlisting for care and attention places or nursing home places”）。家人可以自費加購額外服務，最多係券值嘅 150%，所以要問院舍攞齊全部收費。' },
+        { label: 'official', src: 'swdCopay',
+          en: 'Hong Kong, what the family still pays on that voucher: from nothing up to 75% of its value, by the parent’s own income and assets, which is at most HK$12,761 a month for a care and attention place. A parent with assets above HK$582,000 pays the top share.',
+          zh: '香港，用服務券自己仲要俾幾多：按父母本人嘅入息同資產，由零至券值嘅 75%，護理安老宿位即每月最多 HK$12,761。資產超過 HK$582,000 就要俾最高嗰級。' },
+        { label: 'official', src: 'swdDir',
+          en: 'Hong Kong, what homes charge: the Social Welfare Department’s directory listed 867 homes on 25 December 2026, and 717 of them print a monthly basic fee, usually a range. The middle home’s range starts at HK$8,500 and the middle top price is HK$13,000 (medians computed by OpenInsurance). The homes report these fees themselves, some are for subsidised places, and extras such as diapers or nursing may be charged on top.',
+          zh: '香港，院舍收費：社會福利署嘅名冊喺 2026 年 12 月 25 日列出 867 間院舍，其中 717 間有寫每月基本收費，通常係一個範圍。最低收費嘅中位數係 HK$8,500，最高收費嘅中位數係 HK$13,000（中位數由 OpenInsurance 計算）。收費由院舍自己申報，部分屬資助宿位，尿片同護理等額外項目可能另計。' },
+        { label: 'official', src: 'abSeniors',
+          en: 'Alberta, the Coverage for Seniors program: “premium-free coverage” from 65 for drugs on the province’s list. The patient pays 30% of a prescription, up to C$35 in most cases. Seniors in the program “do not receive a bill for ambulance services”. It “does not include travel insurance”, so a parent visiting Hong Kong needs that separately.',
+          zh: 'Alberta，長者保障計劃：65 歲起，省政府藥物名單上嘅藥有免保費保障（“premium-free coverage”）。每張處方病人自付 30%，大多數情況最多 C$35。計劃內嘅長者唔會收到救護車賬單（“do not receive a bill for ambulance services”）。計劃唔包旅遊保險（“does not include travel insurance”），所以父母返香港探親要另外安排。' },
+        { label: 'official', src: 'abCareFee',
+          en: 'Alberta, a continuing care home: health care is “publicly funded at no cost to residents”, and the government “sets the maximum resident accommodation charge” for room and meals. Since 1 August 2026 that is C$71.85 a day for a shared room, C$83.05 for a private room and C$99.45 for a one-bedroom suite. A private room for 30 days comes to C$2,491.50 (computed by OpenInsurance). Low-income residents who qualify for help keep at least C$373 a month. Supportive living is different: the operator sets the price.',
+          zh: 'Alberta，持續護理院：醫療護理由公帑支付，住客唔使俾（“publicly funded at no cost to residents”），食宿費就由省政府定上限（“sets the maximum resident accommodation charge”）。2026 年 8 月 1 日起，每日上限係共用房 C$71.85、私人房 C$83.05、一房套間 C$99.45。私人房住 30 日即係 C$2,491.50（OpenInsurance 計算）。合資格嘅低收入住客，每月最少留返 C$373 自己用。支援式住所就唔同：價錢由營辦者定。' },
+        { label: 'official', src: 'abAsb',
+          en: 'Alberta Seniors Benefit, for those on low incomes: since 1 July 2026, roughly C$32,690 a year or less for a single senior and C$53,800 for a couple. The most a single senior can get is C$3,946 a year at home, or C$12,466 in a continuing care home. It can be paid back for up to 11 months before the application. A parent who puts off the federal pension is shut out: “you are not eligible for seniors financial assistance programs”.',
+          zh: 'Alberta 長者福利，為低收入長者而設：2026 年 7 月 1 日起，單身長者年收入大約 C$32,690 或以下，夫婦 C$53,800 或以下。單身長者最多每年 C$3,946（住屋企）或者 C$12,466（住持續護理院）。最多可以追溯申請前 11 個月。如果父母延遲領取聯邦養老金，就冇資格（“you are not eligible for seniors financial assistance programs”）。' },
+        { label: 'official', src: 'caOas',
+          en: 'Canada, the federal pension from 65, October to December 2026: Old Age Security pays up to C$762.50 a month, or C$838.75 from 75. Someone single with income under C$23,112 a year can also get up to C$1,138.90 from the Guaranteed Income Supplement, so at most C$1,901.40 together at 65 to 74 (computed by OpenInsurance). Living in Canada for 10 to 40 years as an adult gives only part of the pension. For the supplement, one condition is that “you are not currently under a sponsorship agreement”. The amounts are reviewed every January, April, July and October.',
+          zh: '加拿大，65 歲起嘅聯邦養老金，2026 年 10 月至 12 月：老年保障金（OAS）每月最多 C$762.50，75 歲起 C$838.75。單身而年收入少過 C$23,112，仲可以攞最多 C$1,138.90 嘅保證入息補助（GIS），65 至 74 歲合共最多 C$1,901.40（OpenInsurance 計算）。成年後喺加拿大住 10 至 40 年，只有部分養老金。補助其中一個條件係冇受擔保協議約束（“you are not currently under a sponsorship agreement”）。金額每年 1 月、4 月、7 月同 10 月檢討。' },
+        { label: 'market', src: 'pmTerm',
+          en: 'Canada, one insurer’s term life, PolicyMe: sold to people aged 18 to 75. After the first term it renews year by year until 85, at a higher price: “No new medical underwriting is required, even if your health has changed”. It can be changed to lifetime cover until about 69. A long level term stops being offered much earlier (see “What does cover cost at each age?”). One company’s terms; read your parents’ own policy.',
+          zh: '加拿大，其中一間保險公司 PolicyMe 嘅定期人壽：18 至 75 歲可以投保。首個保期之後逐年續保到 85 歲，價錢會高啲，但唔使重新核保（“No new medical underwriting is required, even if your health has changed”）。大約 69 歲之前可以轉做終身保障。長年期平準計劃就早好多停止接受（見「每個年齡嘅保費要幾多？」）。一間公司嘅條款，要睇返父母自己嗰份。' },
+        { label: 'reported', src: 'ipLtc',
+          en: 'Canada, insurance for long-term care, as the trade press counted in April 2026: “Only one insurer still offers this product as a standalone policy”, Sun Life, to people from the age of 45; ten years earlier there were 6. “long-term care policyholders remain protected by their policies as long as they do not cancel them”. Reported, because Sun Life’s own page refuses automated reading.',
+          zh: '加拿大，長期護理保險，行業媒體 2026 年 4 月嘅點算：淨返一間公司仲有單獨出售（“Only one insurer still offers this product as a standalone policy”），係 Sun Life，45 歲起可以投保；十年前有 6 間。已經有保單嘅人，只要唔取消就繼續受保（“long-term care policyholders remain protected by their policies as long as they do not cancel them”）。標明轉述，因為 Sun Life 自己嘅網頁拒絕自動讀取。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many older applicants an insurer accepts, loads or turns away, what families really pay a home once extras are added, and whether any insurer sells a policy for long-term care from any cause. Searched 2026-12-25: the pages cited here and a web search, which showed plans for dementia but no general one we could confirm.',
+          zh: '香港：保險公司接受、加價或者拒絕幾多年長申請人；計埋額外項目之後，家庭實際俾院舍幾多錢；同埋有冇公司賣唔限成因嘅長期護理保險。2026-12-25 查過：本篇引用嘅網頁，加網上搜尋；見到有針對認知障礙症嘅計劃，但搵唔到可以確認嘅一般長期護理計劃。' },
+        { label: 'unverified',
+          en: 'Alberta: how long people wait for a continuing care home, what supportive living costs on average, and what a long-term care policy costs at each age. Searched 2026-12-25: the Alberta and federal pages cited here and a web search. We found no current official count of the wait and no price table that can be read without asking for a quote.',
+          zh: 'Alberta：入住持續護理院要等幾耐、支援式住所平均要幾多錢，同埋長期護理保單每個年齡要幾多錢。2026-12-25 查過：本篇引用嘅 Alberta 同聯邦網頁，加網上搜尋。搵唔到現時嘅官方輪候統計，亦冇唔使報價就睇到嘅價目表。' }
+      ]
+    },
+
+    {
+      id: 'cover-for-a-child', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('csdLife'), src('fhsFee'), src('dhStudent'), src('dhDental'), src('vhisTpl'), src('btVhisStd'), src('btKidCi'), src('hsbcKidEdu'), src('hkUgcFee'), src('scLife'), src('ahcipCovered'), src('abChildHealth'), src('caDental'), src('craCcb'), src('abChildBenefit'), src('caRespAdd'), src('caRespManage'), src('caRespPay'), src('pmKid'), src('clKid')],
+      en: {
+        title: 'Cover for a child',
+        q: 'A baby arrives, and so do the offers: life cover, critical illness cover, an education plan. What does a child already have, and what does a policy add?',
+        gist: 'Cover the earners first: a child is protected by the people who earn and care, so the parents’ own life, illness and disability cover comes before any policy on the child. Public health cover already does a good deal. A savings plan is not a promise of school fees. Amounts change, so check the official pages. Education, never advice.',
+        body: [
+          'Cover the earners first. Life insurance replaces money that stops when someone dies. Children rarely earn, and the chance of a child dying in any year is far lower than a parent’s. If a parent dies or cannot work, the child’s home, food and school are at risk. Work out that gap before anything else (see “How much cover does a family need?”).',
+          'What a child already has in Hong Kong. Health checks and childhood vaccines are free for young children who are eligible, school pupils can join a free health service, and primary school dental care costs very little. Public hospitals charge an eligible child the same low fees as an adult (see “What public cover already gives”).',
+          'What a child already has in Alberta. The health plan pays for doctors, hospitals and a yearly eye exam. Medicines and dentists are mostly outside it, but there are programs for families on lower incomes. Watch one trap: the federal dental plan shuts out anyone with access to private dental insurance, so a small dental policy can cost a child the larger public one.',
+          'What a policy on a child’s health pays for. Medical cover can buy private care and shorter waits. Critical illness cover pays a lump sum, which mostly replaces the pay of a parent who stops work to give care. Read the list of illnesses, the waiting period, and what is said about conditions a child is born with: a standard medical plan in Hong Kong leaves out those that show before the age of eight.',
+          'What an education plan promises. An insurance savings plan has charges, an early-exit penalty and a part that is only hoped for. Look at the guaranteed column alone and ask if you would still sign. In Canada, a Registered Education Savings Plan is an account, not a policy, and the government adds grants to it. For low-income families it adds money even if the parents put in nothing.',
+          'What this means for you: list what your child already has, insure the parents, build an emergency fund, claim every public benefit, and only then look at a policy for the child. A savings plan is not a promise of school fees. Amounts change every year, so check the official pages on the day. Nobody needs to sign in the maternity ward. Education, never advice.'
+        ],
+        deeper: [
+          'Whose life is life insurance for? In 1965 Menahem Yaari described how a person who does not know how long they will live, and who cares about the people they leave, would use life insurance. It moves money to the family in the case where the earner dies early. Read that way, a policy on a child covers a grief, not an income. It may still pay for a funeral or time off work.',
+          'Is early money for a child well spent? James Heckman argued in 2006 that help in the first years of life, above all for disadvantaged children, brings returns that later schooling finds hard to match. His evidence is about care and teaching, not about policies. Still, it is a fair question to ask of a premium: would the same money do more for the child now?',
+          'The best argument for a policy on a child is future health. An illness in childhood can make cover hard to buy as an adult, and some policies can be changed to adult cover without new health questions. That right has a price and small print: check whether it is guaranteed or only something the insurer “may” offer, and how much cover it gives.',
+          'Ask what happens to the plan if you die. Some education plans stop asking for premiums when the paying parent dies or is disabled. That is useful, but it only finishes the plan’s own premiums. It does not pay the rent. Term life cover on the parent does both jobs, because the family can use the money for anything.',
+          'Stopping early is the common way to lose on a savings plan (see “What does a lapse cost?” and “Bonuses promised and paid”). For tax on a child’s medical plan in Hong Kong, see “Insurance and tax”. If the family may move, see “Moving with a policy”: education accounts and policies do not always travel well. Naming a guardian and making a will belong to OpenLaw.'
+        ]
+      },
+      zh: {
+        title: '仔女嘅保障',
+        q: 'BB 一出世，推銷就跟住嚟：人壽、危疾、教育基金。仔女本身已經有咩保障？一份保單又加到啲乜？',
+        gist: '先保賺錢嗰個：保護仔女嘅，係賺錢同照顧佢哋嘅人，所以父母自己嘅人壽、疾病同傷殘保障，應該排喺仔女嘅保單之前。公共醫療本身已經做咗唔少。儲蓄計劃唔等於保證有學費。金額會變，要睇返官方網頁。教育，唔係建議。',
+        body: [
+          '先保賺錢嗰個。人壽保險係補返一個人過身之後停咗嘅錢。細路好少有收入，而每年過身嘅機會亦遠低過父母。如果係父母過身或者做唔到嘢，仔女嘅屋、食同讀書先至有危險。做其他嘢之前，先計清楚呢個缺口（見「一個家庭需要幾多保額？」）。',
+          '香港嘅細路本身有啲乜。合資格嘅幼兒，健康檢查同兒童疫苗都免費；中小學生可以參加免費嘅學生健康服務；小學生牙科保健收費好平。合資格嘅細路去公立醫院，收費同大人一樣咁低（見「公共保障本身已經俾到啲乜」）。',
+          'Alberta 嘅細路本身有啲乜。醫療計劃包睇醫生、住院同每年一次驗眼。藥物同牙醫大部分唔包，但收入較低嘅家庭有計劃幫手。小心一個陷阱：只要有私人牙科保險可用，就冇資格參加聯邦牙科計劃，所以一份細細哋嘅牙科保單，可能令仔女失去更大份嘅公共保障。',
+          '仔女嘅健康保單係賠啲乜。醫療保險可以買到私家服務同短啲嘅輪候。危疾保險係一筆過賠償，主要係補返父母停工照顧嘅人工。要睇清楚包邊啲病、等候期，同埋點樣講出世已經有嘅病：香港嘅標準醫保計劃，唔包八歲之前出現嘅先天性疾病。',
+          '教育計劃承諾啲乜。保險儲蓄計劃有收費、有提早退出嘅罰款，亦有一部分只係預期。淨係睇保證嗰欄，再問自己仲會唔會簽。喺加拿大，註冊教育儲蓄計劃（RESP）係一個戶口，唔係保單，政府會加津貼入去。低收入家庭就算自己一蚊都冇供，政府都會俾錢。',
+          '對你嘅意思：寫低仔女已經有嘅保障，保好父母，儲應急錢，申請晒所有公共福利，之後先睇仔女嘅保單。儲蓄計劃唔等於保證有學費。金額年年會變，要即日睇返官方網頁。冇人需要喺產房簽保單。教育，唔係建議。'
+        ],
+        deeper: [
+          '人壽保險係為邊個嘅命而設？Menahem Yaari 喺 1965 年描述過：一個人唔知自己有幾長命，又關心留低嘅人，會點樣用人壽保險。佢將錢搬去「賺錢嗰個早死」嘅情況，留俾家人。咁樣睇，仔女嘅人壽保單保嘅係傷痛，唔係收入。不過佢仍然可以幫手俾殯葬費，或者停工嗰段時間嘅開支。',
+          '早啲使錢喺仔女身上值唔值？James Heckman 喺 2006 年提出，人生頭幾年嘅幫助，尤其對弱勢兒童，回報係之後嘅學校教育好難追得上。佢嘅證據係講照顧同教導，唔係講保單。但用嚟問保費都好公道：同一筆錢，而家直接用喺仔女身上會唔會更有用？',
+          '買仔女保單最有力嘅理由，係將來嘅健康。細個有過大病，大個可能好難買保險，而有啲保單可以轉做成人保障，唔使再答健康問題。呢個權利有價錢，亦有細字：要睇清楚係保證，定係保險公司「可能」提供，同埋可以轉幾多保額。',
+          '問清楚你過身之後份計劃會點。有啲教育計劃，供款嘅父母過身或者傷殘之後就唔使再供。呢樣有用，但只係供完份計劃自己嘅保費，唔會幫你交租。父母自己嘅定期人壽兩樣都做到，因為筆錢屋企可以用喺任何地方。',
+          '儲蓄計劃最常見嘅蝕法係中途停供（見「斷供要蝕幾多？」同「紅利承諾同實際派發」）。香港幫仔女買醫保嘅扣稅，見「保險同稅」。屋企可能搬嘅話，見「帶住保單搬屋」：教育戶口同保單唔係次次都帶得走。指定監護人同立遺囑屬於 OpenLaw。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'csdLife',
+          en: 'Hong Kong, the chance of dying within a year, life table for 2025: at age 10, about 9 in 100,000 boys and 5 in 100,000 girls. At 40, a common age for a parent, about 94 in 100,000 men and 46 in 100,000 women (rounded by OpenInsurance).',
+          zh: '香港，一年內過身嘅機會，2025 年生命表：10 歲，每 100,000 個男仔約 9 個，女仔約 5 個。40 歲（好多父母嘅年紀），每 100,000 個男人約 94 個，女人約 46 個（OpenInsurance 四捨五入）。' },
+        { label: 'official', src: 'fhsFee',
+          en: 'Hong Kong, Maternal and Child Health Centres: development checks and childhood vaccines from birth to 5 years are “free of charge to Eligible Persons”; for others a visit costs HK$365. Who counts as eligible is in “Moving with a policy”.',
+          zh: '香港，母嬰健康院：初生至 5 歲嘅成長檢查同兒童疫苗，合資格人士免費（“free of charge to Eligible Persons”），其他人每次 HK$365。邊個算合資格，見「帶住保單搬屋」。' },
+        { label: 'official', src: 'dhStudent',
+          en: 'Hong Kong, the Student Health Service for primary and secondary pupils, fees dated 1 September 2026: “Annual fee for each student enrolled for student health service No charge” for an eligible pupil; HK$680 a year for others.',
+          zh: '香港，中小學生嘅學生健康服務，2026 年 9 月 1 日收費表：合資格學生年費全免（“Annual fee for each student enrolled for student health service No charge”），其他人每年 HK$680。' },
+        { label: 'official', src: 'dhDental',
+          en: 'Hong Kong, school dental care for primary pupils, fees dated 1 September 2026: HK$45 a year for an eligible pupil, HK$970 for others (“Annual fee for each student enrolled for school dental care service”).',
+          zh: '香港，小學生牙科保健服務，2026 年 9 月 1 日收費表：合資格學生每年 HK$45，其他人 HK$970（“Annual fee for each student enrolled for school dental care service”）。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, what a standard medical plan leaves out for a child: conditions a child is born with that have “manifested or been diagnosed before the Insured Person attained the Age of eight (8) years”. Those that first show from the age of 8 are not shut out by this rule.',
+          zh: '香港，標準醫保計劃唔保細路啲乜：8 歲之前已經出現或者確診嘅先天性疾病（“manifested or been diagnosed before the Insured Person attained the Age of eight (8) years”）。8 歲或之後先出現嘅，唔會因為呢條而唔保。' },
+        { label: 'market', src: 'btVhisStd',
+          en: 'Hong Kong, one insurer’s price for that standard plan, Bowtie, per month, non-smoker, effective 29 December 2025: boys HK$146 at 0, HK$121 at 5, HK$96 at 10; girls HK$155, HK$110 and HK$95. The levy and any loading for health are extra. An example, never a recommendation.',
+          zh: '香港，其中一間保險公司 Bowtie 嘅標準計劃月費，非吸煙，2025 年 12 月 29 日生效：男仔 0 歲 HK$146、5 歲 HK$121、10 歲 HK$96；女仔分別係 HK$155、HK$110 同 HK$95。徵費同因健康而加嘅保費另計。只作例子，唔係推介。' },
+        { label: 'market', src: 'btKidCi',
+          en: 'Hong Kong, one children’s critical illness policy, Bowtie: a lump sum of up to HK$500,000 for the most severe listed illnesses and HK$150,000 for others, HK$500,000 in all, then the policy ends. If bought after birth, most benefits start only after 90 days. If the child dies, it pays HK$20,000. It renews to 18; after that, “we may offer an option to convert” to adult cover, which is not a guarantee. An example, never a recommendation.',
+          zh: '香港，其中一份兒童危疾保單，Bowtie：名單上最嚴重嘅病一筆過最多賠 HK$500,000，其他有啲賠 HK$150,000，合共最多 HK$500,000，賠滿就完約。出世之後先買，大部分保障要等 90 日。小朋友過身賠 HK$20,000。可以續保到 18 歲；之後公司「可能」提供轉做成人保障嘅選擇（“we may offer an option to convert”），唔係保證。只作例子，唔係推介。' },
+        { label: 'market', src: 'hsbcKidEdu',
+          en: 'Hong Kong, one insurer’s education savings plan, HSBC Life, July 2018 brochure still linked from its page: 6% is taken from every premium before it is invested. Leaving early costs 55% of the account in year 1 and 22% in year 2 when paying over 5 years, falling to nothing from year 9. The guaranteed interest rate is 2% a year for the first 8 years and 0% after that; anything above is not guaranteed. It runs to age 22. If the paying parent dies before 65, the insurer pays the remaining premiums. “The Plan is not equivalent or similar to any kind of deposit”. An example, never a recommendation.',
+          zh: '香港，其中一間保險公司嘅教育儲蓄計劃，滙豐人壽，2018 年 7 月嘅小冊子，計劃網頁而家仍然連住：每期保費投資之前先扣 6%。分 5 年供款，第 1 年退出要扣戶口 55%，第 2 年 22%，逐年減少，第 9 年起唔使扣。保證利率頭 8 年係每年 2%，之後 0%；高過呢個數嘅都唔保證。計劃去到 22 歲。供款嘅父母 65 歲前過身，由保險公司供埋餘下保費。計劃唔等於亦唔類似任何存款（“The Plan is not equivalent or similar to any kind of deposit”）。只作例子，唔係推介。' },
+        { label: 'official', src: 'hkUgcFee',
+          en: 'Hong Kong, what the plan would be paying for: a publicly funded degree place for a local student costs HK$47,000 in 2026/27 and HK$49,500 in 2027/28. Four years at the 2027/28 fee is HK$198,000 (computed by OpenInsurance; later fees are not set, and living costs are extra). The government’s policy is that qualified students “will not be denied access to higher education because of financial difficulties”, through grants and loans.',
+          zh: '香港，計劃想儲嘅係啲乜：本地學生嘅公帑資助學士學位，2026/27 學年學費 HK$47,000，2027/28 學年 HK$49,500。以 2027/28 學費計，4 年係 HK$198,000（OpenInsurance 計算；之後嘅學費未定，生活費另計）。政府政策係合資格學生唔會因為經濟困難而讀唔到大學（“will not be denied access to higher education because of financial difficulties”），靠助學金同貸款。' },
+        { label: 'official', src: 'scLife',
+          en: 'Alberta, the chance of dying within a year, life table for 2022 to 2024: at age 10, about 10 in 100,000 boys and 10 in 100,000 girls. At 40, about 239 in 100,000 men and 118 in 100,000 women.',
+          zh: 'Alberta，一年內過身嘅機會，2022 至 2024 年生命表：10 歲，每 100,000 個男仔約 10 個，女仔約 10 個。40 歲，每 100,000 個男人約 239 個，女人約 118 個。' },
+        { label: 'official', src: 'ahcipCovered',
+          en: 'Alberta, eyes: the health plan pays for “one oculo-visual assessment (complete routine eye exam)” each benefit year for children aged 18 and younger, in Alberta only. An optometrist may charge more than the plan pays, so ask first.',
+          zh: 'Alberta，眼睛：醫療計劃每個福利年度為 18 歲或以下嘅細路支付一次完整驗眼（“one oculo-visual assessment (complete routine eye exam)”），只限喺 Alberta 做。驗光師收費可以高過計劃支付嘅金額，所以要先問。' },
+        { label: 'official', src: 'abChildHealth',
+          en: 'Alberta Child Health Benefit, “health benefits for children in low-income households”: dental care, prescription drugs, glasses, emergency ambulance and diabetes supplies, up to the age of 18, or to 19 while at home and in high school. The family’s net income must be below C$26,023 for one adult with one child, or C$36,634 for a couple with two children. It needs an application.',
+          zh: 'Alberta 兒童健康福利，為低收入家庭嘅細路而設（“health benefits for children in low-income households”）：牙科、處方藥、眼鏡、緊急救護車同糖尿用品，去到 18 歲；住屋企又讀緊高中就去到 19 歲。家庭淨收入要低過 C$26,023（一個大人一個細路）或者 C$36,634（夫婦兩個細路）。要自己申請。' },
+        { label: 'official', src: 'caDental',
+          en: 'Canada, the federal dental plan: family net income must be under C$90,000, and “you cannot have access to private dental insurance or coverage”. Having a policy through work, or buying one yourself, shuts the person out even if it is never used.',
+          zh: '加拿大，聯邦牙科計劃：家庭淨收入要低過 C$90,000，而且唔可以有私人牙科保險可用（“you cannot have access to private dental insurance or coverage”）。公司提供嘅，或者自己買嘅，就算從來冇用過，都會令嗰個人冇資格。' },
+        { label: 'official', src: 'craCcb',
+          en: 'Canada child benefit, July 2026 to June 2027: up to C$8,157 a year for each child under 6 and C$6,883 for each child aged 6 to 17. Families with net income under C$38,237 get the most; above that it shrinks. It is “not taxable”, and it is worked out from the tax returns the family files each year, so file even with no income.',
+          zh: '加拿大兒童福利金，2026 年 7 月至 2027 年 6 月：6 歲以下每個細路每年最多 C$8,157，6 至 17 歲最多 C$6,883。家庭淨收入低過 C$38,237 攞到最多，之後逐步減少。唔使交稅（“not taxable”）。金額按屋企每年嘅報稅表計，所以就算冇收入都要報稅。' },
+        { label: 'official', src: 'abChildBenefit',
+          en: 'Alberta Child and Family Benefit, July 2026 to June 2027, one child: up to C$1,529 a year, plus up to C$782 for families earning more than C$2,760 from work. No form: you are “automatically considered for the ACFB when you file your annual tax return” and qualify for the federal benefit.',
+          zh: 'Alberta 兒童及家庭福利，2026 年 7 月至 2027 年 6 月，一個細路：每年最多 C$1,529，工作收入超過 C$2,760 嘅家庭再加最多 C$782。唔使填表：每年報稅而又合資格攞聯邦福利金，就會自動審核（“automatically considered for the ACFB when you file your annual tax return”）。' },
+        { label: 'official', src: 'caRespAdd',
+          en: 'Canada, what the government adds to a Registered Education Savings Plan. The grant: 20% of the first C$2,500 you put in each year, so C$500, up to C$7,200 for each child, until the end of the year they turn 17. Reaching that at the basic rate takes C$36,000 of your own money (computed by OpenInsurance). The Learning Bond, for families with income up to C$58,523 and one to three children: C$500 at first and C$100 a year after, up to C$2,000. “No contributions to the RESP are needed to get the CLB”.',
+          zh: '加拿大，政府加幾多錢入註冊教育儲蓄計劃（RESP）。津貼：每年你供嘅頭 C$2,500 加 20%，即係 C$500，每個細路一世最多 C$7,200，去到滿 17 歲嗰年年底。以基本比率計，要自己供 C$36,000 先攞得盡（OpenInsurance 計算）。學習債券（CLB），俾收入唔超過 C$58,523、有一至三個細路嘅家庭：第一次 C$500，之後每年 C$100，最多 C$2,000，自己唔使供款（“No contributions to the RESP are needed to get the CLB”）。' },
+        { label: 'official', src: 'caRespManage',
+          en: 'Canada, the limits of that account: at most C$50,000 of contributions for each child over its life, and up to 35 years to use the money. Taking your own money out before the child is studying has a cost: “a withdrawal of contributions will require a repayment of the CESG”, with few exceptions.',
+          zh: '加拿大，呢個戶口嘅限制：每個細路一世最多供 C$50,000，有最多 35 年去用啲錢。細路未開始讀書就攞返自己供嘅錢，要付代價：除咗少數例外，要退返津貼（“a withdrawal of contributions will require a repayment of the CESG”）。' },
+        { label: 'official', src: 'caRespPay',
+          en: 'Canada, if the child does not study after high school: your own contributions come back tax-free, but the growth paid out to you is taxed at your usual rate “plus an additional 20%”. If the child does study, the grants and growth are taxed as the student’s income, which is often low.',
+          zh: '加拿大，如果細路中學之後冇再讀書：自己供嘅錢免稅攞返，但派返俾你嘅增值，要按你平時嘅稅率交稅，再加 20%（“plus an additional 20%”）。如果有讀，津貼同增值就當係學生嘅收入計稅，而學生收入通常好低。' },
+        { label: 'market', src: 'pmKid',
+          en: 'Canada, one insurer that says most children do not need it, PolicyMe: “Life insurance for kids typically isn\'t necessary for most Canadian families” and “Most parents should prioritize their own life insurance”. Its parents’ policies include C$10,000 of life cover for each child at no extra charge. It sells cover to parents, so it has its own interest too. An example, never a recommendation.',
+          zh: '加拿大，有保險公司自己都話大部分細路唔需要，PolicyMe：“Life insurance for kids typically isn\'t necessary for most Canadian families”，又話大部分父母應該先買自己嗰份（“Most parents should prioritize their own life insurance”）。佢賣俾父母嘅保單，每個細路附送 C$10,000 人壽保障。佢係賣保險俾父母嘅，所以都有自己嘅利益。只作例子，唔係推介。' },
+        { label: 'market', src: 'clKid',
+          en: 'Canada, the case for it, from an insurer that sells it, Canada Life: money for a funeral (it says up to C$10,000) and time off work, and cover locked in early because “potential future health issues may make it harder for them to get life insurance later on”. A seller’s reasons, not a count of how often they come true.',
+          zh: '加拿大，贊成買嘅理由，出自賣呢種保險嘅公司 Canada Life：有錢辦殯葬（佢話最多 C$10,000）同停工，亦可以趁早鎖定保障，因為將來健康出問題可能更難買（“potential future health issues may make it harder for them to get life insurance later on”）。係賣家講嘅理由，唔係有幾常發生嘅統計。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many children have a life, critical illness or education policy, how often a child’s policy pays a claim, and how many families keep an education plan to the end. Searched 2026-12-25: the pages cited here and a web search. We found no official count that separates children’s policies.',
+          zh: '香港：有幾多細路有人壽、危疾或者教育保單，仔女嘅保單有幾常賠到，同埋有幾多家庭供得完份教育計劃。2026-12-25 查過：本篇引用嘅網頁，加網上搜尋。搵唔到有官方統計將兒童保單分開計。' },
+        { label: 'unverified',
+          en: 'Alberta: how many children have their own life policy, how often one pays a claim, and how often the right to change to adult cover is used. Searched 2026-12-25: the pages cited here and a web search, which showed only surveys of parents across Canada quoted by sellers.',
+          zh: 'Alberta：有幾多細路有自己嘅人壽保單、有幾常賠到，同埋有幾多人真係用到轉做成人保障嘅權利。2026-12-25 查過：本篇引用嘅網頁，加網上搜尋；只見到賣家引用嘅全加拿大父母問卷。' }
+      ]
     }
   ];
 
@@ -2900,8 +3209,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The twenty-seven dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '二十七篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The twenty-nine dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '二十九篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
