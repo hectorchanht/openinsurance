@@ -87,7 +87,7 @@ ok(D.live(future).length === 0, 'the whole pack goes dark (and CI red) if not re
 // the moment the shared copy changes, so every change there is re-read here before it is called fine.
 // DAWN_SPACE_FILE=<path> tests against a local checkout; DAWN_SPACE_URL=<url> against a preview.
 const SHARED_URL = 'https://dawnstudio.app/lib/dawn-space/v1/dawn-space.js';
-const SHARED_MD5 = '49692b9e6639cc562293aa41bde9fea5';
+const SHARED_MD5 = 'b8cab9dd3a1ec3bad361a68d1af46e52';
 function loadShared() {
   let src;
   if (process.env.DAWN_SPACE_FILE) src = fs.readFileSync(process.env.DAWN_SPACE_FILE);
