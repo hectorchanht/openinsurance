@@ -22,6 +22,7 @@ Founding brief: `openinsurance-idea-2026-11-21.md` in the Dawn workspace. Single
 - Official figures cite an official source; sources are https on an allow-listed host for their kind; no tracking or affiliate params; no sales language.
 - Every dissection is in EN and 繁中 with the same number of points, is jurisdiction-labelled (General / Hong Kong / Alberta), and carries a `checked` date. Past 365 days it is not rendered and CI turns red.
 - Every "not verified" figure is also listed, whole, in the page's "Not verified" block.
+- A source key (`S`) or a `REAL_DATA` key is defined once: JavaScript lets a second one silently replace the first.
 
 ## Provenance and corrections
 Drafted from OpenTeacher content pack v1 (`openteacher/source/content-packs/openinsurance/content-pack-v1.md`, md5 615b23a87e6d438bf674a304e23dcd0f), then re-checked against the live sources on 2026-12-06. Corrections:
