@@ -328,7 +328,7 @@
     gnda: { url: 'https://laws-lois.justice.gc.ca/eng/acts/G-2.5/FullText.html', kind: 'official', title: 'Genetic Non-Discrimination Act (Canada), SC 2017 c 3 — ss. 2 to 7' },
     pmGi: { url: 'https://www.policyme.com/guaranteed-issue-life-insurance', kind: 'market', title: 'PolicyMe (Canada) — Guaranteed issue life insurance (page, read 2026-12-25)' },
     // step 31: when a claim is refused
-    hkfiCode: { url: 'https://files.hkfi.org.hk/codes%20%26%20best%20practices/e_abt_code_2018.pdf', kind: 'official', title: 'The Hong Kong Federation of Insurers — The Code of Conduct for Insurers, clauses 14, 24, 29, 48 and 49 (PDF; the industry stating its own rules; its page says “subject to update”)' },
+    hkfiCode: { url: 'https://files.hkfi.org.hk/codes%20%26%20best%20practices/e_abt_code_2018.pdf', kind: 'official', title: 'The Hong Kong Federation of Insurers — The Code of Conduct for Insurers, clauses 14, 15, 24, 29, 48 and 49 (PDF; the industry stating its own rules; its page says “subject to update”)' },
     icbPower: { url: 'https://www.icb.org.hk/en/power_complaints_panel.html', kind: 'official', title: 'Insurance Complaints Bureau (Hong Kong) — Power of the Complaints Panel (page, read 2026-12-25)' },
     hkSct:    { url: 'https://www.judiciary.hk/en/court_services_facilities/sc.html', kind: 'official', title: 'Hong Kong Judiciary — Small Claims Tribunal: before you start a claim (page, read 2026-12-25)' },
     hkDc:     { url: 'https://www.judiciary.hk/en/court_services_facilities/dc.html', kind: 'official', title: 'Hong Kong Judiciary — The District Court: civil jurisdiction (page, read 2026-12-25)' },
@@ -342,6 +342,11 @@
     ifecLife: { url: 'https://www.ifec.org.hk/web/en/financial-products/insurance/product-types/life-insurance.page', kind: 'official', title: 'Investor and Financial Education Council (Hong Kong) — Life insurance basics: read the small print, the cooling-off period (page, read 2026-12-25)' },
     abActRead: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 642, 643 (life), 699, 700 (accident and sickness): what the insurer must give you, what makes up the contract, what the policy must state; s. 705: statutory condition 1; s. 509: misleading statements' },
     abFprRead: { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_128.pdf', kind: 'official', title: 'Alberta Fair Practices Regulation, AR 128/2001 (King’s Printer; consolidated to AR 56/2026, current as of 25 Mar 2026) — s. 5: right to rescind a contract of insurance' },
+    // step 33: checking your cover each year
+    ifecTips: { url: 'https://www.ifec.org.hk/web/en/financial-products/insurance/product-types/life-insurance/tips.page', kind: 'official', title: 'Investor and Financial Education Council (Hong Kong) — Key considerations of different age groups when buying life insurance: life stages, reviewing a policy, named beneficiaries (page, read 2026-12-25)' },
+    ifecFive: { url: 'https://www.ifec.org.hk/web/en/other-resources/hot-topics/5-questions-getting-right-life-insurance.page', kind: 'official', title: 'Investor and Financial Education Council (Hong Kong) — Five questions to ask if you are getting the right life insurance policy: have you reviewed your plans regularly? (page, read 2026-12-25)' },
+    abActYear: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 660: naming who is paid, also when a group plan changes insurer; ss. 705, 706: statutory conditions 3 (changes in occupation) and 4 (termination of insurance)' },
+    fcacGet:  { url: 'https://www.canada.ca/en/financial-consumer-agency/services/insurance/get-insurance.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Getting an insurance policy: reviewing your needs, renewing, when the insurer ends your cover (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1090,7 +1095,20 @@
                  quotes: { entire: 'constitute the entire contract', when: 'the conditions under which it becomes payable', bold: 'in conspicuous bold type',
                            amend: 'any amendment to the contract agreed on in writing after the policy is issued', agent: 'no agent has authority to change the contract or waive any of its provisions', mislead: 'make a false or misleading statement' } },
     abReadFpr: { src: 'abFprRead', read: '2026-12-25', travelDays: 190, quotes: { longer: 'within any longer period specified in the contract', refund: 'a refund of the whole premium' } },
-    caReadFcac: { src: 'fcacHow', read: '2026-12-25', quotes: { contract: 'An insurance policy is a legal contract between you', ask: 'Ask questions about anything you don\'t understand' } }
+    caReadFcac: { src: 'fcacHow', read: '2026-12-25', quotes: { contract: 'An insurance policy is a legal contract between you', ask: 'Ask questions about anything you don\'t understand' } },
+    // ---- step 33: checking your cover each year (read 2026-12-25) ----
+    // Pins with another owner: the VHIS template's in `hkVhisGrace`, the insurers' code's in `hkDenyCode`, the Alberta Act's in `abKeep`.
+    // The renewal age of 100 stays in `hkOldRenew`, changing a beneficiary in `abSplitName` / `hkSplitHsbc`, price rises in `why-premiums-rise`.
+    hkYearVhis: { src: 'vhisTpl', read: '2026-12-25', part: 4, noticeMinDays: 30, leaveMaxDays: 30,
+                  quotes: { say: 'shall specify the premium for Renewal and Renewal Date', all: 'on an overall Portfolio basis', keep: 'reducing the benefit limits or increasing the Coinsurance or Deductible',
+                            health: 'by reason of any change in the Insured Person\'s health conditions', again: 'may be more advantageous or adverse' } },
+    hkYearCode: { src: 'hkfiCode', read: '2026-12-25', clause: 15, quotes: { duty: 'renewal notices should notify the policyholder of this duty to disclose' } },
+    hkYearHabit: { src: 'ifecTips', read: '2026-12-25', years: 5, quotes: { habit: 'say every five years', named: 'ensure that beneficiaries are named in your policy', swap: 'casually surrender or replace a policy' } },
+    hkYearFit: { src: 'ifecFive', read: '2026-12-25', quotes: { low: 'may no longer be adequate', less: 'the coverage you need may be reduced' } },
+    abYearAct: { src: 'abActYear', read: '2026-12-25', mailDays: 15, handDays: 5,
+                 quotes: { group: 'review the existing designation to ensure it reflects the group life insured’s current intentions', job: 'classified by the insurer as more hazardous than that stated in the contract', end: 'notice of termination by recorded mail' } },
+    caYearName: { src: 'fcacLife', read: '2026-12-25', quotes: { review: 'review your beneficiary designations from time to time' } },
+    caYearFcac: { src: 'fcacGet', read: '2026-12-25', quotes: { regular: 'reviewing your insurance needs on a regular basis', renew: 'Make sure to renew your policy on time', why: 'Ask for the explanation in writing' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -4080,6 +4098,92 @@
           en: 'Alberta: how many people read their policy, and how many use the right to rescind. No official count found. Searched 2026-12-25.',
           zh: 'Alberta：有幾多人睇過自己份保單，又有幾多人用過撤銷合約嘅權利。搵唔到官方統計。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'checking-your-cover-each-year', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('vhisTpl'), src('hkfiCode'), src('ifecTips'), src('ifecFive'), src('abActYear'), src('fcacLife'), src('fcacGet')],
+      en: {
+        title: 'Checking your cover each year',
+        q: 'The renewal letter arrives and the premium is paid without a second look. What should a family check once a year?',
+        gist: 'Pick one day a year and check five things: what changed in the renewal letter, who is named to be paid, whether the amounts still fit, what you must tell the insurer, and whether every premium was paid. Most years the right answer is to change nothing. Do not cancel old cover before the replacement has started. Amounts change. Education, never advice.',
+        body: [
+          'Pick one day a year. The day the renewal letter comes is a good one. Put every policy on the table, with cover from work, and check five things. Most years the right answer is to change nothing. The point is that you decided, and did not just let it roll on.',
+          'First, the renewal letter. Compare the price, the amounts, what you pay yourself and the exclusions with last year’s papers. If the wording changed, ask the insurer to list the changes in writing. A higher price is not proof that something is wrong; a benefit that quietly shrank is worth a question.',
+          'Second, who is named to be paid. Ask each insurer to confirm the names in writing. An old name does not update itself after a wedding, a birth, a separation or a death. Check cover from work too: when the employer changes insurer, look at the name again.',
+          'Third, whether the amounts still fit. A child, a mortgage or a parent who now depends on you can raise the need. A paid-off loan or a child who earns can lower it. Work it out again with your own numbers in the calculator on this page.',
+          'Fourth, what you must tell the insurer. A new country, a new job or a new health problem may matter, or may not; the policy says which. Read what the letter asks, answer all of it, and keep a copy. Fifth, check that each premium really went through, above all after a new bank card or account.',
+          'What this means for you: write the date, the answers and any question to the insurer on one page, and tell someone in the family where it is. If you do want to change something, do not cancel old cover before the replacement has started. Amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Why a fixed day helps: William Samuelson and Richard Zeckhauser showed in 1988 that people tend to stay with what they already have. They saw it in experiments, and in how university staff chose health and retirement plans. Doing nothing feels safe because nobody has to decide.',
+          'Benjamin Handel reported in 2013 how staff at one large firm in the United States stayed in health plans that no longer suited them after the choices and prices had changed, and that it cost them money. He also warned that moving everyone to a better choice can upset the prices for the whole group.',
+          'But staying is not always a mistake. In those studies people could move without losing their place. A policy you bought yourself while healthy may be impossible to buy again at the same price. So check every year, and change rarely.',
+          'Questions worth asking in writing: What changed since last year, in price and in wording? Who is named to be paid on each policy, and can I change it alone? Is there anything I should have told you? Which benefits end at a certain age, and when? When is the last day to say no to this renewal?',
+          'Where to read on when life changed: “Cover for a child”, “When you take a mortgage”, “Cover through work”, “When you work for yourself”, “When a marriage ends” and “When you stop working”. For the price, see “Why premiums rise every year”. For the amounts, see “How much cover does a family need?”. Before you swap one policy for another, see “Switching policies: what replacing one policy with another costs”.'
+        ]
+      },
+      zh: {
+        title: '每年檢查一次保障',
+        q: '續保信到咗，保費照交，冇人再睇多眼。一家人每年應該檢查啲乜？',
+        gist: '每年揀一日，檢查五件事：續保信改咗啲乜、寫明邊個收錢、金額仲啱唔啱用、有啲乜要話保險公司知、每期保費係咪真係交咗。大部分年份，正確答案係乜都唔改。新保障未開始之前，唔好取消舊保障。金額會變。教育，唔係建議。',
+        body: [
+          '每年揀一日，收到續保信嗰日就啱啱好。將所有保單擺上枱，連埋公司提供嘅保障，檢查五件事。大部分年份，正確答案係乜都唔改。重點係你自己決定過，而唔係由得佢自動續落去。',
+          '第一，續保信。將價錢、保額、自己要俾嘅部分同不保事項，同舊年啲文件對一次。如果條款改咗，請保險公司書面列出改咗啲乜。加價唔代表一定有問題；但係保障靜靜雞縮咗，就值得問。',
+          '第二，寫明邊個收錢。請每間保險公司書面確認啲名。結婚、生仔、分開或者有人過身之後，舊名唔會自己更新。公司提供嘅保障都要睇：僱主轉咗保險公司，就要再睇一次個名。',
+          '第三，金額仲啱唔啱用。多咗個小朋友、借錢買咗樓，或者父母開始靠你，需要可能多咗。還清咗貸款，或者仔女開始搵錢，需要可能少咗。用呢頁嘅計算機，放返自己嘅數字再計一次。',
+          '第四，有啲乜要話保險公司知。搬咗去第個地方、轉咗工或者多咗個健康問題，可能有關，亦可能冇關，要睇保單點寫。睇清楚封信問啲乜，全部答晒，留返份副本。第五，查清楚每期保費係咪真係過到數，尤其係換咗銀行卡或者戶口之後。',
+          '對你嘅意思：將日期、答案同要問保險公司嘅問題寫喺一張紙，話屋企人知擺喺邊。如果真係想改，新保障未開始之前，唔好取消舊保障。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解要定一日：William Samuelson 同 Richard Zeckhauser 喺 1988 年指出，人傾向留喺原有嘅選擇。佢哋喺實驗見到，喺大學教職員揀醫療同退休計劃嗰陣亦都見到。乜都唔做感覺好安全，因為唔使任何人做決定。',
+          'Benjamin Handel 喺 2013 年發表，美國一間大公司嘅員工，喺選擇同價錢都變咗之後，仍然留喺唔再啱自己嘅醫療計劃，結果蝕咗錢。佢亦提醒，將所有人推去更好嘅選擇，可能會攪亂成個群體嘅價錢。',
+          '但係留低唔一定係錯。嗰啲研究入面嘅人，轉計劃唔會冇咗個位。你健康嗰陣自己買落嘅保單，可能冇辦法用同一個價錢再買返。所以要年年檢查，但係少啲改動。',
+          '值得書面問嘅問題：同舊年比，價錢同條款改咗啲乜？每份保單寫明邊個收錢，我自己一個人改唔改得？有冇啲乜我應該話你哋知但未講？邊啲保障去到某個年紀就完，幾時完？唔想續保，最遲幾時要講？',
+          '生活有變，可以再睇：「仔女嘅保障」、「借錢買樓嗰陣」、「公司提供嘅保障：份工俾到啲乜，走嗰日剩返啲乜」、「自己做老闆嗰陣」、「婚姻完結嗰陣」同「退休嗰陣」。價錢，見「保費點解年年加？」。金額，見「一個家庭需要幾多保額？」。想用一張保單換另一張之前，見「轉保：用一張新單換走舊單要付出咩代價」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, what the renewal notice must say in the government’s standard medical plan (VHIS template, Part 4): it must come in writing at least 30 days before the renewal date and “shall specify the premium for Renewal and Renewal Date”. If the terms change, the new terms must come with it. The new price and terms start on the renewal date, so use the time before it. This is one standard plan; other policies set their own notice.',
+          zh: '香港，政府標準醫療計劃（自願醫保範本第 4 部分）嘅續保通知一定要講啲乜：要喺續保日之前最少 30 日書面通知，寫明續保保費同續保日期（“shall specify the premium for Renewal and Renewal Date”）。條款有改，要連新條款一齊俾你。新價錢同新條款由續保日開始生效，所以要好好用之前嗰段時間。呢個係一個標準計劃，其他保單有自己嘅通知期。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, what that plan’s insurer can change without asking you, and what it cannot: it can change the standard price, and revise the terms, but only for everyone on the plan together (“on an overall Portfolio basis”). Its own revisions may not have the effect of “reducing the benefit limits or increasing the Coinsurance or Deductible”. It cannot add an extra charge or an exclusion for you “by reason of any change in the Insured Person\'s health conditions”.',
+          zh: '香港，嗰個計劃嘅保險公司，唔使問你可以改啲乜、唔可以改啲乜：可以調整標準保費同修訂條款，但要成個組合一齊改（“on an overall Portfolio basis”）。公司自己嘅修訂，唔可以令賠償上限減少，或者令共同保險、自付費增加（“reducing the benefit limits or increasing the Coinsurance or Deductible”）。亦唔可以因為你健康變差而單獨加附加保費或者不保事項（“by reason of any change in the Insured Person\'s health conditions”）。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, what you may have to tell that plan’s insurer at renewal: a move to another place of residence, or a new occupation. This applies only if your policy includes the optional clause and you were told so when you applied. The insurer must ask, and you must then answer. The new assessment “may be more advantageous or adverse”: it can even end the cover. If you do not want to renew, you must say so in writing; the policy sets the notice, at most 30 days.',
+          zh: '香港，嗰個計劃續保嗰陣，你可能要話保險公司知啲乜：居住地改變，或者轉咗職業。保單有寫呢條可選條款，而且投保嗰陣講明過，先至適用。保險公司要主動問，問到你就一定要答。重新評估嘅結果可以好咗，亦可以差咗（“may be more advantageous or adverse”），甚至可以終止保障。唔想續保就要書面通知；通知期由保單寫明，最多 30 日。' },
+        { label: 'official', src: 'hkfiCode',
+          en: 'Hong Kong, the insurers’ own Code of Conduct, clause 15: where you must tell the insurer important facts at renewal, “renewal notices should notify the policyholder of this duty to disclose”, including changes since the policy began or was last renewed. So read the letter for that line. This is the industry’s code, not a law, and a letter that forgets the line does not prove you have nothing to tell.',
+          zh: '香港，保險業自己嘅《承保商專業守則》第 15 條：如果續保嗰陣你有責任披露重要事實，續保通知應該提你（“renewal notices should notify the policyholder of this duty to disclose”），包括由保單生效或者上次續保之後嘅改變。所以要喺封信度搵嗰句。呢份係行業守則，唔係法例；封信漏咗嗰句，唔等於你冇嘢要講。' },
+        { label: 'official', src: 'ifecTips',
+          en: 'Hong Kong, how often, as the Investor and Financial Education Council puts it: review a life policy periodically, “say every five years”, and again at each new stage of life. Once a year is this page’s own suggestion, because medical cover renews yearly. The council also says to contact the insurer to “ensure that beneficiaries are named in your policy”, and not to “casually surrender or replace a policy”.',
+          zh: '香港，幾耐檢查一次，投資者及理財教育委員會咁講：人壽保單要定期檢討，例如每五年一次（“say every five years”），每去到人生新階段再睇過。每年一次係呢頁自己嘅提議，因為醫療保障係年年續。委員會亦提你聯絡保險公司，確保保單有寫明受益人（“ensure that beneficiaries are named in your policy”），同埋唔好隨便退保或者換保單（“casually surrender or replace a policy”）。' },
+        { label: 'official', src: 'ifecFive',
+          en: 'Hong Kong, why the amount drifts, from the same council: after a wedding, children, a home or a promotion, the sum insured on an old policy “may no longer be adequate”. It also works the other way: once you retire, the children finish school or the mortgage is paid, “the coverage you need may be reduced”. Inflation is a third reason to look again.',
+          zh: '香港，點解金額會慢慢唔啱，同一個委員會咁講：結婚、生仔、買樓或者升職之後，舊保單嘅保額可能唔再夠（“may no longer be adequate”）。反過來亦得：退休、仔女讀完書或者還清按揭之後，需要嘅保障可能少咗（“the coverage you need may be reduced”）。通脹係第三個要再睇嘅原因。' },
+        { label: 'official', src: 'abActYear',
+          en: 'Alberta, the name on a group life plan (Insurance Act s. 660): when an employer’s plan moves to a new insurer, the old choice of who is paid can be carried over. Your new certificate must then say so, and say that you should “review the existing designation to ensure it reflects the group life insured’s current intentions”. Look for that line, then check the name.',
+          zh: 'Alberta，團體人壽計劃寫明嘅名（《保險法》第 660 條）：僱主嘅計劃轉去新保險公司，原本揀咗邊個收錢可以照搬過去。咁新嘅證明書就一定要寫明，仲要提你檢查原有嘅指定係咪仲係你而家嘅意思（“review the existing designation to ensure it reflects the group life insured’s current intentions”）。搵到嗰句，就去睇個名。' },
+        { label: 'official', src: 'abActYear',
+          en: 'Alberta, a new job and a personal accident and sickness policy (s. 705, condition 3; not group plans): if you take paid work “classified by the insurer as more hazardous than that stated in the contract”, a claim can be cut to what your premium would have bought for that job. If the new job is safer and you say so in writing, the insurer must lower the price. A policy may leave this condition out if it has no such rule.',
+          zh: 'Alberta，轉工同個人意外及疾病保單（第 705 條條件 3；團體計劃除外）：如果你做咗保險公司認為比合約寫明更危險嘅受薪工作（“classified by the insurer as more hazardous than that stated in the contract”），索償可能會減到你份保費喺嗰份工買到嘅金額。如果新工作安全啲，而你書面通知，保險公司就一定要減價。保單冇呢類規定嘅話，可以唔寫呢個條件。' },
+        { label: 'official', src: 'abActYear',
+          en: 'Alberta, whether the insurer can end a personal accident and sickness policy early (s. 705, condition 4; s. 706): only if the contract allows it. Then you get 15 days’ “notice of termination by recorded mail”, or 5 days if it is handed to you, and the unused premium back, less any minimum the contract keeps. Once a year, look for “Termination of insurance” in your policy. This condition is not about life insurance.',
+          zh: 'Alberta，保險公司可唔可以提早終止個人意外及疾病保單（第 705 條條件 4、第 706 條）：合約准許先至得。咁樣佢要用掛號郵件俾你 15 日通知（“notice of termination by recorded mail”），親手交俾你就 5 日，仲要退返未用嘅保費，但可以扣起合約寫明嘅最低保費。每年喺保單搵一搵「Termination of insurance」呢個標題。呢個條件唔係講人壽保險。' },
+        { label: 'official', src: 'fcacLife',
+          en: 'Canada, who is paid, from the federal consumer agency: it is a good idea to “review your beneficiary designations from time to time” and update them if needed. A beneficiary named as irrevocable must agree in writing before you can change it.',
+          zh: '加拿大，邊個收錢，聯邦金融消費者局（FCAC）咁講：最好不時檢查你指定嘅受益人（“review your beneficiary designations from time to time”），有需要就更新。如果受益人係「不可撤銷」，要佢書面同意先改得。' },
+        { label: 'official', src: 'fcacGet',
+          en: 'Canada, the same agency on renewing: consider “reviewing your insurance needs on a regular basis”; “Make sure to renew your policy on time”, following the steps in the policy. If the insurer will not renew, “Ask for the explanation in writing”; if the answer does not satisfy you, you can complain.',
+          zh: '加拿大，同一個機構講續保：考慮定期檢討自己嘅保險需要（“reviewing your insurance needs on a regular basis”）；跟保單寫明嘅步驟準時續保（“Make sure to renew your policy on time”）。如果保險公司唔肯續，就叫佢書面解釋（“Ask for the explanation in writing”）；唔滿意個答案，可以投訴。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many families check their cover each year, how many policies still name the wrong person, and what the Insurance Authority requires in a renewal notice for policies outside the government’s medical scheme. We found no readable official answer. Searched 2026-12-25.',
+          zh: '香港：有幾多家庭每年檢查保障、有幾多份保單仲寫住錯嘅人，又保險業監管局對政府醫保計劃以外嘅續保通知有咩要求。搵唔到讀得到嘅官方答案。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many families check their cover each year. No official count found. We also found no rule in the Insurance Act’s parts on life and on accident and sickness insurance that an insurer must send a renewal notice, so put the date in your own calendar. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多家庭每年檢查保障，搵唔到官方統計。《保險法》講人壽同意外及疾病保險嘅部分，亦搵唔到規定保險公司一定要寄續保通知，所以要自己將日期寫入日曆。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -4171,8 +4275,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The thirty-six dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '三十六篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The thirty-seven dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '三十七篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 

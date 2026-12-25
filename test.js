@@ -38,8 +38,8 @@ ok(mut(d => { d.figures.push({ label: 'market', src: 'icb', en: 'a', zh: 'b' });
 ok(D.hostAllowed('https://www.vhis.gov.hk/x', 'official') && !D.hostAllowed('https://vhis.gov.hk.example/x', 'official') && !D.hostAllowed('https://www.bowtie.com.hk/x', 'official'), 'host allow-list match');
 
 // --- the shipped pack ------------------------------------------------------------
-const PACK = 36; // eight seed (step 1) + two real-data (step 5) + one (step 6) + one money-flows (step 7) + one on lapse (step 9) + one on what a lapse costs (step 10) + one on what comes back as claims (step 11) + one on where the rest goes (step 12) + one on if the insurer fails (step 13) + one on bonuses promised and paid (step 14) + one on switching policies (step 15) + one on borrowing against a policy (step 16) + one on premium financing (step 17) + one on keeping cover when money is tight (step 18) + one on finding and claiming a policy (step 19) + one on cover through work (step 20) + one on what public cover already gives (step 21) + one on insurance and tax (step 22) + one on moving with a policy (step 23) + one on when parents grow old (step 24) + one on cover for a child (step 25) + one on when a marriage ends (step 26) + one on when you work for yourself (step 27) + one on when you take a mortgage (step 28) + one on when you stop working (step 29) + one on when you already have an illness (step 30) + one on when a claim is refused (step 31) + one on reading a policy before you sign (step 32); STATUS and the index heading say thirty-six
-ok(D.DISSECTIONS.length === PACK, 'pack has the thirty-six dissections (STATUS says thirty-six): ' + D.DISSECTIONS.length);
+const PACK = 37; // eight seed (step 1) + two real-data (step 5) + one (step 6) + one money-flows (step 7) + one on lapse (step 9) + one on what a lapse costs (step 10) + one on what comes back as claims (step 11) + one on where the rest goes (step 12) + one on if the insurer fails (step 13) + one on bonuses promised and paid (step 14) + one on switching policies (step 15) + one on borrowing against a policy (step 16) + one on premium financing (step 17) + one on keeping cover when money is tight (step 18) + one on finding and claiming a policy (step 19) + one on cover through work (step 20) + one on what public cover already gives (step 21) + one on insurance and tax (step 22) + one on moving with a policy (step 23) + one on when parents grow old (step 24) + one on cover for a child (step 25) + one on when a marriage ends (step 26) + one on when you work for yourself (step 27) + one on when you take a mortgage (step 28) + one on when you stop working (step 29) + one on when you already have an illness (step 30) + one on when a claim is refused (step 31) + one on reading a policy before you sign (step 32) + one on checking your cover each year (step 33); STATUS and the index heading say thirty-seven
+ok(D.DISSECTIONS.length === PACK, 'pack has the thirty-seven dissections (STATUS says thirty-seven): ' + D.DISSECTIONS.length);
 D.DISSECTIONS.forEach(d => ok(D.dissectionProblems(d, NOW).length === 0, 'dissection ' + d.id + ' valid: ' + D.dissectionProblems(d, NOW).join('; ')));
 // A key written twice in an object literal is legal JavaScript and the last one silently wins: step 28 once took over a step 19 source that way.
 {
@@ -1313,6 +1313,41 @@ global.DawnSpace = loadShared();
   [[d.en.gist, d.zh.gist], [d.en.body[d.en.body.length - 1], d.zh.body[d.zh.body.length - 1]]].forEach(([en, zh], i) => ok(/[Rr]ead it inside the cooling-off period/.test(en) && /Get promises in writing/.test(en) && /Amounts change/.test(en) && /Education, never advice/.test(en) && /冷靜期內睇晒佢/.test(zh) && /承諾要寫低/.test(zh) && /金額會變/.test(zh) && /教育，唔係建議/.test(zh), 'step 32 caveats in ' + (i ? 'the closing point' : 'the gist') + ', EN + 繁中'));
 }
 
+// --- roadmap step 33: checking your cover each year, one owner (REAL_DATA) ----
+{
+  const R = D.REAL_DATA, d = D.DISSECTIONS.find(x => x.id === 'checking-your-cover-each-year');
+  ok(!!d && d.jur.join() === 'hk,ab' && d.checked === '2026-12-25' && D.live(NOW).includes(d), 'step 33 dissection checking-your-cover-each-year is published, Hong Kong + Alberta, checked 2026-12-25');
+  const figs = s => d.figures.filter(f => f.src === s), all = (s, l) => figs(s).map(f => f[l]).join('\n');
+  const own = ['hkYearVhis', 'hkYearCode', 'hkYearHabit', 'hkYearFit', 'abYearAct', 'caYearName', 'caYearFcac'], srcs = own.map(k => R[k].src);
+  ok(d.sources.length === srcs.length && srcs.every(s => d.sources.some(x => x.id === s) && figs(s).length > 0 && figs(s).every(f => f.label === 'official')), 'step 33: every source has a block and a figure, and all are official');
+  own.forEach(k => ok(Object.values(R[k].quotes).every(q => all(R[k].src, 'en').includes(q) && all(R[k].src, 'zh').includes(q)), 'step 33 ' + k + ': the quoted words in both languages == block'));
+  const V = R.hkYearVhis, A = R.abYearAct, words = { 5: 'five', zh5: '五' };
+  // [English, 繁中] so a number is checked with its unit, never as a loose digit
+  const want = {
+    vhisTpl: [['Part ' + V.part + ')', '第 ' + V.part + ' 部分）'], ['at least ' + V.noticeMinDays + ' days before the renewal date', '續保日之前最少 ' + V.noticeMinDays + ' 日'], ['at most ' + V.leaveMaxDays + ' days', '最多 ' + V.leaveMaxDays + ' 日']],
+    hkfiCode: [['clause ' + R.hkYearCode.clause + ':', '第 ' + R.hkYearCode.clause + ' 條：']],
+    ifecTips: [['every ' + words[R.hkYearHabit.years] + ' years', '每' + words['zh' + R.hkYearHabit.years] + '年一次']],
+    abActYear: [['get ' + A.mailDays + ' days’', '俾你 ' + A.mailDays + ' 日通知'], ['or ' + A.handDays + ' days if it is handed to you', '親手交俾你就 ' + A.handDays + ' 日']]
+  };
+  Object.keys(want).forEach(id => { const miss = want[id].filter(([en, zh]) => !all(id, 'en').includes(en) || !all(id, 'zh').includes(zh)); ok(!miss.length, 'step 33 ' + id + ' numbers == block, EN + 繁中' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
+  ok(srcs.filter(s => !want[s]).sort().join() === 'fcacGet,fcacLife,ifecFive', 'step 33: only the three words-only sources have no number check');
+  ok(!own.some(k => ['md5', 'archived', 'toAge', 'graceDays'].some(x => x in R[k])), 'step 33: pins, the renewal age and the grace period stay with their owners, never copied');
+  const url = id => D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []).find(x => x.id === id).url;
+  ok(url('abActYear') === url(R.abKeep.src) && R.hkVhisGrace.src === V.src && R.hkDenyCode.src === R.hkYearCode.src, 'step 33 reads the three PDFs their owners pin (same files)');
+  // the dangerous mistakes: one plan read as a rule for all, an optional clause as a duty, a code as a law, an accident and sickness rule as a life rule
+  ok(/one standard plan; other policies set their own notice/.test(all('vhisTpl', 'en')) && /其他保單有自己嘅通知期/.test(all('vhisTpl', 'zh')) && /only if your policy includes the optional clause/.test(all('vhisTpl', 'en')) && /可選條款/.test(all('vhisTpl', 'zh')), 'step 33: the template is one plan, and the re-assessment clause is optional, EN + 繁中');
+  ok(/It cannot add an extra charge or an exclusion for you/.test(all('vhisTpl', 'en')) && /唔可以因為你健康變差而單獨加/.test(all('vhisTpl', 'zh')) && /can even end the cover/.test(all('vhisTpl', 'en')) && /甚至可以終止保障/.test(all('vhisTpl', 'zh')), 'step 33: worse health adds no charge in that plan, but a re-assessment can end cover, EN + 繁中');
+  ok(/not a law/.test(all('hkfiCode', 'en')) && /唔係法例/.test(all('hkfiCode', 'zh')) && /this page’s own suggestion/.test(all('ifecTips', 'en')) && /呢頁自己嘅提議/.test(all('ifecTips', 'zh')), 'step 33: the code is said not to be law, and “once a year” to be this page’s own suggestion');
+  ok(/condition 3; not group plans/.test(all('abActYear', 'en')) && /條件 3；團體計劃除外/.test(all('abActYear', 'zh')) && /only if the contract allows it/.test(all('abActYear', 'en')) && /合約准許先至得/.test(all('abActYear', 'zh')) && /not about life insurance/.test(all('abActYear', 'en')) && /唔係講人壽保險/.test(all('abActYear', 'zh')), 'step 33: what Alberta’s two conditions do not reach is said, EN + 繁中');
+  const points = ['cover-for-a-child', 'when-you-take-a-mortgage', 'cover-through-work', 'when-you-work-for-yourself', 'when-a-marriage-ends', 'when-you-stop-working', 'why-premiums-rise', 'how-much-cover', 'switching-policies'].map(id => D.DISSECTIONS.find(x => x.id === id));
+  ok(points.every(o => o && d.en.deeper.join().includes('“' + o.en.title) && d.zh.deeper.join().includes('「' + o.zh.title + '」')), 'step 33 points to nine dissections by their real titles, EN + 繁中');
+  const u = d.figures.filter(f => f.label === 'unverified');
+  ok(u.length === 2 && u.every(f => !/\d+%|HK\$|C\$|US\$/.test(f.en + f.zh) && /Searched 2026-12-25/.test(f.en) && /2026-12-25 查過/.test(f.zh)), 'step 33 says plainly, without a number, what is unpublished');
+  ok([d.en, d.zh].every(x => ['William Samuelson', 'Richard Zeckhauser', 'Benjamin Handel'].every(g => x.deeper.join().includes(g))) && /staying is not always a mistake/.test(d.en.deeper.join()) && /留低唔一定係錯/.test(d.zh.deeper.join()), 'step 33 names the studies it leans on and says staying can be right, EN + 繁中');
+  [[d.en.gist, d.zh.gist], [d.en.body[d.en.body.length - 1], d.zh.body[d.zh.body.length - 1]]].forEach(([en, zh], i) => ok(/[Dd]o not cancel old cover before the replacement has started/.test(en) && /Amounts change/.test(en) && /Education, never advice/.test(en) && /新保障未開始之前，唔好取消舊保障/.test(zh) && /金額會變/.test(zh) && /教育，唔係建議/.test(zh), 'step 33 caveats in ' + (i ? 'the closing point' : 'the gist') + ', EN + 繁中'));
+  ok(/Most years the right answer is to change nothing/.test(d.en.gist) && /大部分年份，正確答案係乜都唔改/.test(d.zh.gist), 'step 33: the gist says a check is not a push to switch, EN + 繁中');
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
@@ -1458,11 +1493,11 @@ const lMatch = /const L=(\{.*?\});function setLang/s.exec(page);
 ok(!!lMatch, 'i18n block found');
 const L = lMatch ? JSON.parse(lMatch[1]) : {};
 ok(Object.values(L).every(v => Array.isArray(v) && v.length === 2 && v[0] && v[1]), 'every i18n key has EN and 繁中');
-ok(/thirty-six dissections/.test(L.k7[0]) && /三十六篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The thirty-six dissections') && D.renderHTML('zh', NOW).includes('三十六篇拆解'), 'STATUS pill and the index heading match the shipped pack (thirty-six)');
+ok(/thirty-seven dissections/.test(L.k7[0]) && /三十七篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The thirty-seven dissections') && D.renderHTML('zh', NOW).includes('三十七篇拆解'), 'STATUS pill and the index heading match the shipped pack (thirty-seven)');
 // design lint T15 (text wall): the first screen opens with a TL;DR right under the title, ahead of the founder's promise and the STATUS pill
 ok(/<h1 data-i="k5"><\/h1><p class="tldr" data-tldr><b data-i="k21"><\/b> <span data-i="k20"><\/span><\/p><p class="promise"/.test(page) && /\.hero \.tldr\{/.test(page), 'hero: a .tldr / [data-tldr] line sits directly under the h1, before the promise');
 ok(L.k21 && L.k21[0] === 'TL;DR' && L.k21[1] === '重點' && L.k20 && /sells no insurance and takes no commission/.test(L.k20[0]) && /唔賣保險、唔收佣金/.test(L.k20[1]) && L.k20.every(x => x.length <= 220 && !/%|HK\$|US\$|C\$/.test(x)), 'TL;DR (k20/k21): labelled TL;DR / 重點, says no insurance sold and no commission, EN + 繁中, short and number-free');
-ok(L.k14[0] === 'The thirty-six dissections' && L.k14[1] === '三十六篇拆解', 'the section heading (k14) says thirty-six, like the pack');
+ok(L.k14[0] === 'The thirty-seven dissections' && L.k14[1] === '三十七篇拆解', 'the section heading (k14) says thirty-seven, like the pack');
 ok(/step 1 done \(2026-12-06\)/.test(L.k13[0]) && /第一步已完成/.test(L.k13[1]), 'STATUS body records step 1 done');
 ok(!/first release in preparation/.test(page) && !/No features are live yet/.test(page), 'STATUS no longer claims nothing is live');
 ok(/Done 2026-12-06/.test(page), 'ROADMAP marks step 1 done');
@@ -1519,7 +1554,8 @@ ok(/<div class="n">Step 29<\/div><h3>When you stop working<\/h3><p>[^<]*<a href=
 ok(/<div class="n">Step 30<\/div><h3>When you already have an illness<\/h3><p>[^<]*<a href="#d-when-you-already-have-an-illness">Done 2026-12-25/.test(page) && D.renderHTML('en', NOW).includes('id="d-when-you-already-have-an-illness"'), 'ROADMAP marks step 30 done and links the when-you-already-have-an-illness dissection that renders');
 ok(/<div class="n">Step 31<\/div><h3>When a claim is refused<\/h3><p>[^<]*<a href="#d-when-a-claim-is-refused">Done 2026-12-25/.test(page) && D.renderHTML('en', NOW).includes('id="d-when-a-claim-is-refused"'), 'ROADMAP marks step 31 done and links the when-a-claim-is-refused dissection that renders');
 ok(/<div class="n">Step 32<\/div><h3>Reading a policy before you sign<\/h3><p>[^<]*<a href="#d-reading-a-policy-before-you-sign">Done 2026-12-25/.test(page) && D.renderHTML('en', NOW).includes('id="d-reading-a-policy-before-you-sign"'), 'ROADMAP marks step 32 done and links the reading-a-policy-before-you-sign dissection that renders');
-ok(/<div class="n">Step 33<\/div><h3>Checking your cover each year<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 33 (checking your cover each year) as the one next step');
+ok(/<div class="n">Step 33<\/div><h3>Checking your cover each year<\/h3><p>[^<]*<a href="#d-checking-your-cover-each-year">Done 2026-12-25/.test(page) && D.renderHTML('en', NOW).includes('id="d-checking-your-cover-each-year"'), 'ROADMAP marks step 33 done and links the checking-your-cover-each-year dissection that renders');
+ok(/<div class="n">Step 34<\/div><h3>Who you are buying from<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 34 (who you are buying from) as the one next step');
 ok(/Roadmap step 8 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第八步已完成（2026-12-08）/.test(L.k13[1]) && /step 9, lapse in real data|step 9 done/.test(L.k13[0]) && !/Next: step 8/.test(L.k13[0]), 'STATUS records step 8 done');
 ok(/Roadmap step 9 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第九步已完成（2026-12-08）/.test(L.k13[1]) && /step 10, what a lapse costs|step 10 done/.test(L.k13[0]) && !/Next: step 9/.test(L.k13[0]), 'STATUS records step 9 done');
 ok(/Roadmap step 10 done \(2026-12-09\)/.test(L.k13[0]) && /路線圖第十步已完成（2026-12-09）/.test(L.k13[1]) && !/Next: step 10/.test(L.k13[0]) && !/下一步：第十步/.test(L.k13[1]), 'STATUS records step 10 done');
@@ -1544,7 +1580,9 @@ ok(/Roadmap step 28 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第二十�
 ok(/Roadmap step 29 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第二十九步已完成（2026-12-25）/.test(L.k13[1]) && !/Next: step 29/.test(L.k13[0]) && !/下一步：第二十九步/.test(L.k13[1]) && /Ask what ends on the last day of work; do not cancel old cover before the replacement has started/.test(L.k13[0]) && /問清楚返工最後一日有啲乜會完；新保障未開始之前，唔好取消舊保障/.test(L.k13[1]), 'STATUS records step 29 done (ask what ends, replacement first)');
 ok(/Roadmap step 30 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第三十步已完成（2026-12-25）/.test(L.k13[1]) && /Tell the insurer everything the form asks; do not cancel old cover before the replacement has started/.test(L.k13[0]) && /張表問到嘅，全部照講；新保障未開始之前，唔好取消舊保障/.test(L.k13[1]), 'STATUS records step 30 done (tell everything, replacement first)');
 ok(/Roadmap step 31 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第三十一步已完成（2026-12-25）/.test(L.k13[1]) && !/Next: step 31/.test(L.k13[0]) && !/下一步：第三十一步/.test(L.k13[1]) && /Ask for the reason in writing; write down the deadline the same day/.test(L.k13[0]) && /叫佢書面講原因；即日寫低限期/.test(L.k13[1]), 'STATUS records step 31 done (reason in writing, deadline the same day)');
-ok(/Roadmap step 32 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第三十二步已完成（2026-12-25）/.test(L.k13[1]) && /Next: step 33, checking your cover each year/.test(L.k13[0]) && /下一步：第三十三步，每年檢查一次保障/.test(L.k13[1]) && !/Next: step 32/.test(L.k13[0]) && !/下一步：第三十二步/.test(L.k13[1]) && /Read it inside the cooling-off period; get promises in writing/.test(L.k13[0]) && /冷靜期內睇晒佢；承諾要寫低/.test(L.k13[1]), 'STATUS records step 32 done (read in time, promises in writing) and names step 33');
+ok(/Roadmap step 32 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第三十二步已完成（2026-12-25）/.test(L.k13[1]) && !/Next: step 32/.test(L.k13[0]) && !/下一步：第三十二步/.test(L.k13[1]) && /Read it inside the cooling-off period; get promises in writing/.test(L.k13[0]) && /冷靜期內睇晒佢；承諾要寫低/.test(L.k13[1]), 'STATUS records step 32 done (read in time, promises in writing)');
+ok(/Roadmap step 33 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第三十三步已完成（2026-12-25）/.test(L.k13[1]) && /Next: step 34, who you are buying from/.test(L.k13[0]) && /下一步：第三十四步，邊個賣保險俾你/.test(L.k13[1]) && !/Next: step 33/.test(L.k13[0]) && !/下一步：第三十三步/.test(L.k13[1]) && /Most years the right answer is to change nothing; do not cancel old cover before the replacement has started/.test(L.k13[0]) && /正確答案係乜都唔改；新保障未開始之前，唔好取消舊保障/.test(L.k13[1]), 'STATUS records step 33 done (change nothing is fine, replacement first) and names step 34');
+ok(/checking your cover each year/.test(L.k7[0]) && /每年檢查一次保障/.test(L.k7[1]), 'STATUS headline (k7) names checking your cover each year, EN + 繁中');
 ok(/reading a policy before you sign/.test(L.k7[0]) && /簽之前點樣睇一份保單/.test(L.k7[1]), 'STATUS headline (k7) names reading a policy before you sign, EN + 繁中');
 ok(/when you already have an illness/.test(L.k7[0]) && /本身已經有病/.test(L.k7[1]), 'STATUS headline (k7) names when you already have an illness, EN + 繁中');
 ok(/when you stop working/.test(L.k7[0]) && /退休嗰陣/.test(L.k7[1]), 'STATUS headline (k7) names when you stop working, EN + 繁中');
@@ -1569,7 +1607,7 @@ ok(/what comes back as claims/.test(L.k7[0]) && /索償攞返幾多/.test(L.k7[1
 ok(/what a lapse costs/.test(L.k7[0]) && /斷供代價/.test(L.k7[1]), 'STATUS headline (k7) names what a lapse costs, EN + 繁中');
 ok(/lapse tables/.test(L.k7[0]) && /斷供數據表/.test(L.k7[1]), 'STATUS headline (k7) names the lapse tables, EN + 繁中');
 ok(/what commission costs in total/.test(L.k7[0]) && /佣金總共幾多錢/.test(L.k7[1]), 'STATUS headline (k7) names the commission totals, EN + 繁中');
-{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /step 9 \(lapse in real data\) is done/.test(rm) && /step 10 \(what a lapse costs\) is done/.test(rm) && /step 11 \(what comes back as claims\) is done/.test(rm) && /step 12 \(where the rest goes\) is done/.test(rm) && /step 13 \(if the insurer fails\) is done/.test(rm) && /step 14 \(bonuses promised and paid\) is done/.test(rm) && /step 15 \(switching policies\) is done/.test(rm) && /step 16 \(borrowing against a policy\) is done/.test(rm) && /step 17 \(premium financing\) is done/.test(rm) && /step 18 \(keeping cover when money is tight\) is done/.test(rm) && /step 19 \(finding and claiming a policy after a death\) is done/.test(rm) && /step 20 \(cover through work\) is done/.test(rm) && /step 21 \(what public cover already gives\) is done/.test(rm) && /step 22 \(insurance and tax\) is done/.test(rm) && /step 23 \(moving with a policy\) is done/.test(rm) && /step 24 \(when parents grow old\) is done/.test(rm) && /step 25 \(cover for a child\) is done/.test(rm) && /step 26 \(when a marriage ends\) is done/.test(rm) && /step 27 \(when you work for yourself\) is done/.test(rm) && /step 28 \(when you take a mortgage\) is done/.test(rm) && /step 29 \(when you stop working\) is done/.test(rm) && /step 30 \(when you already have an illness\) is done/.test(rm) && /step 31 \(when a claim is refused\) is done/.test(rm) && /step 32 \(reading a policy before you sign\) is done/.test(rm) && /next is step 33/.test(rm) && !/next is step 32/.test(rm), 'README Status line matches STATUS (step 32 done, step 33 next)'); }
+{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /step 9 \(lapse in real data\) is done/.test(rm) && /step 10 \(what a lapse costs\) is done/.test(rm) && /step 11 \(what comes back as claims\) is done/.test(rm) && /step 12 \(where the rest goes\) is done/.test(rm) && /step 13 \(if the insurer fails\) is done/.test(rm) && /step 14 \(bonuses promised and paid\) is done/.test(rm) && /step 15 \(switching policies\) is done/.test(rm) && /step 16 \(borrowing against a policy\) is done/.test(rm) && /step 17 \(premium financing\) is done/.test(rm) && /step 18 \(keeping cover when money is tight\) is done/.test(rm) && /step 19 \(finding and claiming a policy after a death\) is done/.test(rm) && /step 20 \(cover through work\) is done/.test(rm) && /step 21 \(what public cover already gives\) is done/.test(rm) && /step 22 \(insurance and tax\) is done/.test(rm) && /step 23 \(moving with a policy\) is done/.test(rm) && /step 24 \(when parents grow old\) is done/.test(rm) && /step 25 \(cover for a child\) is done/.test(rm) && /step 26 \(when a marriage ends\) is done/.test(rm) && /step 27 \(when you work for yourself\) is done/.test(rm) && /step 28 \(when you take a mortgage\) is done/.test(rm) && /step 29 \(when you stop working\) is done/.test(rm) && /step 30 \(when you already have an illness\) is done/.test(rm) && /step 31 \(when a claim is refused\) is done/.test(rm) && /step 32 \(reading a policy before you sign\) is done/.test(rm) && /step 33 \(checking your cover each year\) is done/.test(rm) && /next is step 34/.test(rm) && !/next is step 33/.test(rm), 'README Status line matches STATUS (step 33 done, step 34 next)'); }
 ok(/step 6 done \(2026-12-07\)/.test(L.k13[0]) && /第六步已完成/.test(L.k13[1]) && /step 7 done \(2026-12-08\)/.test(L.k13[0]) && /第七步已完成（2026-12-08）/.test(L.k13[1]) && /step 8, money flows part 2/.test(L.k13[0]) && /第八步，錢點流第二部分/.test(L.k13[1]) && !/Next: step 7/.test(L.k13[0]), 'STATUS records step 7 done and names step 8');
 { const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 6 \(real data, part 2\) is done/.test(rm) && /step 7 \(money flows\) is done/.test(rm), 'README Status line matches STATUS (step 7 done)'); }
 ok(/step 4 \(the teaching calculator\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /step 5 \(real data\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 5 done)');
@@ -1681,14 +1719,14 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
     return { els, texts, mounts, replaced, calcs, doc: ctx.document };
   };
   const en = boot('', '', {});
-  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The thirty-six dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
+  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The thirty-seven dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
   ok(en.els['b-en'].attrs['aria-pressed'] === 'true' && en.els['b-zh'].attrs['aria-pressed'] === 'false', 'language buttons report aria-pressed');
   ok(en.els.dx.innerHTML === D.renderHTML('en', NOW), 'page renders the pack into #dx');
   ok(en.mounts.length === 1 && en.mounts[0].l === 'en' && en.mounts[0].rows.length === PACK && en.mounts[0].rows[0].title === D.live(NOW)[0].en.title && Object.keys(en.mounts[0].rows[0]).join() === 'id,title', 'Space mounts with id + title rows from the live pack');
   ok(en.replaced.length === 0, 'boot does not rewrite the URL');
   ok(en.calcs.length === 1 && en.calcs[0].node === en.els.calc && en.calcs[0].spNode === en.els.sp && en.calcs[0].l === 'en' && en.calcs[0].deps.D === D && en.calcs[0].deps.SP === en.calcs[0].deps.SP && en.calcs[0].deps.SP.mount, 'page mounts the calculator into #calc, reading #sp, with the pack\'s method');
   const zh = boot('?lang=zh', '#d-term-vs-whole', {});
-  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '三十六篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
+  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '三十七篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
   ok(zh.els['d-term-vs-whole'].scrolled, '#d-<id> deep link scrolls into view');
   ok(zh.els['d-term-vs-whole'].more.open && !en.els['d-term-vs-whole'].more.open, '#d-<id> deep link opens that card\'s full text (T17: closed by default)');
   ok(boot('?lang=fr', '', {}).doc.documentElement.lang === 'en', 'unknown ?lang= falls back to English');
@@ -1828,8 +1866,9 @@ async function live() {
   }
   { const r = await rfetch(SHARED_URL + '?v=' + Date.now(), { cache: 'no-store' }); const b = Buffer.from(await r.arrayBuffer());
     ok(r.status === 200 && md5(b) === SHARED_MD5, 'live shared Dawn Space ' + r.status + ' md5 ' + md5(b) + ' == pinned ' + SHARED_MD5); }
+  const jobs = [], job = f => jobs.push(f); // each step below re-reads its own sources, so the steps run side by side
   // step 5: re-read the official tables the pack quotes; a revision there turns this red until the pack is re-checked
-  {
+  job(async () => {
     const R = D.REAL_DATA;
     const r = await rfetch('https://www.censtatd.gov.hk/api/get.php?id=115-01021&lang=en&full_series=1', { cache: 'no-store' });
     const ds = r.ok ? (await r.json()).dataSet || [] : [];
@@ -1855,10 +1894,10 @@ async function live() {
       let st = 0; for (let i = 0; i < 3 && st !== 200; i++) { try { st = (await fetch(s.url, { headers: { 'User-Agent': 'Mozilla/5.0' } })).status; } catch (e) {} }
       ok(st === 200, 'live step-5 source ' + s.id + ' answers 200: ' + st);
     }
-  }
+  });
   // step 6: re-read the medical-cost tables (C&SD API, Statistics Canada WDS, Health Bureau CSV) and pin the reports'
   // PDFs by MD5 — a revised table or a re-issued report turns this red until the pack is re-checked.
-  {
+  job(async () => {
     const R = D.REAL_DATA;
     const r = await rfetch('https://www.censtatd.gov.hk/api/get.php?id=510-60003&lang=en&full_series=1', { cache: 'no-store' });
     const ds = r.ok ? (await r.json()).dataSet || [] : [];
@@ -1889,11 +1928,11 @@ async function live() {
     for (const id of ['csdCpi', 'dha']) { const s = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []).find(x => x.id === id);
       let st = 0; for (let k = 0; k < 3 && st !== 200; k++) { try { st = (await fetch(s.url)).status; } catch (e) {} }
       ok(st === 200, 'live step-6 source ' + id + ' answers 200: ' + st); }
-  }
+  });
   // step 7: the rules on how sellers are paid. The Alberta regulation, the Alberta form and the CCIR guidance are pinned by MD5 as
   // read 2026-12-08 (an amended regulation or re-issued guidance turns this red until re-read). DLA Piper refuses automated
   // clients (HTTP 429, seen 2026-12-08); a 200 or 429 means the page is there, anything else is a dead citation.
-  {
+  job(async () => {
     const all = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []);
     for (const [id, want] of [['abIaar', 'e44a152c6bfe1ad549db80ef3b3943a0'], ['abForm', 'b4c675e938f31d6c6bf058f0124cf236'], ['ccirFtc', 'c3b16ae5e84a4b89dc5180ee987b8bbe']]) {
       const s = all.find(x => x.id === id);
@@ -1903,10 +1942,10 @@ async function live() {
     const s = all.find(x => x.id === 'dlaIa');
     let st = 0; for (let k = 0; k < 3 && st !== 200 && st !== 429; k++) { try { st = (await fetch(s.url, { headers: { 'User-Agent': 'Mozilla/5.0' } })).status; } catch (e) {} }
     ok(st === 200 || st === 429, 'live step-7 source dlaIa answers (200, or 429 = refuses bots): ' + st);
-  }
+  });
   // step 8: what commission costs in total. Statistics Canada 33-10-0227-01 re-read through WDS (a revised quarter turns this red
   // until the pack is re-checked); the Hang Seng Insurance 2025 audited statements pinned by MD5 as read 2026-12-08.
-  {
+  job(async () => {
     const c = D.REAL_DATA.caComm;
     const w = await rfetch('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([c.vectors.commissions, c.vectors.revenue].map(v => ({ vectorId: v, latestN: 16 }))) });
     const wj = w.ok ? await w.json() : [];
@@ -1917,11 +1956,11 @@ async function live() {
     const s = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []).find(x => x.id === 'hsic'), want = '093c40e277251ea87edb0a5624723fdb';
     let st = 0, h = ''; for (let k = 0; k < 3 && st !== 200; k++) { try { const x = await fetch(s.url, { cache: 'no-store', headers: { 'User-Agent': 'Mozilla/5.0' } }); st = x.status; if (x.ok) h = md5(Buffer.from(await x.arrayBuffer())); } catch (e) {} }
     ok(st === 200 && h === want, 'live step-8 source hsic answers 200 (' + st + ') and is the copy read 2026-12-08 (md5 ' + h + ')');
-  }
+  });
   // step 9: lapse in real data. The IA's three 2024 CSVs are re-read through data.gov.hk's archive API (list-file-versions, then
   // get-file) and pinned by MD5 as read 2026-12-08; the lapse table is parsed and must still hold the block's values. The CIA / SOA
   // study PDF is pinned by MD5. A re-archived file, or a moved PDF, turns this red until the pack is re-checked.
-  {
+  job(async () => {
     const h = D.REAL_DATA.hkLapse, api = 'https://api.data.gov.hk/v1/historical-archive/';
     for (const [k, f] of Object.entries(h.files)) {
       let body = null, ts = [];
@@ -1981,11 +2020,11 @@ async function live() {
       let st3 = 0; for (let k = 0; k < 3 && st3 !== 200; k++) { try { st3 = (await fetch(ab.url, { headers: { 'User-Agent': 'Mozilla/5.0' } })).status; } catch (e) {} }
       ok(st3 === 200, 'live step-10 source abActLapse (Alberta Insurance Act PDF) answers 200: ' + st3);
     }
-  }
+  });
   // step 11: what comes back as claims. The two pinned IA files (IF, Lapse) are re-read through the data.gov.hk archive; every
   // block row's premium and payment columns must still read the same, and the IF file's own "Total" premiums must equal the block's
   // sum (no row left out). Statistics Canada's claims / reserves / investment vectors are re-read through WDS.
-  {
+  job(async () => {
     const h = D.REAL_DATA.hkClaims, L9 = D.REAL_DATA.hkLapse, api = 'https://api.data.gov.hk/v1/historical-archive/';
     const read = async f => { for (let i = 0; i < 3; i++) { try {
       const g = await fetch(api + 'get-file?url=' + encodeURIComponent(f.url) + '&time=' + f.archived, { cache: 'no-store' });
@@ -2010,12 +2049,12 @@ async function live() {
     const val = (v, q) => { const o = wj.find(x => x.object && x.object.vectorId === v); const pt = o && o.object.vectorDataPoint.find(p => p.refPer === q); return pt ? pt.value : undefined; };
     for (const k of ['claims', 'reserves', 'investment'])
       ok(D.REAL_DATA.caComm.quarters.every((q, i) => val(c.vectors[k], q) === c[k][i]), 'live Statistics Canada ' + c.table + ' ' + k + ' ' + c.period + ' == pack: ' + D.REAL_DATA.caComm.quarters.map(q => val(c.vectors[k], q)).join(','));
-  }
+  });
   // step 12: where the rest goes. The IA's industry balance sheet (XLSX) is re-read through the data.gov.hk archive: the latest
   // archived version must still be the one read and its bytes must match the md5 pin (the values live in the block; a re-issued file
   // turns this red until re-read). Its 2025 quarters are pinned as not yet archived (red when they arrive). The seven new Statistics
   // Canada vectors are re-read through WDS.
-  {
+  job(async () => {
     const h = D.REAL_DATA.hkFin, api = 'https://api.data.gov.hk/v1/historical-archive/';
     const end = new Date(Date.now() - 2 * 864e5 + 8 * 36e5).toISOString().slice(0, 10).replace(/-/g, '');
     const versions = async u => { for (let i = 0; i < 3; i++) { try { const v = await (await fetch(api + 'list-file-versions?url=' + encodeURIComponent(u) + '&start=20180101&end=' + end, { cache: 'no-store' })).json(); if (v && 'version-count' in v) return v; } catch (e) {} } return null; };
@@ -2044,12 +2083,12 @@ async function live() {
       ok(qs.every((q, i) => val(c.vectors[k], q) === c[k][i]), 'live Statistics Canada ' + c.table + ' ' + k + ' ' + c.period + ' == pack: ' + qs.map(q => val(c.vectors[k], q)).join(','));
     for (const k of ['assets', 'insurance', 'segregated', 'equity'])
       ok(val(c.vectors[k], c.q4) === c[k], 'live Statistics Canada ' + c.table + ' ' + k + ' at ' + c.q4 + ' == pack: ' + val(c.vectors[k], c.q4));
-  }
+  });
   // step 13: if the insurer fails. Hong Kong law text is re-read from HKLII's latest consolidated versions of Cap. 41 / 41R (every
   // quoted phrase must still be there; Cap. 41 must still hold no protection scheme — red when a scheme is enacted: re-read the pack);
   // e-Legislation must answer. The four PDFs are pinned by MD5 (a re-issued file turns it red until re-read). The FSTB, OSFI and
   // Assuris pages must still state the quoted rules. OSFI's LCQ CSV is re-read: fiscal Q4 2025 values must be unchanged.
-  {
+  job(async () => {
     const all = D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []), S13 = id => all.find(x => x.id === id), R = D.REAL_DATA;
     const UA = { 'User-Agent': 'Mozilla/5.0' };
     const text = h => h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#8217;|&rsquo;/g, '’').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
@@ -2083,11 +2122,11 @@ async function live() {
     ok(Object.entries(got).every(([k, x]) => x === Q[k]), 'live OSFI LCQ Total Canadian Life Companies ' + Q.quarter + ' == pack: ' + JSON.stringify(got));
     const per = rows.filter(r => r[1] === Q.quarter && r[11] === P.total && r[6] === 'Canadian Life Companies' && !/^100000/.test(r[3]) && r[15] !== '').map(r => Number(r[15]));
     ok(per.length === Q.companies && Math.min(...per) === Q.lowest, 'live OSFI LCQ ' + Q.quarter + ': ' + per.length + ' Canadian life companies, lowest ' + Math.min(...per) + ' == pack');
-  }
+  });
   // step 14: AIA's fulfilment-ratio file re-read (md5 pinned; the tally recomputed by fulfilTally must equal the block); the
   // insurer, leaflet and consultancy PDFs pinned by md5; the law, OSFI and Equitable pages re-read for the quoted phrases; OSFI's
   // LF2 CSV (117 MB, streamed) re-read for the three dividend lines, fiscal Q4 2023–2025.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S14 = id => D.DISSECTIONS.find(x => x.id === 'bonuses-promised-and-paid').sources.find(x => x.id === id);
     const UA = { 'User-Agent': 'Mozilla/5.0' };
     const bytes = async u => { for (let k = 0; k < 3; k++) { try { const x = await fetch(u, { cache: 'no-store', headers: UA }); if (x.ok) return Buffer.from(await x.arrayBuffer()); } catch (e) {} } return null; };
@@ -2120,10 +2159,10 @@ async function live() {
     } catch (e) {} }
     const exp = {}; for (const y of [2023, 2024, 2025]) for (const [k, pt] of Object.entries(V.points)) exp[y + ':' + pt] = V.years[y][k];
     ok(Object.keys(exp).every(k => got[k] === exp[k]), 'live OSFI LF2 policyholder dividends (Total Canadian Life Companies, fiscal Q4 2023–2025) == pack: ' + JSON.stringify(got));
-  }
+  });
   // step 15: the replacement sources pinned by md5 (a new edition or consolidation turns this red: re-read it into the pack) —
   // HSBC Life's reprint of the IA leaflet + IFS-PR, the HKMA annex, AR 127/2001, the declaration and disclosure forms, AR 128/2001.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S15 = id => D.DISSECTIONS.find(x => x.id === 'switching-policies').sources.find(x => x.id === id);
     const get15 = async u => { for (let k = 0; k < 3; k++) { try { const x = await fetch(u, { cache: 'no-store', headers: { 'User-Agent': 'Mozilla/5.0' } }); if (x.ok) return Buffer.from(await x.arrayBuffer()); } catch (e) {} } return null; };
     for (const [id, want] of [['hsbcRepl', R.hkRepl.md5], ['hkmaRepl', R.hkmaRepl.md5], ['abRepl', R.abRepl.md5], ['abReplDecl', R.abDecl.md5], ['abForm', R.abForm.md5], ['abFpr', '1df3662d3fce0927e9127fcd13505fda']]) {
@@ -2134,11 +2173,11 @@ async function live() {
     ok(ia !== 200, 'live ia.org.hk GL27 still refuses automated reading (HTTP ' + ia + '); when this turns red, read GL27 itself and move the HK rule from reported to official');
     const act = await get15(S15('abAct').url);
     ok(!!act, 'live step-15 source abAct (Alberta Insurance Act PDF) answers 200');
-  }
+  });
   // step 16: borrowing against a policy. Hong Kong Life's form, Equitable's Q&A and OSFI's data dictionary pinned by md5 (a new
   // edition turns this red: re-read it into the pack); Sun Life HK's and Equitable's pages re-read for the quoted rates; OSFI's 10Q
   // CSV (80 MB, streamed) re-read for policy loans fiscal Q4 2014–2022 and 2022 total assets; the Alberta Act must answer.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S16 = id => D.DISSECTIONS.find(x => x.id === 'borrowing-against-a-policy').sources.find(x => x.id === id);
     const get16 = async (u, h) => { for (let k = 0; k < 3; k++) { try { const x = await fetch(u, { cache: 'no-store', headers: h || { 'User-Agent': 'Mozilla/5.0' } }); if (x.ok) return Buffer.from(await x.arrayBuffer()); } catch (e) {} } return null; };
     const text16 = b => b ? b.toString('utf8').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ') : '';
@@ -2165,11 +2204,11 @@ async function live() {
     ok(Object.entries(C.loans).every(([y, v]) => got[y] === v) && got.assets === C.assets2022, 'live OSFI 10Q Total Canadian Life Companies policy loans fiscal Q4 2014–2022 and 2022 total assets == pack: ' + JSON.stringify(got));
     const act = await get16(S16('abActLoan').url);
     ok(!!act, 'live step-16 source abActLoan (Alberta Insurance Act PDF) answers 200');
-  }
+  });
   // step 17: premium financing. Regulator PDFs, FCAC module and TD's guide pinned by md5 (a new edition turns this red: re-read it into
   // the pack); HKMA, HSBC, Canada Life and Equitable Bank pages re-read for the quoted words; three HIBOR months unchanged; ITA from XML.
   // Banks reissue their Key Facts Statements as rates move: a new edition is a NOTE (the figure names the edition it was read from).
-  {
+  job(async () => {
     const R = D.REAL_DATA, S17 = id => D.DISSECTIONS.find(x => x.id === 'premium-financing').sources.find(x => x.id === id).url;
     const get17 = async u => { for (let k = 0; k < 3; k++) { try { const x = await fetch(u, { cache: 'no-store', headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(45000) }); if (x.ok) return Buffer.from(await x.arrayBuffer()); } catch (e) {} } return null; };
     // www.canada.ca resets Node's connections (HTTP/2 stream error, 2026-12-25); plain curl reads the same public file
@@ -2196,11 +2235,11 @@ async function live() {
     ok(!!fprA && md5(fprA) === R.abPfLaw.fprMd5, 'live archived copy of AR 128/2001 is the one read 2026-12-25 (md5 ' + (fprA && md5(fprA)) + ')');
     const it = await justice(S17('itaIns'));
     ok((it.st === 200 || it.st === 403) && Object.values(R.caPfTax.quotes).every(q => it.body.includes(q)), 'live Justice Canada XML ' + it.act + ' (current to ' + it.current + ', page ' + it.st + ') still holds ITA s. 20(1)(e.2) as quoted');
-  }
+  });
   // step 18: keeping cover when money is tight. The Hong Kong PDFs and the Internet Archive's copy of the Alberta Act (read while the
   // King's Printer answered 503) pinned by md5; Canada Life's and the FCAC's pages re-read for the quoted words (canada.ca through
   // plain curl: it resets Node and any curl that calls itself Mozilla, 2026-12-25).
-  {
+  job(async () => {
     const R = D.REAL_DATA, S18 = id => D.DISSECTIONS.find(x => x.id === 'keeping-cover-when-money-is-tight').sources.find(x => x.id === id).url;
     const curl18 = (u, ua) => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(ua ? ['-A', ua] : []), '--retry', '2', '-m', '90', u], { encoding: 'buffer', maxBuffer: 32e6 }, (e, out) => res(e ? null : out)));
     const text18 = b => b ? b.toString('utf8').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#0?39;|&rsquo;|&#8217;|’/g, "'").replace(/\s+/g, ' ') : '';
@@ -2209,10 +2248,10 @@ async function live() {
     pins.forEach(([id, , want], i) => ok(!!bufs[i] && md5(bufs[i]) === want, 'live step-18 source ' + id + ' is the copy read 2026-12-25 (md5 ' + (bufs[i] && md5(bufs[i])) + ')'));
     ok(Object.values(R.caKeepCl.quotes).every(q => text18(cl).includes(q)), 'live Canada Life page still lists a lower base coverage and reduced paid-up, with the tax warnings');
     ok(text18(fc).includes(R.caKeepFcac.quote.replace(/’/g, "'")), 'live FCAC page still says term policies have no cash value');
-  }
+  });
   // step 19: finding and claiming a policy after a death. The two form PDFs pinned by md5; the insurers', OLHI's, FCAC's and Alberta's
   // pages and the three ordinances (HKLII) re-read for the quoted words; the archived Act (step 18's pin) re-read by the md5 above.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S19 = id => D.DISSECTIONS.find(x => x.id === 'finding-and-claiming-a-policy').sources.find(x => x.id === id).url;
     const curl19 = (u, ua) => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(ua ? ['-A', ua] : []), '--retry', '2', '-m', '60', u], { encoding: 'buffer', maxBuffer: 32e6 }, (e, out) => res(e ? null : out)));
     const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&rsquo;|&#8217;|’/g, "'").replace(/\s+/g, ' ');
@@ -2228,9 +2267,9 @@ async function live() {
     const un = text19(bodies[pk.indexOf('abUncl')]), U = R.abUnclaimed;
     ok(un.includes(U.quotes.row + ' ' + U.afterYears + ' ') && un.includes('within ' + U.claimYears + ' years') && un.includes('cannot be greater than ' + U.feeCapPct + '%'), 'live Alberta page still says ' + U.afterYears + ' years to abandonment, ' + U.claimYears + ' to claim, a locator fee of at most ' + U.feeCapPct + '%');
     if (!un.includes(U.items.toLocaleString('en-US'))) console.log('NOTE: Alberta has updated its unclaimed-property count since ' + U.asOf + ': re-read abUnclaimed');
-  }
+  });
   // step 20: cover through work. Six PDFs pinned by md5; four pages re-read for the quoted words and numbers; the archived Act is step 18's pin.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S20 = id => D.DISSECTIONS.find(x => x.id === 'cover-through-work').sources.find(x => x.id === id).url, n = v => v.toLocaleString('en-US').replace(/,/g, ' ');
     const curl20 = u => new Promise(res => require('child_process').execFile('curl', ['-sSfL', '-A', 'Mozilla/5.0', '--retry', '2', '-m', '60', u], { encoding: 'buffer', maxBuffer: 32e6 }, (e, out) => res(e ? null : out)));
     const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&rsquo;|&#8217;|’/g, "'").replace(/\s+/g, ' ');
@@ -2240,9 +2279,9 @@ async function live() {
     const [pdfs, bodies] = await Promise.all([Promise.all(pins.map(k => curl20(R[k].pdf || S20(R[k].src)))), Promise.all(pk.map(id => curl20(S20(id))))]);
     pins.forEach((k, i) => ok(!!pdfs[i] && md5(pdfs[i]) === R[k].md5, 'live step-20 source ' + R[k].src + ' is the copy read 2026-12-25 (md5 ' + (pdfs[i] && md5(pdfs[i])) + ')'));
     pk.forEach((id, i) => { const b = text20(bodies[i]), miss = pages[id].filter(q => !b.includes(flat(q))); ok(!miss.length, 'live step-20 page ' + id + ' still holds every quoted line' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
-  }
+  });
   // step 21: what public cover already gives. PDFs pinned by md5; pages re-read. A changed rule fails; a changed yearly amount prints a NOTE.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S21 = id => D.DISSECTIONS.find(x => x.id === 'what-public-cover-already-gives').sources.find(x => x.id === id).url;
     // www.canada.ca hangs on a browser User-Agent (2026-12-25); plain curl reads the same public page
     const curl21 = u => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(/canada\.ca/.test(u) ? [] : ['-A', 'Mozilla/5.0']), '--retry', '2', '-m', '40', u], { encoding: 'buffer', maxBuffer: 32e6 }, (e, out) => res(e ? null : out)));
@@ -2266,10 +2305,10 @@ async function live() {
     });
     const e = text21(ei); ok(e.includes('up to ' + R.caPubEiAmt.weeks + ' weeks') && e.includes(R.caPubEiAmt.pct + '% of your earnings'), 'live EI sickness page still says up to ' + R.caPubEiAmt.weeks + ' weeks at ' + R.caPubEiAmt.pct + '%');
     if (!was || md5(was) !== A.md5Was) console.log('NOTE: Alberta has withdrawn or changed the July 2026 AISH summary: drop the "until then" amounts from abPubAish');
-  }
+  });
   // step 22: insurance and tax. The rate table and the archived Alberta Act pinned by md5; pages, Cap. 112 (HKLII) and the Income Tax Act
   // (Justice Canada XML) re-read for the quoted words.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S22 = id => D.DISSECTIONS.find(x => x.id === 'insurance-and-tax').sources.find(x => x.id === id).url;
     const curl22 = u => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(/canada\.ca/.test(u) ? [] : ['-A', 'Mozilla/5.0']), '--retry', '2', '-m', '40', u], { encoding: 'buffer', maxBuffer: 32e6 }, (e, out) => res(e ? null : out)));
     const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&rsquo;|&#8217;|’/g, "'").replace(/\s+/g, ' ');
@@ -2283,10 +2322,10 @@ async function live() {
     rk.forEach((k, i) => { const b = text22(bodies[i]), miss = Object.values(R[k].quotes).concat(rules[k]).filter(q => !b.includes(flat(q))); ok(b.length > 500 && !miss.length, 'live step-22 page ' + R[k].src + ' still says its rules' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
     { const miss = Object.values(R.hkTaxLaw.quotes).filter(q => !law.body.includes(flat(q))); ok(!!law.id && !miss.length, 'live HKLII Cap. 112 (version ' + law.id + ', read ' + R.hkTaxLaw.version + ') still says it' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); ok(!!cite, 'live step-22 source hkCap112 (e-Legislation) answers'); }
     [['caTaxPolicy', ita], ['caTaxAccrual', acc]].forEach(([k, j]) => { const b = flat(j.body), miss = Object.values(R[k].quotes).filter(q => !b.includes(flat(q))); ok((j.st === 200 || j.st === 403) && !miss.length, 'live Income Tax Act ' + R[k].src + ' (page ' + j.st + ', XML current to ' + j.current + ') still says it' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
-  }
+  });
   // step 23: moving with a policy. Bowtie's provisions and the archived Alberta regulation pinned by md5 (the VHIS template is pinned in step 18);
   // pages and the Income Tax Act (Justice Canada XML) re-read for the quoted words and numbers.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S23 = id => D.DISSECTIONS.find(x => x.id === 'moving-with-a-policy').sources.find(x => x.id === id).url;
     const curl23 = u => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(/canada\.ca/.test(u) ? [] : ['-A', 'Mozilla/5.0']), '--retry', '2', '-m', '40', u], { encoding: 'buffer', maxBuffer: 32e6 }, (e, out) => res(e ? null : out)));
     const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;|&#8217;|’/g, "'").replace(/\s+/g, ' ');
@@ -2299,10 +2338,10 @@ async function live() {
     ok(!!reg && md5(reg) === R.abMoveReg.md5, 'live archived Alberta Health Care Insurance Regulation is the copy read 2026-12-25 (md5 ' + (reg && md5(reg)) + ')');
     rk.forEach((k, i) => { if (skipRefused(bodies[i], 'live step-23 page ' + R[k].src)) return; const b = text23(bodies[i]), miss = Object.values(R[k].quotes).concat(rules[k]).filter(q => !b.includes(flat(q))); ok(b.length > 500 && !miss.length, 'live step-23 page ' + R[k].src + ' still says its rules' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
     [['caMoveLaw', mv, ['during the 120-month period', 'for more than ' + R.caMoveLaw.months + ' months']], ['caMoveNonres', nr, []]].forEach(([k, j, more]) => { const b = flat(j.body), miss = Object.values(R[k].quotes).concat(more).filter(q => !b.includes(flat(q))); ok((j.st === 200 || j.st === 403) && !miss.length, 'live Income Tax Act ' + R[k].src + ' (page ' + j.st + ', XML current to ' + j.current + ') still says it' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
-  }
+  });
   // step 24: when parents grow old. Four PDFs pinned by md5 (the VHIS template and the allowance pamphlet are pinned in steps 18 and 21); pages re-read:
   // a changed rule fails, a changed yearly or quarterly amount prints a NOTE. The care home directory is counted again, whole.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S24 = id => D.DISSECTIONS.find(x => x.id === 'when-parents-grow-old').sources.find(x => x.id === id).url;
     const curl24 = u => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(/canada\.ca/.test(u) ? [] : ['-A', 'Mozilla/5.0']), '--retry', '2', '-m', '40', u], { encoding: 'buffer', maxBuffer: 32e6 }, (e, out) => res(e ? null : out)));
     const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;|&#8217;|’/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
@@ -2327,10 +2366,10 @@ async function live() {
     const priced = dir.fees.filter(f => f.length && f[f.length - 1] > 0), median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
     const lo = median(priced.map(f => f[0])), hi = median(priced.map(f => f[f.length - 1])), near = (a, b) => Math.abs(a / b - 1) <= 0.1;
     ok(dir.total > 0 && dir.fees.length === dir.total && near(lo, G.lowMedian) && near(hi, G.highMedian), 'live care home directory: every home counted (' + dir.fees.length + ' of ' + dir.total + ', read ' + G.homes + '), median fees ' + lo + ' to ' + hi + ' within a tenth of the block (' + G.lowMedian + ' to ' + G.highMedian + ')');
-  }
+  });
   // step 25: cover for a child. Two PDFs pinned by md5 (the VHIS template and Bowtie's price table are pinned in steps 18 and 24); the child's side of both life
   // tables re-read; pages re-read: a changed rule fails, a changed yearly amount prints a NOTE.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S25 = id => D.DISSECTIONS.find(x => x.id === 'cover-for-a-child').sources.find(x => x.id === id).url;
     const curl25 = (u, more = []) => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(/canada\.ca/.test(u) ? [] : ['-A', 'Mozilla/5.0']), '--retry', '2', '-m', '60', ...more, u], { encoding: 'buffer', maxBuffer: 64e6 }, (e, out) => res(e ? null : out)));
     const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;|&#8217;|’/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
@@ -2354,10 +2393,10 @@ async function live() {
       ok(b.length > 300 && !miss.length, 'live step-25 page ' + R[k].src + ' still says its rules' + (miss.length ? '; missing: ' + miss.join(' | ') : ''));
       const old = (amounts[k] || []).filter(x => !b.includes(x)); if (b && old.length) console.log('NOTE: ' + R[k].src + ' has new amounts (gone: ' + old.join(', ') + '): re-read ' + k);
     });
-  }
+  });
   // step 26: when a marriage ends. PDFs pinned by md5 (the Insurance Act and the staff handbook keep their owners' pins); four ordinances re-read through
   // HKLII, two federal texts through Justice Canada's XML, both divorce tables and the pages re-read; a newer year of divorces prints a NOTE.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S26 = id => D.DISSECTIONS.find(x => x.id === 'when-a-marriage-ends').sources.find(x => x.id === id).url;
     const curl26 = (u, more = []) => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(/canada\.ca/.test(u) ? [] : ['-A', 'Mozilla/5.0']), '--retry', '2', '-m', '60', ...more, u], { encoding: 'buffer', maxBuffer: 64e6 }, (e, out) => res(e ? null : out)));
     const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;|&#8217;|’/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
@@ -2382,10 +2421,10 @@ async function live() {
     const pts = ((((json(ab) || [])[0] || {}).object || {}).vectorDataPoint || []), div = y => (pts.find(p => p.refPer === y + '-01-01') || {}).value;
     ok(div(A.year) === A.divorces && div(A.wasYear) === A.was, 'live Statistics Canada 39-10-0051-01 Alberta divorces ' + A.wasYear + ', ' + A.year + ' == pack: ' + div(A.wasYear) + ', ' + div(A.year));
     if (ds.some(x => +x.period > H.year) || pts.some(p => p.refPer > A.year + '-01-01')) console.log('NOTE: a newer year of divorces is out: re-read hkSplitCount / abSplitCount');
-  }
+  });
   // step 27: when you work for yourself. Two PDFs pinned by md5; both counts and the pages re-read. A quoted word that is gone fails; a yearly amount that is
   // gone, or a newer year of either count, prints a NOTE to re-read the block (EI, CPP and WCB amounts move each January).
-  {
+  job(async () => {
     const R = D.REAL_DATA, S27 = id => D.DISSECTIONS.find(x => x.id === 'when-you-work-for-yourself').sources.find(x => x.id === id).url, n = v => v.toLocaleString('en-US');
     const curl27 = (u, more = []) => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(/canada\.ca/.test(u) ? [] : ['-A', 'Mozilla/5.0']), '--retry', '2', '-m', '60', ...more, u], { encoding: 'buffer', maxBuffer: 64e6 }, (e, out) => res(e ? null : out)));
     const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;|&#8217;|’/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
@@ -2408,10 +2447,10 @@ async function live() {
     const series = v => ((((json(ab) || []).find(x => x.object && x.object.vectorId === v) || {}).object || {}).vectorDataPoint || []), av = v => { const p = series(v).find(x => x.refPer === A.year + '-01-01'); return p && Math.round(p.value * 1000); };
     ok(av(A.vector) === A.self && av(A.allVector) === A.all, 'live Statistics Canada 14-10-0027-01 Alberta self-employed ' + A.year + ' == pack: ' + av(A.vector) + ' of ' + av(A.allVector));
     if (rows.some(r => +r.period > H.year) || series(A.vector).some(p => p.refPer > A.year + '-01-01')) console.log('NOTE: a newer year of self-employment is out: re-read hkOwnCount / abOwnCount');
-  }
+  });
   // step 28: when you take a mortgage. Three PDFs pinned by md5; Alberta's census count, Cap. 10 s. 64 (HKLII) and the pages re-read. A quoted word that is
   // gone fails; a quoted amount that is gone, or a newer version of Cap. 10, prints a NOTE to re-read the block.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S28 = id => D.DISSECTIONS.find(x => x.id === 'when-you-take-a-mortgage').sources.find(x => x.id === id).url;
     const curl28 = (u, more = []) => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(/www\.canada\.ca/.test(u) ? [] : ['-A', 'Mozilla/5.0']), '--retry', '2', '-m', '60', ...more, u], { encoding: 'buffer', maxBuffer: 64e6 }, (e, out) => res(e ? null : out)));
     const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;|&#8217;|’/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
@@ -2430,8 +2469,9 @@ async function live() {
     if (law.id && law.id !== R.hkMortLaw.version) console.log('NOTE: Cap. 10 has a newer version (' + law.id + '): re-read s. 64 and hkMortLaw');
     const val = c => { const x = (json(ab) || []).find(o => o.object && o.object.coordinate === c), p = x && x.object.vectorDataPoint[0]; return p && p.value; };
     ok(val(A.coords.withLoan) === A.withLoan && val(A.coords.owners) === A.owners, 'live Statistics Canada 98-10-0255-01 Alberta owners with a mortgage == pack: ' + val(A.coords.withLoan) + ' of ' + val(A.coords.owners));
-  }
+  });
   // bridges: the sibling anchors the Space links to must exist on the live sibling sites
+  job(async () => {
   const get = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' }); if (r.ok) return await r.text(); } catch (e) {} } return ''; };
   for (const b of require('./space.js').BRIDGES) {
     const body = await get(b.url.split('#')[0]);
@@ -2442,10 +2482,11 @@ async function live() {
     }
     ok(found, 'live bridge ' + b.id + ': #' + b.anchor + ' exists at ' + b.url);
   }
+  });
   // step 29: when you stop working. Both labour-force counts and every page with its own block re-read; the reused PDFs and pages (AIA, VHIS, Bowtie, the
   // Alberta staff plan, PolicyMe, SWD, OAS amounts, Coverage for Seniors) are re-read by their owners' steps. A quoted word that is gone fails; an amount
   // that is gone, or a newer year, prints a NOTE.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S29 = id => D.DISSECTIONS.find(x => x.id === 'when-you-stop-working').sources.find(x => x.id === id).url;
     const curl29 = (u, more = []) => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(/www\.canada\.ca/.test(u) ? [] : ['-A', 'Mozilla/5.0']), '--retry', '2', '-m', '60', ...more, u], { encoding: 'buffer', maxBuffer: 64e6 }, (e, out) => res(e ? null : out)));
     const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;|&#8217;|’/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
@@ -2465,11 +2506,11 @@ async function live() {
     const pts = co => { const x = (json(ab) || []).find(o => o.object && o.object.coordinate === co); return x ? x.object.vectorDataPoint : []; }, av = (co, y) => (pts(co).find(p => p.refPer === y + '-01-01') || {}).value;
     ok(Math.round(av(A.coords.force, A.year) * 1000) === A.force && av(A.coords.pct, A.year) === A.pct && Math.round(av(A.coords.force, A.wasYear) * 1000) === A.was && av(A.coords.pct, A.wasYear) === A.wasPct, 'live Statistics Canada 14-10-0327-01 Alberta labour force 65+ ' + A.wasYear + ', ' + A.year + ' == pack: ' + av(A.coords.force, A.wasYear) + ', ' + av(A.coords.force, A.year) + ' thousand');
     if (rows.some(x => +x.period > H.year) || pts(A.coords.force).some(p => p.refPer > A.year + '-01-01')) console.log('NOTE: a newer year of the labour force at 65 and over is out: re-read hkStopCount / abStopCount');
-  }
+  });
   // step 30: when you already have an illness. Three PDFs pinned by md5 (the VHIS template and the Alberta Act keep their owners' pins); Alberta's counts,
   // Cap. 487 s. 52 (HKLII), the Genetic Non-Discrimination Act (Justice Canada XML) and the pages re-read. A quoted word that is gone fails; an amount that
   // is gone, or a newer year or version, prints a NOTE.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S30 = id => D.DISSECTIONS.find(x => x.id === 'when-you-already-have-an-illness').sources.find(x => x.id === id).url;
     const curl30 = (u, more = []) => new Promise(res => require('child_process').execFile('curl', ['-sSfL', '-A', 'Mozilla/5.0', '--retry', '2', '-m', '60', ...more, u], { encoding: 'buffer', maxBuffer: 64e6 }, (e, out) => res(e ? null : out)));
     const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;|&#8217;|’/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
@@ -2492,11 +2533,11 @@ async function live() {
     const pts = co => { const x = (json(ab) || []).find(o => o.object && o.object.coordinate === co); return x ? x.object.vectorDataPoint : []; }, av = k => (pts(A.coords[k]).find(p => p.refPer === A.year + '-01-01') || {}).value;
     ok(['bp', 'bpPct', 'dm', 'dmPct'].every(k => av(k) === A[k]), 'live Statistics Canada 13-10-0905-01 Alberta high blood pressure and diabetes ' + A.year + ' == pack: ' + ['bp', 'bpPct', 'dm', 'dmPct'].map(av).join(', '));
     if (pts(A.coords.bp).some(p => p.refPer > A.year + '-01-01')) console.log('NOTE: a newer year of Alberta’s health indicators is out: re-read abIllCount');
-  }
+  });
   // step 31: when a claim is refused. The insurers' code pinned by md5 (the VHIS template, the Alberta Act, AR 128/2001 and the two annual reports keep
   // their owners' pins, Cap. 347 step 19's re-read); the bureau, court, Alberta and OLHI pages re-read. A quoted word that is gone fails; an amount that
   // is gone prints a NOTE. icb.org.hk answers 406 to the user agent "Mozilla/5.0", so it is read with curl's own.
-  {
+  job(async () => {
     const R = D.REAL_DATA, S31 = id => D.DISSECTIONS.find(x => x.id === 'when-a-claim-is-refused').sources.find(x => x.id === id).url;
     const curl31 = u => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(/icb\.org\.hk/.test(u) ? [] : ['-A', 'Mozilla/5.0']), '--retry', '2', '-m', '60', u], { encoding: 'buffer', maxBuffer: 64e6 }, (e, out) => res(e ? null : out)));
     const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;|&#8217;|’/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
@@ -2511,9 +2552,14 @@ async function live() {
       ok(b.length > 500 && !miss.length, 'live step-31 page ' + R[k].src + ' still says its rules' + (miss.length ? '; missing: ' + miss.join(' | ') : ''));
       if (b && old.length) console.log('NOTE: ' + R[k].src + ' has new amounts (gone: ' + old.join(', ') + '): re-read ' + k);
     });
-  }
+  });
   // step 32: reading a policy before you sign. The four PDFs keep their owners' pins (steps 17, 18 and 31); the IFEC and FCAC pages are re-read here.
-  await live32();
+  job(live32);
+  // step 33: checking your cover each year. The three PDFs keep their owners' pins (steps 18 and 31); the IFEC and FCAC pages are re-read here.
+  job(live33);
+  // Four at a time: the blocks share nothing but the counters. One block that throws is one FAIL; the others still run.
+  const work = async () => { while (jobs.length) { const f = jobs.shift(); try { await f(); } catch (e) { ok(false, 'live: ' + e.message); } } };
+  await Promise.all([work(), work(), work(), work()]);
 }
 async function live32() {
   const R = D.REAL_DATA, S32 = id => D.DISSECTIONS.find(x => x.id === 'reading-a-policy-before-you-sign').sources.find(x => x.id === id).url;
@@ -2528,8 +2574,18 @@ async function live32() {
     if (b && old.length) console.log('NOTE: ' + R[k].src + ' has new amounts (gone: ' + old.join(', ') + '): re-read ' + k);
   });
 }
+async function live33() {
+  const R = D.REAL_DATA, S33 = id => D.DISSECTIONS.find(x => x.id === 'checking-your-cover-each-year').sources.find(x => x.id === id).url;
+  const curl33 = u => new Promise(res => require('child_process').execFile('curl', ['-sSfL', '--retry', '2', '-m', '40', u], { encoding: 'utf8', maxBuffer: 64e6 }, (e, out) => res(e ? '' : out)));
+  const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;|&#8217;|’/g, "'").replace(/\s+/g, ' ');
+  const ks = ['hkYearHabit', 'hkYearFit', 'caYearName', 'caYearFcac'], bodies = await Promise.all(ks.map(k => curl33(S33(R[k].src))));
+  ks.forEach((k, i) => {
+    const b = flat(bodies[i].replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')), miss = Object.values(R[k].quotes).filter(q => !b.includes(flat(q)));
+    ok(b.length > 500 && !miss.length, 'live step-33 page ' + R[k].src + ' still says its rules' + (miss.length ? '; missing: ' + miss.join(' | ') : ''));
+  });
+}
 
-botCheckSeam().catch(e => ok(false, 'bot check: ' + e.message)).then(() => process.argv.includes('--live') ? live() : process.argv.includes('--live32') ? live32() : null).catch(e => ok(false, 'live: ' + e.message)).then(() => {
+botCheckSeam().catch(e => ok(false, 'bot check: ' + e.message)).then(() => process.argv.includes('--live') ? live() : process.argv.includes('--live32') ? live32() : process.argv.includes('--live33') ? live33() : null).catch(e => ok(false, 'live: ' + e.message)).then(() => {
   console.log(passed + ' passed, ' + failed + ' failed' + (knownBugs ? ', ' + knownBugs + ' known bugs (not failing)' : '') + (refusedPages.length ? ', ' + refusedPages.length + ' pages refused, not re-read' : ''));
   process.exit(failed ? 1 : 0);
 });
