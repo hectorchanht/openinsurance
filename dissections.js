@@ -42,9 +42,9 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
-               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com'],
+               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk']
   };
 
@@ -380,6 +380,23 @@
     abHcia:   { url: 'https://kings-printer.alberta.ca/documents/Acts/A20.pdf', kind: 'official', title: 'Alberta Health Care Insurance Act, RSA 2000 c A-20 (King’s Printer, current as of 1 Oct 2026; read in the Internet Archive’s copy of 14 Dec 2026) — ss. 26, 77' },
     caDentalAb: { url: 'https://www.canada.ca/en/services/benefits/dental/dental-care-plan/providers/fact-sheet-ab.html', kind: 'official', title: 'Government of Canada — Canadian Dental Care Plan and Alberta’s dental programs: who pays first (page, read 2026-12-25)' },
     fcacHealth: { url: 'https://www.canada.ca/en/financial-consumer-agency/services/insurance/health.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Health insurance (page, read 2026-12-25)' },
+    // step 37: when a baby is coming
+    haBaby: { url: 'https://www.ha.org.hk/visitor/fees_and_charges.asp?lang=ENG', kind: 'official', title: 'Hospital Authority (Hong Kong) — Fees and Charges, with the Minimum Obstetric Package Charge for Non-eligible Persons (page, read 2026-12-25)' },
+    haAnte: { url: 'https://www.info.gov.hk/gia/general/202607/03/P2026070200739.htm', kind: 'official', title: 'Hong Kong Government — Antenatal service of the Department of Health’s Maternal and Child Health Centres to be integrated into the Hospital Authority in phases (press release, 3 Jul 2026)' },
+    ldMat: { url: 'https://www.labour.gov.hk/eng/public/wcp/MaternityProtection.pdf', kind: 'official', title: 'Labour Department (Hong Kong) — Maternity Protection (guide to the Employment Ordinance, PDF, January 2026)' },
+    ldPat: { url: 'https://www.labour.gov.hk/eng/public/wcp/ConciseGuide/07.pdf', kind: 'official', title: 'Labour Department (Hong Kong) — A Concise Guide to the Employment Ordinance, chapter 7: Paternity Leave (PDF)' },
+    csoBonus: { url: 'https://www.cso.gov.hk/newbornbabybonus/eng/index.htm', kind: 'official', title: 'Chief Secretary for Administration’s Office (Hong Kong) — Newborn Baby Bonus (page, read 2026-12-25)' },
+    tenBaby: { url: 'https://www.10life.com/en/blog/Compare-the-Maternity-Benefits-of-High-End-Medical-Insurance-Products?locale=en', kind: 'market', title: '10Life (comparison site) — What pregnancy insurance really covers (page updated 22 Oct 2025, data of April 2025)' },
+    fwdBaby: { url: 'https://www.fwd.com.hk/files/v3/assets/blta9d684affff23c8c/blt57517f74a89d5c63/one-n-all-medical-insurance-plan-en.pdf', kind: 'market', title: 'FWD Life (Hong Kong) — One-n-All Medical Insurance Plan (brochure PMH252AE2507, PDF): pregnancy complications' },
+    cignaBaby: { url: 'https://image2.comms.cigna.com/Web/CignaGHBIntl/%7Bb3bf7c5c-88fc-437d-809b-0716c00099c0%7D_CGHO_Hong_Kong_Product_Summary_EN_02_2025.pdf', kind: 'market', title: 'Cigna Worldwide General Insurance (Hong Kong) — Cigna Global Health Options, product summary (PDF, February 2025)' },
+    ahcipBaby: { url: 'https://www.alberta.ca/ahcip-what-is-covered', kind: 'official', title: 'Government of Alberta — Health care services covered in Alberta: doctors, hospital stays and rooms (page, read 2026-12-25)' },
+    ahsMidwife: { url: 'https://www.albertahealthservices.ca/info/Page15424.aspx', kind: 'official', title: 'Alberta Health Services — Midwifery Services in Alberta, information for Albertans (page, read 2026-12-25)' },
+    eiBaby: { url: 'https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/benefit-amount.html', kind: 'official', title: 'Government of Canada — EI maternity, adoption and parental benefits: How much you could receive (page of 16 Dec 2026)' },
+    eiBabyElig: { url: 'https://www.canada.ca/en/services/benefits/ei/ei-maternity-adoption-parental/eligibility.html', kind: 'official', title: 'Government of Canada — EI maternity, adoption and parental benefits: Do you qualify (page of 14 Dec 2026)' },
+    abLeave: { url: 'https://www.alberta.ca/maternity-parental-leave', kind: 'official', title: 'Government of Alberta — Employment standards: maternity and parental leave (page, read 2026-12-25)' },
+    abBirth: { url: 'https://www.alberta.ca/register-birth', kind: 'official', title: 'Government of Alberta — Register a birth (page, read 2026-12-25)' },
+    ahcipAdd: { url: 'https://www.alberta.ca/ahcip-update-status', kind: 'official', title: 'Government of Alberta — Alberta Health Care Insurance Plan, health card updates: adding a child (page, read 2026-12-25)' },
+    ahcipKid: { url: 'https://www.alberta.ca/ahcip-temporary-residents', kind: 'official', title: 'Government of Alberta — Health care coverage for temporary residents: children of parents not eligible (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1203,7 +1220,30 @@
     abTwoTell: { src: 'abNonGroup', read: '2026-12-25', quotes: { first: 'where private or other coverage is available, it pays first', tell: 'required to inform their pharmacy about all drug and supplemental health benefit coverage' } },
     caTwoDental: { src: 'caDental', read: '2026-12-25', quotes: { not: 'you cannot have access to private dental insurance or coverage', enroll: 'you decided not to enroll in it', part: 'it does not cover the full cost of your dental care' } },
     caTwoDentalAb: { src: 'caDentalAb', read: '2026-12-25', quotes: { first: 'The CDCP will be the primary payor for Alberta’s low-income health benefits programs', never: 'providers must not submit their claims to the CDCP' } },
-    caTwoCi: { src: 'fcacHealth', read: '2026-12-25', quotes: { lump: 'a one-time lump-sum payment if you’re diagnosed with a critical illness' } }
+    caTwoCi: { src: 'fcacHealth', read: '2026-12-25', quotes: { lump: 'a one-time lump-sum payment if you’re diagnosed with a critical illness' } },
+    // ---- step 37: when a baby is coming (read 2026-12-25) ----
+    // The child's own cover after birth stays in `cover-for-a-child`. Pins with another owner: the VHIS template's in `hkVhisGrace`, the scheme rules' in
+    // `hkOldRules`, the staff handbook's in `abGov`. The public ward's day charge stays in `hkPubFees`; the EI weekly maximum and hours in `caPubEiAmt` / `caPubEi`.
+    hkBabyFee: { src: 'haBaby', read: '2026-12-25', days: 3, booked: 74000, unbooked: 130000, quotes: { half: 'babies who cannot be discharged at the same time as their mothers are charged half the maintenance fees', stay: 'three days (two nights) of hospitalisation', refund: 'after payment of the minimum charge but before the delivery' } },
+    hkBabyAnte: { src: 'haAnte', read: '2026-12-25', from: '2026-07-06', quotes: { one: 'will provide one-stop antenatal services to all pregnant women planning to give birth in public hospitals', fees: 'will remain unchanged' } },
+    hkBabyLeave: { src: 'ldMat', read: '2026-12-25', md5: '399a9d9f7266a12b4c799dabe7915bfe', weeks: 14, after: 40, pct: 80, cap: 80000, quotes: { after: 'under a continuous contract for not less than 40 weeks', rate: 'four-fifths', job: 'An employer is prohibited from dismissing a pregnant employee' } },
+    hkBabyDad: { src: 'ldPat', read: '2026-12-25', md5: '6956d2f668acb09e92ebf241a118f86d', days: 5, after: 40, pct: 80, before: 4, until: 14, quotes: { notice: 'at least 3 months before the expected date of delivery', wed: 'is not required to be married to the mother' } },
+    hkBabyBonus: { src: 'csoBonus', read: '2026-12-25', first: 20000, second: 30000, days: 42, months: 6, quotes: { days: 'within a period of 42 days after the day of the birth', late: 'within 6 calendar months' } },
+    hkBabyVhis: { src: 'vhisTpl', read: '2026-12-25', months: 6, quotes: { out: 'relating to maternity conditions and its complications', neo: 'any neo-natal abnormalities developed within six (6) months of birth' } },
+    hkBabyAge: { src: 'vhisRules', read: '2026-12-25', quotes: { consider: 'required to consider applications' } },
+    hkBabyTen: { src: 'tenBaby', read: '2026-12-25', data: '2025-04', waits: [9, 9, 12, 18], premiums: [37938, 55599, 94025, 187988], natural: [28000, 50000, 110000, 117000], quotes: { rider: 'all maternity riders cost at least 70% more than the basic premium' } },
+    hkBabyFwd: { src: 'fwdBaby', read: '2026-12-25', md5: '8a08428d4d7d5e26162396f5a4b722da', listed: 12, months: 12, quotes: { wait: 'diagnosis of such pregnancy complication is at least 12 months after the Policy Date' } },
+    hkBabyCigna: { src: 'cignaBaby', read: '2026-12-25', md5: '4976aa8e7b86ea6b7f67b434258943fa', months: 24, newbornDays: 90, quotes: { parent: 'once either parent has been covered by the policy for a continuous period of twenty four (24) months', asked: 'may be required to be medically underwritten' } },
+    abBabyCare: { src: 'ahcipBaby', read: '2026-12-25', quotes: { full: 'full coverage for medically necessary physician services', bed: 'accommodations at a standard level and meals', room: 'private and semi-private hospital rooms (unless medically necessary)' } },
+    abBabyMidwife: { src: 'ahsMidwife', read: '2026-12-25', quotes: { free: 'Midwifery care is publicly funded in Alberta.' } },
+    caBabyEi: { src: 'eiBaby', read: '2026-12-25', year: 2026, insurable: 68900, mother: 15, standard: { weeks: 35, shared: 40, pct: 55, max: 729 }, extended: { weeks: 61, shared: 69, pct: 33, max: 437 }, quotes: { fixed: 'can\'t be changed', late: 'If you wait more than 4 weeks after your last day of work to apply, you may lose benefits.' } },
+    caBabyEiNext: { src: 'eiRates', read: '2026-12-25', year: 2027, insurable: 70800, max: 749, quotes: { insurable: '$70,800' } },
+    caBabyElig: { src: 'eiBabyElig', read: '2026-12-25', quotes: { hours: 'at least 600 hours in the last 52 weeks' } },
+    abBabyLeave: { src: 'abLeave', read: '2026-12-25', after: 90, mother: 16, parent: 62, quotes: { unpaid: 'Employers aren’t required to pay wages or benefits during leave', notice: 'written notice at least 6 weeks before' } },
+    abBabyBirth: { src: 'abBirth', read: '2026-12-25', weeks: 3, cert: 40, quotes: { soon: 'as soon as is possible after the birth' } },
+    abBabyAdd: { src: 'ahcipAdd', read: '2026-12-25', quotes: { add: 'Your children should be registered as dependants under your AHCIP account.' } },
+    abBabyKid: { src: 'ahcipKid', read: '2026-12-25', months: 12, quotes: { kid: 'might be eligible for AHCIP coverage, regardless of the parent or guardian\'s eligibility' } },
+    abBabyWork: { src: 'abGovPlan', read: '2026-12-25', days: 31, quotes: { event: 'Life Event', days: 'Benefit changes must be completed within 31 days', born: 'effective upon live birth' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -1251,6 +1291,10 @@
   // Step 36: two plans that each pay a share of one bill, coordinated as CLHIA Guideline G4 (section 6) sets out: the first pays as if alone;
   // the second pays the lesser of what it would have paid as the first and what the first left unpaid.
   function secondPays(bill, firstPct, secondPct) { var a = bill * firstPct / 100; return { first: a, second: Math.min(bill * secondPct / 100, bill - a) }; }
+  // Step 37: pay during leave, a share of the wage for each day or week; and the weekly maximum of Employment Insurance, a share of the insurable yearly
+  // earnings over 52 weeks. Both computed by OpenInsurance.
+  function leavePay(wage, pct, units) { return Math.round(wage * pct / 100 * units); }
+  function eiWeekly(insurable, pct) { return Math.round(insurable * pct / 100 / 52); }
   function taxSaved(deduction, ratePct) { return Math.round(deduction * ratePct / 100); }
   function policyGain(received, acb) { return Math.max(0, received - acb); }
   function scaleMoves(r) { var m = { down: 0, up: 0, same: 0 }; for (var i = 1; i < r.length; i++) m[r[i] < r[i - 1] ? 'down' : r[i] > r[i - 1] ? 'up' : 'same']++; return m; }
@@ -4626,6 +4670,130 @@
           en: 'Alberta: how many families hold two plans, and how much goes unclaimed because nobody sent the rest to the second one. We found no official count. The insurers’ guideline dates from 2016 and says that government plans usually pay first unless a law says otherwise; Alberta’s law now does, for its drug and supplemental plans. Searched 2026-12-25.',
           zh: 'Alberta：有幾多家庭有兩份計劃，又有幾多錢因為冇人將剩低嘅單交俾第二份而冇索償到。搵唔到官方統計。業界指引係 2016 年出，話政府計劃通常先賠，除非法例另有規定；Alberta 嘅藥物同補充保障計劃，而家法例就係另有規定。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-a-baby-is-coming', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('haBaby'), src('haAnte'), src('ldMat'), src('ldPat'), src('csoBonus'), src('vhisTpl'), src('vhisRules'), src('tenBaby'), src('fwdBaby'), src('cignaBaby'), src('ahcipBaby'), src('ahsMidwife'), src('eiBaby'), src('eiRates'), src('eiBabyElig'), src('abLeave'), src('abBirth'), src('ahcipAdd'), src('ahcipKid'), src('abGovPlan')],
+      en: {
+        title: 'When a baby is coming',
+        q: 'We are expecting, or hoping to be. What do public care and paid leave already give us, is maternity cover worth having, and when can the baby be covered?',
+        gist: 'Public care and paid leave already do much of the work, but you have to claim them in time. Maternity cover often makes you wait nine months to two years, so it rarely helps once you are pregnant. Check the waiting period before you rely on a policy. Amounts change. Education, never advice.',
+        body: [
+          'Start with what you already have. In both places a resident can give birth in a public hospital for little or nothing. Paid leave comes from the employer in Hong Kong and from Employment Insurance in Canada. Neither replaces a full wage, so the gap to plan for is often the pay, not the hospital.',
+          'Maternity cover pays for a choice, such as a private hospital or your own doctor. Hong Kong’s standard medical plan leaves pregnancy and birth out. The plans we found that include it cost a good deal and start paying only after a wait of nine months to two years. Some pay for listed complications and not for a normal birth.',
+          'So the date matters more than the brochure. Ask three things: when does the waiting period start, must it be over before conception, before a complication is diagnosed or before the birth, and what is the most it pays. If you are already pregnant, assume this pregnancy is not covered until the insurer says otherwise in writing.',
+          'The baby is a separate person to insure. A newborn is not on your medical policy just because you are. In Hong Kong a standard plan can be applied for from the age of fifteen days, and the insurer may still say no. In Alberta, add the baby to the health plan, and tell the plan at work within its time limit.',
+          'Watch the deadlines. Hong Kong: tell the employer about the pregnancy, and ask for the baby bonus when you register the birth. Alberta: give the employer written notice before the leave, apply for the federal benefit soon after the last day of work, then register the birth.',
+          'Your own cover comes first. A baby depends on the people who earn and care for it. If anyone will depend on your pay, look at life and disability cover for the parents before anything sold for the baby.',
+          'What this means for you: write down the due date and count back. Mark the notice to the employer, the public benefits and any waiting period. Check the waiting period before you rely on a policy, and claim the public benefits in time. Amounts change, so read the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Why insurers make you wait: George Akerlof wrote in 1970 that as the price of medical insurance rises, the people who still buy it are those “increasingly certain that they will need the insurance”. A birth is a clear case, because a family can plan it and the insurer cannot see the plan.',
+          'Has anyone measured it? In 2017 Yao, Schmit and Sydnor published a study of a small health insurance program in Pakistan. About two in five claims were for pregnancy, and they found strong signs that people joined and renewed because of it. They suggested that governments could pay for pregnancy care and leave the rest to insurers. That is close to what Hong Kong and Alberta do.',
+          'What that explains here: a waiting period is a door that shuts once the need is known. It is not a judgment on you. It also means that the price of maternity cover is partly your own hospital bill, paid in advance. This is our reading, not a line from either paper.',
+          'A sum worth doing before you buy: add up the premiums you would pay through the waiting period and the pregnancy, then set them beside the most the plan pays for a birth. If the two are close, you are mostly moving your own money. What may be left is help with a rare and expensive complication, so read that line first.',
+          'Where to read on: for what a policy on the child adds, see “Cover for a child”. For the booklet at work, see “Cover through work”. If you have no employer, see “When you work for yourself”, because the federal benefit has to be joined well before a claim. If you have just moved, see “Moving with a policy”.'
+        ]
+      },
+      zh: {
+        title: '就快有BB',
+        q: '我哋就快有BB，或者打算生。公立醫療同有薪假期本身已經俾到啲乜？生育保險值唔值得買？BB 幾時先可以有保障？',
+        gist: '公立醫療同有薪假期本身已經做咗好多，但要趕喺期限之前申請。生育保險好多時要等九個月到兩年先開始賠，所以有咗先買，好少幫到手。靠保單之前，先查清楚等候期。金額會變。教育，唔係建議。',
+        body: [
+          '先睇已經有嘅嘢。兩個地方嘅居民都可以喺公立醫院生，收費好低，甚至唔使錢。有薪假期喺香港由僱主俾，喺加拿大由就業保險俾。兩樣都唔係全份人工，所以要準備嘅缺口，好多時係人工，唔係醫院單。',
+          '生育保險買嘅係選擇，例如私家醫院或者自己揀嘅醫生。香港嘅標準醫保計劃唔包懷孕同分娩。我哋搵到有包嘅計劃都唔平，而且要等九個月到兩年先開始賠。有啲只賠列明嘅併發症，唔賠正常分娩。',
+          '所以日期緊要過小冊子。問清楚三樣嘢：等候期由邊日開始計；要喺懷孕之前、確診併發症之前，定係出世之前等完；最多賠幾多。如果已經有咗，就當今次懷孕冇得保，除非保險公司用書面話有。',
+          'BB 係另一個要投保嘅人。你有醫保，唔等於初生嬰兒都有。香港嘅標準計劃，出世滿十五日就可以申請，但保險公司仍然可以拒絕。喺 Alberta，要將 BB 加入公共醫療計劃，亦要喺期限之內通知公司嘅福利計劃。',
+          '留意期限。香港：要通知僱主你有咗，登記出生嗰陣一齊申請新生嬰兒獎勵金。Alberta：放假之前要書面通知僱主，停工之後盡快申請聯邦福利，然後登記出生。',
+          '先保好自己。BB 靠嘅係賺錢同照顧佢嘅人。如果有人要靠你份人工，先睇父母嘅人壽同傷殘保障，再睇賣俾 BB 嘅嘢。',
+          '對你嘅意思：寫低預產期，由嗰日倒數返轉頭。記低幾時要通知僱主、幾時要申請公共福利，同埋等候期幾時完。靠保單之前，先查清楚等候期；公共福利要趕喺期限之前申請。金額會變，要睇返官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解保險公司要你等：George Akerlof 喺 1970 年寫過，醫療保險越貴，仲肯買嘅人，就越係肯定自己會用得着嘅人（“increasingly certain that they will need the insurance”）。生仔係好清楚嘅例子：一家人可以計劃，但保險公司睇唔到你嘅計劃。',
+          '有冇人量度過？Yao、Schmit 同 Sydnor 喺 2017 年發表過一份研究，講巴基斯坦一個小額醫療保險計劃。大約五分之二嘅索償同懷孕有關，而且有好強嘅跡象顯示，有人係因為懷孕先加入同續保。佢哋提出可以由政府負責懷孕嘅醫療，其餘留俾保險公司。香港同 Alberta 嘅做法，同呢個諗法好接近。',
+          '用嚟解釋呢度嘅嘢：等候期係一道門，需要一明朗就閂。唔係針對你。亦即係話，生育保險嘅保費，有部分其實係你自己嘅醫院單，只係預先俾咗。呢個係我哋嘅理解，唔係兩篇論文嘅原文。',
+          '買之前值得計一計：將等候期加埋懷孕期間要俾嘅保費加起嚟，再同計劃最多賠幾多分娩費用比較。兩個數差唔多嘅話，你多數只係將自己嘅錢搬嚟搬去。剩低嘅價值，可能係罕見又貴嘅併發症，所以先睇嗰一行。',
+          '想睇多啲：仔女嘅保單加到啲乜，見「仔女嘅保障」。公司嘅福利小冊子，見「公司提供嘅保障：份工俾到啲乜，走嗰日剩返啲乜」。冇僱主嘅話，見「自己做老闆嗰陣」，因為聯邦福利要喺索償之前好早就加入。啱啱搬嚟，見「帶住保單搬屋：香港同 Alberta 之間」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'haBaby',
+          en: 'Hong Kong, giving birth in a public hospital as an eligible person, mainly a Hong Kong Identity Card holder: HK$300 a day for a general bed, fees since 1 January 2026. Days are counted to midnight, so a two-night stay is three days, HK$900 (computed by OpenInsurance). A baby who has to stay on is charged half: “babies who cannot be discharged at the same time as their mothers are charged half the maintenance fees”.',
+          zh: '香港，合資格人士（主要係香港身份證持有人）喺公立醫院生仔：普通病床每日 HK$300，2026 年 1 月 1 日起嘅收費。日數計到半夜，所以住兩晚當三日，即係 HK$900（OpenInsurance 計算）。BB 要留院嘅話收半價（“babies who cannot be discharged at the same time as their mothers are charged half the maintenance fees”）。' },
+        { label: 'official', src: 'haBaby',
+          en: 'Hong Kong, the same birth for a mother who is not an eligible person: at least HK$74,000 with a confirmed booking and a check-up at the hospital, and HK$130,000 without. That covers the delivery and “three days (two nights) of hospitalisation”. The booked charge may be refunded, less what was used, if she becomes eligible “after payment of the minimum charge but before the delivery”.',
+          zh: '香港，唔係合資格人士嘅媽媽，同一次分娩：已確認預約而又喺醫院做過產檢，最少 HK$74,000；冇嘅話 HK$130,000。包分娩同三日兩夜住院（“three days (two nights) of hospitalisation”）。如果俾咗錢之後、分娩之前變成合資格人士（“after payment of the minimum charge but before the delivery”），有預約嗰筆可以申請退款，但要扣返用咗嘅服務。' },
+        { label: 'official', src: 'haAnte',
+          en: 'Hong Kong, check-ups before the birth: since 6 July 2026 they are moving from the Maternal and Child Health Centres to the Hospital Authority, which “will provide one-stop antenatal services to all pregnant women planning to give birth in public hospitals”. The first visit is booked with the hospital, in person or in the “HA Go” app. Prince of Wales Hospital follows in 2027. The fee arrangements “will remain unchanged”. Older guides still send you to a health centre first.',
+          zh: '香港，產前檢查：由 2026 年 7 月 6 日起，逐步由母嬰健康院轉去醫院管理局。醫管局會為所有打算喺公立醫院生嘅孕婦提供一站式產檢（“will provide one-stop antenatal services to all pregnant women planning to give birth in public hospitals”）。第一次要向醫院預約，可以親身去，或者用「HA Go」應用程式。威爾斯親王醫院 2027 年先轉。收費安排維持不變（“will remain unchanged”）。舊指南可能仲叫你先去健康院。' },
+        { label: 'official', src: 'ldMat',
+          en: 'Hong Kong, maternity leave: 14 weeks, for an employee on a continuous contract who has given notice. It is paid if she has worked “under a continuous contract for not less than 40 weeks” before the leave starts, at “four-fifths” of her average daily wage. The employer pays all of it, and the pay for weeks 11 to 14 is capped at HK$80,000, which the employer can claim back from the government.',
+          zh: '香港，產假：連續性合約嘅僱員通知咗僱主，就有 14 個星期。放假之前做滿 40 個星期（“under a continuous contract for not less than 40 weeks”）就有薪，每日係平均工資嘅五分四（“four-fifths”）。全部由僱主先俾；第 11 至 14 個星期嘅產假薪酬上限係 HK$80,000，僱主可以向政府申請發還。' },
+        { label: 'official', src: 'ldMat',
+          en: 'Hong Kong, why the notice matters: “An employer is prohibited from dismissing a pregnant employee” from the day a medical certificate confirms the pregnancy, once she is on a continuous contract and has served notice. If she is dismissed before giving notice, she can give it straight away and the dismissal must be withdrawn. There are exceptions, such as serious misconduct. Keep a copy of the notice.',
+          zh: '香港，點解要俾通知：有連續性合約而又通知咗僱主嘅孕婦，由醫生證明確認懷孕嗰日起，僱主唔可以解僱佢（“An employer is prohibited from dismissing a pregnant employee”）。如果未通知就俾人解僱，可以即刻補返通知，僱主就要收回解僱。有例外，例如嚴重過失。通知要留副本。' },
+        { label: 'official', src: 'ldPat',
+          en: 'Hong Kong, paternity leave: 5 days for each birth, together or apart, from 4 weeks before the expected date to 14 weeks from the birth. It is paid at four-fifths after 40 weeks of continuous work. Tell the employer “at least 3 months before the expected date of delivery”, or, failing that, give the date at least 5 days ahead. The father “is not required to be married to the mother”.',
+          zh: '香港，侍產假：每次分娩 5 日，可以一次過放或者分開放，由預產期前 4 個星期到出世起計 14 個星期。連續做滿 40 個星期就有五分四人工。要喺預產期前最少 3 個月通知僱主（“at least 3 months before the expected date of delivery”）；趕唔切嘅話，放假前最少 5 日講明邊日放。爸爸唔使同媽媽結咗婚（“is not required to be married to the mother”）。' },
+        { label: 'official', src: 'csoBonus',
+          en: 'Hong Kong, the Newborn Baby Bonus: HK$20,000 for a baby born in Hong Kong up to 24 October 2029, and HK$30,000 for a second or later child born from 16 September 2026. Only earlier children born in Hong Kong are counted. One parent must be a permanent resident. Apply “within a period of 42 days after the day of the birth” when you register the birth; otherwise “within 6 calendar months”. It is not paid unless a parent applies.',
+          zh: '香港，新生嬰兒獎勵金：2029 年 10 月 24 日或之前喺香港出世嘅 BB 有 HK$20,000；2026 年 9 月 16 日起出世嘅第二個或之後嘅仔女有 HK$30,000，只計喺香港出世嘅兄姊。父母其中一個要係永久性居民。出世後 42 日內（“within a period of 42 days after the day of the birth”）登記出生嗰陣一齊申請；趕唔切就要喺 6 個月內（“within 6 calendar months”）。要由父母申請先有。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, the government’s standard medical plan (VHIS) leaves this out: costs “relating to maternity conditions and its complications”, including pregnancy tests, childbirth and miscarriage. For the baby, “any neo-natal abnormalities developed within six (6) months of birth” count as conditions it was born with. “Cover for a child” explains how the plan treats those.',
+          zh: '香港，政府標準醫療計劃（自願醫保）唔包：同懷孕、分娩及其併發症有關嘅費用（“relating to maternity conditions and its complications”），包括驗孕、分娩同流產。至於 BB，出世 6 個月內出現嘅異常（“any neo-natal abnormalities developed within six (6) months of birth”）當係先天性疾病。計劃點處理先天性疾病，見「仔女嘅保障」。' },
+        { label: 'official', src: 'vhisRules',
+          en: 'Hong Kong, the earliest age for the baby’s own standard plan: 15 days. Insurers are “required to consider applications” from that age. That is not a promise to accept, and a plan starts on its own date, not at birth.',
+          zh: '香港，BB 自己嘅標準計劃，最早 15 日大可以申請。保險公司要考慮申請（“required to consider applications”），但唔等於一定收，而且保障係由保單生效日開始，唔係由出世開始。' },
+        { label: 'market', src: 'tenBaby',
+          en: 'Hong Kong, four plans with maternity cover, compared by 10Life, a comparison site that also sells insurance, for a woman of 30 in April 2025. Waiting periods: 9, 9, 12 and 18 months. Premium for a year: HK$37,938 to HK$187,988 with the medical plan itself. Most they pay for a natural birth: HK$28,000 to HK$117,000. It says that “all maternity riders cost at least 70% more than the basic premium”. Examples, never a recommendation.',
+          zh: '香港，四個包生育嘅計劃，由 10Life（亦有賣保險嘅比較網站）比較，以 30 歲女性計，2025 年 4 月數據。等候期：9、9、12 同 18 個月。一年保費連醫療計劃本身：HK$37,938 至 HK$187,988。自然分娩最多賠：HK$28,000 至 HK$117,000。佢話所有生育附加保障，都比基本保費貴最少 70%（“all maternity riders cost at least 70% more than the basic premium”）。只作例子，唔係推介。' },
+        { label: 'market', src: 'fwdBaby',
+          en: 'Hong Kong, a plan that covers trouble and not a normal birth: one level of FWD’s One-n-All medical plan (brochure code PMH252AE2507) pays for surgery for 12 listed complications, such as ectopic pregnancy and pre-eclampsia, and only if “diagnosis of such pregnancy complication is at least 12 months after the Policy Date”. An example, never a recommendation.',
+          zh: '香港，有啲計劃保出事，唔保正常分娩：富衛 One-n-All 醫療計劃其中一個級別（小冊子編號 PMH252AE2507），賠 12 種列明併發症嘅手術費，例如宮外孕同先兆子癇，而且要喺保單日期最少 12 個月之後先確診（“diagnosis of such pregnancy complication is at least 12 months after the Policy Date”）。只作例子，唔係推介。' },
+        { label: 'market', src: 'cignaBaby',
+          en: 'Hong Kong, a longer wait: Cigna’s Global Health Options (summary of February 2025) starts maternity cover for treatment in Hong Kong only after the mother has been covered for 24 months, and leaves it out of its lowest level. Newborn care runs for up to 90 days, “once either parent has been covered by the policy for a continuous period of twenty four (24) months”, and the baby “may be required to be medically underwritten”. An example, never a recommendation.',
+          zh: '香港，等得更耐嘅例子：信諾 Global Health Options（2025 年 2 月摘要），喺香港生，媽媽要受保滿 24 個月先有生育保障，最低級別冇呢樣。初生嬰兒護理最長 90 日，要父母其中一個連續受保滿 24 個月（“once either parent has been covered by the policy for a continuous period of twenty four (24) months”），而 BB 可能要核保（“may be required to be medically underwritten”）。只作例子，唔係推介。' },
+        { label: 'illustrative',
+          en: 'Teaching example with made-up wages, before any tax. Hong Kong: an average of HK$1,000 a day gives HK$800 a day, so HK$78,400 over the 98 days of maternity leave and HK$4,000 for 5 days of paternity leave. Alberta: C$1,000 a week gives C$550 a week, so C$27,500 over 15 weeks of maternity and 35 weeks of standard parental benefits. The extended choice pays C$330 a week for 61 weeks: C$20,130 in place of C$19,250, but spread over 26 more weeks.',
+          zh: '教學示範，人工係編出嚟，未計稅。香港：平均每日 HK$1,000，即係每日有 HK$800，98 日產假共 HK$78,400，5 日侍產假共 HK$4,000。Alberta：每週 C$1,000，即係每週有 C$550，15 週生育福利加 35 週標準育兒福利共 C$27,500。揀延長嘅話，每週 C$330，共 61 週：C$20,130，標準就係 C$19,250，但要分多 26 週嚟使。' },
+        { label: 'official', src: 'ahcipBaby',
+          en: 'Alberta, the birth itself: the health plan gives registered residents “full coverage for medically necessary physician services” and hospital care, with “accommodations at a standard level and meals”. It does not pay for “private and semi-private hospital rooms (unless medically necessary)”. A room upgrade is the kind of cost a plan at work may pay, so check its booklet.',
+          zh: 'Alberta，分娩本身：公共醫療計劃為已登記嘅居民全數支付必需嘅醫生服務（“full coverage for medically necessary physician services”）同住院，包標準病房同膳食（“accommodations at a standard level and meals”）。唔包私家同半私家病房，除非醫療上必需（“private and semi-private hospital rooms (unless medically necessary)”）。升級病房嘅錢，公司福利計劃可能會賠，要睇小冊子。' },
+        { label: 'official', src: 'ahsMidwife',
+          en: 'Alberta, a midwife instead of a doctor: “Midwifery care is publicly funded in Alberta.” You find one through the Alberta Association of Midwives. Check that the midwife is registered with the College of Midwives of Alberta.',
+          zh: 'Alberta，想由助產士跟，唔用醫生：助產士服務由公帑資助（“Midwifery care is publicly funded in Alberta.”）。可以經 Alberta Association of Midwives 搵，並查清楚佢有冇喺 College of Midwives of Alberta 註冊。' },
+        { label: 'official', src: 'eiBaby',
+          en: 'Alberta, how long the federal benefit (Employment Insurance) pays: 15 weeks of maternity benefits for the mother, then parental benefits. Standard: up to 35 weeks for one parent, 40 if shared, at 55% of earnings. Extended: up to 61 weeks for one parent, 69 if shared, at 33%. For claims starting in 2026 the most is C$729 and C$437 a week. Once a parental payment is made, the choice “can\'t be changed”. Apply as soon as you stop work: “If you wait more than 4 weeks after your last day of work to apply, you may lose benefits.”',
+          zh: 'Alberta，聯邦福利（就業保險，EI）俾幾耐：媽媽有 15 週生育福利，之後係育兒福利。標準：一位家長最多 35 週，分享就 40 週，收入嘅 55%。延長：一位家長最多 61 週，分享就 69 週，收入嘅 33%。2026 年開始嘅申請，每週最多 C$729 同 C$437。出咗第一筆育兒福利之後，就唔可以改（“can\'t be changed”）。一停工就要申請，等多過 4 週可能會少咗福利（“If you wait more than 4 weeks after your last day of work to apply, you may lose benefits.”）。' },
+        { label: 'official', src: 'eiRates',
+          en: 'Alberta, the same benefit for claims starting in 2027: the weekly maximum rises to C$749, because insurable earnings are counted up to “$70,800”. At 33%, the extended maximum comes to about C$449 a week (computed by OpenInsurance; check the official page for the final figure).',
+          zh: 'Alberta，2027 年開始嘅申請：每週上限升到 C$749，因為受保收入計到 70,800 加元（“$70,800”）。以 33% 計，延長福利每週最多約 C$449（OpenInsurance 計算；最後數字要睇官方網頁）。' },
+        { label: 'official', src: 'eiBabyElig',
+          en: 'Alberta, who gets it: an employee with “at least 600 hours in the last 52 weeks” whose pay stops or falls by more than 40%. Self-employed people qualify only if they joined the program earlier.',
+          zh: 'Alberta，邊個攞到：過去 52 週做滿 600 個鐘（“at least 600 hours in the last 52 weeks”），而人工停咗或者跌多過 40% 嘅僱員。自僱人士要早已加入計劃先有資格。' },
+        { label: 'official', src: 'abLeave',
+          en: 'Alberta, keeping the job: after 90 days with the same employer, up to 16 weeks of maternity leave and 62 weeks of parental leave. The law gives the time and not the pay: “Employers aren’t required to pay wages or benefits during leave” unless a contract says so. Each leave is one week longer than the federal benefit, because that benefit has a waiting period. Give “written notice at least 6 weeks before” it starts. Ask in writing what happens to your health and life cover while you are away.',
+          zh: 'Alberta，保住份工：同一個僱主做滿 90 日，就有最多 16 週產假同 62 週育兒假。法例俾嘅係時間，唔係人工：除非合約有寫，僱主唔使出糧或者福利（“Employers aren’t required to pay wages or benefits during leave”）。兩種假都比聯邦福利長一週，因為嗰邊有等候期。開始之前最少 6 週要書面通知（“written notice at least 6 weeks before”）。用書面問清楚，放假期間你嘅醫療同人壽保障會點。' },
+        { label: 'official', src: 'abBirth',
+          en: 'Alberta, registering the birth: parents do it online, “as soon as is possible after the birth”. It takes about 3 weeks on average, and after a year a delayed registration process applies. On the same form you can apply for the Canada Child Benefit and a Social Insurance Number, and order a birth certificate for C$40.',
+          zh: 'Alberta，登記出生：由父母網上辦，出世之後越快越好（“as soon as is possible after the birth”）。平均約 3 週，過咗一年就要行另一套逾期登記程序。同一張表可以申請 Canada Child Benefit 同社會保險號碼，亦可以訂出世紙，每張 C$40。' },
+        { label: 'official', src: 'ahcipAdd',
+          en: 'Alberta, the baby’s own health coverage: “Your children should be registered as dependants under your AHCIP account.” A family member is added with a Notice of Change form, through a registry agent or by sending it in. If the hospital gives you a form, ask whether it does this job.',
+          zh: 'Alberta，BB 自己嘅公共醫療保障：仔女應該登記喺你嘅 AHCIP 戶口之下（“Your children should be registered as dependants under your AHCIP account.”）。要加家庭成員，就填 Notice of Change 表格，經登記代理交或者寄去。醫院俾咗表你嘅話，問清楚係咪已經包埋呢一步。' },
+        { label: 'official', src: 'ahcipKid',
+          en: 'Alberta, if the parents are not covered themselves, for example while papers are pending: a child who is a Canadian citizen “might be eligible for AHCIP coverage, regardless of the parent or guardian\'s eligibility”, if the parent lives in Alberta and intends to stay at least 12 months. There is a separate form. The mother’s own hospital bill is a different question, so ask before the birth.',
+          zh: 'Alberta，父母自己冇公共醫療保障，例如仲等緊文件：加拿大公民嘅小朋友仍然可能有資格（“might be eligible for AHCIP coverage, regardless of the parent or guardian\'s eligibility”），條件係家長住喺 Alberta，並打算留最少 12 個月。要用另一張表。媽媽自己嘅醫院單係另一回事，出世之前就要問清楚。' },
+        { label: 'official', src: 'abGovPlan',
+          en: 'Alberta, one employer’s time limit, the government’s own staff plan (July 2026): the arrival of a first child is a “Life Event”, and “Benefit changes must be completed within 31 days”. After that you may have to wait for the next chance to change. If you already have its optional life cover for dependants, cover for a child is “effective upon live birth”. Other plans set their own limits: ask yours before the birth.',
+          zh: 'Alberta，其中一個僱主嘅期限，省政府自己嘅員工計劃（2026 年 7 月）：第一個小朋友出世係「人生大事」（“Life Event”），要喺 31 日內改好福利（“Benefit changes must be completed within 31 days”）。過咗就可能要等下次可以改嘅時候。如果本身已經揀咗家屬人壽保障，小朋友一出世就生效（“effective upon live birth”）。其他計劃有自己嘅期限，出世之前就要問。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many families have maternity cover, how often it pays, and an official list of plans that include it. We found none of these. The insurers’ regulator refuses automated reading, so we could not check its pages. The prices above are a seller’s, from April 2025. Searched 2026-12-25.',
+          zh: '香港：有幾多家庭有生育保險、有幾常賠到，同埋官方嘅計劃名單。三樣都搵唔到。保險業監管局嘅網頁拒絕自動讀取，所以我哋核對唔到。上面嘅價錢出自賣家，係 2025 年 4 月嘅數字。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: an official time limit for adding a newborn to the health plan, and one rule for every plan at work. We found neither on the pages cited here, only the advice to register the baby and one employer’s own limit. So do both in the first weeks. Searched 2026-12-25.',
+          zh: 'Alberta：將初生嬰兒加入公共醫療計劃嘅官方期限，同埋適用於所有公司計劃嘅統一規則。喺本篇引用嘅網頁都搵唔到，只搵到要登記 BB 嘅提示，同其中一個僱主自己嘅期限。所以兩樣都要喺頭幾個星期做好。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -4717,8 +4885,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The forty dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '四十篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The forty-one dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '四十一篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -4783,7 +4951,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    financeCase: financeCase, daysInterest: daysInterest, yearlyGrowth: yearlyGrowth, borrowedPremiums: borrowedPremiums, keepCase: keepCase, taxSaved: taxSaved, secondPays: secondPays, policyGain: policyGain,
+    financeCase: financeCase, daysInterest: daysInterest, yearlyGrowth: yearlyGrowth, borrowedPremiums: borrowedPremiums, keepCase: keepCase, taxSaved: taxSaved, secondPays: secondPays, leavePay: leavePay, eiWeekly: eiWeekly, policyGain: policyGain,
     REAL_DATA: REAL_DATA, per100k: per100k, bankLoanPrice: bankLoanPrice, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves, replaceAt: replaceAt, loanBalance: loanBalance, loanYears: loanYears,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
