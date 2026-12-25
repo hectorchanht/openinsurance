@@ -42,7 +42,7 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
                'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca']
@@ -307,6 +307,16 @@
     fcacRelief: { url: 'https://www.canada.ca/en/financial-consumer-agency/services/mortgages/relief-options.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Mortgage relief options (page, read 2026-12-25)' },
     abDeceased: { url: 'https://www.alberta.ca/deceased-persons-estates', kind: 'official', title: 'Government of Alberta — Deceased persons’ estates (page, read 2026-12-25)' },
     tdMort: { url: 'https://www.td.com/content/dam/tdct/document/pdf/personal-banking/td-592258-mort-en.pdf', kind: 'market', title: 'TD (Canada) — Protection for your Mortgage: product guide and certificate of insurance, form 592258 (PDF, read 2026-12-25)' },
+    // step 29: when you stop working
+    csdOld: { url: 'https://www.censtatd.gov.hk/en/web_table.html?id=210-06201', kind: 'official', title: 'Census and Statistics Department (Hong Kong) — table 210-06201, Labour force and labour force participation rate by age and sex (2025)' },
+    mpfaRetire: { url: 'https://www.mpfa.org.hk/en/mpf-system/withdrawal-of-mpf/withdrawal-of-mpf-upon-retirement', kind: 'official', title: 'Mandatory Provident Fund Schemes Authority (Hong Kong) — Withdrawal of MPF Upon Retirement (page, read 2026-12-25)' },
+    ldLsp: { url: 'https://www.labour.gov.hk/eng/faq/cap57l_whole.htm', kind: 'official', title: 'Labour Department (Hong Kong) — Employment Ordinance, Severance Payment and Long Service Payment, questions 5 to 9 (page, read 2026-12-25)' },
+    ifecAnn: { url: 'https://www.ifec.org.hk/web/en/financial-products/insurance/product-types/annuity/compare-public-and-private-annuities.page', kind: 'official', title: 'Investor and Financial Education Council (Hong Kong), with the Insurance Authority — Public vs. private annuity plans (page, 28 Oct 2022)' },
+    scOld: { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410032701', kind: 'official', title: 'Statistics Canada — table 14-10-0327-01, labour force characteristics by gender and detailed age group, annual (Alberta, 65 years and over, 2025)' },
+    cppWhen: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/cpp/when-start.html', kind: 'official', title: 'Government of Canada — CPP retirement pension: When to start your pension (page, 2 Oct 2026)' },
+    cppElig: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/cpp/eligibility.html', kind: 'official', title: 'Government of Canada — Canada Pension Plan retirement pension: Do you qualify (page, 1 Oct 2026)' },
+    oasWhen: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/when-start.html', kind: 'official', title: 'Government of Canada — Old Age Security: When to start your retirement pension (page, 2 Oct 2026)' },
+    abNonGroup: { url: 'https://www.alberta.ca/non-group-coverage', kind: 'official', title: 'Government of Alberta — Non-Group Coverage (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -990,7 +1000,22 @@
     caMortRelief: { src: 'fcacRelief', read: '2026-12-25', quotes: { early: 'contact your financial institution as soon as you can' } },
     abMortEstate: { src: 'abDeceased', read: '2026-12-25', quotes: { joint: 'the property automatically falls to the surviving owner', debts: 'must satisfy the debts and obligations of the estate' } },
     // Canada, market. TD's monthly life rate per C$1,000 by age at application; the part over 150,000 costs 15% less, the part over 500,000 costs 35% less.
-    caMortTd: { src: 'tdMort', read: '2026-12-25', md5: 'd0323486cdc2096da9fbc4cbf0eb5847', max: 1000000, rate: { '31-35': 0.14, '41-45': 0.30 }, bands: [[150000, 1], [500000, 0.85], [1000000, 0.65]], sample: { loan: 700000, age: '31-35', month: 80.85 }, quotes: { ends: 'Your Mortgage is transferred to a different lender', pays: 'we will pay the benefit amount to TD' } }
+    caMortTd: { src: 'tdMort', read: '2026-12-25', md5: 'd0323486cdc2096da9fbc4cbf0eb5847', max: 1000000, rate: { '31-35': 0.14, '41-45': 0.30 }, bands: [[150000, 1], [500000, 0.85], [1000000, 0.65]], sample: { loan: 700000, age: '31-35', month: 80.85 }, quotes: { ends: 'Your Mortgage is transferred to a different lender', pays: 'we will pay the benefit amount to TD' } },
+    // ---- step 29: when you stop working (read 2026-12-25) ----
+    // Working or looking for work at 65 and over: the same measure in both places. Leaver rights stay in `hkWorkAiaExec` / `abGov`, medical plan rules and
+    // prices in `hkOldRenew` / `hkOldPrice`, life cover ages in `hkOldLife` / `caOldTerm`, allowances in `hkOldAmt`, seniors' cover in `abOldCover`, OAS and GIS in `caOldOas`.
+    hkStopCount: { src: 'csdOld', read: '2026-12-25', year: 2025, force: 232100, pct: 13.5, wasYear: 2015, was: 99200, wasPct: 9.4 },
+    hkStopMpf: { src: 'mpfaRetire', read: '2026-12-25', age: 65, freeTimes: 4, quotes: { stay: 'Remaining in the MPF scheme for continuous investment', free: 'at least the first four withdrawals free of charge' } },
+    hkStopEarly: { src: 'mpfaEarly', read: '2026-12-25', age: 60, quotes: { swear: 'they have no intention of becoming employed or self-employed again' } },
+    hkStopLsp: { src: 'ldLsp', read: '2026-12-25', years: 5, age: 65, days: 7, quotes: { old: 'he is aged 65 or above and resigns' } },
+    hkStopAnnuity: { src: 'ifecAnn', read: '2026-12-25', age: 60, min: 50000, max: 5000000, backPct: 105, quotes: { life: 'monthly lifelong streams of guaranteed income', out: 'the surrender value could be much lower than the total amount of the premiums paid' } },
+    abStopCount: { src: 'scOld', read: '2026-12-25', product: 14100327, year: 2025, force: 129700, pct: 17.3, wasYear: 2015, was: 91800, wasPct: 20.2, coords: { force: '10.2.1.19.0.0.0.0.0.0', pct: '10.9.1.19.0.0.0.0.0.0' } },
+    caStopCpp: { src: 'cppWhen', read: '2026-12-25', from: 60, usual: 65, to: 70, downPct: 0.6, downMax: 36, upPct: 0.7, upMax: 42, quotes: { early: 'Starting earlier means smaller monthly payments', late: 'no benefit to wait after age 70' } },
+    caStopPay: { src: 'cppAmt', read: '2026-12-25', avg: 858.34, max: 1507.65 },
+    caStopWork: { src: 'cppElig', read: '2026-12-25', age: 70, quotes: { work: 'Your CPP retirement pension will not be reduced if you work while receiving it', die: 'it can’t be paid to anyone else' } },
+    caStopOas: { src: 'oasWhen', read: '2026-12-25', from: 65, to: 70, upPct: 0.6, upMax: 36, taxOver: 93454, taxYear: 2025, quotes: { gis: 'There is no benefit to wait' } },
+    abStopDrug: { src: 'abNonGroup', read: '2026-12-25', under: 65, single: 63.5, family: 118, days: 30, quotes: { health: 'no medical review is required', wait: 'the first day of the fourth month after' } },
+    caStopLife: { src: 'fcacLife', read: '2026-12-25', quotes: { why: 'replace your income to allow your family to maintain their standard of living', end: 'Once the term ends, the coverage ends' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -3564,6 +3589,122 @@
           en: 'Whether a Hong Kong bank may make life insurance a condition of a home loan: we found no official page that says yes or no. If a bank asks for it, ask for the rule in writing. Searched 2026-12-25.',
           zh: '香港嘅銀行可唔可以將買人壽保險當成批按揭嘅條件：搵唔到官方網頁講可以定唔可以。如果銀行要求，就叫佢書面講明係邊條規定。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-you-stop-working', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('csdOld'), src('mpfaRetire'), src('mpfaEarly'), src('ldLsp'), src('aiaExec'), src('vhisTpl'), src('btVhisStd'), src('btSenior'), src('swdSsaAmt'), src('ifecAnn'), src('scOld'), src('cppWhen'), src('cppAmt'), src('cppElig'), src('oasWhen'), src('caOas'), src('abNonGroup'), src('abSeniors'), src('abGovPlan'), src('pmTerm'), src('fcacLife')],
+      en: {
+        title: 'When you stop working',
+        q: 'The pay stops for good. Which cover stops with it, what takes over, and which policies are still worth paying for?',
+        gist: 'When the pay stops, cover through work usually stops too, and public help may not start on the same day. Ask what ends on the last day of work, months before it comes. Do not cancel old cover before the replacement has started. Some life cover may have done its job by now; medical cover may matter more than ever. Amounts change. Education, never advice.',
+        body: [
+          'When the pay stops, cover through work usually stops too: medical, dental, life and disability, often for the whole family. Ask what ends on the last day of work, and ask in writing, months before. Some plans let a leaver keep part of it without new health questions, but the window is short and some rights end at a certain age.',
+          'Public help does not always start on the day you stop. In Hong Kong the provident fund opens at sixty-five, or at sixty if you declare that you have stopped work for good. In Alberta the province’s drug cover for seniors and the federal Old Age Security both start at sixty-five; the Canada Pension Plan can start at sixty, for less. Someone who stops at sixty may have some years to bridge.',
+          'What gets dearer. A medical policy of your own costs more as you age, just when the pay has gone. Write the later prices into the retirement budget now, not only this year’s. In Hong Kong, a policy under the government’s standard plan must be renewed even if your health gets worse. That promise is hard to buy again once it is dropped.',
+          'What can no longer be bought, or only at a price. New term life cover closes at some age, and a policy that renews after its first term usually jumps in price. If you still need life cover, look at renewing or converting before the last date in the policy. That date does not move because you forgot it.',
+          'Which policies still earn their premium? Life cover replaces an income that others live on. If the children are independent, the mortgage is paid and your partner would manage without your pension, the need may be small. If someone still depends on you, or your pension would stop with you, it may not be. Disability cover protects a salary, so ask whether it can still pay once there is none.',
+          'What this means for you: make one page with every policy, what it pays, what it will cost in ten years and who would miss it. Ask what ends on the last day of work. Do not cancel old cover before the replacement has started, and ask for the cash value and the tax before you give up a savings policy. Amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Franco Modigliani and Richard Brumberg described in 1954 how people try to spread spending over a whole life: borrow or save little when young, save in the working years, then live on it. Insurance on an income fits the middle part. When the earning years end, the thing it protected is gone, and a new risk takes its place: living longer than the money.',
+          'Menahem Yaari showed in 1965 that, in a simple model, someone who does not know how long they will live, and has nobody to leave money to, would do best turning savings into an income for life. In 2005 Thomas Davidoff, Jeffrey Brown and Peter Diamond found that much weaker assumptions still favour turning at least part of it. Yet few people do. Real life has reasons the model leaves out: medical bills, family, and trust in the seller.',
+          'You may already own a lifelong income. Canada’s two public pensions are paid for as long as you live, and waiting makes them larger. Hong Kong has a public annuity you can choose to buy with savings. The price of any such income is that the money is locked in, so keep enough aside for a hospital bill.',
+          'When to start a pension is partly a question about health and about who is left behind. Waiting pays most to those who live long. Someone in poor health, or with little else to live on, may be right to start early. Read the survivor’s rules too, in “What public cover already gives”.',
+          'Where to read on: for a leaver’s rights, see “Cover through work”. For the sum itself, see “How much cover does a family need?”. For the loan, see “When you take a mortgage”. For later years and care, see “When parents grow old”. If the premium no longer fits, see “Keeping cover when money is tight” before you cancel. Wills and powers of attorney belong to OpenLaw.'
+        ]
+      },
+      zh: {
+        title: '退休嗰陣',
+        q: '份糧以後都冇喇。邊啲保障會跟住停？之後由邊個接手？邊啲保單仲值得繼續供？',
+        gist: '份糧停咗，公司嗰份保障通常都會跟住停，而公共援助未必同一日開始。早幾個月就要問清楚，返工最後一日有啲乜會完。新保障未開始之前，唔好取消舊保障。有啲人壽保障可能已經完成任務；醫療保障就可能重要過以前。金額會變。教育，唔係建議。',
+        body: [
+          '份糧停咗，公司嗰份保障通常都會跟住停：醫療、牙科、人壽同傷殘，好多時連屋企人嗰份都一齊停。早幾個月就要用書面問清楚，返工最後一日有啲乜會完。有啲計劃容許離職嘅人留返一部分，唔使再答健康問題，但期限好短，有啲權利去到某個年紀就冇。',
+          '公共援助唔一定喺你停工嗰日開始。喺香港，強積金六十五歲先攞得，或者六十歲而你聲明以後唔再做嘢。喺 Alberta，省政府俾長者嘅藥物保障同聯邦嘅老年保障金，都係六十五歲先開始；加拿大退休金計劃六十歲就攞得，但會少啲。六十歲就停工嘅人，中間可能有幾年要自己頂住。',
+          '邊啲會貴咗。自己嗰份醫療保單，年紀愈大愈貴，偏偏份糧啱啱冇咗。做退休預算嗰陣，要將之後嘅價錢都寫埋入去，唔好淨係睇今年。喺香港，政府標準計劃嘅保單，就算你健康變差都一定要俾你續保。呢個承諾一放棄咗，好難再買返。',
+          '邊啲買唔返，或者要好貴先買到。新嘅定期人壽去到某個年紀就唔再收，而首個保期之後續保，價錢通常會跳升。如果你仲需要人壽保障，就要喺保單寫明嘅最後日期之前，睇清楚續保或者轉換。唔會因為你唔記得，個日期就遲啲。',
+          '邊啲保單仲值得供？人壽保障係用嚟代替一份有人靠住嘅收入。如果仔女已經獨立、按揭還清、另一半冇咗你份退休金都過到，需要可能好細。如果仲有人靠你，或者你份退休金會跟你一齊停，就未必。傷殘保障保嘅係份人工，所以要問清楚：冇咗份人工之後，佢仲會唔會賠。',
+          '對你嘅意思：用一張紙寫低每份保單、賠啲乜、十年後要幾多錢、冇咗邊個會受影響。問清楚返工最後一日有啲乜會完。新保障未開始之前，唔好取消舊保障；放棄儲蓄保單之前，先問現金價值同稅。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          'Franco Modigliani 同 Richard Brumberg 喺 1954 年講過，人會想將使費攤勻一世：後生嗰陣借錢或者儲得少，做嘢嗰啲年儲錢，之後靠積蓄過日子。保住收入嘅保險，啱中間嗰段。做嘢嘅日子完咗，佢保嘅嘢都冇埋，換嚟另一個風險：人仲喺度，錢就用完。',
+          'Menahem Yaari 喺 1965 年指出，喺一個簡單模型入面，如果人唔知自己有幾長命，又冇人要留錢俾佢，將積蓄換成一世嘅收入最好。2005 年 Thomas Davidoff、Jeffrey Brown 同 Peter Diamond 發現，就算假設放寬好多，至少換一部分都仲係有利。但好少人咁做。現實有啲原因係模型冇計嘅：醫藥費、屋企人，同埋信唔信得過個賣家。',
+          '你可能本身已經有一份終身收入。加拿大兩份公共養老金都係俾到你過身為止，遲啲攞仲會多啲。香港就有一份公共年金，可以自己揀用積蓄去買。呢類收入嘅代價係筆錢鎖住咗，所以要留返足夠嘅錢應付入院。',
+          '幾時開始攞養老金，一部分係健康問題，一部分係留低邊個嘅問題。遲攞對長命嘅人最着數。身體唔好，或者冇乜其他收入嘅人，早攞可能先啱。遺屬有啲乜，亦要睇埋「公共保障本身已經俾到啲乜」。',
+          '想再睇：離職之後嘅權利，見「公司提供嘅保障」。條數點計，見「一個家庭需要幾多保額？」。筆按揭，見「借錢買樓嗰陣」。之後嘅日子同長期照顧，見「父母年紀大」。保費供得吃力，取消之前先睇「手頭緊」嗰篇。遺囑同授權書屬於 OpenLaw。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'csdOld',
+          en: 'Hong Kong, how many still work: 232,100 people aged 65 or over were working or looking for work in 2025, 13.5% of that age group. In 2015 it was 99,200, or 9.4%.',
+          zh: '香港，有幾多人仲做緊嘢：2025 年，65 歲或以上有 232,100 人做緊嘢或者搵緊嘢做，佔呢個年齡組別 13.5%。2015 年係 99,200 人，即 9.4%。' },
+        { label: 'official', src: 'mpfaRetire',
+          en: 'Hong Kong, the MPF at 65: take it all at once, take it in parts, or leave it (“Remaining in the MPF scheme for continuous investment”). Each year trustees must process “at least the first four withdrawals free of charge”, apart from necessary dealing costs. Money left in still goes up and down and still pays fees.',
+          zh: '香港，65 歲嘅強積金：可以一次過攞、分期攞，或者唔攞、留喺計劃繼續投資（“Remaining in the MPF scheme for continuous investment”）。受託人每年最少要免費處理頭 4 次提取（“at least the first four withdrawals free of charge”），必要嘅交易成本除外。留低嘅錢仍然會升跌，亦仍然要俾費用。' },
+        { label: 'official', src: 'mpfaEarly',
+          en: 'Hong Kong, the MPF from 60: only if you have stopped all work, and you must make a statutory declaration that “they have no intention of becoming employed or self-employed again”. A false statement can be prosecuted. If you may go back to part-time work, this door is not for you.',
+          zh: '香港，60 歲起攞強積金：要停晒所有工作，仲要作法定聲明，話以後無意再受僱或者自僱（“they have no intention of becoming employed or self-employed again”）。虛假聲明可以被檢控。如果你可能會返去做兼職，就唔啱用呢條路。' },
+        { label: 'official', src: 'ldLsp',
+          en: 'Hong Kong, long service payment: an employee with at least 5 years under a continuous contract can claim it on leaving when “he is aged 65 or above and resigns”. It is due within 7 days after the contract ends. It is money, not cover, but it can help pay for the bridge.',
+          zh: '香港，長期服務金：連續受僱滿 5 年嘅僱員，65 歲或以上自己辭職都可以攞（“he is aged 65 or above and resigns”）。合約終止後 7 日內要俾。佢係錢，唔係保障，但可以幫手頂住中間嗰段時間。' },
+        { label: 'market', src: 'aiaExec',
+          en: 'Hong Kong, keeping medical cover from work, one insurer’s plan (AIA): a retiree aged 65 or below can move to a personal plan “without requiring additional health information”, but only if the employer chose that option and the person was “covered in the same plan for at least two consecutive years”. An example, never a recommendation.',
+          zh: '香港，留返公司嗰份醫療保障，一間保險公司嘅計劃（AIA）：65 歲或以下嘅退休員工可以轉去個人計劃，唔使再交健康資料（“without requiring additional health information”），但要僱主當初揀咗呢個選項，而且本人連續兩年受保於同一計劃（“covered in the same plan for at least two consecutive years”）。只係例子，唔係推介。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, a standard medical plan you already own: it carries “guaranteed renewal rights, despite changes to the health conditions of the insured”, up to the age of 100. Leaving work does not touch it, because the policy is yours. The premium still rises with age.',
+          zh: '香港，你自己已經有嘅標準醫保計劃：就算健康有變都保證續保（“guaranteed renewal rights, despite changes to the health conditions of the insured”），直至 100 歲。份保單係你自己嘅，所以離職唔會影響佢。保費仍然會跟年齡上升。' },
+        { label: 'market', src: 'btVhisStd',
+          en: 'Hong Kong, what that costs later, one insurer’s standard plan (Bowtie), per month, non-smoker, effective 29 December 2025: men HK$464 at 60, HK$782 at 70 and HK$1,066 at 80; women HK$446, HK$731 and HK$997. The levy and any loading for health are extra. An example, never a recommendation.',
+          zh: '香港，之後要俾幾多，一間保險公司嘅標準計劃（Bowtie），每月計，非吸煙，2025 年 12 月 29 日生效：男 60 歲 HK$464、70 歲 HK$782、80 歲 HK$1,066；女分別係 HK$446、HK$731 同 HK$997。徵費同因健康而加嘅保費另計。只係例子，唔係推介。' },
+        { label: 'market', src: 'btSenior',
+          en: 'Hong Kong, new life cover, as one insurer (Bowtie) compared a handful of companies: for term life, “most insurance companies set the maximum age for application at 65 years old”; for whole life, some accept people up to 75. A seller’s own comparison, not a market count. An example, never a recommendation.',
+          zh: '香港，新買人壽保障，一間保險公司（Bowtie）比較幾間公司嘅結果：定期人壽，大部分公司最高投保年齡係 65 歲（“most insurance companies set the maximum age for application at 65 years old”）；終身人壽，有啲公司收到 75 歲。係賣家自己做嘅比較，唔係全市場統計。只係例子，唔係推介。' },
+        { label: 'official', src: 'swdSsaAmt',
+          en: 'Hong Kong, public allowances a month since 1 February 2026: the Old Age Living Allowance pays HK$4,345 from 65, with limits on income and assets; the Old Age Allowance pays HK$1,675 from 70, with no means test. You can receive only one. The limits are in “When parents grow old”.',
+          zh: '香港，2026 年 2 月 1 日起每月嘅公共津貼：長者生活津貼 65 歲起 HK$4,345，入息同資產有上限；高齡津貼 70 歲起 HK$1,675，唔使審查入息資產。只可以攞其中一種。上限見「父母年紀大」。' },
+        { label: 'official', src: 'ifecAnn',
+          en: 'Hong Kong, the public annuity (HKMC Annuity Plan), for permanent residents aged 60 or above: one payment of HK$50,000 to HK$5,000,000 buys “monthly lifelong streams of guaranteed income”, with no health check. You or your family get back at least 105% of the premium in monthly payments. Leaving early can hurt: “the surrender value could be much lower than the total amount of the premiums paid”. The page is dated 2022, so check the terms and the monthly amount with the scheme.',
+          zh: '香港，公共年金（香港年金計劃），60 歲或以上嘅永久性居民可以參加：一次過俾 HK$50,000 至 HK$5,000,000，換取終身每月保證收入（“monthly lifelong streams of guaranteed income”），唔使驗身。你或者屋企人每月攞到嘅錢，加埋最少有已繳保費嘅 105%。中途退出可以蝕好多（“the surrender value could be much lower than the total amount of the premiums paid”）。呢個網頁係 2022 年嘅，條款同每月金額要向計劃查清楚。' },
+        { label: 'official', src: 'scOld',
+          en: 'Alberta, how many still work: 129,700 people aged 65 or over were working or looking for work in 2025, 17.3% of that age group. In 2015 it was 91,800, or 20.2%: more people, but a smaller share. Hong Kong’s figure measures the same thing, though the two surveys are not identical.',
+          zh: 'Alberta，有幾多人仲做緊嘢：2025 年，65 歲或以上有 129,700 人做緊嘢或者搵緊嘢做，佔呢個年齡組別 17.3%。2015 年係 91,800 人，即 20.2%：人數多咗，比例就細咗。香港嗰個數度嘅係同一樣嘢，但兩個統計調查唔係完全一樣。' },
+        { label: 'official', src: 'cppWhen',
+          en: 'Canada, when to start the Canada Pension Plan: any time from 60 to 70, with 65 as the standard age. “Starting earlier means smaller monthly payments”: 0.6% less for each month before 65, up to 36% less at 60. Each month after 65 adds 0.7%, up to 42% more at 70, and there is “no benefit to wait after age 70”.',
+          zh: '加拿大，加拿大退休金計劃（CPP）幾時開始攞：60 至 70 歲之間都得，標準係 65 歲。早攞每月就少啲（“Starting earlier means smaller monthly payments”）：65 歲之前每早一個月少 0.6%，60 歲開始最多少 36%。65 歲之後每遲一個月多 0.7%，70 歲最多多 42%，再等都冇着數（“no benefit to wait after age 70”）。' },
+        { label: 'official', src: 'cppAmt',
+          en: 'Canada, what the Canada Pension Plan pays at 65: C$858.34 a month on average, and at most C$1,507.65 in 2026. Most people get less than the maximum, because it depends on how much and how long you paid in. Your own estimate is in your My Service Canada Account.',
+          zh: '加拿大，CPP 65 歲開始攞有幾多：平均每月 C$858.34，2026 年最多 C$1,507.65。大部分人攞唔到最高金額，因為要睇你供過幾多、供咗幾耐。你自己嘅估算可以喺 My Service Canada Account 睇到。' },
+        { label: 'official', src: 'cppElig',
+          en: 'Canada, working on: “Your CPP retirement pension will not be reduced if you work while receiving it”. If you die before 70 without having applied, “it can’t be paid to anyone else”, though the family may qualify for the separate survivor’s benefits.',
+          zh: '加拿大，一路攞一路做：攞緊 CPP 退休金嗰陣做嘢，金額唔會減（“Your CPP retirement pension will not be reduced if you work while receiving it”）。如果 70 歲之前過身而未申請，筆退休金唔可以俾其他人（“it can’t be paid to anyone else”），不過屋企人可能合資格攞另外嘅遺屬福利。' },
+        { label: 'official', src: 'oasWhen',
+          en: 'Canada, when to start Old Age Security: from 65, or as late as 70 for 0.6% more each month, up to 36%. “There is no benefit to wait” if you qualify for the Guaranteed Income Supplement. Someone still earning well may have to pay part of it back, once yearly income passes C$93,454 (2025).',
+          zh: '加拿大，老年保障金（OAS）幾時開始攞：65 歲起，最遲可以等到 70 歲，每遲一個月多 0.6%，最多多 36%。如果你合資格攞保證入息補助，就唔好等（“There is no benefit to wait”）。仲有高收入嘅人，年收入超過 C$93,454（2025 年）可能要還返一部分。' },
+        { label: 'official', src: 'caOas',
+          en: 'Canada, what Old Age Security pays, October to December 2026: up to C$762.50 a month from 65 and C$838.75 from 75. Someone single with income under C$23,112 a year can also get up to C$1,138.90 a month from the Guaranteed Income Supplement. Fewer than 40 adult years in Canada gives only part of the pension.',
+          zh: '加拿大，OAS 俾幾多，2026 年 10 月至 12 月：65 歲起每月最多 C$762.50，75 歲起 C$838.75。單身而年收入少過 C$23,112，仲可以每月攞最多 C$1,138.90 嘅保證入息補助（GIS）。成年後喺加拿大住唔夠 40 年，只有部分養老金。' },
+        { label: 'official', src: 'abNonGroup',
+          en: 'Alberta, stopping before 65: Non-Group Coverage is a public plan for drugs and some other health costs, open to residents under 65. “no medical review is required”. It costs C$63.50 a month for one person and C$118.00 for a family. It normally starts on “the first day of the fourth month after” the application arrives; apply within 30 days of losing the work plan and it may start the next month.',
+          zh: 'Alberta，65 歲之前停工：Non-Group Coverage 係公營計劃，保藥物同部分其他醫療開支，65 歲以下居民可以參加，唔使驗身（“no medical review is required”）。一個人每月 C$63.50，一個家庭 C$118.00。通常要收到申請之後第四個月嘅 1 號先生效（“the first day of the fourth month after”）；如果喺公司計劃完咗 30 日內申請，可能下個月就開始。' },
+        { label: 'official', src: 'abSeniors',
+          en: 'Alberta, from 65: the Coverage for Seniors program gives “premium-free coverage” for drugs on the province’s list. The patient pays 30% of a prescription, up to C$35 in most cases. It “does not include travel insurance”, so a winter in Hong Kong needs cover of its own.',
+          zh: 'Alberta，65 歲起：長者保障計劃為省政府藥物名單上嘅藥提供免保費保障（“premium-free coverage”）。每張處方病人自付 30%，大多數情況最多 C$35。計劃唔包旅遊保險（“does not include travel insurance”），所以返香港過冬要另外買保障。' },
+        { label: 'official', src: 'abGovPlan',
+          en: 'Alberta, one employer’s plan (the province’s own managers): life, dental, medical and drug cover end “on the last day of the pay period” in which the job ends. Life cover can become a personal policy “without providing evidence of insurability, if you apply within 31 days from the reduction or termination”, for people aged 70 or younger. One employer’s plan, not a rule for others.',
+          zh: 'Alberta，一個僱主嘅計劃（省政府自己嘅管理人員）：人壽、牙科、醫療同藥物保障，喺離職嗰個發薪期最後一日完（“on the last day of the pay period”）。70 歲或以下，31 日內申請就可以將人壽保障轉做個人保單，唔使證明健康（“without providing evidence of insurability, if you apply within 31 days from the reduction or termination”）。一個僱主嘅計劃，唔係其他公司嘅規矩。' },
+        { label: 'market', src: 'pmTerm',
+          en: 'Canada, term life at this age, one insurer (PolicyMe): sold up to 75. After the first term it renews year by year until 85, at a higher price: “No new medical underwriting is required, even if your health has changed”. It can be changed to lifetime cover until about 69. An example, never a recommendation.',
+          zh: '加拿大，呢個年紀嘅定期人壽，一間保險公司（PolicyMe）：最多 75 歲可以投保。首個保期之後逐年續保到 85 歲，價錢會高啲，但唔使重新核保（“No new medical underwriting is required, even if your health has changed”）。大約 69 歲之前可以轉做終身保障。只係例子，唔係推介。' },
+        { label: 'official', src: 'fcacLife',
+          en: 'Canada, what life insurance is for, in the federal consumer agency’s words: to “replace your income to allow your family to maintain their standard of living”, to provide for dependants, to pay debts or a funeral. If none of those is left, ask what the policy is still for. With term cover, “Once the term ends, the coverage ends”.',
+          zh: '加拿大，人壽保險有咩用，聯邦消費者機構講：代替你嘅收入，等屋企人維持到生活水平（“replace your income to allow your family to maintain their standard of living”）、照顧受養人、還債或者俾殮葬費。如果呢幾樣都冇咗，就要問份保單仲用嚟做咩。定期保障，保期完咗，保障就完（“Once the term ends, the coverage ends”）。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many people lose medical or life cover on the day they retire, and how many turn it into a plan of their own. No official count found. Searched 2026-12-25.',
+          zh: '香港：有幾多人退休嗰日冇咗醫療或者人壽保障，又有幾多人轉做自己嘅計劃。搵唔到官方統計。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many employers keep health cover going for retired staff, and how many people have no drug cover between the last day of work and 65. No official count found. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多僱主會為退休員工保留醫療保障，又有幾多人由停工嗰日到 65 歲之間冇藥物保障。搵唔到官方統計。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -3655,8 +3796,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The thirty-two dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '三十二篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The thirty-three dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '三十三篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
