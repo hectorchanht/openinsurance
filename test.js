@@ -1764,8 +1764,9 @@ async function live() {
     const cp = text17(got.clIfa); ok(Object.values(R.caPfCl.quotes).every(q => cp.includes(q)), 'live Canada Life page still says what happens past the loan margins');
     const eb = got.eqbCsv ? got.eqbCsv.toString('utf8') : ''; ok(Object.values(R.caPfEqb.quotes).every(q => eb.includes(q)), 'live Equitable Bank page still closes insurance lending to new applicants and says rates can change');
     // Alberta: the King's Printer's own Act and AR 128/2001 must be the consolidations read; a new one turns this red: re-read s. 670 and
-    // s. 4(b), and search it again for "premium financing". The archived copy of AR 128/2001 keeps the words readable in an outage.
-    const [act17, fpr17, fprA] = await Promise.all([get17(S17('abActAssign')), get17(S17('abFpr')), get17(R.abPfLaw.fprArchived)]);
+    // s. 4(b), and search it again for "premium financing". The archived copy of AR 128/2001 keeps the words readable in an outage
+    // (plain curl: the Internet Archive answered Node's fetch 429 and curl 200, 2026-12-25).
+    const [act17, fpr17, fprA] = await Promise.all([get17(S17('abActAssign')), get17(S17('abFpr')), curl17(R.abPfLaw.fprArchived)]);
     ok(!!act17 && md5(act17) === R.abKeep.md5, 'live step-17 source abActAssign (Alberta Insurance Act) is the consolidation read (md5 ' + (act17 && md5(act17)) + ')');
     ok(!!fpr17 && md5(fpr17) === R.abPfLaw.fprMd5, 'live step-17 source abFpr (AR 128/2001) is the consolidation read (md5 ' + (fpr17 && md5(fpr17)) + ')');
     ok(!!fprA && md5(fprA) === R.abPfLaw.fprMd5, 'live archived copy of AR 128/2001 is the one read 2026-12-25 (md5 ' + (fprA && md5(fprA)) + ')');
