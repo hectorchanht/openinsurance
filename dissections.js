@@ -42,9 +42,9 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
-               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca'],
+               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca']
   };
 
@@ -274,6 +274,24 @@
     caCsg: { url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-97-175/FullText.html', kind: 'official', title: 'Federal Child Support Guidelines (Canada), SOR/97-175 — s. 6: medical and dental insurance' },
     craMarital: { url: 'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/update-your-marital-status-canada-revenue-agency.html', kind: 'official', title: 'Canada Revenue Agency — Update your marital status (page, read 2026-12-25)' },
     pmEx: { url: 'https://www.policyme.com/health-insurance/can-i-have-my-ex-husband-on-my-health-insurance', kind: 'market', title: 'PolicyMe (Canada) — Can I have my ex-husband on my health insurance? (page, updated 30 Jul 2025)' },
+    // step 27: when you work for yourself
+    csdOwn: { url: 'https://www.censtatd.gov.hk/en/web_table.html?id=210-06303A', kind: 'official', title: 'Census and Statistics Department (Hong Kong) — table 210-06303A, Employed persons by employment status, excluding foreign domestic helpers (2025)' },
+    ldFse: { url: 'https://www.labour.gov.hk/eng/news/FSE.htm', kind: 'official', title: 'Labour Department (Hong Kong) — Clarify Your Employment Status (page, read 2026-12-25)' },
+    ldSep: { url: 'https://www.labour.gov.hk/eng/public/wcp/SelfEmployedPerson.pdf', kind: 'official', title: 'Labour Department (Hong Kong) — Clarify Your Employment Status (leaflet, April 2024, PDF)' },
+    platBill: { url: 'https://www.info.gov.hk/gia/general/202611/27/P2026112600354.htm', kind: 'official', title: 'Hong Kong Government press release — Digital Platform Workers Compensation Bill gazetted (27 Nov 2026)' },
+    mpfaOwnIn: { url: 'https://www.mpfa.org.hk/en/mpf-system/enrolment-and-termination/enrolment-for-self-employed-persons', kind: 'official', title: 'Mandatory Provident Fund Schemes Authority — Enrolment for self-employed persons (page, read 2026-12-25)' },
+    mpfaOwnPay: { url: 'https://www.mpfa.org.hk/en/mpf-system/mandatory-contributions/self-employed-persons', kind: 'official', title: 'Mandatory Provident Fund Schemes Authority — Mandatory contributions, self-employed persons (page, read 2026-12-25)' },
+    msigCash: { url: 'https://www.msig.com.hk/en/node/6113', kind: 'market', title: 'MSIG Insurance (Hong Kong) — Hospital cash benefit: daily income subsidy for freelancers (page, read 2026-12-25)' },
+    scClass: { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410002701', kind: 'official', title: 'Statistics Canada — table 14-10-0027-01, employment by class of worker, annual (Alberta, 2025; released 9 Jan 2026)' },
+    wcbOwn: { url: 'https://www.wcb.ab.ca/insurance-and-premiums/types-of-coverage/personal-coverage.html', kind: 'official', title: 'Workers’ Compensation Board – Alberta — Personal coverage (page, 2027 amounts, read 2026-12-25)' },
+    wcbFact: { url: 'https://www.wcb.ab.ca/assets/pdfs/employers/EFS_Personal_Coverage.pdf', kind: 'official', title: 'Workers’ Compensation Board – Alberta — Personal coverage fact sheet, WCB-522 (1 Jan 2027, PDF)' },
+    eiOwn: { url: 'https://www.canada.ca/en/services/benefits/ei/ei-self-employed-workers/eligibility.html', kind: 'official', title: 'Government of Canada — Employment Insurance benefits for self-employed people, Who can qualify (page, read 2026-12-25)' },
+    eiOwnOut: { url: 'https://www.canada.ca/en/services/benefits/ei/ei-self-employed-workers/withdraw.html', kind: 'official', title: 'Government of Canada — Employment Insurance benefits for self-employed people, Withdrawal from the program (page, read 2026-12-25)' },
+    eiMar: { url: 'https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/monitoring2025/chapter2.html', kind: 'official', title: 'Government of Canada — Employment Insurance Monitoring and Assessment Report 2024-25, chapter 2, table 63: self-employed persons registered' },
+    cppRates: { url: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html', kind: 'official', title: 'Canada Revenue Agency — CPP contribution rates, maximums and exemptions (page, 2027 row, read 2026-12-25)' },
+    fcacDis: { url: 'https://www.canada.ca/en/financial-consumer-agency/services/insurance/disability.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Disability insurance (page, read 2026-12-25)' },
+    paOwn: { url: 'https://www.policyadvisor.com/disability-insurance/disability-insurance-for-self-employed-canadians/', kind: 'market', title: 'PolicyAdvisor (Canadian broker) — Disability insurance for self-employed Canadians (2026 guide, read 2026-12-25)' },
+    clOwn: { url: 'https://www.canadalife.com/insurance/disability-insurance/business-disability-insurance/why-you-should-have-disability-insurance-if-youre-self-employed.html', kind: 'market', title: 'Canada Life — Why you should have disability insurance if you’re self-employed (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -914,7 +932,31 @@
     caSplitChild: { src: 'caCsg', read: '2026-12-25', quotes: { cover: 'the court may order that coverage be acquired or continued' } },
     caSplitStatus: { src: 'craMarital', read: '2026-12-25', days: 90, quotes: { tell: 'You must tell the CRA that your marital status has changed' } },
     // Canada, market. An example, never a recommendation.
-    caSplitPm: { src: 'pmEx', read: '2026-12-25', days: 60, quotes: { window: 'Most insurers offer a 60-day window to apply for a new policy after being removed' } }
+    caSplitPm: { src: 'pmEx', read: '2026-12-25', days: 60, quotes: { window: 'Most insurers offer a 60-day window to apply for a new policy after being removed' } },
+    // ---- step 27: when you work for yourself (read 2026-12-25) ----
+    // Hong Kong, official. Persons; C&SD prints thousands. Foreign domestic helpers are left out of the table.
+    hkOwnCount: { src: 'csdOwn', read: '2026-12-25', year: 2025, self: 200800, all: 3326400, wasYear: 2015, was: 213400 },
+    hkOwnStatus: { src: 'ldFse', read: '2026-12-25', quotes: { still: 'the employer is still required to fulfil his responsibilities under the relevant labour legislation' } },
+    hkOwnInjury: { src: 'ldSep', read: '2026-12-25', md5: '54c4feda4048370759510adbe47bdefe', quotes: { only: 'insurance is only applicable to employees', own: 'personal accident insurance policy with adequate coverage' } },
+    hkOwnPlatform: { src: 'platBill', read: '2026-12-25', quotes: { who: 'food and beverage delivery service or goods delivery service', pending: 'if it is passed by the Legislative Council' } },
+    hkOwnEnrol: { src: 'mpfaOwnIn', read: '2026-12-25', days: 60, from: 18, to: 64, quotes: { days: 'within the first 60 days of becoming self-employed' } },
+    hkOwnMpf: { src: 'mpfaOwnPay', read: '2026-12-25', pct: 5, minMonth: 7100, maxMonth: 30000, quotes: { loss: 'sustained a net loss' } },
+    // Hong Kong, market. An example, never a recommendation.
+    hkOwnMsig: { src: 'msigCash', read: '2026-12-25', quotes: { bills: 'do not cover the loss of personal income', days: 'cash allowances based on the number of days of hospitalisation' } },
+    // Alberta and Canada, official. Employee cover and self-employed health cover stay in `caWorkCover`; EI weeks, share and weekly maximum in `caPubEiAmt`.
+    abOwnCount: { src: 'scClass', read: '2026-12-25', vector: 2528086, allVector: 2528082, year: 2025, self: 351300, all: 2590100 },
+    caOwnCover: { src: 'scWork', read: '2026-12-25', dentalPct: 33.3, disabilityPct: 22.9, selfMillions: 2.7 },
+    abOwnWcb: { src: 'wcbOwn', read: '2026-12-25', year: 2027, min: 34900, max: 114500, premium: 200, quotes: { not: 'not automatically covered', renew: 'It automatically renews every year on December 31' } },
+    abOwnWcbPay: { src: 'wcbFact', read: '2026-12-25', md5: 'da70ba4e9bd12eeaf0479c3eff6b999e', year: 2027, minWeek: 512.60, maxWeek: 1459.11, quotes: { lesser: 'compensation benefits will be based on the lesser amount of' } },
+    caOwnEi: { src: 'eiOwn', read: '2026-12-25', months: 12, dropPct: 40, earned: 9254, earnedYear: 2025, quotes: { wait: 'Your agreement must be active for at least 12 months before you can receive any special benefits' } },
+    caOwnEiOut: { src: 'eiOwnOut', read: '2026-12-25', days: 60, quotes: { stuck: 'If you have already received benefits, you must continue paying premiums' } },
+    caOwnEiRate: { src: 'eiRates', read: '2026-12-25', year: 2027, per100: 1.64, max: 1161.12, earned: 9515, quotes: { choose: 'They must opt-in to the EI program and pay the employee premium rate' } },
+    caOwnEiCount: { src: 'eiMar', read: '2026-12-25', year: '2024-25', registered: 61433, joined: 5410 },
+    caOwnCpp: { src: 'cppRates', read: '2026-12-25', year: 2027, eachPct: 5.75, exempt: 3500, ceiling: 76700, max: 8418, employeeMax: 4209, quotes: { both: 'they need to pay both the employer and employee contribution' } },
+    caOwnDis: { src: 'fcacDis', read: '2026-12-25', lowPct: 60, highPct: 85, quotes: { think: 'you may want to consider getting disability insurance', tax: 'your disability benefits will be tax-free' } },
+    // Canada, market. Examples, never a recommendation.
+    caOwnPa: { src: 'paOwn', read: '2026-12-25', quotes: { revenue: 'business revenue is not necessarily the same as the amount an insurer will use to determine disability coverage' } },
+    caOwnCl: { src: 'clOwn', read: '2026-12-25', quotes: { wait: 'The waiting period, chosen at the time you apply' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -3274,6 +3316,116 @@
           en: 'Alberta: how many life policies pay a former spouse, and how often support orders or agreements require a life policy. Searched 2026-12-25: the pages cited here and a web search. We found no official count.',
           zh: 'Alberta：有幾多人壽保單賠咗俾前配偶，同埋有幾多贍養令或者協議要求有人壽保單。2026-12-25 查過：本篇引用嘅網頁，加網上搜尋。搵唔到官方統計。' }
       ]
+    },
+
+    {
+      id: 'when-you-work-for-yourself', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('csdOwn'), src('ldFse'), src('ldSep'), src('platBill'), src('mpfaOwnIn'), src('mpfaOwnPay'), src('msigCash'), src('scClass'), src('scWork'), src('wcbOwn'), src('wcbFact'), src('eiOwn'), src('eiOwnOut'), src('eiRates'), src('eiMar'), src('cppRates'), src('fcacDis'), src('paOwn'), src('clOwn')],
+      en: {
+        title: 'When you work for yourself',
+        q: 'You leave a job to work for yourself, or you never had a boss. What cover is missing, and what does it take to fill each gap?',
+        gist: 'Nobody arranges cover for you when you work for yourself: not for injury at work, not for sick pay, not for the family. Check whether the law sees you as an employee, whatever your contract says. Do not leave a job’s cover before the replacement has started. Amounts change, so check the official page. Education, never advice.',
+        body: [
+          'Nobody arranges cover for you when you work for yourself. An employee may get insurance for injury at work, sick pay, a health plan, some life cover and a pension share from the boss. On your own, each of those is yours to find, pay for and keep going, or to go without knowingly.',
+          'First, check whether the law sees you as an employee. A contract that says “self-employed” does not settle it. In Hong Kong the courts look at who controls the work, who owns the tools and who carries the risk of loss. If you are really an employee, the boss still owes you an employee’s protection.',
+          'Injury at work. In Hong Kong the insurance employers must buy covers employees only, and the Labour Department tells self-employed people to consider their own accident policy. A bill to cover delivery platform workers has been published, but we found no sign that it is law yet. In Alberta you can buy workers’ compensation cover for yourself, but nobody signs you up. Both kinds have edges: work cover pays only for work injuries, and an accident policy does not pay for an ordinary illness.',
+          'Being ill for months. This is the gap most easily missed. Medical insurance pays the hospital, not the rent. Canada lets self-employed people join the sickness, parental and caring benefits of Employment Insurance, but you must join a year before you claim, and losing your customers is not among its benefits. We found no public scheme like it in the Hong Kong pages we read. Private disability cover pays part of the income you can prove, so tax papers matter.',
+          'Retirement and death. You pay your own pension contributions: in Hong Kong with no employer’s share added, in Canada both shares. No group life cover comes with the work either. Work out what your family would need, then see how much of it is missing (see “How much cover does a family need?”).',
+          'What this means for you: check whether the law sees you as an employee. Do not leave a job’s cover before the replacement has started, because new cover may ask about health and may have a waiting time. Fill the gap that would sink the family first, usually the loss of income. Amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Frank Knight wrote in 1921 that a risk whose odds can be measured can be insured, while true uncertainty cannot, and that profit is the reward for carrying the second. A person in business for themselves carries both. Illness, injury and death have measurable odds, so an insurer will take them. Nobody will insure you against customers changing their minds: that part needs savings.',
+          'Why is voluntary cover often dear, or full of conditions? In 1976 Michael Rothschild and Joseph Stiglitz showed what happens when buyers know their own risk better than the insurer does: those who expect to claim are the keenest to buy. A year’s wait before the first claim, health questions and proof of income are all answers to that problem. They also mean the time to join is while you are well.',
+          'Proof of income cuts both ways. Claiming every expense lowers your tax bill, and it also lowers the income you can prove. Cover that pays the smaller of what you bought and what you can prove will then pay less than you expected. Before you buy a large amount, ask what papers a claim would need.',
+          'The first months are the weakest. A new business has no income history, the old work cover has ended and the savings are being spent. Before you hand in your notice, ask what you can keep or convert (see “Cover through work”) and by what date.',
+          'Some help does not depend on having a boss. Public hospitals, disability allowances and, in Canada, pension benefits for disability and death have their own rules (see “What public cover already gives”). For what you can deduct, see “Insurance and tax”. If money gets tight, see “Keeping cover when money is tight” before you stop paying.'
+        ]
+      },
+      zh: {
+        title: '自己做老闆嗰陣',
+        q: '你辭職自己做，或者一直都冇老闆。少咗啲乜保障？每個窿要點樣補？',
+        gist: '自己做老闆，冇人會幫你安排保障：工傷冇、病假錢冇、屋企人嗰份都冇。唔好理份合約點寫，先查清楚法律當唔當你係僱員。新保障未開始之前，唔好離開份工嘅保障。金額會變，要睇官方網頁。教育，唔係建議。',
+        body: [
+          '自己做老闆，冇人會幫你安排保障。打工嘅可能有老闆買嘅工傷保險、病假錢、醫療計劃、少少人壽保障，仲有老闆供嗰份退休金。自己做，每一樣都要自己搵、自己俾錢、自己維持，或者清清楚楚知道自己冇。',
+          '第一步，查清楚法律當唔當你係僱員。合約寫「自僱」唔等於就係。香港法庭會睇邊個控制啲工作、工具係邊個嘅、蝕本邊個孭。如果你其實係僱員，老闆仍然欠你僱員應有嘅保障。',
+          '做嘢受傷。香港僱主一定要買嗰份保險只保僱員，勞工處叫自僱人士考慮自己買意外保險。保障外賣同送貨平台工作者嘅草案已經刊憲，但我哋未見到佢成為法律。Alberta 可以自己買工傷保障，但冇人會幫你登記。兩種都有界線：工傷保障只賠做嘢受嘅傷，意外保險就唔賠普通疾病。',
+          '一病幾個月。呢個窿最易睇漏。醫療保險賠醫院，唔賠租金。加拿大容許自僱人士參加就業保險嘅疾病、育兒同照顧家人福利，但要早一年參加先可以申領，而冇晒客唔喺福利範圍之內。香港嘅網頁我哋睇過，搵唔到類似嘅公共計劃。私人傷殘入息保障只賠你證明到嘅收入嘅一部分，所以報稅文件好重要。',
+          '退休同身故。退休金要自己供：香港冇僱主嗰份加落去，加拿大就要一個人供兩份。工作亦唔會附送團體人壽保障。計清楚屋企需要幾多，再睇仲爭幾多（見「一個家庭需要幾多保額？」）。',
+          '對你嘅意思：查清楚法律當唔當你係僱員。新保障未開始之前，唔好離開份工嘅保障，因為新保障可能要答健康問題，亦可能有等候期。先補會拖冧頭家嗰個窿，通常就係冇咗收入。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          'Frank Knight 喺 1921 年寫過：計得到機會率嘅風險可以買保險，真正嘅不確定就買唔到，而利潤就係承擔後者嘅回報。自己做生意嘅人兩樣都孭。生病、受傷同死亡計得到機會率，所以保險公司肯接。客人會唔會變心，就冇人會保：嗰部分要靠積蓄。',
+          '點解自願買嘅保障好多時咁貴，或者咁多條件？Michael Rothschild 同 Joseph Stiglitz 喺 1976 年指出，買家比保險公司更清楚自己嘅風險時，預計會索償嘅人最想買。要等一年先申領、要答健康問題、要證明收入，都係應付呢個問題嘅方法。亦即係話，要趁健康嗰陣參加。',
+          '收入證明係雙面刃。報盡開支可以慳稅，但同時亦拉低你證明到嘅收入。有啲保障賠「買咗嘅」同「證明到嘅」兩者之中細嗰個，到時就會賠少過你預期。買大額之前，先問清楚索償要交咩文件。',
+          '頭幾個月最弱。新生意未有收入紀錄，舊公司保障已經完咗，積蓄又用緊。遞信之前，問清楚邊啲可以留低或者轉換（見「公司提供嘅保障」），同埋限期係幾時。',
+          '有啲幫助唔睇你有冇老闆。公立醫院、傷殘津貼，同埋加拿大退休金計劃嘅傷殘同身故福利，各有自己嘅規則（見「公共保障本身已經俾到啲乜」）。咩可以扣稅，見「保險同稅」。手頭緊嘅話，停供之前先睇「手頭緊」嗰篇。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'csdOwn',
+          en: 'Hong Kong, how many: 200,800 people were self-employed in 2025, about 6.0% of the 3,326,400 in work (share computed by OpenInsurance). In 2015 it was 213,400. This table counts only people who work for themselves and employ nobody, and leaves out foreign domestic helpers.',
+          zh: '香港，有幾多人：2025 年有 200,800 人自僱，佔 3,326,400 名就業人士約 6.0%（比例由 OpenInsurance 計算）。2015 年係 213,400 人。呢個表只計自己做、冇請人嘅，亦唔包外籍家庭傭工。' },
+        { label: 'official', src: 'ldFse',
+          en: 'Hong Kong, the label does not decide: where the relationship is really employer and employee, even if the contract calls the worker self-employed, “the employer is still required to fulfil his responsibilities under the relevant labour legislation”. An employer should not change an employee to self-employed without the employee’s consent.',
+          zh: '香港，個稱呼唔算數：實質上係僱傭關係嘅話，就算合約寫自僱，僱主仍然要負勞工法例嘅責任（“the employer is still required to fulfil his responsibilities under the relevant labour legislation”）。未經僱員同意，僱主唔應該單方面將佢轉做自僱。' },
+        { label: 'official', src: 'ldSep',
+          en: 'Hong Kong, injury at work: the insurance employers must buy, employees’ compensation “insurance is only applicable to employees”. The Labour Department says a self-employed person should consider a “personal accident insurance policy with adequate coverage”. Its leaflet also tells of an air-conditioning worker who had called himself self-employed for MPF: the Court of Final Appeal still found he was an employee, and he was paid for his injury.',
+          zh: '香港，工傷：僱主一定要買嗰份僱員補償保險只適用於僱員（“insurance is only applicable to employees”）。勞工處話自僱人士應該考慮自己買保額足夠嘅個人意外保險（“personal accident insurance policy with adequate coverage”）。單張仲講到一個冷氣技工，佢喺強積金上面報自己係自僱，終審法院一樣裁定佢係僱員，工傷有得賠。' },
+        { label: 'official', src: 'platBill',
+          en: 'Hong Kong, delivery platform workers: a bill published on 27 November 2026 would make platforms pay for work injuries and buy insurance, for people in “food and beverage delivery service or goods delivery service”. It was due to go to the Legislative Council on 9 December 2026 and would start in phases “if it is passed by the Legislative Council”. We found no page saying it had passed by 25 December 2026, so do not count on it yet.',
+          zh: '香港，外賣同送貨平台工作者：2026 年 11 月 27 日刊憲嘅草案，會要求平台賠償工傷同買保險，對象係做餐飲或者貨品運送嘅人（“food and beverage delivery service or goods delivery service”）。草案預定 2026 年 12 月 9 日提交立法會，通過咗先會分階段實施（“if it is passed by the Legislative Council”）。截至 2026 年 12 月 25 日，我哋搵唔到網頁話已經通過，所以未好當有。' },
+        { label: 'official', src: 'mpfaOwnIn',
+          en: 'Hong Kong, MPF: a self-employed person aged 18 to 64 must join a scheme “within the first 60 days of becoming self-employed”, unless exempt. The days are calendar days, holidays included.',
+          zh: '香港，強積金：18 至 64 歲嘅自僱人士，除非獲豁免，要喺自僱開始嘅 60 日內參加計劃（“within the first 60 days of becoming self-employed”）。係計曆日，假期都計。' },
+        { label: 'official', src: 'mpfaOwnPay',
+          en: 'Hong Kong, what you pay into MPF: 5% of your relevant income, with no employer’s share on top. Below HK$7,100 a month you need not contribute. Income above HK$30,000 a month is not counted, so the most you must pay is HK$1,500 a month (computed by OpenInsurance). If the business has “sustained a net loss”, you can declare it and stop until income recovers.',
+          zh: '香港，強積金供幾多：有關入息嘅 5%，冇僱主嗰份加落去。每月低過 HK$7,100 唔使供。每月超過 HK$30,000 嘅部分唔計，所以最多要供每月 HK$1,500（由 OpenInsurance 計算）。如果生意蝕本（“sustained a net loss”），可以申報，暫停供款直到收入回升。' },
+        { label: 'market', src: 'msigCash',
+          en: 'Hong Kong, bills are not income, as one insurer puts it, MSIG: medical plans generally pay back costs but “do not cover the loss of personal income”. The hospital cash plan it describes pays “cash allowances based on the number of days of hospitalisation”, so months of illness at home would not count. An example, never a recommendation.',
+          zh: '香港，醫藥費唔等於收入，其中一間保險公司 MSIG 咁講：醫療計劃一般只賠開支，唔賠個人收入損失（“do not cover the loss of personal income”）。佢介紹嘅住院現金計劃按住院日數賠（“cash allowances based on the number of days of hospitalisation”），所以喺屋企病幾個月唔會計。只作例子，唔係推介。' },
+        { label: 'official', src: 'scClass',
+          en: 'Alberta, how many: 351,300 people were self-employed in 2025, about 13.6% of the 2,590,100 in work (share computed by OpenInsurance). This count includes business owners who employ others, so it is not the same measure as Hong Kong’s.',
+          zh: 'Alberta，有幾多人：2025 年有 351,300 人自僱，佔 2,590,100 名就業人士約 13.6%（比例由 OpenInsurance 計算）。呢個數包埋有請人嘅老闆，所以同香港嗰個數唔係同一種計法。' },
+        { label: 'official', src: 'scWork',
+          en: 'Canada, the gap in cover, July 2026: 39.4% of self-employed people had supplementary health cover from any private plan, 33.3% had dental cover and 22.9% had disability cover. Among employees, 52.8% had access to disability benefits through the job. All provinces together: this release does not split out Alberta.',
+          zh: '加拿大，保障差幾遠，2026 年 7 月：自僱人士有 39.4% 有私人補充醫療保障，33.3% 有牙科保障，22.9% 有傷殘保障。僱員就有 52.8% 可以透過份工得到傷殘福利。係全國數字，呢份公布冇分開 Alberta。' },
+        { label: 'official', src: 'wcbOwn',
+          en: 'Alberta, injury at work: a business owner is “not automatically covered” by workers’ compensation, but can apply for optional personal coverage. For 2027 you choose an amount from C$34,900 to C$114,500 a year. The price depends on the industry; the minimum yearly premium on an account is C$200. It pays for work injuries only.',
+          zh: 'Alberta，工傷：老闆自己唔會自動受工傷賠償保障（“not automatically covered”），但可以申請自願嘅個人保障。2027 年可以揀每年 C$34,900 至 C$114,500 嘅保額。價錢睇行業，每個戶口每年最低保費係 C$200。只賠做嘢受嘅傷。' },
+        { label: 'official', src: 'wcbFact',
+          en: 'Alberta, what that cover pays in 2027: about C$512.60 a week at the lowest amount and C$1,459.11 at the highest. If your tax records do not match what you bought, “compensation benefits will be based on the lesser amount of” the cover you bought and the earnings you can prove, though not below the minimum. Some industries have a guaranteed amount that needs no proof.',
+          zh: 'Alberta，2027 年呢份保障賠幾多：最低保額每星期大約 C$512.60，最高大約 C$1,459.11。如果報稅紀錄同買嘅保額唔夾，就賠「買咗嘅」同「證明到嘅」之中細嗰個（“compensation benefits will be based on the lesser amount of”），但唔會低過最低保額。有啲行業有保證保額，唔使證明。' },
+        { label: 'official', src: 'eiOwn',
+          en: 'Canada, Employment Insurance is a choice for the self-employed: “Your agreement must be active for at least 12 months before you can receive any special benefits”. You must also have cut your time on the business by more than 40% for at least one week, and have earned at least C$9,254 net in 2025 for the claims this page describes. The benefits are for sickness, birth, adoption and family care, not for losing customers.',
+          zh: '加拿大，就業保險對自僱人士係自願嘅：協議要生效滿 12 個月先可以攞特別福利（“Your agreement must be active for at least 12 months before you can receive any special benefits”）。仲要做生意嘅時間減少超過 40%，最少一個星期；按呢頁講嘅申請，2025 年淨收入要有最少 C$9,254。福利係為生病、生育、領養同照顧家人而設，冇客就唔包。' },
+        { label: 'official', src: 'eiRates',
+          en: 'Canada, what Employment Insurance costs and pays in 2027: “They must opt-in to the EI program and pay the employee premium rate”, which is C$1.64 for every C$100 earned, up to C$1,161.12 a year. A claim in 2027 needs self-employed earnings of at least C$9,515. The most it pays is C$749 a week; sickness benefits last up to 26 weeks.',
+          zh: '加拿大，2027 年就業保險嘅價錢同賠償：自僱人士要自己選擇參加，俾僱員嗰個保費率（“They must opt-in to the EI program and pay the employee premium rate”），即係每賺 C$100 俾 C$1.64，一年最多 C$1,161.12。2027 年申請，自僱收入要有最少 C$9,515。每星期最多賠 C$749；疾病福利最長 26 個星期。' },
+        { label: 'official', src: 'eiOwnOut',
+          en: 'Canada, leaving Employment Insurance: withdraw within 60 days of joining and you pay nothing. After that you pay until the end of the year in which you withdraw. Once you have claimed, there is no way out while you stay self-employed: “If you have already received benefits, you must continue paying premiums”.',
+          zh: '加拿大，退出就業保險：參加之後 60 日內退出，一蚊都唔使俾。過咗之後，要俾到退出嗰年年尾。一旦申領過，只要仲係自僱就退唔到（“If you have already received benefits, you must continue paying premiums”）。' },
+        { label: 'official', src: 'eiMar',
+          en: 'Canada, how few join: 61,433 self-employed people were registered for Employment Insurance at the end of 2024-25, and 5,410 joined that year. Statistics Canada counts about 2.7 million self-employed people in 2026. The dates differ, so read it as rough scale. Alberta is not split out here.',
+          zh: '加拿大，參加嘅人好少：2024-25 年度完結時，有 61,433 名自僱人士登記咗就業保險，當年新加入 5,410 人。加拿大統計局數到 2026 年大約有 270 萬人自僱。兩個數日期唔同，只可以當大概比例睇。呢度冇分開 Alberta。' },
+        { label: 'official', src: 'cppRates',
+          en: 'Canada Pension Plan in 2027: a self-employed person pays both shares, 5.75% twice, on earnings between C$3,500 and C$76,700, so “they need to pay both the employer and employee contribution”. The most is C$8,418 a year, against C$4,209 for an employee. Higher earnings carry a further contribution. The same contributions count towards the disability, survivor’s and death benefits in “What public cover already gives”.',
+          zh: '加拿大退休金計劃（CPP），2027 年：自僱人士要俾齊兩份，即係 5.75% 乘二，計 C$3,500 至 C$76,700 之間嘅收入（“they need to pay both the employer and employee contribution”）。一年最多 C$8,418，僱員就係 C$4,209。收入再高仲有額外供款。同一筆供款亦計入傷殘、遺屬同身故福利，見「公共保障本身已經俾到啲乜」。' },
+        { label: 'official', src: 'fcacDis',
+          en: 'Canada, private disability insurance: the federal consumer agency says that if you are self-employed, “you may want to consider getting disability insurance”. It generally replaces between 60% and 85% of income, up to a limit and for a set time. If you pay the whole premium yourself, generally “your disability benefits will be tax-free”.',
+          zh: '加拿大，私人傷殘保險：聯邦消費者機構話，自僱人士可以考慮買（“you may want to consider getting disability insurance”）。一般賠返收入嘅 60% 至 85%，有上限，亦有年期。如果保費全部由自己俾，賠償一般唔使交稅（“your disability benefits will be tax-free”）。' },
+        { label: 'market', src: 'paOwn',
+          en: 'Canada, how income is proved, a broker’s guide, PolicyAdvisor: “business revenue is not necessarily the same as the amount an insurer will use to determine disability coverage”. Insurers may take off business expenses first, and may ask for tax returns, business accounts, invoices and bank statements. An example, never a recommendation.',
+          zh: '加拿大，點樣證明收入，保險經紀 PolicyAdvisor 嘅指南：生意額唔一定等於保險公司計保障用嘅數（“business revenue is not necessarily the same as the amount an insurer will use to determine disability coverage”）。保險公司可能會先扣開支，亦可能要報稅表、生意帳目、發票同銀行月結單。只作例子，唔係推介。' },
+        { label: 'market', src: 'clOwn',
+          en: 'Canada, the wait before it pays, Canada Life: “The waiting period, chosen at the time you apply”, is the number of days from becoming disabled until the monthly payments start. Your savings must last that long. It also sells separate cover for the running costs of the business. An example, never a recommendation.',
+          zh: '加拿大，開始賠之前要等，Canada Life：等候期喺申請嗰陣自己揀（“The waiting period, chosen at the time you apply”），即係由傷殘嗰日到開始每月賠償之間嘅日數。你嘅積蓄要捱得到嗰陣。佢仲有另一種保生意開支嘅保障。只作例子，唔係推介。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many self-employed people have their own accident, medical or life cover. Searched 2026-12-25: the pages cited here, the government’s 2025 paper on platform workers and a web search. We found counts of the workers, but no official count of their cover.',
+          zh: '香港：有幾多自僱人士有自己嘅意外、醫療或者人壽保障。2026-12-25 查過：本篇引用嘅網頁、政府 2025 年關於平台工作者嘅文件，加網上搜尋。搵到人數，但搵唔到佢哋有幾多保障嘅官方統計。' },
+        { label: 'unverified',
+          en: 'Alberta: how many self-employed people buy workers’ compensation cover for themselves, and what private disability cover costs them. Searched 2026-12-25: the pages cited here, the Workers’ Compensation Board’s 2025 annual report and a web search. We found no count and no public price list.',
+          zh: 'Alberta：有幾多自僱人士幫自己買工傷保障，同埋私人傷殘保險要幾多錢。2026-12-25 查過：本篇引用嘅網頁、Workers’ Compensation Board 2025 年年報，加網上搜尋。搵唔到統計，亦搵唔到公開價目表。' }
+      ]
     }
   ];
 
@@ -3365,8 +3517,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The thirty dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '三十篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The thirty-one dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '三十一篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
