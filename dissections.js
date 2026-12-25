@@ -123,7 +123,8 @@
     hkmaRepl: { url: 'https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20201020-2-EN/20201020-2-EN.pdf', kind: 'official', title: 'Hong Kong Monetary Authority — circular “Life Insurance Policy Replacement” to all authorized institutions, 20 October 2020, Annex: practices observed and expected standards (it quotes the Insurance Authority’s Guideline GL27)' },
     abRepl:   { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_127.pdf', kind: 'official', title: 'Alberta Replacement of Life Insurance Contracts Regulation, AR 127/2001 (King’s Printer; consolidated up to AR 27/2026) — ss. 1–10' },
     abReplDecl: { url: 'https://www.alberta.ca/system/files/custom_downloaded_images/insurance-form-life-insurance-replacement-declaration.pdf', kind: 'official', title: 'Government of Alberta — Life Insurance Replacement Declaration (form approved under AR 127/2001 s. 5, October 2010)' },
-    abFpr:    { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_128.pdf', kind: 'official', title: 'Alberta Fair Practices Regulation, AR 128/2001 (King’s Printer; consolidated to AR 56/2026, current as of 25 Mar 2026) — s. 5: right to rescind a contract of life insurance' },
+    abFpr:    { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_128.pdf', kind: 'official', title: 'Alberta Fair Practices Regulation, AR 128/2001 (King’s Printer; consolidated to AR 56/2026, current as of 25 Mar 2026) — s. 4: prohibited tied selling; s. 5: right to rescind a contract of life insurance' },
+    abActAssign: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 670: effect of assigning a life policy, including as security' },
     // ---- step 16: borrowing against a policy (read 2026-12-10) ----
     sunHkLoan: { url: 'https://www.sunlife.com.hk/en/client-support/policy-loan-rates/', kind: 'market', title: 'Sun Life Hong Kong — Policy loan rates (page, undated, read 2026-12-10): the insurer’s own loan interest rates for automatic premium loans and policy loans' },
     hklLoan:  { url: 'https://www.hklife.com.hk/filemanager/en/25/Policy%20Loan%20Application%20Form%20PA-PLLV%20062020.pdf', kind: 'market', title: 'Hong Kong Life Insurance Limited — Policy Loan Application Form PA-PLLV (06/2020 edition, PDF): its loan terms and the rates printed as current' },
@@ -568,6 +569,14 @@
                          required: 'is required by the institution as collateral for the borrowing',
                          ncpi: 'the net cost of pure insurance in respect of the year' } },
     caPfFcac: { src: 'fcacLev', read: '2026-12-25', md5: '2a6ae67d5d831d60cd0d859c568afd49', quote: 'Increases risk as well as return' },
+    // Alberta, official: no rule is written for premium financing (the words are in neither the Act nor AR 128/2001, both searched whole
+    // 2026-12-25 from Internet Archive copies while the King's Printer answered 503: the Act is the copy pinned in abKeep, AR 128/2001 the
+    // one pinned here, the same bytes step 15 read). Two general rules reach it: a policy assigned as security, and an insurer's own loan.
+    abPfLaw: { src: 'abActAssign', regSrc: 'abFpr', read: '2026-12-25', fprMd5: '1df3662d3fce0927e9127fcd13505fda',
+               fprArchived: 'https://web.archive.org/web/20261024010605id_/https://kings-printer.alberta.ca/documents/Regs/2001_128.pdf',
+               act: { quotes: { priority: 'the assignee has priority of interest',
+                                security: 'the rights of a beneficiary under the contract are affected only to the extent necessary to give effect to the rights and interests of the assignee' } },
+               fpr: { quotes: { tied: 'informing the person that the person must purchase a product or service, including an insurance policy, from the insurer before the loan will be made' } } },
     // Canada, market: an insurer's and two lenders' own words. Equitable Bank's CSV Prime Rate is its reference rate, before any margin.
     caPfCl: { src: 'clIfa', read: '2026-12-25',
               quotes: { exceed: 'the borrower may unintentionally exceed the loan margins',
@@ -2004,7 +2013,7 @@
     },
     {
       id: 'premium-financing', jur: ['hk', 'ab'], checked: '2026-12-25',
-      sources: [src('iaIfsPf'), src('iaPf26'), src('hkmaPf25'), src('hkmaPfIns'), src('hkmaHibor'), src('gpbPf'), src('hsbcPf'), src('hsbcPfKfs'), src('ccbPfKfs'), src('hklWp'), src('itaIns'), src('fcacLev'), src('clIfa'), src('tdIfa'), src('eqbCsv'), src('empireSol100')],
+      sources: [src('iaIfsPf'), src('iaPf26'), src('hkmaPf25'), src('hkmaPfIns'), src('hkmaHibor'), src('gpbPf'), src('hsbcPf'), src('hsbcPfKfs'), src('ccbPfKfs'), src('hklWp'), src('itaIns'), src('fcacLev'), src('abActAssign'), src('abFpr'), src('clIfa'), src('tdIfa'), src('eqbCsv'), src('empireSol100')],
       en: {
         title: 'Premium financing: borrowing from a bank to buy a policy',
         q: 'The bank says it can lend us most of the premium for a big savings policy, and the policy will earn more than the loan costs. What does that really cost, and what can go wrong?',
@@ -2083,6 +2092,12 @@
         { label: 'official', src: 'fcacLev',
           en: 'Canada, the Financial Consumer Agency’s own teaching module on borrowing to invest, in one line: “Increases risk as well as return”.',
           zh: '加拿大金融消費者管理局自己嘅教材，一句講借錢投資：風險同回報一齊增加（原文：“Increases risk as well as return”）。' },
+        { label: 'official', src: 'abActAssign',
+          en: 'Alberta, Insurance Act s. 670: once a lender gives the insurer written notice that the policy was assigned to it, “the assignee has priority of interest” over the beneficiary, unless that beneficiary was named irrevocably before the notice. If the policy was assigned as security, “the rights of a beneficiary under the contract are affected only to the extent necessary to give effect to the rights and interests of the assignee”. So the lender is paid what it is owed first, and the rest still goes to the beneficiary.',
+          zh: 'Alberta《保險法》第 670 條：貸款方以書面通知保險公司保單已經轉讓畀佢之後，貸款方嘅權益排喺受益人之前（原文：“the assignee has priority of interest”），除非受益人喺通知之前已經被指定為不可撤銷。如果轉讓只係做抵押，受益人嘅權利只會喺滿足貸款方權益所需嘅範圍內受影響（“the rights of a beneficiary under the contract are affected only to the extent necessary to give effect to the rights and interests of the assignee”）。即係貸款方先攞返欠款，其餘仍然歸受益人。' },
+        { label: 'official', src: 'abFpr',
+          en: 'Alberta, Fair Practices Regulation (AR 128/2001) s. 4(b): when an insurer is asked for a loan, it may not make buying a policy the price of the loan. The banned practice is “informing the person that the person must purchase a product or service, including an insurance policy, from the insurer before the loan will be made”. This rule binds insurers that lend; it does not name banks.',
+          zh: 'Alberta《公平行事規例》（AR 128/2001）第 4(b) 條：有人向保險公司借錢，保險公司唔可以用買保單做批出貸款嘅條件。禁止嘅做法係：話畀對方知，要先向該保險公司買產品或者服務（包括保單）先會批貸款（原文：“informing the person that the person must purchase a product or service, including an insurance policy, from the insurer before the loan will be made”）。呢條規則管借錢出去嘅保險公司，冇提到銀行。' },
         { label: 'market', src: 'clIfa',
           en: 'Canada, an insurer’s own words to advisors (Canada Life): if loan rates are higher or cash values lower than projected, “the borrower may unintentionally exceed the loan margins” and must add security or repay part. Otherwise “the lender can exercise their rights under the collateral assignment agreement and cause a partial or full surrender of the policy”, which can reduce or end the cover and may bring a tax bill. One company.',
           zh: '加拿大，一間保險公司對顧問嘅講法（Canada Life）：如果貸款利率高過預期，或者現金價值低過預期，借款人可能無意中超出貸款限額（原文：“the borrower may unintentionally exceed the loan margins”），要加抵押或者還一部分。唔係嘅話，貸款方可以行使權利，令保單部分或者全數退保（“the lender can exercise their rights under the collateral assignment agreement and cause a partial or full surrender of the policy”），保障會減少或者終止，仲可能要交稅。一間公司。' },
@@ -2096,8 +2111,8 @@
           en: 'The arithmetic on step 10’s Empire Life sample contract (same pinned copy): borrowing every C$3,340 yearly premium at 4.95%, with interest added once a year and nothing repaid, leaves a loan of C$43,987 after 10 years; at 2 points more it is C$49,238. The guaranteed cash value then is C$10,550, and it is C$0 in years 1 to 9, so C$33,437 of the loan would need other security (computed by OpenInsurance). This sample is not built for financing: policies sold for it carry more early cash value. It shows why lenders ask for more than the policy. One company, one product.',
           zh: '用第十步嘅 Empire Life 樣本合約計（同一份固定副本）：每年借 C$3,340 保費，利率 4.95%，利息每年加一次，乜都唔還，10 年後欠 C$43,987；利率高 2 個百分點就係 C$49,238。嗰時保證現金價值係 C$10,550，第 1 至 9 年仲係 C$0，所以貸款入面 C$33,437 要靠其他抵押（OpenInsurance 計算）。呢個樣本唔係為融資而設：專為融資賣嘅保單，早期現金價值會高啲。佢顯示到點解貸款方唔會淨係收保單做抵押。一間公司、一個產品。' },
         { label: 'unverified',
-          en: 'How many Canadian or Alberta families have an immediate financing arrangement, how much is owed, and how often a lender asks for more security or ends the policy. Searched 2026-12-25: no count was found from a regulator; the insurer’s and lenders’ pages read give terms and warnings, not outcomes. No Alberta guidance written for premium financing was found.',
-          zh: '加拿大或者 Alberta 有幾多家庭做咗即時融資安排、總共欠幾多、貸款方幾常要求加抵押或者終止保單。2026-12-25 查過：搵唔到監管機構公布嘅數字；讀過嘅保險公司同貸款方網頁只有條款同警告，冇結果。亦搵唔到 Alberta 專為保費融資而寫嘅指引。' }
+          en: 'How many Canadian or Alberta families have an immediate financing arrangement, how much is owed, and how often a lender asks for more security or ends the policy. Searched 2026-12-25: no count was found from a regulator; the insurer’s and lenders’ pages read give terms and warnings, not outcomes. No Alberta guidance written for premium financing was found: the Alberta Insurance Act and the Fair Practices Regulation (AR 128/2001), searched in full, never use the words “premium financing”.',
+          zh: '加拿大或者 Alberta 有幾多家庭做咗即時融資安排、總共欠幾多、貸款方幾常要求加抵押或者終止保單。2026-12-25 查過：搵唔到監管機構公布嘅數字；讀過嘅保險公司同貸款方網頁只有條款同警告，冇結果。亦搵唔到 Alberta 專為保費融資而寫嘅指引：全文搜尋過 Alberta《保險法》同《公平行事規例》（AR 128/2001），完全冇出現“premium financing”呢個詞。' }
       ]
     },
     {
