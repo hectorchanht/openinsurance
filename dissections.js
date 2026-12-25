@@ -328,7 +328,7 @@
     gnda: { url: 'https://laws-lois.justice.gc.ca/eng/acts/G-2.5/FullText.html', kind: 'official', title: 'Genetic Non-Discrimination Act (Canada), SC 2017 c 3 — ss. 2 to 7' },
     pmGi: { url: 'https://www.policyme.com/guaranteed-issue-life-insurance', kind: 'market', title: 'PolicyMe (Canada) — Guaranteed issue life insurance (page, read 2026-12-25)' },
     // step 31: when a claim is refused
-    hkfiCode: { url: 'https://files.hkfi.org.hk/codes%20%26%20best%20practices/e_abt_code_2018.pdf', kind: 'official', title: 'The Hong Kong Federation of Insurers — The Code of Conduct for Insurers, clauses 24, 29, 48 and 49 (PDF; the industry stating its own rules; its page says “subject to update”)' },
+    hkfiCode: { url: 'https://files.hkfi.org.hk/codes%20%26%20best%20practices/e_abt_code_2018.pdf', kind: 'official', title: 'The Hong Kong Federation of Insurers — The Code of Conduct for Insurers, clauses 14, 24, 29, 48 and 49 (PDF; the industry stating its own rules; its page says “subject to update”)' },
     icbPower: { url: 'https://www.icb.org.hk/en/power_complaints_panel.html', kind: 'official', title: 'Insurance Complaints Bureau (Hong Kong) — Power of the Complaints Panel (page, read 2026-12-25)' },
     hkSct:    { url: 'https://www.judiciary.hk/en/court_services_facilities/sc.html', kind: 'official', title: 'Hong Kong Judiciary — Small Claims Tribunal: before you start a claim (page, read 2026-12-25)' },
     hkDc:     { url: 'https://www.judiciary.hk/en/court_services_facilities/dc.html', kind: 'official', title: 'Hong Kong Judiciary — The District Court: civil jurisdiction (page, read 2026-12-25)' },
@@ -338,6 +338,10 @@
     olhiProc: { url: 'https://olhi-oap.ca/en/complaints/our-process/', kind: 'official', title: 'OLHI (Canada) — Our process (page, read 2026-12-25)' },
     olhiFaq:  { url: 'https://olhi-oap.ca/en/complaints/frenquently-asked-questions/', kind: 'official', title: 'OLHI (Canada) — Frequently asked questions (page, read 2026-12-25)' },
     abCourt:  { url: 'https://albertacourts.ca/cj/areas-of-law/civil/claims/before-you-sue', kind: 'official', title: 'Alberta Court of Justice — Civil claims: Before You Sue (page, read 2026-12-25)' },
+    // step 32: reading a policy before you sign
+    ifecLife: { url: 'https://www.ifec.org.hk/web/en/financial-products/insurance/product-types/life-insurance.page', kind: 'official', title: 'Investor and Financial Education Council (Hong Kong) — Life insurance basics: read the small print, the cooling-off period (page, read 2026-12-25)' },
+    abActRead: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 642, 643 (life), 699, 700 (accident and sickness): what the insurer must give you, what makes up the contract, what the policy must state; s. 705: statutory condition 1; s. 509: misleading statements' },
+    abFprRead: { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_128.pdf', kind: 'official', title: 'Alberta Fair Practices Regulation, AR 128/2001 (King’s Printer; consolidated to AR 56/2026, current as of 25 Mar 2026) — s. 5: right to rescind a contract of insurance' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1074,7 +1078,19 @@
     caDenyOlhi: { src: 'olhiProc', read: '2026-12-25', days: 120, officerDays: 45, quotes: { letter: 'You must have a final position letter from your insurer', aso: 'only administers on behalf of the employer' } },
     caDenyFaq: { src: 'olhiFaq', read: '2026-12-25', quotes: { bind: 'Our settlement recommendations are voluntary', clock: 'sign an agreement suspending the limitation period while OLHI reviews your complaint' } },
     caDenyAccept: { src: 'olhiAr', read: '2026-12-25', quotes: { always: 'Insurers have always accepted SAO recommendations' } },
-    abDenyCourt: { src: 'abCourt', read: '2026-12-25', limit: 100000, feeStep: 7500, fees: [100, 200], quotes: { one: 'generally the time limit is one year' } }
+    abDenyCourt: { src: 'abCourt', read: '2026-12-25', limit: 100000, feeStep: 7500, fees: [100, 200], quotes: { one: 'generally the time limit is one year' } },
+    // ---- step 32: reading a policy before you sign (read 2026-12-25) ----
+    // Pins with another owner: the VHIS template's in `hkVhisGrace`, the insurers' code's in `hkDenyCode`, the Alberta Act's in `abKeep`, AR 128/2001's
+    // in `abPfLaw`. The 244 of 447 stays in `icb`, Alberta's ten days in `abFpr`. ia.org.hk (GL29) answers 403, so the IFEC states the 21 days.
+    hkReadCool: { src: 'ifecLife', read: '2026-12-25', days: 21, quotes: { from: 'whichever is the earlier', refund: 'subject to a market value adjustment where applicable', know: 'Make sure you know what is and is not covered' } },
+    hkReadVhis: { src: 'vhisTpl', read: '2026-12-25', coolMinDays: 21, parts: { claims: 5, benefits: 6, exclusions: 7, definitions: 8 },
+                  quotes: { headings: 'Headings are for convenience only', favour: 'Any inconsistency shall be interpreted in favour of the Policy Holder', paid: 'no refund can be made if a benefit payment has been made, is to be made or impending' } },
+    hkReadCode: { src: 'hkfiCode', read: '2026-12-25', clause: 14, quotes: { plain: 'simply and in plain language' } },
+    abReadAct: { src: 'abActRead', read: '2026-12-25',
+                 quotes: { entire: 'constitute the entire contract', when: 'the conditions under which it becomes payable', bold: 'in conspicuous bold type',
+                           amend: 'any amendment to the contract agreed on in writing after the policy is issued', agent: 'no agent has authority to change the contract or waive any of its provisions', mislead: 'make a false or misleading statement' } },
+    abReadFpr: { src: 'abFprRead', read: '2026-12-25', travelDays: 190, quotes: { longer: 'within any longer period specified in the contract', refund: 'a refund of the whole premium' } },
+    caReadFcac: { src: 'fcacHow', read: '2026-12-25', quotes: { contract: 'An insurance policy is a legal contract between you', ask: 'Ask questions about anything you don\'t understand' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -3981,6 +3997,89 @@
           en: 'Alberta: how many claims are refused, how many refusals are reversed after a complaint, and how many people never get the letter about the time limit. No official count found. Searched 2026-12-25.',
           zh: 'Alberta：有幾多索償俾人拒絕，投訴之後改變決定嘅有幾多，又有幾多人從來冇收過嗰封講時限嘅信。搵唔到官方統計。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'reading-a-policy-before-you-sign', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('ifecLife'), src('vhisTpl'), src('hkfiCode'), src('icbAr'), src('abFprRead'), src('abActRead'), src('fcacHow')],
+      en: {
+        title: 'Reading a policy before you sign',
+        q: 'The policy is long and the family is busy. Which pages decide what is paid, and how long is there to change your mind?',
+        gist: 'You do not have to read every page with the same care. Read the page with your names and amounts, then what is covered, what is not, what the words mean, and how to claim. Read it inside the cooling-off period, while you can still cancel. Get promises in writing. Amounts change. Education, never advice.',
+        body: [
+          'You do not have to read every page with the same care. A few pages decide almost everything. Ask for the full policy wording before you sign, not only the brochure. A brochure helps to sell; the policy is what a claim is measured against.',
+          'Read in this order. First the schedule: the page with your names, the amounts, the dates and the premium. Then the benefits: what is paid, and when. Then the exclusions: what is never paid. Then the definitions, because an everyday word can have a narrower meaning there. Last, how to claim and by when.',
+          'Test it with one real event. Pick something your family fears, such as a stay in hospital. Follow it through the pages with a pencil: is it a benefit, does an exclusion take it out, what does each defined word require, is there a waiting time, what papers are needed? Where you get stuck is your question for the insurer.',
+          'Get promises in writing. If the seller says “that is covered”, ask which clause says so, and ask for the answer by email. If a promise matters to you and is not in the policy, ask the insurer to add it in writing before the time to cancel runs out.',
+          'Check your own answers too. The application form can be part of the contract. Read the copy that comes with the policy, even if someone else filled it in for you. If an answer is wrong, tell the insurer in writing at once.',
+          'What this means for you: read it inside the cooling-off period, and put the last day to cancel in your calendar on the day it arrives. Get promises in writing. Do not cancel old cover before the replacement has started. Keep the policy, the application and the emails together, and tell your family where they are. Amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Yannis Bakos, Florencia Marotta-Wurgler and David Trossen followed what visitors to software shops did online, and reported in 2014 that only one or two shoppers in every thousand opened the licence terms. That was software, not insurance. Still, if you have never read a policy, you are normal, not careless.',
+          'Omri Ben-Shahar and Carl Schneider argued in 2011 that making companies disclose more often fails, because people cannot read, understand and use it all. That is why this page gives you a short order to read in, and one event to test, and not the advice to “read everything”.',
+          'Why does the wording matter so much? A claim is decided by comparing what happened with the words. The seller’s explanation, the advertisement and what you believed may all help in a dispute, but the words come first.',
+          'Questions worth asking in writing: Which clause pays for this event? Which exclusions apply to me by name? Which words are defined more narrowly than usual? What can the insurer change later, and what can it not? When does cover start, and is there a waiting time? What must I send, and by when?',
+          'Where to read on: for exclusions and waiting periods, see “The fine print in medical insurance”. For illness definitions, see “The definition trap in critical illness cover”. For the health questions, see “When you already have an illness”. For the causes of refusals, see “Why claims are refused”, and for what to do next, “When a claim is refused”. What a contract means in law belongs to OpenLaw.'
+        ]
+      },
+      zh: {
+        title: '簽之前點樣睇一份保單',
+        q: '份保單好長，屋企人又忙。邊幾頁決定賠幾多？仲有幾多時間改變主意？',
+        gist: '唔使每一頁都用同一樣咁多心機睇。先睇有你哋個名同金額嗰頁，跟住睇包啲乜、唔包啲乜、啲字點解、點樣索償。冷靜期內睇晒佢，趁仲可以取消。承諾要寫低。金額會變。教育，唔係建議。',
+        body: [
+          '唔使每一頁都用同一樣咁多心機睇。幾頁紙已經決定咗差唔多所有嘢。簽之前要攞完整嘅保單條款，唔好淨係睇小冊子。小冊子係幫手賣嘢；索償嗰陣，對照嘅係保單。',
+          '跟呢個次序睇。先睇附表：有你哋個名、金額、日期同保費嗰頁。跟住睇保障：賠啲乜、幾時賠。再睇不保事項：啲乜永遠唔賠。然後睇釋義，因為日常嘅字喺嗰度可能窄好多。最後睇點樣索償、幾時之前要交。',
+          '用一件真事試一次。揀一件屋企人擔心嘅事，例如入醫院。攞支鉛筆，逐頁跟住佢行：係咪保障範圍？有冇不保事項剔走佢？每個有釋義嘅字要求啲乜？有冇等候期？要咩文件？喺邊度卡住，嗰度就係你要問保險公司嘅問題。',
+          '承諾要寫低。賣嘅人話「呢樣有得賠」，就問佢邊一條條款咁講，再請佢用電郵答你。如果個承諾對你好重要，但保單冇寫，就要喺取消期限之前請保險公司書面加返落去。',
+          '自己嘅答案都要檢查。投保申請表可以係合約一部分。保單附住嗰份副本要睇一次，就算係人哋幫你填都要。有答案錯咗，即刻書面話保險公司知。',
+          '對你嘅意思：冷靜期內睇晒佢，收到保單嗰日就將最後可以取消嘅日子寫入日曆。承諾要寫低。新保障未開始之前，唔好取消舊保障。保單、申請表同電郵放埋一齊，話屋企人知擺喺邊。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          'Yannis Bakos、Florencia Marotta-Wurgler 同 David Trossen 追蹤過網上軟件店嘅訪客，2014 年發表結果：每一千個人，只有一兩個打開過使用條款。嗰個係軟件，唔係保險。不過，如果你從來冇睇過自己份保單，你係正常，唔係大意。',
+          'Omri Ben-Shahar 同 Carl Schneider 喺 2011 年指出，強制公司披露更多資料，好多時都冇用，因為冇人可以全部睇完、睇明，再用得著。所以呢頁俾你一個短嘅次序同一件事去試，而唔係叫你「全部睇晒」。',
+          '點解啲字眼咁重要？索償就係將發生咗嘅事同啲字對照。賣嘅人點解釋、廣告點講、你以為係點，有爭議嗰陣可能都有幫助，但係先睇字眼。',
+          '值得書面問嘅問題：邊一條會賠呢件事？有邊啲不保事項係寫明針對我？邊啲字嘅釋義窄過平時？保險公司之後可以改啲乜，唔可以改啲乜？保障幾時開始，有冇等候期？我要交啲乜，幾時之前交？',
+          '想再睇：不保事項同等候期，見「醫療保險嘅細字」。疾病定義，見「危疾保險嘅定義陷阱」。健康問題，見「本身已經有病」。拒賠嘅原因，見「Claim 點解會被拒？」；之後點做，見「索償俾人拒絕」。合約喺法律上點解，屬於 OpenLaw。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'ifecLife',
+          en: 'Hong Kong, the time to change your mind: new life policies must come with a cooling-off period of 21 days after the policy is delivered, or after a notice is issued to you or your representative, “whichever is the earlier”. Cancel in writing within it for a full refund of premiums, “subject to a market value adjustment where applicable”, so for some savings or investment policies less may come back. The same page says: “Make sure you know what is and is not covered”. This is the Investor and Financial Education Council’s summary; the Insurance Authority’s own guideline refuses automated reading.',
+          zh: '香港，改變主意嘅時間：新嘅人壽保單一定要有冷靜期，由保單送到，或者通知書發俾你或者你代表之後起計 21 日，以較早嗰個為準（“whichever is the earlier”）。期內書面取消，可以攞返全部保費，但可能要扣市值調整（“subject to a market value adjustment where applicable”），所以有啲儲蓄或者投資保單攞返嘅會少啲。同一頁仲提你要清楚包啲乜、唔包啲乜（“Make sure you know what is and is not covered”）。呢個係投資者及理財教育委員會嘅摘要；保險業監管局自己嘅指引拒絕自動讀取。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, the cooling-off clause in the government’s standard medical plan (VHIS template): at least 21 days, not counting the day of delivery. The insurer must receive your signed request within that time, with the original policy returned. The whole premium comes back, but “no refund can be made if a benefit payment has been made, is to be made or impending”. It does not apply at renewal.',
+          zh: '香港，政府標準醫療計劃（自願醫保範本）嘅冷靜期條款：最少 21 日，送到嗰日唔計。保險公司要喺期內收到你簽咗名嘅要求，連保單正本交回。保費全數退回，但如果已經賠過、將會賠或者就快賠，就冇得退（“no refund can be made if a benefit payment has been made, is to be made or impending”）。續保嗰陣唔適用。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, a worked example of where things are, in the same template: claims are in Part 5, benefits in Part 6, general exclusions in Part 7 and definitions in Part 8; your own details are in the policy schedule. A word with a capital letter has the meaning given in Part 8. “Headings are for convenience only”, so read the clause, not its title. Other policies are laid out in their own way.',
+          zh: '香港，用同一份範本做例子，睇吓啲嘢喺邊：索償喺第 5 部分，保障喺第 6 部分，一般不保事項喺第 7 部分，釋義喺第 8 部分；你自己嘅資料喺保單附表。英文版入面大寫字頭嘅字，意思跟第 8 部分。標題只係方便查閱（“Headings are for convenience only”），所以要睇條文，唔好淨係睇標題。其他保單有自己嘅編排。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, if this plan contradicts itself: the English and Chinese versions are both official, and “Any inconsistency shall be interpreted in favour of the Policy Holder”. That is written into this template. Do not assume another policy says the same: look for its clause on language.',
+          zh: '香港，如果呢個計劃自己前後矛盾：中文版同英文版都係正式版本，有出入就以對保單持有人有利嘅方式解釋（“Any inconsistency shall be interpreted in favour of the Policy Holder”）。呢條係寫喺呢份範本入面。唔好以為其他保單一樣：要搵返佢自己講語言版本嗰條。' },
+        { label: 'official', src: 'hkfiCode',
+          en: 'Hong Kong, how a policy should be written, in the insurers’ own Code of Conduct: so far as possible, “simply and in plain language” (clause 14). So it is fair to ask an insurer to explain a clause in plain words, in writing. This is the industry’s code, not a law.',
+          zh: '香港，保單應該點寫，保險業自己嘅《承保商專業守則》咁講：盡可能簡單、用淺白文字（“simply and in plain language”，第 14 條）。所以請保險公司用淺白嘅字書面解釋一條條款，係合理要求。呢份係行業守則，唔係法例。' },
+        { label: 'official', src: 'icbAr',
+          en: 'Hong Kong, why the wording matters: of 447 claim complaints the Insurance Complaints Bureau closed in 2025, 244 were about how the policy terms applied, about 55 in every 100 (computed by OpenInsurance). Another 76 were about an excluded item. These are complaints that reached the bureau, not all claims.',
+          zh: '香港，點解字眼咁重要：保險投訴局 2025 年完結嘅 447 宗索償投訴，244 宗係關於保單條款點樣應用，每 100 宗大約 55 宗（OpenInsurance 計算）。另外 76 宗關於不保事項。呢啲係去到投訴局嘅個案，唔係所有索償。' },
+        { label: 'official', src: 'abFprRead',
+          en: 'Alberta, the time to change your mind (Fair Practices Regulation s. 5): 10 days after you receive a life or accident and sickness policy, or “within any longer period specified in the contract”. You get “a refund of the whole premium”. It does not cover segregated funds, annuities, or travel insurance for a term of less than 190 days.',
+          zh: 'Alberta，改變主意嘅時間（Fair Practices Regulation 第 5 條）：收到人壽或者意外及疾病保單之後 10 日內，如果合約寫明更長就跟合約（“within any longer period specified in the contract”）。保費全數退回（“a refund of the whole premium”）。分隔基金、年金，同埋保障期短過 190 日嘅旅遊保險都唔包。' },
+        { label: 'official', src: 'abActRead',
+          en: 'Alberta, what the policy must tell you (Insurance Act ss. 643, 700; not group plans): who is insured, the amount or how it is worked out, and “the conditions under which it becomes payable”; the premium and any period of grace; and how lapsed cover can be reinstated. If it limits your right to choose who is paid, the front page must say so “in conspicuous bold type”.',
+          zh: 'Alberta，保單一定要寫明啲乜（《保險法》第 643、700 條；團體計劃除外）：保邊個、金額或者點樣計、喺咩情況下先會賠（“the conditions under which it becomes payable”）；保費同有冇寬限期；斷咗之後點樣復效。如果佢限制你揀邊個收錢，封面頁一定要用顯眼粗體寫明（“in conspicuous bold type”）。' },
+        { label: 'official', src: 'abActRead',
+          en: 'Alberta, why a spoken promise is not enough (ss. 642, 699, 705): the application, the policy, what was attached to it and “any amendment to the contract agreed on in writing after the policy is issued” together “constitute the entire contract”. For personal accident and sickness cover the policy must also say that “no agent has authority to change the contract or waive any of its provisions”. The insurer must give you the policy and a copy of your application. A seller may not “make a false or misleading statement” (s. 509).',
+          zh: 'Alberta，點解口頭承諾唔夠（第 642、699、705 條）：申請表、保單、附件，同埋保單發出之後書面同意嘅修改（“any amendment to the contract agreed on in writing after the policy is issued”），加埋就係成份合約（“constitute the entire contract”）。個人意外及疾病保單仲要寫明，代理冇權改合約或者豁免任何條款（“no agent has authority to change the contract or waive any of its provisions”）。保險公司一定要俾你保單同申請表副本。賣嘅人唔可以作出虛假或者誤導嘅陳述（“make a false or misleading statement”，第 509 條）。' },
+        { label: 'official', src: 'fcacHow',
+          en: 'Canada, the federal consumer agency’s starting point: “An insurance policy is a legal contract between you” and the insurer. It sets out which risks are covered, when the insurer pays and how much. “Ask questions about anything you don\'t understand”.',
+          zh: '加拿大，聯邦金融消費者局（FCAC）嘅起點：保單係你同保險公司之間嘅法律合約（“An insurance policy is a legal contract between you”），寫明保啲咩風險、幾時賠、賠幾多。有唔明就要問（“Ask questions about anything you don\'t understand”）。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many people read their policy, how many cancel inside the cooling-off period, and whether a seller must hand over the full wording before you sign. We found no readable official answer, and the Insurance Authority’s site refuses automated reading, so ask for the wording. Searched 2026-12-25.',
+          zh: '香港：有幾多人睇過自己份保單、有幾多人喺冷靜期內取消，又賣嘅人係咪一定要喺你簽之前俾齊條款你睇。搵唔到讀得到嘅官方答案；保險業監管局網站拒絕自動讀取，所以要自己開口攞條款。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many people read their policy, and how many use the right to rescind. No official count found. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多人睇過自己份保單，又有幾多人用過撤銷合約嘅權利。搵唔到官方統計。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -4072,8 +4171,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The thirty-five dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '三十五篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The thirty-six dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '三十六篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 

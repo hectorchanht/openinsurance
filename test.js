@@ -38,8 +38,8 @@ ok(mut(d => { d.figures.push({ label: 'market', src: 'icb', en: 'a', zh: 'b' });
 ok(D.hostAllowed('https://www.vhis.gov.hk/x', 'official') && !D.hostAllowed('https://vhis.gov.hk.example/x', 'official') && !D.hostAllowed('https://www.bowtie.com.hk/x', 'official'), 'host allow-list match');
 
 // --- the shipped pack ------------------------------------------------------------
-const PACK = 35; // eight seed (step 1) + two real-data (step 5) + one (step 6) + one money-flows (step 7) + one on lapse (step 9) + one on what a lapse costs (step 10) + one on what comes back as claims (step 11) + one on where the rest goes (step 12) + one on if the insurer fails (step 13) + one on bonuses promised and paid (step 14) + one on switching policies (step 15) + one on borrowing against a policy (step 16) + one on premium financing (step 17) + one on keeping cover when money is tight (step 18) + one on finding and claiming a policy (step 19) + one on cover through work (step 20) + one on what public cover already gives (step 21) + one on insurance and tax (step 22) + one on moving with a policy (step 23) + one on when parents grow old (step 24) + one on cover for a child (step 25) + one on when a marriage ends (step 26) + one on when you work for yourself (step 27) + one on when you take a mortgage (step 28) + one on when you stop working (step 29) + one on when you already have an illness (step 30) + one on when a claim is refused (step 31); STATUS and the index heading say thirty-five
-ok(D.DISSECTIONS.length === PACK, 'pack has the thirty-five dissections (STATUS says thirty-five): ' + D.DISSECTIONS.length);
+const PACK = 36; // eight seed (step 1) + two real-data (step 5) + one (step 6) + one money-flows (step 7) + one on lapse (step 9) + one on what a lapse costs (step 10) + one on what comes back as claims (step 11) + one on where the rest goes (step 12) + one on if the insurer fails (step 13) + one on bonuses promised and paid (step 14) + one on switching policies (step 15) + one on borrowing against a policy (step 16) + one on premium financing (step 17) + one on keeping cover when money is tight (step 18) + one on finding and claiming a policy (step 19) + one on cover through work (step 20) + one on what public cover already gives (step 21) + one on insurance and tax (step 22) + one on moving with a policy (step 23) + one on when parents grow old (step 24) + one on cover for a child (step 25) + one on when a marriage ends (step 26) + one on when you work for yourself (step 27) + one on when you take a mortgage (step 28) + one on when you stop working (step 29) + one on when you already have an illness (step 30) + one on when a claim is refused (step 31) + one on reading a policy before you sign (step 32); STATUS and the index heading say thirty-six
+ok(D.DISSECTIONS.length === PACK, 'pack has the thirty-six dissections (STATUS says thirty-six): ' + D.DISSECTIONS.length);
 D.DISSECTIONS.forEach(d => ok(D.dissectionProblems(d, NOW).length === 0, 'dissection ' + d.id + ' valid: ' + D.dissectionProblems(d, NOW).join('; ')));
 // A key written twice in an object literal is legal JavaScript and the last one silently wins: step 28 once took over a step 19 source that way.
 {
@@ -1279,6 +1279,40 @@ global.DawnSpace = loadShared();
   [[d.en.gist, d.zh.gist], [d.en.body[d.en.body.length - 1], d.zh.body[d.zh.body.length - 1]]].forEach(([en, zh], i) => ok(/[Aa]sk for the reason in writing, and write down the deadline the same day/.test(en) && /Amounts change/.test(en) && /Education, never advice; for a legal question, ask a lawyer/.test(en) && /叫佢書面講原因，即日寫低限期/.test(zh) && /金額會變/.test(zh) && /教育，唔係建議；法律問題要問律師/.test(zh), 'step 31 caveats in ' + (i ? 'the closing point' : 'the gist') + ', EN + 繁中'));
 }
 
+// --- roadmap step 32: reading a policy before you sign, one owner (REAL_DATA) ----
+{
+  const R = D.REAL_DATA, d = D.DISSECTIONS.find(x => x.id === 'reading-a-policy-before-you-sign');
+  ok(!!d && d.jur.join() === 'hk,ab' && d.checked === '2026-12-25' && D.live(NOW).includes(d), 'step 32 dissection reading-a-policy-before-you-sign is published, Hong Kong + Alberta, checked 2026-12-25');
+  const figs = s => d.figures.filter(f => f.src === s), all = (s, l) => figs(s).map(f => f[l]).join('\n');
+  const own = ['hkReadCool', 'hkReadVhis', 'hkReadCode', 'abReadAct', 'abReadFpr', 'caReadFcac'], srcs = own.map(k => R[k].src).concat(R.icb.src);
+  ok(d.sources.length === srcs.length && srcs.every(s => d.sources.some(x => x.id === s) && figs(s).length > 0 && figs(s).every(f => f.label === 'official')), 'step 32: every source has a block and a figure, and all are official');
+  own.forEach(k => ok(Object.values(R[k].quotes).every(q => all(R[k].src, 'en').includes(q) && all(R[k].src, 'zh').includes(q)), 'step 32 ' + k + ': the quoted words in both languages == block'));
+  const V = R.hkReadVhis, P = V.parts, I = R.icb, N = I.nature, per = D.per100(N.terms, I.closed, 0);
+  // [English, 繁中] so a number is checked with its unit, never as a loose digit
+  const want = {
+    ifecLife: [['cooling-off period of ' + R.hkReadCool.days + ' days', '起計 ' + R.hkReadCool.days + ' 日']],
+    vhisTpl: [['at least ' + V.coolMinDays + ' days', '最少 ' + V.coolMinDays + ' 日'], ['claims are in Part ' + P.claims, '索償喺第 ' + P.claims + ' 部分'], ['benefits in Part ' + P.benefits, '保障喺第 ' + P.benefits + ' 部分'], ['general exclusions in Part ' + P.exclusions, '一般不保事項喺第 ' + P.exclusions + ' 部分'], ['definitions in Part ' + P.definitions, '釋義喺第 ' + P.definitions + ' 部分']],
+    hkfiCode: [['clause ' + R.hkReadCode.clause + ')', '第 ' + R.hkReadCode.clause + ' 條）']],
+    icbAr: [['of ' + I.closed + ' claim complaints', I.closed + ' 宗索償投訴'], [N.terms + ' were about how the policy terms applied, about ' + per + ' in every 100 (computed by OpenInsurance)', N.terms + ' 宗係關於保單條款點樣應用，每 100 宗大約 ' + per + ' 宗（OpenInsurance 計算）'], ['Another ' + N.excluded + ' were about an excluded item', '另外 ' + N.excluded + ' 宗關於不保事項'], ['closed in ' + I.period, I.period + ' 年完結']],
+    abFprRead: [[R.abFpr.rescindDays + ' days after you receive', '之後 ' + R.abFpr.rescindDays + ' 日內'], ['less than ' + R.abReadFpr.travelDays + ' days', '短過 ' + R.abReadFpr.travelDays + ' 日']]
+  };
+  Object.keys(want).forEach(id => { const miss = want[id].filter(([en, zh]) => !all(id, 'en').includes(en) || !all(id, 'zh').includes(zh)); ok(!miss.length, 'step 32 ' + id + ' numbers == block, EN + 繁中' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
+  ok(srcs.filter(s => !want[s]).sort().join() === 'abActRead,fcacHow', 'step 32: only the two words-only sources have no number check');
+  ok(!own.some(k => ['md5', 'closed', 'nature', 'rescindDays', 'archived', 'fprMd5'].some(x => x in R[k])), 'step 32: counts, the ten days and the pins are reused from their owners, never copied');
+  const url = id => D.DISSECTIONS.reduce((a, x) => a.concat(x.sources), []).find(x => x.id === id).url;
+  ok(url('abActRead') === url(R.abKeep.src) && url('abFprRead') === url(R.abPfLaw.regSrc) && R.hkVhisGrace.src === V.src && R.hkDenyCode.src === R.hkReadCode.src, 'step 32 reads the four PDFs their owners pin (same files)');
+  // the dangerous mistakes: a clock that starts too late, a refund promised whole, one plan's clause read as a rule for all, a code called a law
+  ok(/or after a notice is issued/.test(all('ifecLife', 'en')) && /以較早嗰個為準/.test(all('ifecLife', 'zh')) && /less may come back/.test(all('ifecLife', 'en')) && /攞返嘅會少啲/.test(all('ifecLife', 'zh')), 'step 32: the Hong Kong clock starts at the earlier event and the refund may be less, EN + 繁中');
+  ok(/must receive your signed request within that time/.test(all('vhisTpl', 'en')) && /期內收到你簽咗名嘅要求/.test(all('vhisTpl', 'zh')) && /Do not assume another policy says the same/.test(all('vhisTpl', 'en')) && /唔好以為其他保單一樣/.test(all('vhisTpl', 'zh')), 'step 32: the request must arrive in time, and the template is one plan, not a rule for all');
+  ok(/not a law/.test(all('hkfiCode', 'en')) && /唔係法例/.test(all('hkfiCode', 'zh')) && /not all claims/.test(all('icbAr', 'en')) && /唔係所有索償/.test(all('icbAr', 'zh')), 'step 32: the code is said not to be law, the complaints not to be all claims');
+  ok(/does not cover segregated funds, annuities/.test(all('abFprRead', 'en')) && /分隔基金、年金/.test(all('abFprRead', 'zh')) && /not group plans/.test(all('abActRead', 'en')) && /團體計劃除外/.test(all('abActRead', 'zh')), 'step 32: what Alberta’s rules leave out is said, EN + 繁中');
+  ok([['The fine print in medical insurance', 'The definition trap in critical illness cover', 'When you already have an illness', 'Why claims are refused', 'When a claim is refused'], ['醫療保險嘅細字', '危疾保險嘅定義陷阱', '本身已經有病', 'Claim 點解會被拒？', '索償俾人拒絕']].every((ts, i) => { const a = (i ? d.zh : d.en).deeper.join(); return ts.every(x => a.includes(x) && D.DISSECTIONS.some(o => o !== d && (i ? o.zh : o.en).title === x)); }) && [d.en, d.zh].every(x => /OpenLaw/.test(x.deeper.join())), 'step 32 points to five dissections by titles that exist, and to OpenLaw');
+  const u = d.figures.filter(f => f.label === 'unverified');
+  ok(u.length === 2 && u.every(f => !/\d+%|HK\$|C\$|US\$/.test(f.en + f.zh) && /Searched 2026-12-25/.test(f.en) && /2026-12-25 查過/.test(f.zh)), 'step 32 says plainly, without a number, what is unpublished');
+  ok([d.en, d.zh].every(x => ['Yannis Bakos', 'Florencia Marotta-Wurgler', 'David Trossen', 'Omri Ben-Shahar', 'Carl Schneider'].every(g => x.deeper.join().includes(g))) && /That was software, not insurance/.test(d.en.deeper[0]) && /嗰個係軟件，唔係保險/.test(d.zh.deeper[0]), 'step 32 names the studies it leans on and says the first was about software, EN + 繁中');
+  [[d.en.gist, d.zh.gist], [d.en.body[d.en.body.length - 1], d.zh.body[d.zh.body.length - 1]]].forEach(([en, zh], i) => ok(/[Rr]ead it inside the cooling-off period/.test(en) && /Get promises in writing/.test(en) && /Amounts change/.test(en) && /Education, never advice/.test(en) && /冷靜期內睇晒佢/.test(zh) && /承諾要寫低/.test(zh) && /金額會變/.test(zh) && /教育，唔係建議/.test(zh), 'step 32 caveats in ' + (i ? 'the closing point' : 'the gist') + ', EN + 繁中'));
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
@@ -1424,11 +1458,11 @@ const lMatch = /const L=(\{.*?\});function setLang/s.exec(page);
 ok(!!lMatch, 'i18n block found');
 const L = lMatch ? JSON.parse(lMatch[1]) : {};
 ok(Object.values(L).every(v => Array.isArray(v) && v.length === 2 && v[0] && v[1]), 'every i18n key has EN and 繁中');
-ok(/thirty-five dissections/.test(L.k7[0]) && /三十五篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The thirty-five dissections') && D.renderHTML('zh', NOW).includes('三十五篇拆解'), 'STATUS pill and the index heading match the shipped pack (thirty-five)');
+ok(/thirty-six dissections/.test(L.k7[0]) && /三十六篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The thirty-six dissections') && D.renderHTML('zh', NOW).includes('三十六篇拆解'), 'STATUS pill and the index heading match the shipped pack (thirty-six)');
 // design lint T15 (text wall): the first screen opens with a TL;DR right under the title, ahead of the founder's promise and the STATUS pill
 ok(/<h1 data-i="k5"><\/h1><p class="tldr" data-tldr><b data-i="k21"><\/b> <span data-i="k20"><\/span><\/p><p class="promise"/.test(page) && /\.hero \.tldr\{/.test(page), 'hero: a .tldr / [data-tldr] line sits directly under the h1, before the promise');
 ok(L.k21 && L.k21[0] === 'TL;DR' && L.k21[1] === '重點' && L.k20 && /sells no insurance and takes no commission/.test(L.k20[0]) && /唔賣保險、唔收佣金/.test(L.k20[1]) && L.k20.every(x => x.length <= 220 && !/%|HK\$|US\$|C\$/.test(x)), 'TL;DR (k20/k21): labelled TL;DR / 重點, says no insurance sold and no commission, EN + 繁中, short and number-free');
-ok(L.k14[0] === 'The thirty-five dissections' && L.k14[1] === '三十五篇拆解', 'the section heading (k14) says thirty-five, like the pack');
+ok(L.k14[0] === 'The thirty-six dissections' && L.k14[1] === '三十六篇拆解', 'the section heading (k14) says thirty-six, like the pack');
 ok(/step 1 done \(2026-12-06\)/.test(L.k13[0]) && /第一步已完成/.test(L.k13[1]), 'STATUS body records step 1 done');
 ok(!/first release in preparation/.test(page) && !/No features are live yet/.test(page), 'STATUS no longer claims nothing is live');
 ok(/Done 2026-12-06/.test(page), 'ROADMAP marks step 1 done');
@@ -1484,7 +1518,8 @@ ok(/<div class="n">Step 28<\/div><h3>When you take a mortgage<\/h3><p>[^<]*<a hr
 ok(/<div class="n">Step 29<\/div><h3>When you stop working<\/h3><p>[^<]*<a href="#d-when-you-stop-working">Done 2026-12-25/.test(page) && D.renderHTML('en', NOW).includes('id="d-when-you-stop-working"'), 'ROADMAP marks step 29 done and links the when-you-stop-working dissection that renders');
 ok(/<div class="n">Step 30<\/div><h3>When you already have an illness<\/h3><p>[^<]*<a href="#d-when-you-already-have-an-illness">Done 2026-12-25/.test(page) && D.renderHTML('en', NOW).includes('id="d-when-you-already-have-an-illness"'), 'ROADMAP marks step 30 done and links the when-you-already-have-an-illness dissection that renders');
 ok(/<div class="n">Step 31<\/div><h3>When a claim is refused<\/h3><p>[^<]*<a href="#d-when-a-claim-is-refused">Done 2026-12-25/.test(page) && D.renderHTML('en', NOW).includes('id="d-when-a-claim-is-refused"'), 'ROADMAP marks step 31 done and links the when-a-claim-is-refused dissection that renders');
-ok(/<div class="n">Step 32<\/div><h3>Reading a policy before you sign<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 32 (reading a policy before you sign) as the one next step');
+ok(/<div class="n">Step 32<\/div><h3>Reading a policy before you sign<\/h3><p>[^<]*<a href="#d-reading-a-policy-before-you-sign">Done 2026-12-25/.test(page) && D.renderHTML('en', NOW).includes('id="d-reading-a-policy-before-you-sign"'), 'ROADMAP marks step 32 done and links the reading-a-policy-before-you-sign dissection that renders');
+ok(/<div class="n">Step 33<\/div><h3>Checking your cover each year<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 33 (checking your cover each year) as the one next step');
 ok(/Roadmap step 8 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第八步已完成（2026-12-08）/.test(L.k13[1]) && /step 9, lapse in real data|step 9 done/.test(L.k13[0]) && !/Next: step 8/.test(L.k13[0]), 'STATUS records step 8 done');
 ok(/Roadmap step 9 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第九步已完成（2026-12-08）/.test(L.k13[1]) && /step 10, what a lapse costs|step 10 done/.test(L.k13[0]) && !/Next: step 9/.test(L.k13[0]), 'STATUS records step 9 done');
 ok(/Roadmap step 10 done \(2026-12-09\)/.test(L.k13[0]) && /路線圖第十步已完成（2026-12-09）/.test(L.k13[1]) && !/Next: step 10/.test(L.k13[0]) && !/下一步：第十步/.test(L.k13[1]), 'STATUS records step 10 done');
@@ -1508,7 +1543,9 @@ ok(/Roadmap step 27 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第二十�
 ok(/Roadmap step 28 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第二十八步已完成（2026-12-25）/.test(L.k13[1]) && !/Next: step 28/.test(L.k13[0]) && !/下一步：第二十八步/.test(L.k13[1]) && /Check whom the policy pays; do not cancel old cover before the replacement has started/.test(L.k13[0]) && /睇清楚份保單賠俾邊個；新保障未開始之前，唔好取消舊保障/.test(L.k13[1]), 'STATUS records step 28 done (whom it pays, replacement first)');
 ok(/Roadmap step 29 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第二十九步已完成（2026-12-25）/.test(L.k13[1]) && !/Next: step 29/.test(L.k13[0]) && !/下一步：第二十九步/.test(L.k13[1]) && /Ask what ends on the last day of work; do not cancel old cover before the replacement has started/.test(L.k13[0]) && /問清楚返工最後一日有啲乜會完；新保障未開始之前，唔好取消舊保障/.test(L.k13[1]), 'STATUS records step 29 done (ask what ends, replacement first)');
 ok(/Roadmap step 30 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第三十步已完成（2026-12-25）/.test(L.k13[1]) && /Tell the insurer everything the form asks; do not cancel old cover before the replacement has started/.test(L.k13[0]) && /張表問到嘅，全部照講；新保障未開始之前，唔好取消舊保障/.test(L.k13[1]), 'STATUS records step 30 done (tell everything, replacement first)');
-ok(/Roadmap step 31 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第三十一步已完成（2026-12-25）/.test(L.k13[1]) && /Next: step 32, reading a policy before you sign/.test(L.k13[0]) && /下一步：第三十二步，簽之前點樣睇一份保單/.test(L.k13[1]) && !/Next: step 31/.test(L.k13[0]) && !/下一步：第三十一步/.test(L.k13[1]) && /Ask for the reason in writing; write down the deadline the same day/.test(L.k13[0]) && /叫佢書面講原因；即日寫低限期/.test(L.k13[1]), 'STATUS records step 31 done (reason in writing, deadline the same day) and names step 32');
+ok(/Roadmap step 31 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第三十一步已完成（2026-12-25）/.test(L.k13[1]) && !/Next: step 31/.test(L.k13[0]) && !/下一步：第三十一步/.test(L.k13[1]) && /Ask for the reason in writing; write down the deadline the same day/.test(L.k13[0]) && /叫佢書面講原因；即日寫低限期/.test(L.k13[1]), 'STATUS records step 31 done (reason in writing, deadline the same day)');
+ok(/Roadmap step 32 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第三十二步已完成（2026-12-25）/.test(L.k13[1]) && /Next: step 33, checking your cover each year/.test(L.k13[0]) && /下一步：第三十三步，每年檢查一次保障/.test(L.k13[1]) && !/Next: step 32/.test(L.k13[0]) && !/下一步：第三十二步/.test(L.k13[1]) && /Read it inside the cooling-off period; get promises in writing/.test(L.k13[0]) && /冷靜期內睇晒佢；承諾要寫低/.test(L.k13[1]), 'STATUS records step 32 done (read in time, promises in writing) and names step 33');
+ok(/reading a policy before you sign/.test(L.k7[0]) && /簽之前點樣睇一份保單/.test(L.k7[1]), 'STATUS headline (k7) names reading a policy before you sign, EN + 繁中');
 ok(/when you already have an illness/.test(L.k7[0]) && /本身已經有病/.test(L.k7[1]), 'STATUS headline (k7) names when you already have an illness, EN + 繁中');
 ok(/when you stop working/.test(L.k7[0]) && /退休嗰陣/.test(L.k7[1]), 'STATUS headline (k7) names when you stop working, EN + 繁中');
 ok(/when you take a mortgage/.test(L.k7[0]) && /借錢買樓嗰陣/.test(L.k7[1]), 'STATUS headline (k7) names when you take a mortgage, EN + 繁中');
@@ -1532,7 +1569,7 @@ ok(/what comes back as claims/.test(L.k7[0]) && /索償攞返幾多/.test(L.k7[1
 ok(/what a lapse costs/.test(L.k7[0]) && /斷供代價/.test(L.k7[1]), 'STATUS headline (k7) names what a lapse costs, EN + 繁中');
 ok(/lapse tables/.test(L.k7[0]) && /斷供數據表/.test(L.k7[1]), 'STATUS headline (k7) names the lapse tables, EN + 繁中');
 ok(/what commission costs in total/.test(L.k7[0]) && /佣金總共幾多錢/.test(L.k7[1]), 'STATUS headline (k7) names the commission totals, EN + 繁中');
-{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /step 9 \(lapse in real data\) is done/.test(rm) && /step 10 \(what a lapse costs\) is done/.test(rm) && /step 11 \(what comes back as claims\) is done/.test(rm) && /step 12 \(where the rest goes\) is done/.test(rm) && /step 13 \(if the insurer fails\) is done/.test(rm) && /step 14 \(bonuses promised and paid\) is done/.test(rm) && /step 15 \(switching policies\) is done/.test(rm) && /step 16 \(borrowing against a policy\) is done/.test(rm) && /step 17 \(premium financing\) is done/.test(rm) && /step 18 \(keeping cover when money is tight\) is done/.test(rm) && /step 19 \(finding and claiming a policy after a death\) is done/.test(rm) && /step 20 \(cover through work\) is done/.test(rm) && /step 21 \(what public cover already gives\) is done/.test(rm) && /step 22 \(insurance and tax\) is done/.test(rm) && /step 23 \(moving with a policy\) is done/.test(rm) && /step 24 \(when parents grow old\) is done/.test(rm) && /step 25 \(cover for a child\) is done/.test(rm) && /step 26 \(when a marriage ends\) is done/.test(rm) && /step 27 \(when you work for yourself\) is done/.test(rm) && /step 28 \(when you take a mortgage\) is done/.test(rm) && /step 29 \(when you stop working\) is done/.test(rm) && /step 30 \(when you already have an illness\) is done/.test(rm) && /step 31 \(when a claim is refused\) is done/.test(rm) && /next is step 32/.test(rm) && !/next is step 31/.test(rm), 'README Status line matches STATUS (step 31 done, step 32 next)'); }
+{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /step 9 \(lapse in real data\) is done/.test(rm) && /step 10 \(what a lapse costs\) is done/.test(rm) && /step 11 \(what comes back as claims\) is done/.test(rm) && /step 12 \(where the rest goes\) is done/.test(rm) && /step 13 \(if the insurer fails\) is done/.test(rm) && /step 14 \(bonuses promised and paid\) is done/.test(rm) && /step 15 \(switching policies\) is done/.test(rm) && /step 16 \(borrowing against a policy\) is done/.test(rm) && /step 17 \(premium financing\) is done/.test(rm) && /step 18 \(keeping cover when money is tight\) is done/.test(rm) && /step 19 \(finding and claiming a policy after a death\) is done/.test(rm) && /step 20 \(cover through work\) is done/.test(rm) && /step 21 \(what public cover already gives\) is done/.test(rm) && /step 22 \(insurance and tax\) is done/.test(rm) && /step 23 \(moving with a policy\) is done/.test(rm) && /step 24 \(when parents grow old\) is done/.test(rm) && /step 25 \(cover for a child\) is done/.test(rm) && /step 26 \(when a marriage ends\) is done/.test(rm) && /step 27 \(when you work for yourself\) is done/.test(rm) && /step 28 \(when you take a mortgage\) is done/.test(rm) && /step 29 \(when you stop working\) is done/.test(rm) && /step 30 \(when you already have an illness\) is done/.test(rm) && /step 31 \(when a claim is refused\) is done/.test(rm) && /step 32 \(reading a policy before you sign\) is done/.test(rm) && /next is step 33/.test(rm) && !/next is step 32/.test(rm), 'README Status line matches STATUS (step 32 done, step 33 next)'); }
 ok(/step 6 done \(2026-12-07\)/.test(L.k13[0]) && /第六步已完成/.test(L.k13[1]) && /step 7 done \(2026-12-08\)/.test(L.k13[0]) && /第七步已完成（2026-12-08）/.test(L.k13[1]) && /step 8, money flows part 2/.test(L.k13[0]) && /第八步，錢點流第二部分/.test(L.k13[1]) && !/Next: step 7/.test(L.k13[0]), 'STATUS records step 7 done and names step 8');
 { const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 6 \(real data, part 2\) is done/.test(rm) && /step 7 \(money flows\) is done/.test(rm), 'README Status line matches STATUS (step 7 done)'); }
 ok(/step 4 \(the teaching calculator\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /step 5 \(real data\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 5 done)');
@@ -1644,14 +1681,14 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
     return { els, texts, mounts, replaced, calcs, doc: ctx.document };
   };
   const en = boot('', '', {});
-  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The thirty-five dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
+  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The thirty-six dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
   ok(en.els['b-en'].attrs['aria-pressed'] === 'true' && en.els['b-zh'].attrs['aria-pressed'] === 'false', 'language buttons report aria-pressed');
   ok(en.els.dx.innerHTML === D.renderHTML('en', NOW), 'page renders the pack into #dx');
   ok(en.mounts.length === 1 && en.mounts[0].l === 'en' && en.mounts[0].rows.length === PACK && en.mounts[0].rows[0].title === D.live(NOW)[0].en.title && Object.keys(en.mounts[0].rows[0]).join() === 'id,title', 'Space mounts with id + title rows from the live pack');
   ok(en.replaced.length === 0, 'boot does not rewrite the URL');
   ok(en.calcs.length === 1 && en.calcs[0].node === en.els.calc && en.calcs[0].spNode === en.els.sp && en.calcs[0].l === 'en' && en.calcs[0].deps.D === D && en.calcs[0].deps.SP === en.calcs[0].deps.SP && en.calcs[0].deps.SP.mount, 'page mounts the calculator into #calc, reading #sp, with the pack\'s method');
   const zh = boot('?lang=zh', '#d-term-vs-whole', {});
-  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '三十五篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
+  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '三十六篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
   ok(zh.els['d-term-vs-whole'].scrolled, '#d-<id> deep link scrolls into view');
   ok(zh.els['d-term-vs-whole'].more.open && !en.els['d-term-vs-whole'].more.open, '#d-<id> deep link opens that card\'s full text (T17: closed by default)');
   ok(boot('?lang=fr', '', {}).doc.documentElement.lang === 'en', 'unknown ?lang= falls back to English');
@@ -2475,9 +2512,24 @@ async function live() {
       if (b && old.length) console.log('NOTE: ' + R[k].src + ' has new amounts (gone: ' + old.join(', ') + '): re-read ' + k);
     });
   }
+  // step 32: reading a policy before you sign. The four PDFs keep their owners' pins (steps 17, 18 and 31); the IFEC and FCAC pages are re-read here.
+  await live32();
+}
+async function live32() {
+  const R = D.REAL_DATA, S32 = id => D.DISSECTIONS.find(x => x.id === 'reading-a-policy-before-you-sign').sources.find(x => x.id === id).url;
+  // canada.ca drops HTTP/2 streams for the user agent "Mozilla/5.0", so both pages are read with curl's own
+  const curl32 = u => new Promise(res => require('child_process').execFile('curl', ['-sSfL', '--retry', '2', '-m', '40', u], { encoding: 'utf8', maxBuffer: 64e6 }, (e, out) => res(e ? '' : out)));
+  const flat = s => s.replace(/&nbsp;|&#160;|\u00a0/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;|&#8217;|’/g, "'").replace(/\s+/g, ' ');
+  const pages = { hkReadCool: ['cooling-off period is ' + R.hkReadCool.days + ' days after the delivery'], caReadFcac: [] }, ks = Object.keys(pages);
+  const bodies = await Promise.all(ks.map(k => curl32(S32(R[k].src))));
+  ks.forEach((k, i) => {
+    const b = flat(bodies[i].replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')), miss = Object.values(R[k].quotes).filter(q => !b.includes(flat(q))), old = pages[k].filter(q => !b.includes(q));
+    ok(b.length > 500 && !miss.length, 'live step-32 page ' + R[k].src + ' still says its rules' + (miss.length ? '; missing: ' + miss.join(' | ') : ''));
+    if (b && old.length) console.log('NOTE: ' + R[k].src + ' has new amounts (gone: ' + old.join(', ') + '): re-read ' + k);
+  });
 }
 
-botCheckSeam().catch(e => ok(false, 'bot check: ' + e.message)).then(() => process.argv.includes('--live') ? live() : null).catch(e => ok(false, 'live: ' + e.message)).then(() => {
+botCheckSeam().catch(e => ok(false, 'bot check: ' + e.message)).then(() => process.argv.includes('--live') ? live() : process.argv.includes('--live32') ? live32() : null).catch(e => ok(false, 'live: ' + e.message)).then(() => {
   console.log(passed + ' passed, ' + failed + ' failed' + (knownBugs ? ', ' + knownBugs + ' known bugs (not failing)' : '') + (refusedPages.length ? ', ' + refusedPages.length + ' pages refused, not re-read' : ''));
   process.exit(failed ? 1 : 0);
 });
