@@ -44,7 +44,7 @@
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
                'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
-               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk', 'tdinsurance.com'],
+               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk', 'tdinsurance.com', 'qbe.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk']
   };
 
@@ -442,6 +442,20 @@
     craT4001: { url: 'https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4001/employers-guide-payroll-deductions-remittances.html', kind: 'official', title: 'Canada Revenue Agency — T4001, Employers’ Guide: Payroll Deductions and Remittances (2025 edition, read 2026-12-25)' },
     esdcCare: { url: 'https://www.canada.ca/en/employment-social-development/services/foreign-workers/caregiver/requirements.html', kind: 'official', title: 'Employment and Social Development Canada — Hire a temporary worker as an in-home caregiver: Program requirements (page, read 2026-12-25)' },
     tdHome: { url: 'https://www.tdinsurance.com/content/dam/tdinsurance/document/pdf/products-services/homeowner.pdf', kind: 'market', title: 'TD Insurance (Canada) — Homeowner, Principal Residence: the policy wording (Feb 2026, PDF)' },
+    // step 41: when you rent your home
+    hkCap344: { url: 'https://www.elegislation.gov.hk/hk/cap344', kind: 'official', title: 'Building Management Ordinance (Cap. 344), Hong Kong e-Legislation — s. 28 (version of 13 July 2025; text read through the Hong Kong Legal Information Institute’s copy)' },
+    hkCap344b: { url: 'https://www.elegislation.gov.hk/hk/cap344B', kind: 'official', title: 'Building Management (Third Party Risks Insurance) Regulation (Cap. 344B), Hong Kong e-Legislation — ss. 3 and 4 (version of 27 July 2023; text read through the Hong Kong Legal Information Institute’s copy)' },
+    ccHomeIns: { url: 'https://www.consumer.org.hk/en/press-release/498-home-insurance', kind: 'official', title: 'Consumer Council (Hong Kong) — Home insurance premiums and insured items vary substantially (CHOICE issue 498, 2018; page read 2026-12-25)' },
+    clicLeak: { url: 'https://www.clic.org.hk/en/topics/Nuisance/water-seepage/civil-litigation/parties-to-proceedings/owners-of-source-flats', kind: 'reported', title: 'Community Legal Information Centre (Hong Kong) — Water seepage: owners of source flats (page, read 2026-12-25)' },
+    lcqPrhClaim: { url: 'https://www.info.gov.hk/gia/general/200801/16/P200801160121.htm', kind: 'official', title: 'Hong Kong Government — LCQ9: Public rental housing tenants’ claims for compensation (16 Jan 2008)' },
+    lcqPrhLeak: { url: 'https://www.info.gov.hk/gia/general/202601/28/P2026012800345p.htm', kind: 'official', title: 'Hong Kong Government — LCQ8: Water seepage problems in public housing (28 Jan 2026)' },
+    axaHome: { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/insurance/home/the-policy.pdf', kind: 'market', title: 'AXA General Insurance Hong Kong, sold by HSBC — ResidenceSurance, the policy (wording SHN1023, PDF)' },
+    qbeHome: { url: 'https://www.qbe.com/media/qbe/asia/hongkong/files/qtouch/business-insurance/0926/hk-home-plus-policy-wording.pdf', kind: 'market', title: 'QBE Hongkong & Shanghai Insurance — Home Plus Protection Package, the policy wording (PDF, read 2026-12-25)' },
+    abRta: { url: 'https://kings-printer.alberta.ca/documents/Acts/R17P1.pdf', kind: 'official', title: 'Alberta Residential Tenancies Act, SA 2004 c R-17.1 (King’s Printer, current as of 15 May 2025; read in the Internet Archive’s copy of 2 Mar 2026) — ss. 3 and 40' },
+    abStartTen: { url: 'https://www.alberta.ca/starting-a-tenancy', kind: 'official', title: 'Government of Alberta — Starting a tenancy (page, read 2026-12-25)' },
+    abFireTen: { url: 'https://www.alberta.ca/system/files/sartr-landlords-tenants-wildfires.pdf', kind: 'official', title: 'Government of Alberta — Landlords and Tenants: tips to follow during wildfires and the recovery (9 Aug 2024, PDF)' },
+    fcacHome: { url: 'https://www.canada.ca/en/financial-consumer-agency/services/insurance/home.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Home insurance, with a section on tenant’s insurance (page, read 2026-12-25)' },
+    tdTenant: { url: 'https://www.tdinsurance.com/content/dam/tdinsurance/document/pdf/products-services/tenant.pdf', kind: 'market', title: 'TD Insurance (Canada) — Tenant: the policy wording (Feb 2026, PDF)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1341,7 +1355,24 @@
     caHomeCra: { src: 'craHome', read: '2026-12-25', quotes: { you: 'you may be considered to be the employer of the worker', hold: 'You must withhold the following deductions' } },
     caHomeGuide: { src: 'craT4001', read: '2026-12-25', penaltyPct: 10, quotes: { hours: 'establish regular working hours', tasks: 'assign and supervise the tasks performed', owe: 'even if you cannot recover the amounts from the employee' } },
     caHomeTfw: { src: 'esdcCare', read: '2026-12-25', quotes: { health: 'you must obtain and pay for private health insurance that covers emergency medical care', cost: 'Under no circumstances can an employer recover the health insurance costs' } },
-    caHomeTd: { src: 'tdHome', read: '2026-12-25', md5: '7e5b69c4a830dcae2a376e4b3495aceb', maxWeek: 200, weeks: 26, medical: 1000, quotes: { free: 'even if you are not legally liable', wcb: 'liability imposed upon or assumed by you under any workers\' compensation statute' } }
+    caHomeTd: { src: 'tdHome', read: '2026-12-25', md5: '7e5b69c4a830dcae2a376e4b3495aceb', maxWeek: 200, weeks: 26, medical: 1000, quotes: { free: 'even if you are not legally liable', wcb: 'liability imposed upon or assumed by you under any workers\' compensation statute' } },
+    // ---- step 41: when you rent your home (read 2026-12-25) ----
+    // The owner's fire insurance stays with `when-you-take-a-mortgage`. The two Hong Kong laws are read through HKLII; `cap` is the number there.
+    hkRentLaw: { src: 'hkCap344', cap: '344', read: '2026-12-25', copyDays: 28, quotes: { common: 'in relation to the common parts of the building', see: 'an occupier, an owner' } },
+    hkRentReg: { src: 'hkCap344b', cap: '344B', read: '2026-12-25', millions: 10, quotes: { what: 'the death of, or the bodily injury to, any person' } },
+    hkRentCc: { src: 'ccHomeIns', read: '2026-12-25', year: 2018, schemes: 22, stay: [15000, 300000], excess: [250, 10000], quotes: { only: 'only protects your household contents', not: 'are generally not covered in home insurance' } },
+    hkRentLeak: { src: 'clicLeak', read: '2026-12-25', quotes: { owner: 'usually the principal defendant', tenant: 'the tenant may be sued in private nuisance and negligence' } },
+    // closed claims 2004-05, 2005-06, 2006-07, as the reply printed them
+    hkRentPrh: { src: 'lcqPrhClaim', read: '2026-12-25', paid: [7, 5, 26], unpaid: [299, 119, 6], quotes: { none: 'shall not be under any liability whatsoever to the Tenant', fault: 'would also consider if the HA has been negligent' } },
+    hkRentPrhLeak: { src: 'lcqPrhLeak', read: '2026-12-25', year: 2025, cases: 9203, points: 'seven', quotes: { visit: 'within three working days', works: 'during renovations arranged by tenants' } },
+    // plans 1 to 4 (someone who lives in the home, owner or tenant); `old` = water damage in a building aged 41 to 60 years, `liabOld` = a water claim against you in a building over 40 years
+    hkRentAxa: { src: 'axaHome', read: '2026-12-25', md5: 'bb452f948d4290860ed9bcfe8206ec19', things: [300000, 600000, 1200000, 2000000], stayDay: [500, 1000, 1500, 2000], stay: [15000, 30000, 45000, 60000], liability: [10000000, 20000000], first: 1000, old: 10000, liabOld: 7500, quotes: { slow: 'any other gradually operating cause', own: 'property belonging to or under the custody or control of You' } },
+    hkRentQbe: { src: 'qbeHome', read: '2026-12-25', md5: 'd304f0b4933065d5f686a08d0df56a3d', months: 6, quotes: { lord: 'Your liability to Your Landlord in respect of any contents, Fixtures or Fittings', rented: 'rented by or leased by You' } },
+    abRentAct: { src: 'abRta', read: '2026-12-25', md5: '946d2d9a17cdf276e2017406dac8e5a8', archived: 'https://web.archive.org/web/20260302094601id_/https://kings-printer.alberta.ca/documents/Acts/R17P1.pdf', quotes: { waive: 'Any waiver or release by a tenant', stay: 'a reasonable tenant would not be willing to remain as a tenant' } },
+    abRentStart: { src: 'abStartTen', read: '2026-12-25', quotes: { terms: 'insurance requirements' } },
+    abRentFire: { src: 'abFireTen', read: '2026-12-25', md5: 'bab3d7771115536071c5790da7650492', quotes: { things: 'Tenants are usually responsible for their belongings', stay: 'unless otherwise stated in their rental agreement', unit: 'will pay for repairs to the unit', deposit: 'cannot use the security deposit to pay for repairs due to fire damage' } },
+    caRentFcac: { src: 'fcacHome', read: '2026-12-25', quotes: { damage: 'accidental damage you cause to any part of the apartment building or home', flood: 'earthquakes and floods are usually not covered', all: 'cost of replacing everything in your home' } },
+    caRentTd: { src: 'tdTenant', read: '2026-12-25', md5: '511d57604887acb4a88a0c16f3a5d6c2', evacDays: 30, quotes: { stay: 'makes your dwelling unfit for occupancy', flood: 'caused directly or indirectly by flood', slow: 'continuous or repeated escape, overflow or backing up of water' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -5218,6 +5249,103 @@
           en: 'Alberta: how many homes employ someone, how many have joined the workers’ compensation scheme by choice, and how often a hurt nanny or cleaner sues a family. We found no count. We also did not find what most home policies in the province say about a worker hurt at home. Searched 2026-12-25.',
           zh: 'Alberta：有幾多個家庭請人喺屋企做嘢、有幾多自願加入咗工傷補償計劃，同埋受傷嘅保姆或者清潔工有幾常告僱主。搵唔到統計。省內大部分家居保單對喺屋企受傷嘅工人點寫，亦搵唔到。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-you-rent-your-home', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('hkCap344'), src('hkCap344b'), src('ccHomeIns'), src('clicLeak'), src('lcqPrhClaim'), src('lcqPrhLeak'), src('axaHome'), src('qbeHome'), src('abRta'), src('abStartTen'), src('abFireTen'), src('fcacHome'), src('tdTenant')],
+      en: {
+        title: 'When you rent your home',
+        q: 'We rent the home we live in. If there is a fire or a leak, who pays for our things, for the neighbour’s ceiling and for somewhere to stay, and what should we insure ourselves?',
+        gist: 'Do not count on the landlord’s or the building’s insurance to replace your belongings. Three losses can land on a tenant: your own things, harm you cause to other people or their homes, and the cost of living elsewhere while the home is repaired. Check who carries each one, and read what the policy leaves out. Amounts change. Education, never advice.',
+        body: [
+          'Split the problem into three losses. Your own things: furniture, clothes, a computer. Harm to others: a guest who is hurt, or water that runs into the flat below. Somewhere to stay: a room and meals while your home cannot be lived in. For each one, ask who would pay today.',
+          'Hong Kong, the building: an owners’ corporation must insure against injury and death in the shared parts of the building. The law does not make that policy cover the things inside your flat. As the person living there, you may ask to see it. Some buildings have no owners’ corporation, so ask the manager or your landlord what there is.',
+          'Hong Kong, a leak into the flat below: the owner is usually the first person to be held responsible, even when a tenant lives there. But a tenant can be sued too, for example if they caused the leak or let it go on. Tell your landlord in writing on the day you notice it, take photos, and let people in to inspect.',
+          'Hong Kong, public housing: the Housing Authority is your landlord. In 2008 the government said that the tenancy agreement protects the Authority from claims over overflowing water. Some tenants were still paid. When a claim comes in, the Authority’s insurer also looks at whether the Authority was careless. Read your own agreement, and report a leak to the estate office at once.',
+          'Alberta: the province says that tenants are usually responsible for their own belongings and for the cost of somewhere else to stay, unless the rental agreement says otherwise. The landlord, or the landlord’s insurer, usually pays to repair the unit. The tenancies law itself says nothing about insurance, but your agreement can ask for it. Look for that line before you sign.',
+          'What a tenant’s policy adds is those three things: your belongings, your liability to others, and extra living costs. It has gaps. Slow leaks and wear are commonly left out, and in Canada flood often is too. The policies we read treat the rented home itself differently, so ask one question: if I damage the flat I rent, does this pay the landlord?',
+          'What this means for you: do not count on the landlord’s insurance to replace your belongings. List what you own, ask the landlord what is insured, and settle your own cover before moving day. Read what the policy leaves out, and what you pay first on each claim. Amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Why tenants go without: John Hood, William Stein and Claire McCann looked at Scottish councils that let tenants pay for contents insurance together with the rent. The cover was good and fairly priced, yet few tenants took it. Their 2005 paper concluded that the councils had to promote it harder. So a fair price alone may not be enough.',
+          'Why people buy late: Mark Browne and Robert Hoyt studied flood insurance in the United States from 1983 to 1993. Income and price both mattered, and purchases in a state rose and fell with the flood losses of the year before. People seem to buy after they have seen the damage. We read the summaries of both studies, not the full texts, and neither is about Hong Kong or Alberta.',
+          'What that means for a family: decide while nothing has happened. Moving day is a good moment, because you are already handling everything you own. Our reading is that harm to others deserves the first look. You can choose to live without a sofa, but you cannot choose how large a neighbour’s claim will be.',
+          'How to size it: go from room to room, film what is there and add up what it would cost to buy again. Keep the list outside the home. If you share with friends, check whose name is on the policy. One person’s policy often covers relatives in the same home, but not a flatmate.',
+          'Where to read on: the owner’s fire insurance and what a bank asks for are in “When you take a mortgage”. A helper or nanny hurt in your home is in “When you employ someone at home”. How to check the wording is in “Reading a policy before you sign”. If the insurer says no, see “When a claim is refused”.'
+        ]
+      },
+      zh: {
+        title: '租屋住嗰陣',
+        q: '我哋租屋住。如果火燭或者漏水，自己啲嘢、樓下個天花、暫住嘅地方，邊個俾錢？我哋自己要保啲乜？',
+        gist: '唔好指望業主或者大廈嘅保險賠返你啲家當。租客要諗三種損失：自己嘅財物、整傷人或者整壞人哋屋企、間屋維修期間喺第二度住嘅開支。逐樣睇清楚邊個負責，亦要睇清楚保單唔包啲乜。金額會變。教育，唔係建議。',
+        body: [
+          '將問題拆成三種損失。自己嘅財物：傢俬、衫、電腦。對人哋嘅損害：客人受傷，或者水流到樓下單位。暫住嘅地方：屋企住唔到人嗰陣，要租房同出街食。逐樣問：如果今日出事，邊個俾錢？',
+          '香港，大廈：業主立案法團一定要為大廈公用部分嘅傷亡買保險。法例冇規定嗰份保單要包你單位入面嘅嘢。你住喺嗰度，就可以要求睇份保單。有啲大廈冇業主立案法團，就要問管理處或者業主有啲乜保險。',
+          '香港，漏水去樓下：就算單位租咗俾人，通常首先要負責嘅都係業主。但租客一樣可以俾人告，例如漏水係佢整出嚟，或者佢任由佢漏落去。發現嗰日就要用書面通知業主、影低相，亦要俾人入屋檢查。',
+          '香港，公屋：房委會就係你嘅業主。政府喺 2008 年講過，租約訂明水浸或者渠水滿瀉造成嘅損失，房委會唔使負責。但仍然有租客獲得賠償。有人索償嗰陣，房委會嘅保險公司亦會睇房委會有冇疏忽。要睇返自己份租約，漏水就要即刻通知屋邨辦事處。',
+          'Alberta：省政府話，租客通常要自己負責自己嘅財物，亦要自己俾暫住嘅開支，除非租約另有講明。維修單位通常由業主或者業主嘅保險公司俾錢。租務法例本身冇提保險，但你份租約可以要求你買。簽之前要搵嗰一句。',
+          '租客保險多咗嘅，就係嗰三樣：自己嘅財物、對人哋嘅責任、額外生活開支。佢都有窿。慢慢漏嘅水同自然損耗通常唔包，喺加拿大水浸亦好多時唔包。我哋睇過嘅保單，對租嚟嗰間屋本身嘅處理都唔同，所以要問一條問題：如果我整壞咗租嚟嘅單位，呢份保單會唔會賠俾業主？',
+          '對你嘅意思：唔好指望業主嘅保險賠返你啲家當。列低自己有啲乜，問業主保咗啲乜，搬屋之前就要搞掂自己嘅保障。要睇清楚保單唔包啲乜，同埋每次索償自己要先俾幾多。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解租客冇買：John Hood、William Stein 同 Claire McCann 研究過蘇格蘭嘅地方政府，佢哋俾租客將家居財物保險同租金一齊交。保障唔錯，價錢亦合理，但好少租客參加。佢哋 2005 年嘅論文結論係，地方政府要更加落力推廣。所以淨係價錢合理，可能都唔夠。',
+          '點解人哋遲咗先買：Mark Browne 同 Robert Hoyt 研究過美國 1983 至 1993 年嘅水浸保險。收入同價錢都有影響，而一個州買幾多，就跟住前一年嘅水浸損失上落。睇嚟人係見過損失先會買。兩份研究我哋都係讀摘要，唔係全文，而且兩份都唔係講香港或者 Alberta。',
+          '對一家人嘅意思：趁未有事就要決定。搬屋嗰日係好時機，因為你本身就要逐件執自己啲嘢。我哋嘅理解係，對人哋嘅損害要睇先。冇咗張梳化，你可以揀住頂住先；鄰居向你追討幾多，就唔到你揀。',
+          '點樣計要保幾多：逐間房行一次，拍低有啲乜，再加埋重新買過要幾多錢。張清單唔好淨係放喺屋企。如果同朋友合租，要睇保單寫邊個名。一個人嘅保單好多時包同住嘅親屬，但唔包合租嘅朋友。',
+          '想睇多啲：業主嘅火險同銀行要求啲乜，見「借錢買樓嗰陣」。家傭或者保姆喺你屋企受傷，見「請人喺屋企做嘢」。點樣睇保單條文，見「簽之前點樣睇一份保單」。如果保險公司唔賠，見「索償俾人拒絕」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'hkCap344',
+          en: 'Hong Kong, the building’s policy: an owners’ corporation must keep third party risks insurance “in relation to the common parts of the building” and its own property. It may also insure those parts against fire, but the law does not make it. The people allowed to inspect the policy include “an occupier, an owner”, so a tenant can ask. If you ask in writing for a copy, it has to be supplied within 28 days; a paper copy may carry a reasonable charge.',
+          zh: '香港，大廈嘅保單：業主立案法團一定要為大廈公用部分同法團自己嘅財產買第三者風險保險（“in relation to the common parts of the building”）。佢亦可以為呢啲部分買火險，但法例冇強制。可以查閱保單嘅人包括佔用人同業主（“an occupier, an owner”），所以租客都可以要求睇。用書面要副本，法團要喺 28 日內提供；紙本可以收合理費用。' },
+        { label: 'official', src: 'hkCap344b',
+          en: 'Hong Kong, how much that policy must cover: at least HK$10 million for one event, for “the death of, or the bodily injury to, any person”. The minimum in the law is about people who are hurt. It does not require cover for damaged belongings.',
+          zh: '香港，嗰份保單最少要保幾多：每宗事故最少 HK$10 million（一千萬港元），保嘅係任何人死亡或者身體受傷（“the death of, or the bodily injury to, any person”）。法例嘅最低要求係關於受傷嘅人，冇要求包整壞咗嘅財物。' },
+        { label: 'official', src: 'ccHomeIns',
+          en: 'Hong Kong, two policies people mix up: the Consumer Council says home insurance “only protects your household contents”, while walls, ceilings and pipes “are generally not covered in home insurance” and belong to building insurance. It compared 22 schemes in 2018. The limit for somewhere else to stay ran from HK$15,000 to HK$300,000 a year. The part you pay first on a liability claim ran from HK$250 to HK$10,000. The figures are some years old, so use them only to see how far policies differ.',
+          zh: '香港，兩種成日撈亂嘅保險：消費者委員會話，家居保險只保屋企嘅財物（“only protects your household contents”）；牆身、天花同喉管一般唔包（“are generally not covered in home insurance”），屬於樓宇保險。佢喺 2018 年比較過 22 個計劃。暫住開支嘅上限由每年 HK$15,000 至 HK$300,000 不等。責任索償自己要先俾嘅部分，由 HK$250 至 HK$10,000 不等。數字已經有幾年，只適合用嚟睇保單可以差幾遠。' },
+        { label: 'reported', src: 'clicLeak',
+          en: 'Hong Kong, who answers for a leak: the Community Legal Information Centre says the registered owner of the flat where the leak starts is “usually the principal defendant”. Where the flat is let, the neighbour may sue both, and “the tenant may be sued in private nuisance and negligence”. The owner may then try to recover from the tenant, depending on the tenancy agreement and the facts. This is a legal information site, not the law itself.',
+          zh: '香港，漏水邊個負責：社區法網話，漏水源頭單位嘅註冊業主通常係主要被告（“usually the principal defendant”）。如果單位租咗出去，鄰居可以兩個一齊告，而租客可以因為私人妨擾同疏忽俾人告（“the tenant may be sued in private nuisance and negligence”）。業主之後可能再向租客追討，要睇租約同事實。呢個係法律資訊網站，唔係法例原文。' },
+        { label: 'official', src: 'lcqPrhClaim',
+          en: 'Hong Kong, public housing: the tenancy agreement quoted in 2008 says that for damage from overflowing water or drains the landlord “shall not be under any liability whatsoever to the Tenant”. The Authority’s loss adjuster “would also consider if the HA has been negligent”. Of the 462 claims closed over three years to 2006-07, 38 were paid (added up by OpenInsurance). That covers every kind of claim, from burst pipes to falls. It is old, so read your own agreement.',
+          zh: '香港，公屋：2008 年引述嘅租約寫明，水或者渠水滿瀉造成嘅損失，業主對租客完全唔使負責（“shall not be under any liability whatsoever to the Tenant”）。但房委會嘅公證行亦會考慮房委會有冇疏忽（“would also consider if the HA has been negligent”）。截至 2006-07 年度嘅三年，462 宗已完結嘅索償入面，有 38 宗獲賠（由 OpenInsurance 加總）。呢個數包括所有種類，由爆水喉到跌親都有。資料已經好舊，要睇返自己份租約。' },
+        { label: 'official', src: 'lcqPrhLeak',
+          en: 'Hong Kong, leaks in public rental flats: the Housing Department received 9,203 cases in 2025. It aims to inspect “within three working days” of a report. Causes include ageing waterproofing and damage “during renovations arranged by tenants”. A tenant who refuses to let inspectors or workers in loses seven points under the estate marking scheme.',
+          zh: '香港，公屋單位漏水：房屋署喺 2025 年收到 9,203 宗個案。目標係收到通知後三個工作天內上門檢查（“within three working days”）。成因包括防水層老化，同埋租客自己裝修整壞（“during renovations arranged by tenants”）。租客拒絕俾人入屋檢查或者維修，會喺屋邨管理扣分制扣七分。' },
+        { label: 'market', src: 'axaHome',
+          en: 'Hong Kong, one home policy: ResidenceSurance (AXA, sold by HSBC) has four plans for people who live in the home, tenants included. Belongings are covered up to HK$300,000 to HK$2,000,000. Somewhere else to stay is covered up to HK$500 a day and HK$15,000 in all on the smallest plan, and up to HK$2,000 a day and HK$60,000 on the largest. Liability to others is covered up to HK$10,000,000 or HK$20,000,000. For water damage you pay the first HK$1,000, or HK$10,000 if the building is 41 to 60 years old. For a water claim against you in a building over 40 years old, you pay the first HK$7,500. Damage from “any other gradually operating cause” is left out, and the liability part leaves out “property belonging to or under the custody or control of You”. Ask how that applies to the flat you rent. An example, never a recommendation.',
+          zh: '香港，其中一份家居保單：ResidenceSurance（安盛承保，滙豐銷售）有四個計劃俾住喺單位嘅人，包括租客。財物最多保 HK$300,000 至 HK$2,000,000。暫住開支，最細嘅計劃每日最多 HK$500、合共最多 HK$15,000；最大嘅每日最多 HK$2,000、合共最多 HK$60,000。對人哋嘅責任最多保 HK$10,000,000 或者 HK$20,000,000。水造成嘅損失，首 HK$1,000 自己俾；樓齡 41 至 60 年就係首 HK$10,000。樓齡超過 40 年，因為水俾人追討，首 HK$7,500 自己俾。慢慢形成嘅損壞唔包（“any other gradually operating cause”），責任部分亦唔包屬於你或者由你保管控制嘅財物（“property belonging to or under the custody or control of You”）。要問清楚呢句對你租嘅單位點樣計。只作例子，唔係推介。' },
+        { label: 'market', src: 'qbeHome',
+          en: 'Hong Kong, a second wording (QBE, Home Plus): its liability part leaves out property “rented by or leased by You”, but it does include “Your liability to Your Landlord in respect of any contents, Fixtures or Fittings” left in the home for you to use. If damage it covers makes the home unlivable, it pays the reasonable cost of temporary accommodation for up to 6 months. An example, never a recommendation.',
+          zh: '香港，第二份條文（昆士蘭聯保，Home Plus）：責任部分唔包你租用嘅財產（“rented by or leased by You”），但就包業主留低俾你用嘅財物同裝置，你對業主要負嘅責任（“Your liability to Your Landlord in respect of any contents, Fixtures or Fittings”）。如果受保嘅損壞令屋企住唔到人，合理嘅暫住開支最長賠 6 個月。只作例子，唔係推介。' },
+        { label: 'illustrative',
+          en: 'Teaching example with made-up bills. Hong Kong: after a fire, a family rents a room for 40 nights at HK$900, which is HK$36,000. A plan that pays up to HK$500 a day and HK$15,000 in all leaves them HK$21,000. A neighbour’s water claim of HK$20,000 in a building over 40 years old, with the first HK$7,500 to pay, leaves the insurer HK$12,500. Alberta: C$30,000 of belongings and 45 nights at C$140 come to C$36,300. With no policy and nobody else at fault, the tenant pays it all, even if the landlord’s insurer rebuilds the unit.',
+          zh: '教學示範，帳單係編出嚟。香港：火燭之後，一家人租房住 40 晚，每晚 HK$900，即係 HK$36,000。計劃每日最多賠 HK$500、合共最多 HK$15,000，自己仲要俾 HK$21,000。樓齡超過 40 年，鄰居因為漏水追討 HK$20,000，首 HK$7,500 自己俾，保險公司俾 HK$12,500。Alberta：C$30,000 嘅財物，加 45 晚、每晚 C$140，合共 C$36,300。冇保單而又冇其他人有錯，就全部由租客俾，就算業主嘅保險公司會重建個單位都一樣。' },
+        { label: 'official', src: 'abRta',
+          en: 'Alberta, the law: the Residential Tenancies Act, in the version we read (current as of 15 May 2025), does not contain the word “insurance” at all. So it neither makes a tenant insure nor bans a lease from asking. It does say that “Any waiver or release by a tenant” of rights under the Act is void. An agreement is frustrated, meaning it cannot go on, if the home is destroyed or so damaged that “a reasonable tenant would not be willing to remain as a tenant”.',
+          zh: 'Alberta，法例：我哋讀到嘅《Residential Tenancies Act》版本（截至 2025 年 5 月 15 日）全文冇出現過「保險」（“insurance”）呢個字，所以冇規定租客要買，亦冇禁止租約要求你買。法例講明，租客放棄法例俾佢嘅權利（“Any waiver or release by a tenant”）係無效。如果間屋冇咗，或者爛到一個合理嘅租客唔會願意再住（“a reasonable tenant would not be willing to remain as a tenant”），租約就會因為無法繼續而受挫失效（frustrated）。' },
+        { label: 'official', src: 'abStartTen',
+          en: 'Alberta, can a lease ask for it: the province lists “insurance requirements” among the things a written tenancy agreement should set out. So look for that line, ask what proof the landlord wants, and ask what happens if the policy lapses. We found no official page that answers the last question.',
+          zh: 'Alberta，租約可唔可以要求你買：省政府列出書面租約應該寫明嘅項目，當中有保險要求（“insurance requirements”）。所以要搵嗰一句，問業主要睇咩證明，亦要問保單斷咗會點。最後呢條問題，我哋搵唔到官方網頁解答。' },
+        { label: 'official', src: 'abFireTen',
+          en: 'Alberta, after a fire (the province’s tips for wildfires): “Tenants are usually responsible for their belongings”. Tenants also pay for somewhere else to stay “unless otherwise stated in their rental agreement”. In most cases the landlord or the landlord’s insurer “will pay for repairs to the unit”. The landlord “cannot use the security deposit to pay for repairs due to fire damage”. If you both agree that the tenancy cannot go on, you may not have to keep paying rent. Get that in writing before you stop.',
+          zh: 'Alberta，火災之後（省政府嘅山火貼士）：租客通常要負責自己嘅財物（“Tenants are usually responsible for their belongings”）。暫住開支亦係租客俾，除非租約另有講明（“unless otherwise stated in their rental agreement”）。多數情況由業主或者業主嘅保險公司俾錢維修單位（“will pay for repairs to the unit”）。業主唔可以用按金維修火災造成嘅損壞（“cannot use the security deposit to pay for repairs due to fire damage”）。如果雙方同意租約繼續唔到，你可能唔使再交租。停交之前要有書面確認。' },
+        { label: 'official', src: 'fcacHome',
+          en: 'Canada, what tenant’s insurance may pay for: your possessions, “accidental damage you cause to any part of the apartment building or home” you rent, injury to visitors, and extra living costs up to a limit. The federal agency says to have enough for the “cost of replacing everything in your home”. It warns that “earthquakes and floods are usually not covered” unless you buy more cover.',
+          zh: '加拿大，租客保險可能賠啲乜：你嘅財物、你意外整壞租住嘅大廈或者單位（“accidental damage you cause to any part of the apartment building or home”）、訪客受傷，同埋有上限嘅額外生活開支。聯邦機構話，保額要夠買返屋企所有嘢（“cost of replacing everything in your home”）。佢提醒，地震同水浸通常唔包（“earthquakes and floods are usually not covered”），要另外加錢買。' },
+        { label: 'market', src: 'tdTenant',
+          en: 'Canada, what one tenant policy says: TD Insurance’s wording pays extra living costs if damage it covers “makes your dwelling unfit for occupancy”, and for up to 30 days if the authorities order you out. It covers damage you are legally liable for in the rented home when the cause is fire, explosion, smoke or water damage it covers. It leaves out loss “caused directly or indirectly by flood”, and water from “continuous or repeated escape, overflow or backing up of water”. It covers a spouse and relatives who live with you, but not a flatmate who is not named. An example, never a recommendation. Ask your insurer what its Alberta policy says.',
+          zh: '加拿大，其中一份租客保單點寫：TD Insurance 嘅條文，如果受保嘅損壞令你間屋住唔到人（“makes your dwelling unfit for occupancy”），會賠額外生活開支；政府下令疏散，就最多賠 30 日。火災、爆炸、煙或者受保嘅水損整壞租住嘅單位，而你依法要負責，佢都包。水浸直接或者間接造成嘅損失唔包（“caused directly or indirectly by flood”），持續或者反覆漏水、滿瀉同倒灌亦唔包（“continuous or repeated escape, overflow or backing up of water”）。同住嘅配偶同親屬有保障，但冇寫名嘅合租朋友就冇。只作例子，唔係推介。要問保險公司 Alberta 嘅保單點寫。' },
+        { label: 'unverified',
+          en: 'Hong Kong: an official count of how many tenants have home insurance, the public housing tenancy agreement in force today, and an official page that tells tenants what a private landlord’s own policy covers. We did not find these. Insurers have published surveys of their own, and we did not use them. Searched 2026-12-25.',
+          zh: '香港：有幾多租客買咗家居保險嘅官方統計、而家公屋租約嘅全文，同埋講明私人業主自己份保單包啲乜嘅官方網頁。呢啲都搵唔到。保險公司有做過自己嘅調查，我哋冇採用。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many tenants in the province have insurance, how often a landlord’s insurer goes after a tenant who caused a fire or a leak, and what happens to a tenancy if the tenant lets a required policy lapse. We found no official count and no official page. Ask the landlord before you sign. Searched 2026-12-25.',
+          zh: 'Alberta：省內有幾多租客買咗保險、業主嘅保險公司有幾常向引致火災或者漏水嘅租客追討，同埋租約要求嘅保單斷咗會點。搵唔到官方統計，亦搵唔到官方網頁。簽之前要問業主。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -5309,8 +5437,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The forty-four dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '四十四篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The forty-five dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '四十五篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
