@@ -42,7 +42,7 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk', 'td.gov.hk', 'mibhk.com.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk', 'td.gov.hk', 'mibhk.com.hk', 'immd.gov.hk', 'travel.gc.ca'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
                'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk', 'tdinsurance.com', 'qbe.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk']
@@ -474,6 +474,17 @@
     abBenefits: { url: 'https://open.alberta.ca/dataset/76feee6f-7a5c-47ac-958d-8181c74bc5ab/resource/a0b11540-1c80-4a77-bd51-71109adbbd39/download/tbf-care-first-official-benefits-table.pdf', kind: 'official', title: 'Government of Alberta — Care-First Official Benefits Table (Dec 2026, in effect from 1 Jan 2027, PDF)' },
     abMvac: { url: 'https://www.alberta.ca/injured-by-an-uninsured-or-unknown-driver', kind: 'official', title: 'Government of Alberta — Motor Vehicle Accident Claims Program: injured by an uninsured or unknown driver (page, read 2026-12-25)' },
     abMvacOwe: { url: 'https://www.alberta.ca/uninsured-drivers', kind: 'official', title: 'Government of Alberta — Motor Vehicle Accident Claims Program: uninsured drivers (page, read 2026-12-25)' },
+    // step 43: when you travel
+    immdAbroad: { url: 'https://www.immd.gov.hk/eng/services/Assistance_Outside_Hong_Kong.html', kind: 'official', title: 'Immigration Department (Hong Kong) — Assistance outside Hong Kong: what can and cannot be provided (page, read 2026-12-25)' },
+    ccTrip: { url: 'https://www.consumer.org.hk/en/press-release/p-582-travel-insurance', kind: 'official', title: 'Consumer Council (Hong Kong) — Survey of 27 single-trip travel insurance plans (15 Apr 2025; page read 2026-12-25)' },
+    ccTripCase: { url: 'https://www.consumer.org.hk/en/press-release/p-589-travel-insurance-complaints', kind: 'official', title: 'Consumer Council (Hong Kong) — Three complaints about travel insurance (17 Nov 2025; page read 2026-12-25)' },
+    axaTrip: { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/insurance/travel/the-policy.pdf', kind: 'market', title: 'AXA General Insurance Hong Kong, sold by HSBC — TravelSurance, the policy (for applications from 23 Jun 2024, PDF)' },
+    qbeTrip: { url: 'https://www.qbe.com/media/qbe/asia/hongkong/files/qtouch/policy-wording/single-travel-_-policy-wording_rv1.pdf', kind: 'market', title: 'QBE Hongkong & Shanghai Insurance — Single travel, the policy wording (file dated Oct 2022, PDF, read 2026-12-25)' },
+    ahcipOut: { url: 'https://www.alberta.ca/ahcip-coverage-outside-canada', kind: 'official', title: 'Government of Alberta — Health care coverage outside Canada (page, read 2026-12-25)' },
+    ahcipIn: { url: 'https://www.alberta.ca/ahcip-coverage-in-canada', kind: 'official', title: 'Government of Alberta — Health care coverage in Canada (page, read 2026-12-25)' },
+    ahcipClaim: { url: 'https://www.alberta.ca/ahcip-submit-claim', kind: 'official', title: 'Government of Alberta — Submit a claim for insured health services (page, read 2026-12-25)' },
+    gacTrip: { url: 'https://travel.gc.ca/travelling/documents/travel-insurance', kind: 'official', title: 'Government of Canada — Trip interruption and travel health insurance (2 Sep 2026; page read 2026-12-25)' },
+    tdTrip: { url: 'https://www.td.com/content/dam/tdinsurance/document/pdf/products-services/tdaff-multi-trip-medical-plan-policy-en.pdf', kind: 'market', title: 'TD Insurance (Canada) — Multi-Trip Medical Plan, the policy (PDF, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1411,7 +1422,22 @@
     abCarDate: { src: 'abReform', read: '2026-12-25', quotes: { date: 'accidents that occur on or after January 1, 2027', fault: 'Benefits are available no matter who caused the accident' } },
     abCarNew: { src: 'abBenefits', read: '2026-12-25', md5: '8ccff4183cd6d3d9b413990d533c7c40', pct: 90, gross: 128000, quotes: { medical: 'No overall coverage limit for medical expenses', other: 'in excess of other insurance you may have' } },
     abCarFund: { src: 'abMvac', read: '2026-12-25', most: 200000, runDays: 90, quotes: { last: 'a last resort for victims', things: 'property damage is not eligible' } },
-    abCarOwe: { src: 'abMvacOwe', read: '2026-12-25', quotes: { debt: 'the amount paid to the victim is a debt you will owe' } }
+    abCarOwe: { src: 'abMvacOwe', read: '2026-12-25', quotes: { debt: 'the amount paid to the victim is a debt you will owe' } },
+    // ---- step 43: when you travel (read 2026-12-25) ----
+    hkTripGov: { src: 'immdAbroad', read: '2026-12-25', hotline: '1868', quotes: { bills: 'Pay hotel, legal, medical or travelling expenses', consul: 'hotel, medical and travel' } },
+    // the Council's survey of February and March 2025; HK$ per adult
+    hkTripCc: { src: 'ccTrip', read: '2026-12-25', plans: 27, medical: [100000, 1500000], cut: 22, oldest: [79, 85], cancel: [3500, 50000], quotes: { call: 'otherwise the related expenses might not be reimbursed', early: 'as soon as air tickets and/or hotel accommodations are confirmed' } },
+    hkTripCase: { src: 'ccTripCase', read: '2026-12-25', bagHours: 31, stuckHours: 8, quotes: { bag: 'baggage delay on return flights was not covered', flight: 'only flights booked before the start of the journey were eligible', car: 'the rented vehicle was not public transport' } },
+    // `medical`: Section 2 limit per trip — Basic in Asia, Basic worldwide, Standard; `redPct`: the share of lost deposits paid on a Red Alert
+    hkTripAxa: { src: 'axaTrip', read: '2026-12-25', md5: 'ba0ec06c57b84cc8f327c7724d14b79f', medical: [600000, 1000000, 5000000], redPct: 50, dive: 40, noticeDays: 31, quotes: { known: 'was aware or should have reasonably been aware', evac: 'not approved and arranged by the Emergency Assistance Service', before: 'existed before or at the time of the insurance application date' } },
+    // `medical`: Bronze, Silver, Gold; `overPct`: the share of the limit left above `overAge`
+    hkTripQbe: { src: 'qbeTrip', read: '2026-12-25', md5: 'dc057bd77d9f88280041ce0c33beacd2', medical: [300000, 500000, 1000000], overAge: 70, overPct: 50, climb: 5000, dive: 30, noticeDays: 30, quotes: { known: 'irrespective of whether the Insured Person is or should have reasonably been aware', birth: 'Childbirth, pregnancy, miscarriage' } },
+    // C$ a day for all hospital services; the day of discharge is not counted
+    abTripOut: { src: 'ahcipOut', read: '2026-12-25', bed: 100, visit: 50, quotes: { limited: 'covers only limited physician and hospital costs', buy: 'is strongly recommended', ambulance: 'air or ground ambulance services' } },
+    abTripIn: { src: 'ahcipIn', read: '2026-12-25', quotes: { free: 'there is no cost to you', quebec: 'you may have to pay up front', rest: 'does not cover food, travel, accommodation' } },
+    abTripClaim: { src: 'ahcipClaim', read: '2026-12-25', days: 365, quotes: { late: 'from outside Alberta must be submitted within', words: 'must be translated into English' } },
+    caTripGov: { src: 'gacTrip', read: '2026-12-25', quotes: { bills: 'will not pay your medical bills', front: 'It will never pay your bills up front', small: 'none, or only a small part', void: 'null and void' } },
+    caTripTd: { src: 'tdTrip', read: '2026-12-25', md5: '379fc57990257947736c7891f77dbaae', stable: [90, 365], callPct: 80, callMost: 25000, birthWeeks: 9, paperDays: 90, formAge: 60, quotes: { call: 'prior to seeking treatment', change: 'no change in treatment or change in medication', ski: 'outside marked trails' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -5496,6 +5522,96 @@
           en: 'Alberta: how many drivers have no insurance, the full list of offences that will let an injured person sue from 2027, and whether the minimum for harm to others changes under the new Act. The King’s Printer site did not answer, so we could not read the new Act and its regulations. Ask your insurer. Searched 2026-12-25.',
           zh: 'Alberta：有幾多司機冇保險、2027 年起邊啲罪行會令傷者可以告人嘅完整清單，同埋新法例之下對其他人責任嘅下限有冇改。King’s Printer 網站冇回應，所以我哋讀唔到新法例同規例。要問保險公司。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-you-travel', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('immdAbroad'), src('ccTrip'), src('ccTripCase'), src('axaTrip'), src('qbeTrip'), src('ahcipOut'), src('ahcipIn'), src('ahcipClaim'), src('gacTrip'), src('tdTrip')],
+      en: {
+        title: 'When you travel',
+        q: 'We are going on a trip. If someone falls ill or the trip falls through, who pays, and what does a travel policy leave out?',
+        gist: 'Away from home, public help may pay little or nothing, and a hospital may want money first. The bill that can hurt a family is a hospital stay or a medical flight home, not a lost bag. Call the insurer’s emergency line before treatment if you can. Read what the policy leaves out, above all for an illness you already have. Amounts change. Education, never advice.',
+        body: [
+          'Sort the risks by size. A hospital stay abroad, or a medical flight home, can cost more than a family has. A cancelled trip costs what you have already paid. A late bag costs a few clothes. Look at the first one first, even though advertisements often talk about the last.',
+          'Hong Kong, what the government can do: the Immigration Department has a hotline that is open day and night. It can contact your family, help with lost travel papers and tell you where to turn. It says plainly that it cannot pay your medical, hotel or travel bills. Chinese consulates abroad say the same.',
+          'Hong Kong, what a policy can do: every plan in the Consumer Council’s survey paid for medical costs on the trip, but the limits were very far apart. Many plans cut the limits for older people and children, even at the same price. So check the limit for each person in the family, not only for yourself.',
+          'Alberta, elsewhere in Canada: the provincial health plan covers insured doctor and hospital care, and in most cases you show your card and pay nothing. Quebec doctors may ask you to pay first. The plan does not pay for travel, food or a place to stay.',
+          'Alberta, outside Canada: the plan pays a small fixed amount for each day in hospital, and for a doctor no more than an Alberta doctor would get. You pay first and claim later. It pays nothing for an ambulance or for a private hospital. The federal government says it will not pay your medical bills either.',
+          'What policies often leave out: an illness you had before the trip, pregnancy and birth, drinking too much, some risky sports, and places your government has warned against. Cancellation is paid only for the reasons on the policy’s list. Changing your mind is not on the lists we read. Neither is something that had already happened when you applied.',
+          'What this means for you: away from home, public help may pay little or nothing, so decide before you leave who would pay a large hospital bill. Carry the emergency number, call it early, keep every receipt and claim in time. Read what the policy leaves out. Amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'An illness you already have is the hardest part. One Hong Kong policy leaves out an illness you knew about, or should have known about. Another leaves it out even if you could not have known. The Canadian policy we read asks whether the illness was stable for a set time before you left, and a change of medicine can be enough to break that. Ask the insurer in writing, and keep the answer.',
+          'Why the emergency number matters: the insurer often wants to choose the hospital and must approve a medical flight. If you arrange it yourself, it may pay less or nothing. If you cannot call, ask someone travelling with you to do it. In real danger, get help first and call as soon as you can.',
+          'When to buy: cancellation cover starts only once you have the policy, and it does not pay for something that had already happened. So buying soon after you book protects the deposit for longer. Medical cover usually starts when you leave.',
+          'Why we fear the wrong thing: Eric Johnson, John Hershey, Jacqueline Meszaros and Howard Kunreuther showed in 1993 that the way a risk is described changes what people choose to insure, even against the basic rules of probability. A vivid danger can win over a wider and more useful cover. We read the summary, not the full paper.',
+          'Why travellers end up with too little: Carlo Caponecchia and David Tan argued in 2019 that travel insurance is unusually hard to judge, because the length, the place, the activities and the cover change with every trip. We read the summary. It is a commentary, and it is not about Hong Kong or Alberta.',
+          'Where to read on: cover from a credit card or from work may overlap, see “When two policies cover the same bill”. For a long illness, see “When you already have an illness”. For older parents, see “When parents grow old”. If you will be away for many months, see “Moving with a policy”. For driving at home, see “When you drive”. If the insurer says no, see “When a claim is refused”.'
+        ]
+      },
+      zh: {
+        title: '去旅行嗰陣',
+        q: '我哋一家去旅行。如果有人病咗，或者去唔成，邊個俾錢？旅遊保險又唔包啲乜？',
+        gist: '離開咗屋企，公共幫助可能只俾好少，甚至一蚊都唔俾，而醫院可能要你先俾錢。真係傷到一個家庭嘅，係住院或者用醫療專機送返嚟嗰張單，唔係唔見咗件行李。可以嘅話，睇醫生之前先打保險公司嘅緊急熱線。要睇清楚保單唔包啲乜，尤其係你本身已經有嘅病。金額會變。教育，唔係建議。',
+        body: [
+          '將風險由大排到細。喺外地住院，或者用醫療專機送返嚟，可以貴過成個家庭嘅積蓄。去唔成旅行，蝕嘅係已經俾咗嘅錢。行李遲到，蝕嘅係幾件衫。先睇第一樣，雖然廣告成日講最後嗰樣。',
+          '香港，政府可以做嘅：入境事務處有日夜都開嘅熱線。佢可以幫你聯絡屋企人、處理唔見咗嘅旅行證件，同埋話你知可以搵邊個。佢講得好清楚，唔可以幫你俾醫療、酒店或者交通嘅費用。中國駐外地嘅領事館都係咁講。',
+          '香港，保單可以做嘅：消費者委員會調查過嘅每個計劃，都賠旅途中嘅醫療費，但上限差好遠。好多計劃會將長者同小朋友嘅上限調低，就算保費一樣。所以要逐個家人查上限，唔好淨係睇自己嗰份。',
+          'Alberta，喺加拿大其他地方：省嘅醫療計劃包受保嘅醫生同醫院服務，多數情況出示張卡就唔使俾錢。魁北克嘅醫生可能要你先俾錢。計劃唔包交通、食飯同住宿。',
+          'Alberta，喺加拿大以外：住院每日只賠一個好細嘅固定金額；睇醫生最多賠到 Alberta 醫生收到嘅價錢。你要先俾錢，之後先申請。救護車同私家醫院就一蚊都唔賠。聯邦政府亦講明唔會幫你俾醫療費。',
+          '保單通常唔包嘅：出發之前已經有嘅病、懷孕同生仔、飲酒過量、某啲高風險運動，同埋政府已經發出警告嘅地方。取消行程，只會按保單列明嘅原因賠。改變主意，唔喺我哋讀過嘅清單入面。申請保險嗰陣已經發生咗嘅事，亦唔賠。',
+          '對你嘅意思：離開咗屋企，公共幫助可能只俾好少，甚至一蚊都唔俾，所以出發之前要諗好，一張大額嘅醫院賬單邊個俾。帶住緊急熱線號碼，早啲打，留低所有收據，喺期限之內索償。要睇清楚保單唔包啲乜。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '本身已經有嘅病，係最難嗰部分。一份香港保單唔包你知道或者應該知道嘅病。另一份就算你冇可能知道，都一樣唔包。我哋讀過嘅加拿大保單，會問個病喺出發之前一段指定時間內係咪穩定，淨係改過藥都可能唔算穩定。要用書面問保險公司，並且留低答覆。',
+          '點解緊急熱線咁重要：保險公司通常想揀醫院，而醫療專機一定要佢批准。自己安排嘅話，佢可能賠少啲，甚至唔賠。如果你打唔到，就叫同行嘅人打。真係危急，就先求救，之後盡快打。',
+          '幾時買：取消行程嘅保障，要有咗保單先開始，而且唔賠已經發生咗嘅事。所以訂咗行程就早啲買，筆訂金就保得耐啲。醫療保障通常由你出發嗰刻開始。',
+          '點解我哋會驚錯嘢：Eric Johnson、John Hershey、Jacqueline Meszaros 同 Howard Kunreuther 喺 1993 年指出，同一個風險，講法唔同，就會改變人揀保啲乜，甚至違反概率嘅基本規則。一個好鮮明嘅危險，可以贏過一份更闊、更有用嘅保障。我哋讀嘅係摘要，唔係全文。',
+          '點解旅客成日保得唔夠：Carlo Caponecchia 同 David Tan 喺 2019 年指出，旅遊保險特別難判斷，因為每次旅行嘅長短、地點、活動同保障都唔同。我哋讀嘅係摘要。嗰篇係評論，亦唔係講香港或者 Alberta。',
+          '想睇多啲：信用卡或者公司嘅保障可能重疊，見「兩份保單保同一張單」。長期病，見「本身已經有病」。年紀大嘅父母，見「父母年紀大」。如果要離開好多個月，見「帶住保單搬屋：香港同 Alberta 之間」。喺本地揸車，見「揸車嗰陣」。如果保險公司唔賠，見「索償俾人拒絕」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'immdAbroad',
+          en: 'Hong Kong, what the government cannot do: in the Mainland, it cannot “Pay hotel, legal, medical or travelling expenses”, or any other bills, for a resident. Elsewhere abroad, a resident who is a Chinese citizen can ask a Chinese consulate for help, but it cannot pay for lawyers, translators, “hotel, medical and travel” costs or other expenses. They can tell your family and suggest a doctor. The Immigration Department’s hotline is (852) 1868, 24 hours a day.',
+          zh: '香港，政府做唔到嘅：喺內地，政府唔可以幫居民俾酒店、法律、醫療或者交通費（“Pay hotel, legal, medical or travelling expenses”），或者任何其他賬單。喺其他國家，中國公民身分嘅居民可以搵中國領事館幫手，但佢唔可以俾律師、翻譯、酒店、醫療同交通費（“hotel, medical and travel”），或者其他開支。佢哋可以通知你屋企人，亦可以介紹醫生。入境事務處嘅熱線係 (852) 1868，24 小時都有人聽。' },
+        { label: 'official', src: 'ccTrip',
+          en: 'Hong Kong, how far plans differ: the Consumer Council compared 27 single-trip plans in February and March 2025. The medical limit for an adult ran from HK$100,000 to HK$1,500,000. 22 plans lowered the medical or accident limit for older people or children. Most plans had a highest joining age, usually from 79 to 85. Cancellation limits ran from HK$3,500 to HK$50,000. Call the insurer’s hotline for a medical flight, “otherwise the related expenses might not be reimbursed”. Buy “as soon as air tickets and/or hotel accommodations are confirmed”.',
+          zh: '香港，計劃可以差幾遠：消費者委員會喺 2025 年 2 月至 3 月比較過 27 個單次旅遊計劃。成人醫療費上限由 HK$100,000 至 HK$1,500,000 不等。有 22 個計劃調低長者或者小朋友嘅醫療或者意外上限。大部分計劃有最高投保年齡，通常由 79 至 85 歲。取消行程嘅上限由 HK$3,500 至 HK$50,000 不等。要用醫療專機就要打保險公司熱線，否則可能唔賠（“otherwise the related expenses might not be reimbursed”）。機票或者酒店一確認就應該買（“as soon as air tickets and/or hotel accommodations are confirmed”）。' },
+        { label: 'official', src: 'ccTripCase',
+          en: 'Hong Kong, three claims that went wrong (Consumer Council, November 2025). A bag came home 31 hours late: the insurer said “baggage delay on return flights was not covered”. A flight was cancelled by a strike, but it was bought after the trip began, and “only flights booked before the start of the journey were eligible”; the insurer later paid as a goodwill gesture. A driver was stuck in snow for over 8 hours: “the rented vehicle was not public transport”, so it was not a travel delay.',
+          zh: '香港，三宗出咗問題嘅索償（消費者委員會，2025 年 11 月）。返港航班嘅行李遲咗 31 小時：保險公司話回程行李延誤唔包（“baggage delay on return flights was not covered”）。航班因為罷工取消，但張機票係出發之後先買，而保單只包出發之前訂嘅航班（“only flights booked before the start of the journey were eligible”）；保險公司之後酌情賠咗。有人揸車俾雪困咗超過 8 小時：租嘅車唔係公共交通工具（“the rented vehicle was not public transport”），所以唔算旅程延誤。' },
+        { label: 'market', src: 'axaTrip',
+          en: 'Hong Kong, one policy (AXA’s TravelSurance, sold by HSBC): medical and related costs are covered up to HK$600,000 a trip on the Basic plan in Asia, HK$1,000,000 on Basic worldwide and HK$5,000,000 on Standard. It leaves out an illness from before the trip if the insured person “was aware or should have reasonably been aware” of its signs. It leaves out a medical flight “not approved and arranged by the Emergency Assistance Service”, though it may make an exception if you could not call. Cancellation is not paid for something that “existed before or at the time of the insurance application date”. A government Red Alert pays up to 50% of lost deposits. Diving below 40 metres is out. Give written notice within 31 days after the trip. An example, never a recommendation.',
+          zh: '香港，其中一份保單（安盛嘅 TravelSurance，滙豐銷售）：每次旅程嘅醫療同相關開支，Basic 計劃喺亞洲最多賠 HK$600,000，Basic 全球最多 HK$1,000,000，Standard 最多 HK$5,000,000。出發之前已經有徵狀，而你知道或者應該知道嘅病，唔包（“was aware or should have reasonably been aware”）。唔係由緊急支援服務批准同安排嘅醫療運送，唔包（“not approved and arranged by the Emergency Assistance Service”）；如果你當時冇辦法通知，佢可以酌情破例。投保之前或者投保嗰陣已經存在嘅事，取消行程唔賠（“existed before or at the time of the insurance application date”）。政府發出紅色外遊警示，最多賠返損失訂金嘅 50%。潛水深過 40 米唔包。旅程完結後 31 日內要書面通知。只作例子，唔係推介。' },
+        { label: 'market', src: 'qbeTrip',
+          en: 'Hong Kong, a second wording (QBE, single trip): medical costs are covered up to HK$300,000, HK$500,000 or HK$1,000,000, by plan. Over 70 years of age, only 50% of the limit applies. It leaves out an illness from before the trip “irrespective of whether the Insured Person is or should have reasonably been aware” of it. It also leaves out “Childbirth, pregnancy, miscarriage”, trekking above 5,000 metres and scuba diving below 30 metres; skiing is covered. Report a claim online within 30 days of the event. An example, never a recommendation.',
+          zh: '香港，第二份條文（昆士蘭聯保，單次旅遊）：醫療費按計劃最多賠 HK$300,000、HK$500,000 或者 HK$1,000,000。年過 70 歲，上限只得 50%。出發之前已經有嘅病，無論你知唔知道，都唔包（“irrespective of whether the Insured Person is or should have reasonably been aware”）。懷孕、生仔同流產（“Childbirth, pregnancy, miscarriage”）、喺海拔 5,000 米以上行山，同埋水肺潛水深過 30 米，都唔包；滑雪就包。事發後 30 日內要喺網上報告索償。只作例子，唔係推介。' },
+        { label: 'illustrative',
+          en: 'Teaching example with made-up bills. Alberta: five nights in a hospital in the United States cost C$60,000. The provincial plan pays C$100 a day, so C$500, and C$59,500 is left. With a policy like the one below, not calling when you could have called limits the insurer to 80% of the bill, C$48,000, and then to C$25,000 at most, so C$35,000 of the C$60,000 is outside the policy. Hong Kong: a hospital bill of HK$900,000. A limit of HK$500,000 leaves HK$400,000. For a traveller over 70 on the same plan, the limit is HK$250,000 and HK$650,000 is left.',
+          zh: '教學示範，帳單係編出嚟。Alberta：喺美國住院五晚，收 C$60,000。省嘅計劃每日賠 C$100，即係 C$500，仲差 C$59,500。用下面嗰類保單，如果可以打電話而冇打，保險公司最多計 80%，即係 C$48,000，再封頂喺 C$25,000，所以 C$60,000 入面有 C$35,000 唔喺保單範圍。香港：醫院賬單 HK$900,000。上限 HK$500,000 就仲差 HK$400,000。同一個計劃，年過 70 歲嘅旅客上限只得 HK$250,000，仲差 HK$650,000。' },
+        { label: 'official', src: 'ahcipOut',
+          en: 'Alberta, outside Canada: the provincial plan “covers only limited physician and hospital costs”, and only for an emergency. For a hospital stay it pays C$100 a day, not counting the day you leave, and that covers everything the hospital provides. An outpatient visit gets C$50 a day. A doctor is paid back at the Alberta rate or the amount claimed, whichever is less. It does not pay for “air or ground ambulance services” or a private hospital. The province says travel medical insurance “is strongly recommended”.',
+          zh: 'Alberta，喺加拿大以外：省嘅計劃只包有限嘅醫生同醫院費用（“covers only limited physician and hospital costs”），而且只限急症。住院每日賠 C$100，出院嗰日唔計，醫院提供嘅所有嘢都計喺入面。門診每日賠 C$50。睇醫生就按 Alberta 嘅收費或者你申請嘅金額，邊個少賠邊個。空中同地面救護車（“air or ground ambulance services”）同私家醫院都唔賠。省政府話，強烈建議買旅遊醫療保險（“is strongly recommended”）。' },
+        { label: 'official', src: 'ahcipIn',
+          en: 'Alberta, elsewhere in Canada: in most cases, if you show a valid health card and the service is insured, “there is no cost to you”. In Quebec, for a doctor, “you may have to pay up front”. The plan “does not cover food, travel, accommodation” or other costs of getting care outside Alberta. What the plan leaves out at home, it also leaves out away.',
+          zh: 'Alberta，喺加拿大其他地方：多數情況，出示有效嘅醫療卡，而服務係受保，你就唔使俾錢（“there is no cost to you”）。喺魁北克睇醫生，可能要先俾錢（“you may have to pay up front”）。計劃唔包食飯、交通同住宿（“does not cover food, travel, accommodation”），或者喺 Alberta 以外求醫嘅其他開支。喺本省唔包嘅嘢，去到外面一樣唔包。' },
+        { label: 'official', src: 'ahcipClaim',
+          en: 'Alberta, the deadline: claims “from outside Alberta must be submitted within” 365 days of the service. The page prints that rule under care elsewhere in Canada, so for care abroad do not wait: claim early and ask the plan. For care outside Canada, papers in another language “must be translated into English”, and hospitals and doctors must give an itemized statement. Keep copies of everything, because your travel insurer will ask for papers too.',
+          zh: 'Alberta，期限：喺 Alberta 以外接受服務，要喺服務日期起計 365 日內申請（“from outside Alberta must be submitted within”）。網頁將呢條規則寫喺加拿大其他地方嗰部分，所以如果係外國嘅服務，唔好等，早啲申請，亦要問清楚計劃。加拿大以外嘅文件，如果唔係英文就要翻譯（“must be translated into English”），醫院同醫生亦要出逐項列明嘅單。所有文件都要留副本，因為旅遊保險公司都會問你攞文件。' },
+        { label: 'official', src: 'gacTrip',
+          en: 'Canada, the federal advice: a provincial plan may pay “none, or only a small part”, of care abroad. “It will never pay your bills up front”. The Government of Canada “will not pay your medical bills”. Get a written agreement that an illness you already have is covered, or the claim could be “null and void”. The page says to buy cover even for a day in the United States, and that many policies do not cover places under a federal “avoid” advisory.',
+          zh: '加拿大，聯邦政府嘅提醒：省嘅計劃對外地醫療，可能一蚊都唔賠，或者只賠好少（“none, or only a small part”），而且永遠唔會預先幫你俾（“It will never pay your bills up front”）。加拿大政府唔會幫你俾醫療費（“will not pay your medical bills”）。本身已經有嘅病，要攞到書面同意話受保，否則索償可能作廢（“null and void”）。網頁話，就算去美國一日都應該買；亦話好多保單唔包聯邦政府勸喻避免前往嘅地方。' },
+        { label: 'market', src: 'tdTrip',
+          en: 'Canada, one policy (TD Insurance, Multi-Trip Medical Plan): an illness you already have is covered only if it was stable for 90 or 365 days before each departure, by rate category. Stable means, among other things, “no change in treatment or change in medication”. Call the assistance line “prior to seeking treatment” if you reasonably can. If you do not, a hospital stay is paid at 80%, up to C$25,000. It leaves out skiing “outside marked trails”, and pregnancy and birth in the 9 weeks before or after the due date. Send the papers within 90 days. From age 60 there are medical questions. An example, never a recommendation.',
+          zh: '加拿大，其中一份保單（TD Insurance，Multi-Trip Medical Plan）：本身已經有嘅病，按收費類別，要喺每次出發之前 90 日或者 365 日內穩定先包。穩定嘅意思，包括治療同藥物都冇改過（“no change in treatment or change in medication”）。合理地做得到嘅話，要喺求醫之前先打支援熱線（“prior to seeking treatment”）。冇打嘅話，住院只賠 80%，最多 C$25,000。喺指定雪道以外滑雪（“outside marked trails”），同埋預產期前後 9 週內嘅懷孕同生產，都唔包。文件要喺 90 日內交。60 歲起要答健康問題。只作例子，唔係推介。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many residents travel with no insurance, and what the travel industry’s fund for accidents on package tours pays today. We found private surveys, but no official count. The Travel Industry Council’s page on the fund refused automated reading. Ask your travel agent. Searched 2026-12-25.',
+          zh: '香港：有幾多居民冇買保險就去旅行，同埋旅行團意外嗰個業界基金而家賠幾多。搵到私人調查，但搵唔到官方統計。香港旅遊業議會講嗰個基金嘅網頁拒絕自動讀取。要問旅行社。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many Albertans leave Canada without travel medical insurance, and how large their unpaid hospital bills are. The surveys we found were private, mostly from sellers of insurance, and they disagree widely. We found no official count. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多 Alberta 人冇買旅遊醫療保險就離開加拿大，同埋佢哋要自己承受嘅醫院賬單有幾大。搵到嘅都係私人調查，多數由賣保險嘅公司做，結果相差好遠。搵唔到官方統計。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -5587,8 +5703,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The forty-six dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '四十六篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The forty-seven dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '四十七篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
