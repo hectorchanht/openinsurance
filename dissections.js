@@ -42,7 +42,7 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
                'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net']
@@ -174,6 +174,26 @@
     abActGroup: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 642(5), 645(1)(c), 659, 671, 702, 703(1)(c): group insurance' },
     abGovPlan: { url: 'https://www.alberta.ca/system/files/custom_downloaded_images/psc-benefits-1stchoice-handbook.pdf', kind: 'official', title: 'Government of Alberta, Public Service Commission — 1stchoice Benefit Handbook, managers and non-union employees (July 2026, PDF)' },
     clConv:   { url: 'https://www.canadalife.com/contact-us/i-have-questions-about-my-products/group-life-insurance-conversion.html', kind: 'market', title: 'Canada Life — Workplace Life Insurance, Converting to Personal Products (page, read 2026-12-25)' },
+    // step 21: what public cover already gives
+    haFees: { url: 'https://www.ha.org.hk/haho/ho/pad/281998en.pdf', kind: 'official', title: 'Hospital Authority (Hong Kong) — List of major public healthcare fees and charges for eligible persons, effective 1 January 2026 (annex to the press release of 1 Jan 2026, PDF)' },
+    haCap: { url: 'https://www.ha.org.hk/haho/ho/frm/asc_en_txt.htm', kind: 'official', title: 'Hospital Authority (Hong Kong) — Annual Spending Cap, for eligible persons (page, read 2026-12-25)' },
+    haWaiver: { url: 'https://www.ha.org.hk/haho/ho/cs/v3/serviceguide_feewaving_en_v3_a.htm', kind: 'official', title: 'Hospital Authority (Hong Kong) — Waiving of Medical Charges, for eligible persons (page; income limits updated Nov 2026, asset limits Apr 2026)' },
+    swdGuide: { url: 'https://www.swd.gov.hk/storage/asset/section/246/en/CSSAG102026(Eng).pdf', kind: 'official', title: 'Social Welfare Department (Hong Kong) — A Guide to Comprehensive Social Security Assistance (October 2026, PDF)' },
+    swdSsa: { url: 'https://www.swd.gov.hk/storage/asset/section/105/en/SSA_pamphlet_eng.pdf', kind: 'official', title: 'Social Welfare Department (Hong Kong) — Social Security Allowance Scheme (pamphlet, August 2026, PDF)' },
+    swdSsaAmt: { url: 'https://www.swd.gov.hk/en/pubsvc/socsecu/ssallowance/ssa_amt/ssa_amt_all/index.html', kind: 'official', title: 'Social Welfare Department (Hong Kong) — Level of Allowance, Social Security Allowance Scheme (page, rates from 1 Feb 2026)' },
+    mpfaEarly: { url: 'https://www.mpfa.org.hk/en/mpf-system/withdrawal-of-mpf/early-withdrawal', kind: 'official', title: 'Mandatory Provident Fund Schemes Authority (Hong Kong) — Early Withdrawal of MPF (page, read 2026-12-25)' },
+    cppDeath: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-death-benefit.html', kind: 'official', title: 'Government of Canada — Canada Pension Plan, Death benefit (page, read 2026-12-25)' },
+    cppSurv: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-survivor-pension.html', kind: 'official', title: 'Government of Canada — Canada Pension Plan, Survivor’s pension (page, read 2026-12-25)' },
+    cppAmt: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html', kind: 'official', title: 'Government of Canada — Canada Pension Plan, monthly and maximum payment amounts, 2026 (page, read 2026-12-25)' },
+    cppChild: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-childrens-benefit.html', kind: 'official', title: 'Government of Canada — Canada Pension Plan, Benefits for children under 25 (page, read 2026-12-25)' },
+    cppDis: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/eligibility.html', kind: 'official', title: 'Government of Canada — Canada Pension Plan disability benefits, Do you qualify (page, read 2026-12-25)' },
+    cppDisAmt: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/benefit-amount.html', kind: 'official', title: 'Government of Canada — Canada Pension Plan disability benefits, How much you could receive (page, read 2026-12-25)' },
+    eiSick: { url: 'https://www.canada.ca/en/services/benefits/ei/ei-sickness/qualify.html', kind: 'official', title: 'Government of Canada — Employment Insurance sickness benefits, Do you qualify (page, read 2026-12-25)' },
+    eiRates: { url: 'https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/premium/rates2027.html', kind: 'official', title: 'Government of Canada — Summary of the 2027 Actuarial Report on the Employment Insurance Premium Rate (page, read 2026-12-25)' },
+    ahcip: { url: 'https://www.alberta.ca/ahcip-what-is-covered', kind: 'official', title: 'Government of Alberta — Health care services covered in Alberta, Alberta Health Care Insurance Plan (page, read 2026-12-25)' },
+    aishSum: { url: 'https://open.alberta.ca/publications/financial-benefits-summary-aish-adap', kind: 'official', title: 'Government of Alberta — Financial Benefits Summary, AISH and ADAP (effective 1 January 2027, and the edition of 2 July 2026; PDFs linked on the page)' },
+    aishElig: { url: 'https://www.alberta.ca/aish-eligibility', kind: 'official', title: 'Government of Alberta — AISH eligibility (page, read 2026-12-25)' },
+    abFuneral: { url: 'https://www.alberta.ca/funeral-benefits', kind: 'official', title: 'Government of Alberta — Funeral benefits (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -672,7 +692,36 @@
     // Alberta, official: the government's plan for its own managers and non-union staff. One employer's plan, not a rule for others.
     abGov: { src: 'abGovPlan', read: '2026-12-25', md5: '1f8052de92a2e31006163ff70823f589', coreTimes: [1, 2.5], coreMax: 400000, days: 31, maxAge: 70, perPolicy: 200000, total: 400000, survivorDays: 90,
              quotes: { ends: 'on the last day of the pay period', convert: 'without providing evidence of insurability, if you apply within 31 days from the reduction or termination' } },
-    caWorkCl: { src: 'clConv', read: '2026-12-25', days: 31, beforeAge: 65, quotes: { may: 'You may be able to convert your group life insurance coverage to an individual policy', window: 'within the first 31 days after the reduction or loss of your group coverage and before the age of 65' } }
+    caWorkCl: { src: 'clConv', read: '2026-12-25', days: 31, beforeAge: 65, quotes: { may: 'You may be able to convert your group life insurance coverage to an individual policy', window: 'within the first 31 days after the reduction or loss of your group coverage and before the age of 65' } },
+    // ---- step 21: what public cover already gives (read 2026-12-25) ----
+    // Hong Kong, official. HK$. Fees and the cap from 1 Jan 2026; income limits are for Q3 2026, asset limits from Apr 2026; CSSA and allowance rates from 1 Feb 2026.
+    hkPubFees: { src: 'haFees', read: '2026-12-25', md5: 'ca9461e0fd0857fcca7f183438109ca0', ae: 400, bedDay: 300, specialist: 250, familyClinic: 150,
+                 quotes: { exempt: 'Patients triaged as Category I (critical) and II (emergency) will be fee exempted' } },
+    hkPubCap: { src: 'haCap', read: '2026-12-25', cap: 10000, quotes: { noTest: 'without requiring financial assessment', out: 'Charges for self-financed drugs and medical devices are excluded' } },
+    hkPubWaiver: { src: 'haWaiver', read: '2026-12-25', soloPct: 150, familyPct: 100, fullPct: 75, income4: 51200, full4: 38400, asset4: 608000,
+                   quotes: { home: 'will not be counted towards this asset limit' } },
+    hkPubCssa: { src: 'swdGuide', read: '2026-12-25', md5: '2ce75f1dfe954f9e811f664390012c95', parent: 3310, child: 3045, singleParent: 435, assetSingle: 37000, burial: 17870,
+                 quotes: { asset: 'cash value of insurance policies', payout: 'benefit payments from insurance policy' } },
+    hkPubDa: { src: 'swdSsa', read: '2026-12-25', md5: '5b80cdc9418f04083f78cff10b985ab7', months: 6, years: 7, quotes: { noTest: 'are not required to go through a means test', lasts: 'his/her disabling condition will persist for at least 6 months' } },
+    hkPubDaAmt: { src: 'swdSsaAmt', read: '2026-12-25', normal: 2140, higher: 4280, from: '1.2.2026' },
+    hkPubMpf: { src: 'mpfaEarly', read: '2026-12-25', days: 30, lifeMonths: 12,
+                quotes: { estate: 'The MPF of a deceased scheme member is a part of the member’s estate', unfit: 'permanently unfit to perform the particular kind of work of their previous jobs' } },
+    // Canada, official. C$, 2026 amounts: they move each January, so --live prints a NOTE for a changed amount and fails only on a changed rule.
+    caPubDeath: { src: 'cppDeath', read: '2026-12-25', basic: 2500, topUp: 2500, max: 5000, minYears: 3, orYears: 10, execDays: 60, quotes: { years: 'one-third of the calendar years in their contributory period' } },
+    caPubSurv: { src: 'cppSurv', read: '2026-12-25', olderPct: 60, youngerPct: 37.5, backMonths: 12, quotes: { apply: 'you are responsible for applying for your monthly pension', back: 'can only make back payments for up to 12 months' } },
+    caPubAmt: { src: 'cppAmt', read: '2026-12-25', year: 2026, survUnder65: { avg: 555.70, max: 803.54 }, surv65: { avg: 336.91, max: 904.59 }, child: 307.81 },
+    caPubChild: { src: 'cppChild', read: '2026-12-25', under: 18, student: 25, full: 307.81, part: 153.91, quotes: { died: 'Have died after meeting the CPP contributory requirements for a CPP death benefit' } },
+    caPubDis: { src: 'cppDis', read: '2026-12-25', years: 4, window: 6, quotes: { any: 'stops you from working at any job on a regular basis', years: 'you contributed in 4 out of those 6 years' } },
+    caPubDisAmt: { src: 'cppDisAmt', read: '2026-12-25', avg: 1236.32, max: 1741.20, quotes: { other: 'these other sources of income may change their payments if you are approved', out: 'do not cover medications, medical devices, or other health costs' } },
+    caPubEi: { src: 'eiSick', read: '2026-12-25', hours: 600, dropPct: 40, quotes: { hours: '600 insured hours of work in the 52 weeks before the start of your claim' } },
+    caPubEiAmt: { src: 'eiRates', read: '2026-12-25', weeks: 26, pct: 55, page: 'https://www.canada.ca/en/services/benefits/ei/ei-sickness.html', quotes: { max: 'The maximum weekly benefit rate for 2027 is $749, an increase from $729 in 2026' } },
+    // Alberta, official. C$. `pdf` and `pdfWas` are the two editions of the benefits summary.
+    abPubHealth: { src: 'ahcip', read: '2026-12-25', quotes: { full: 'full coverage for medically necessary physician services', drugs: 'prescription drugs provided in non-hospital settings', ambulance: 'ambulance services (except inter-facility transfers)' } },
+    abPubAish: { src: 'aishSum', read: '2026-12-25', md5: 'b2782770581c841e03128c1819cffda7', md5Was: 'bca07bad90b017d77006fa3e967f9ca7', aish: 1979, adap: 1775, child: 306, aishWas: 1940, adapWas: 1740,
+                 pdf: 'https://open.alberta.ca/dataset/0148b6b8-898b-4b30-a628-727695883b26/resource/bb7bacc3-9e5f-4d79-929d-b2a1b4de7c9d/download/alss-financial-benefits-summary-aish-adap-2027-01-01.pdf',
+                 pdfWas: 'https://open.alberta.ca/dataset/0148b6b8-898b-4b30-a628-727695883b26/resource/f57ac93a-11b6-4118-b997-9ff67ccfa471/download/alss-financial-benefits-summary-aish-adap-2026-07-02.pdf' },
+    abPubAishElig: { src: 'aishElig', read: '2026-12-25', assets: 100000, quotes: { severe: 'a severe disability that permanently prevents employment', others: 'apply for all other income you may be eligible for' } },
+    abPubFuneral: { src: 'abFuneral', read: '2026-12-25', max: 4601, quotes: { payout: 'a life insurance payout to the estate of the deceased individual or a responsible survivor' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -2387,6 +2436,115 @@
           en: 'Alberta: how many employees have life cover through work, how many convert it in time, and how many are left with none. Searched 2026-12-25: the federal release, the trade body’s fact book, the Act and the pages cited here publish none of these. Statistics Canada has an article that splits medical and dental benefits by province, but it refuses automated reading, so it is not quoted.',
           zh: 'Alberta：幾多員工有公司人壽保障、幾多人趕得切轉換、幾多人最後乜都冇。2026-12-25 查過：聯邦統計公布、行業公會年報、保險法同本篇引用嘅網頁都冇公布。加拿大統計局有一篇文章按省份列出醫療同牙科福利，但佢拒絕自動讀取，所以呢度冇引用。' }
       ]
+    },
+    {
+      id: 'what-public-cover-already-gives', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('haFees'), src('haCap'), src('haWaiver'), src('swdGuide'), src('swdSsa'), src('swdSsaAmt'), src('mpfaEarly'), src('cppDeath'), src('cppSurv'), src('cppAmt'), src('cppChild'), src('cppDis'), src('cppDisAmt'), src('eiSick'), src('eiRates'), src('ahcip'), src('aishSum'), src('aishElig'), src('abFuneral')],
+      en: {
+        title: 'What public cover already gives',
+        q: 'If one of us dies, falls seriously ill or can no longer work, what does the government already give, before we buy any policy?',
+        gist: 'More than many families expect, and less than most families live on. Public hospitals carry most of the cost of a serious illness in both places. After a death, Alberta families may get a monthly pension from the Canada Pension Plan; Hong Kong mainly offers means-tested help and the person’s own MPF savings. Amounts change, so check the official page. Little is automatic: apply, and apply early. Education, never advice.',
+        body: [
+          'Start here, not with a policy. Public cover is the floor your family already stands on. A policy is for the gap between that floor and what your family needs each month. If you do not know the floor, you can buy too much, or miss the one hole that matters.',
+          'Illness. Hong Kong: a public hospital charges a small daily fee, a yearly cap limits what a patient pays, and families with low income and savings can have the fees waived. Drugs and devices the hospital lists as self-financed stay outside the cap. Alberta: the public plan pays for doctors and hospital stays. It leaves out most prescription drugs taken at home, ambulance trips and routine dental care.',
+          'Not being able to work. Hong Kong: the Disability Allowance has no means test, but it is a modest monthly sum for severe disability, not a replacement for a salary. MPF savings can be taken out early for total incapacity or terminal illness. Alberta: federal sickness benefits pay part of a wage for some months, if you worked enough hours. After that there is a federal disability pension for people who paid in, and a provincial income for severe disability with a limit on assets.',
+          'After a death. Alberta: if the person paid into the Canada Pension Plan long enough, the family can claim a one-time payment, a monthly pension for the spouse or partner, and a monthly amount for each child. Hong Kong: in the official pages we read, we found no monthly pension for a widow, widower or child that comes simply from the death. There is the MPF, which goes into the estate, and means-tested assistance if the family has little left.',
+          'What it leaves out. The mortgage, the salary that stopped, the years until the children are grown. Waiting for treatment that is not urgent. Anyone who does not meet the residence, contribution or work rules, which matters most to newcomers, the self-employed and people who have been out of work. We found no page in either place that promises to keep a family at its old standard of living.',
+          'What this means for you: write down which of these your family would qualify for today, and what each pays a month. Amounts change, many of them every January, February or April, so check the official page on the day. Little is automatic: someone has to apply, and applying late can lose months. Then look at the gap that is left, and only then at a policy. Education, never advice.'
+        ],
+        deeper: [
+          'Where the idea of a floor comes from: William Beveridge’s 1942 report for the British government proposed social insurance that pays a national minimum, and deliberately left room for people to add more of their own. Both halves still matter: the floor is meant to be a floor, and it was never meant to be the whole house.',
+          'Why governments carry these risks at all: in “When All Else Fails” (2002) the historian David Moss describes government as the ultimate risk manager. It can make everyone join and spread a loss over a whole country, which a private insurer cannot. That is why public cover asks no health questions, and also why its rules are the same for every family, whatever yours needs.',
+          'Two kinds of public cover, and why it matters which one you have. The Canada Pension Plan and Employment Insurance are earned: you qualify because you paid in, and savings do not count against you. Hong Kong’s CSSA, the hospital fee waiver, Alberta’s AISH and its funeral benefit are tested: what you own and earn decides. Hong Kong’s Disability Allowance is a third kind, with neither contributions nor a means test.',
+          'Policies and tested benefits touch each other. For CSSA, the cash value of an insurance policy counts as an asset, and a payout has to be reported. Alberta’s funeral benefit looks at a life insurance payout too. A private disability plan may pay less once the federal disability benefit is approved. Before buying or cashing in a policy while on a tested benefit, ask the benefit office first, in writing.',
+          'MPF is savings, not insurance: what comes out is what went in, with gains, losses and fees. For someone who dies young it can be small. It also belongs to the estate, so the family needs a grant from the court before it is paid. Wills and grants are OpenLaw’s; the first days after a death are OpenHealth’s.'
+        ]
+      },
+      zh: {
+        title: '公共保障本身已經俾到啲乜',
+        q: '如果我哋其中一個過身、患重病或者做唔到嘢，未買任何保單之前，政府本身已經俾到啲乜？',
+        gist: '多過好多家庭以為，但少過大部分家庭嘅日常開支。兩地嘅公立醫院都承擔咗重病嘅大部分費用。有人過身之後，Alberta 家庭可能有加拿大退休金計劃（CPP）嘅每月撫恤金；香港主要係要審查入息資產嘅援助，同埋過身嗰位自己嘅強積金。金額會變，要睇返官方網頁。好少嘢會自動到手：要申請，而且要早。教育，唔係建議。',
+        body: [
+          '由呢度開始，唔係由保單開始。公共保障係你屋企已經踩住嘅地板。保單係用嚟補地板同每月實際需要之間嘅差距。唔知地板有幾高，就可能買多咗，或者漏咗最緊要嗰個窿。',
+          '生病。香港：公立醫院按日收少少費用，每年有上限，入息同積蓄低嘅家庭可以申請豁免。醫院列為自費嘅藥物同儀器唔計入上限。Alberta：公共計劃俾醫生同住院嘅費用，但唔包大部分喺屋企食嘅處方藥、救護車同一般牙科。',
+          '做唔到嘢。香港：傷殘津貼唔使審查入息資產，但只係俾嚴重殘疾人士嘅一筆細額月費，唔可以代替人工。完全喪失行為能力或者患末期疾病，可以提早攞強積金。Alberta：做夠工時嘅話，聯邦疾病福利會俾幾個月部分工資；之後，供過款嘅人有聯邦傷殘退休金，嚴重殘疾人士有省政府嘅入息支援，但資產有上限。',
+          '有人過身之後。Alberta：如果過身嗰位供 CPP 供得夠耐，家人可以申請一筆過款項、配偶或伴侶嘅每月撫恤金，同每個子女嘅每月款項。香港：我哋讀過嘅官方網頁入面，搵唔到純粹因為有人過身就發俾配偶或子女嘅每月撫恤金。有嘅係強積金（會撥入遺產），同埋家庭所剩無幾時要經審查嘅援助。',
+          '保唔到啲乜。按揭、停咗嘅人工、仔女大到自立之前嗰啲年。唔緊急嘅治療要等。唔符合居留、供款或者工作要求嘅人都攞唔到，對新來嘅人、自僱人士同停咗工一段時間嘅人影響最大。兩地我哋都搵唔到有網頁承諾會維持一家人原本嘅生活水平。',
+          '對你嘅意思：寫低今日你屋企符合邊幾項、每項每月有幾多。金額會變，好多喺每年一月、二月或者四月調整，所以要即日睇返官方網頁。好少嘢會自動到手：要有人申請，遲咗申請可能會少咗幾個月。然後先睇剩返幾大差距，最後先睇保單。教育，唔係建議。'
+        ],
+        deeper: [
+          '「地板」呢個概念點嚟：William Beveridge 喺 1942 年為英國政府寫嘅報告，提出用社會保險俾全國人一個最低保障，並且刻意留返空間俾人自己加上去。兩半到今日都仲重要：地板就係地板，從來冇打算做成間屋。',
+          '點解要由政府承擔呢啲風險：歷史學家 David Moss 喺《When All Else Fails》（2002）形容政府係最終嘅風險管理人。佢可以要求所有人參加，將損失分攤到成個國家，私人保險公司做唔到。所以公共保障唔會問健康問題，亦所以佢嘅規則對每個家庭都一樣，唔理你屋企需要啲乜。',
+          '公共保障分幾種，要知道自己嗰份係邊種。CPP 同就業保險係「賺返嚟」嘅：供過款就有資格，有積蓄都唔會扣。香港綜援、醫院費用豁免、Alberta 嘅 AISH 同殮葬福利就要審查：睇你有幾多資產同入息。香港傷殘津貼係第三種，唔使供款，亦唔使審查入息資產。',
+          '保單同要審查嘅福利會互相影響。申請綜援時，保單嘅現金價值計作資產，收到賠償亦要申報。Alberta 殮葬福利都會睇人壽保險賠償。聯邦傷殘福利批咗之後，私人傷殘保險可能會賠少啲。正領取呢類福利嘅話，買保單或者套現之前，先用書面問清楚負責部門。',
+          '強積金係積蓄，唔係保險：攞返嘅係供咗嘅錢，加減投資賺蝕同收費。後生就過身嘅人，可能得好少。佢亦屬於遺產，所以家人要先攞到法庭嘅授予書先收到。遺囑同授予書屬於 OpenLaw；頭幾日要做乜屬於 OpenHealth。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'haFees',
+          en: 'Hong Kong, what a public hospital charges since 1 January 2026: HK$300 a day for an acute general bed, HK$400 for an accident and emergency visit, HK$250 for a specialist clinic, HK$150 for a family medicine clinic; drugs are extra at clinics. “Patients triaged as Category I (critical) and II (emergency) will be fee exempted” from the emergency charge. For eligible persons, mainly Hong Kong Identity Card holders; others are charged on a separate scale.',
+          zh: '香港，公立醫院由 2026 年 1 月 1 日起嘅收費：急症普通病床每日 HK$300，急症室每次 HK$400，專科門診 HK$250，家庭醫學門診 HK$150；門診藥費另計。急症室分流為危殆同危急嘅病人豁免急症室收費（“Patients triaged as Category I (critical) and II (emergency) will be fee exempted”）。只限符合資格人士，主要係香港身份證持有人；其他人用另一套收費。' },
+        { label: 'official', src: 'haCap',
+          en: 'Hong Kong, the yearly cap: once a patient has paid HK$10,000 in public hospital charges in a calendar year, no more is charged that year, “without requiring financial assessment”. It is not automatic: the patient applies. “Charges for self-financed drugs and medical devices are excluded”, and those can be the expensive part.',
+          zh: '香港，每年上限：病人喺一個曆年內俾夠 HK$10,000 公立醫院收費，嗰年就唔使再俾，唔使審查入息資產（“without requiring financial assessment”）。但唔係自動：要自己申請。自費藥物同醫療儀器唔計（“Charges for self-financed drugs and medical devices are excluded”），而呢啲可以係最貴嗰部分。' },
+        { label: 'official', src: 'haWaiver',
+          en: 'Hong Kong, the fee waiver: open to a household whose monthly income is no more than 100% of the median for its size (150% for one person) and whose assets are within a limit. For four people with no elderly member that is HK$51,200 a month and HK$608,000 in assets; below 75% of the median, HK$38,400, the full fee can be waived. The home the family lives in “will not be counted towards this asset limit”. CSSA recipients are waived without a new test. Income limits as updated in November 2026.',
+          zh: '香港，費用豁免：家庭每月入息唔超過同等人數住戶中位數嘅 100%（一人住戶係 150%），而且資產喺限額之內，就可以申請。四人家庭、冇長者，即係每月 HK$51,200 同資產 HK$608,000；低過中位數 75%，即係 HK$38,400，可以全數豁免。自住嗰個單位唔計入資產（“will not be counted towards this asset limit”）。綜援受助人唔使再審查。入息限額係 2026 年 11 月更新嘅數字。' },
+        { label: 'official', src: 'swdGuide',
+          en: 'Hong Kong, CSSA, the means-tested safety net: standard rates from 1 February 2026 give a single parent HK$3,310 and one child HK$3,045 a month, plus a HK$435 single parent supplement: HK$6,790 before rent allowance and before the family’s own income is taken off (computed by OpenInsurance). A single able-bodied adult may hold no more than HK$37,000 in assets, and “cash value of insurance policies” counts; “benefit payments from insurance policy” must be reported. The burial grant is up to HK$17,870. One year of residence is normally needed.',
+          zh: '香港，綜援（要審查入息資產嘅安全網）：由 2026 年 2 月 1 日起，標準金額係單親家長每月 HK$3,310、一個小朋友 HK$3,045，另加單親補助金 HK$435，合共 HK$6,790，未計租金津貼，亦未扣家庭自己嘅入息（OpenInsurance 計算）。單身健全成人資產唔可以超過 HK$37,000，保單現金價值都計（“cash value of insurance policies”）；收到保險賠償要申報（“benefit payments from insurance policy”）。殮葬津貼上限 HK$17,870。一般要住滿一年。' },
+        { label: 'official', src: 'swdSsa',
+          en: 'Hong Kong, Disability Allowance, who qualifies: applicants “are not required to go through a means test”. A public doctor must certify severe disability, and that “his/her disabling condition will persist for at least 6 months”. An adult must have been a Hong Kong resident for at least 7 years. It cannot be drawn together with CSSA.',
+          zh: '香港，傷殘津貼，邊個有資格：唔使審查入息資產（“are not required to go through a means test”）。要由公營醫生證明嚴重殘疾，並且會持續最少 6 個月（“his/her disabling condition will persist for at least 6 months”）。成人要做咗香港居民最少 7 年。唔可以同綜援一齊攞。' },
+        { label: 'official', src: 'swdSsaAmt',
+          en: 'Hong Kong, Disability Allowance, how much: HK$2,140 a month, or HK$4,280 for someone who needs constant attendance and is not in subsidised residential or hospital care. Rates from 1 February 2026.',
+          zh: '香港，傷殘津貼有幾多：每月 HK$2,140；需要經常護理而又唔係住緊資助院舍或公立醫院嘅人，每月 HK$4,280。2026 年 2 月 1 日起嘅金額。' },
+        { label: 'official', src: 'mpfaEarly',
+          en: 'Hong Kong, MPF before 65: it can be taken out early for total incapacity (a certificate that the member is “permanently unfit to perform the particular kind of work of their previous jobs”) or terminal illness (life expectancy likely 12 months or less). After a death, “The MPF of a deceased scheme member is a part of the member’s estate”: the personal representative claims it, with probate or letters of administration. Trustees generally pay within 30 days of receiving every paper.',
+          zh: '香港，65 歲前攞強積金：完全喪失行為能力（要有證明書，寫明永久不適合擔任之前嗰種工作：“permanently unfit to perform the particular kind of work of their previous jobs”）或者患末期疾病（預期壽命好可能只有 12 個月或更短）都可以提早攞。有人過身之後，強積金係遺產一部分（“The MPF of a deceased scheme member is a part of the member’s estate”），由遺產代理人憑遺囑認證或者遺產管理書申索。受託人收齊文件後一般 30 日內支付。' },
+        { label: 'official', src: 'cppDeath',
+          en: 'Alberta, CPP death benefit: one payment of C$2,500, plus a C$2,500 top-up in some cases, so C$5,000 at most. The top-up is for someone who never drew a CPP pension or disability benefit and leaves no spouse or partner entitled to a survivor’s pension. The person must have paid in for “one-third of the calendar years in their contributory period” and at least 3 years, or for 10 years. The executor should apply within 60 days.',
+          zh: 'Alberta，CPP 死亡撫恤金：一筆過 C$2,500，部分情況加多 C$2,500，即係最多 C$5,000。加額係俾未攞過 CPP 退休金或傷殘福利，而又冇配偶或伴侶合資格攞撫恤金嘅人。過身嗰位要喺供款期內三分之一嘅年份有供款（“one-third of the calendar years in their contributory period”）而且最少 3 年，或者供滿 10 年。遺囑執行人應該喺 60 日內申請。' },
+        { label: 'official', src: 'cppSurv',
+          en: 'Alberta, CPP survivor’s pension, who and how: for a spouse or common-law partner. At 65 or older it is 60% of the contributor’s retirement pension; under 65, a flat amount plus 37.5% of it, if no other CPP benefit is drawn. It continues after remarriage. It is not automatic: “you are responsible for applying for your monthly pension”, and the plan “can only make back payments for up to 12 months”.',
+          zh: 'Alberta，CPP 配偶撫恤金，邊個有、點計：俾配偶或者同居伴侶。65 歲或以上，係供款人退休金嘅 60%；未滿 65 歲，係一筆定額加退休金嘅 37.5%（冇攞其他 CPP 福利計）。再婚都繼續有。但唔係自動：要自己申請（“you are responsible for applying for your monthly pension”），而且最多只補發 12 個月（“can only make back payments for up to 12 months”）。' },
+        { label: 'official', src: 'cppAmt',
+          en: 'Alberta, CPP amounts in 2026, a month: a survivor under 65 gets at most C$803.54, and new ones averaged C$555.70 (July 2026); at 65 or older, at most C$904.59, average C$336.91. Each child gets C$307.81. So a parent under 65 with one child gets at most C$1,111.35 a month (computed by OpenInsurance). Same rules in every province except Quebec; new amounts each January.',
+          zh: 'Alberta，CPP 2026 年每月金額：未滿 65 歲嘅配偶最多 C$803.54，新領取人平均 C$555.70（2026 年 7 月）；65 歲或以上最多 C$904.59，平均 C$336.91。每個子女 C$307.81。即係未滿 65 歲嘅家長加一個小朋友，每月最多 C$1,111.35（OpenInsurance 計算）。除咗 Quebec，各省規則一樣；每年 1 月更新金額。' },
+        { label: 'official', src: 'cppChild',
+          en: 'Alberta, CPP children’s benefit: for a child under 18, or a student up to 25, whose parent is on a CPP disability benefit or must “Have died after meeting the CPP contributory requirements for a CPP death benefit”. C$307.81 a month in 2026; C$153.91 for a part-time student aged 18 or over.',
+          zh: 'Alberta，CPP 子女福利：俾未滿 18 歲嘅子女，或者 25 歲或以下嘅學生；父母要係領緊 CPP 傷殘福利，或者過身前已符合 CPP 供款要求（“Have died after meeting the CPP contributory requirements for a CPP death benefit”）。2026 年每月 C$307.81；18 歲或以上兼讀學生 C$153.91。' },
+        { label: 'official', src: 'cppDis',
+          en: 'Alberta, CPP disability benefit, who qualifies: under 65, with a long-term disability that “stops you from working at any job on a regular basis”, and enough contributions: usually “you contributed in 4 out of those 6 years” before the disability. Any job, not just your own: that is a strict test.',
+          zh: 'Alberta，CPP 傷殘福利，邊個有資格：未滿 65 歲、有長期殘疾，令你經常做唔到任何工作（“stops you from working at any job on a regular basis”），而且供款足夠：一般係殘疾之前 6 年入面有 4 年供過款（“you contributed in 4 out of those 6 years”）。係任何工作，唔止係你原本嗰份：呢個標準好嚴。' },
+        { label: 'official', src: 'cppDisAmt',
+          en: 'Alberta, CPP disability benefit, how much in 2026: at most C$1,741.20 a month; new beneficiaries averaged C$1,236.32. The payments “do not cover medications, medical devices, or other health costs”. If you also have private or provincial disability income, “these other sources of income may change their payments if you are approved”.',
+          zh: 'Alberta，CPP 傷殘福利 2026 年有幾多：每月最多 C$1,741.20；新領取人平均 C$1,236.32。唔包藥物、醫療儀器或者其他醫療費（“do not cover medications, medical devices, or other health costs”）。如果另外有私人或者省政府嘅傷殘入息，批咗之後嗰邊可能會調整（“these other sources of income may change their payments if you are approved”）。' },
+        { label: 'official', src: 'eiSick',
+          en: 'Alberta, EI sickness benefits, who qualifies: an employee whose weekly earnings fell by more than 40% for medical reasons, with a medical certificate and “600 insured hours of work in the 52 weeks before the start of your claim”, or since the last claim if that is shorter.',
+          zh: 'Alberta，就業保險（EI）疾病福利，邊個有資格：因為健康理由每週收入跌咗超過 40% 嘅僱員，要有醫生證明，並且申請前 52 週內有 600 個受保工時（“600 insured hours of work in the 52 weeks before the start of your claim”），或者由上次申請起計（以較短者為準）。' },
+        { label: 'official', src: 'eiRates',
+          en: 'Alberta, EI sickness benefits, how much: 55% of insurable earnings for up to 26 weeks, with a weekly ceiling. “The maximum weekly benefit rate for 2027 is $749, an increase from $729 in 2026”, in Canadian dollars. Someone who earns more than the ceiling assumes gets a smaller share of their pay.',
+          zh: 'Alberta，EI 疾病福利有幾多：受保收入嘅 55%，最長 26 週，每週有上限。2027 年每週上限係 749 加元，2026 年係 729 加元（“The maximum weekly benefit rate for 2027 is $749, an increase from $729 in 2026”）。人工高過上限嘅人，攞返嘅比例會更低。' },
+        { label: 'official', src: 'ahcip',
+          en: 'Alberta, the public health plan: registered residents get “full coverage for medically necessary physician services”, and hospital stays at standard level, with the drugs given there. Not covered: “prescription drugs provided in non-hospital settings”, “ambulance services (except inter-facility transfers)”, routine dental care, and eye exams from 19 to 64.',
+          zh: 'Alberta，公共醫療計劃：登記咗嘅居民，醫療上必需嘅醫生服務全數受保（“full coverage for medically necessary physician services”），標準病房住院同住院期間嘅藥物都包。唔包：醫院以外嘅處方藥（“prescription drugs provided in non-hospital settings”）、救護車（“ambulance services (except inter-facility transfers)”，院與院之間轉送除外）、一般牙科，同 19 至 64 歲嘅驗眼。' },
+        { label: 'official', src: 'aishSum',
+          en: 'Alberta, income for severe disability: AISH pays a living allowance of up to C$1,979 a month from 1 January 2027 (C$1,940 until then). ADAP, the program started in July 2026 for people who can do some work, pays C$1,775 (C$1,740 until then). A first dependent child adds C$306. Both also carry health benefits, and other income can reduce the amount.',
+          zh: 'Alberta，嚴重殘疾人士嘅入息支援：AISH 生活津貼由 2027 年 1 月 1 日起每月最多 C$1,979（之前係 C$1,940）。ADAP 係 2026 年 7 月開始、俾仲可以做到部分工作嘅人，每月 C$1,775（之前係 C$1,740）。第一個受養子女加 C$306。兩個計劃都附帶醫療福利，其他入息可以令金額減少。' },
+        { label: 'official', src: 'aishElig',
+          en: 'Alberta, AISH, who qualifies: an adult not yet entitled to Old Age Security, with “a severe disability that permanently prevents employment”. You must “apply for all other income you may be eligible for”, such as CPP disability, and your and your partner’s counted assets cannot be worth more than C$100,000. The home you live in and one vehicle are not counted.',
+          zh: 'Alberta，AISH，邊個有資格：未符合老年保障金資格嘅成人，有嚴重殘疾，永久做唔到嘢（“a severe disability that permanently prevents employment”）。要先申請所有其他可能有資格嘅入息（“apply for all other income you may be eligible for”），例如 CPP 傷殘福利；你同伴侶計算在內嘅資產唔可以超過 C$100,000。自住物業同一架車唔計。' },
+        { label: 'official', src: 'abFuneral',
+          en: 'Alberta, help with a funeral: for people on AISH or Income Support, and residents with low income. Funeral expenses for burial or cremation are paid at actual cost up to C$4,601 (from 1 January 2026), with some other costs on top. For low-income applicants the province looks at income and assets first, including “a life insurance payout to the estate of the deceased individual or a responsible survivor”.',
+          zh: 'Alberta，殮葬費幫助：俾領取 AISH 或者 Income Support 嘅人，同低收入居民。土葬或火化嘅殮葬開支按實際費用支付，上限 C$4,601（2026 年 1 月 1 日起），部分其他開支另計。低收入申請人要先審查入息同資產，包括人壽保險賠償（“a life insurance payout to the estate of the deceased individual or a responsible survivor”）。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many families who qualify for the fee waiver, CSSA or the Disability Allowance never apply, how long a family’s income falls short after a death, and whether any monthly survivor’s pension exists outside work injury and civil service schemes. Searched 2026-12-25: the Hospital Authority, Social Welfare Department and MPFA pages cited here do not say.',
+          zh: '香港：幾多合資格嘅家庭從來冇申請費用豁免、綜援或者傷殘津貼，有人過身之後家庭入息會唔夠幾耐，同埋除咗工傷同公務員計劃之外有冇每月撫恤金。2026-12-25 查過：本篇引用嘅醫管局、社會福利署同積金局網頁都冇講。' },
+        { label: 'unverified',
+          en: 'Alberta: how many survivors and children who qualify never claim from the Canada Pension Plan, and what a family gets in total from all of these after a death or an illness. Searched 2026-12-25: the federal and Alberta pages cited here give rules and amounts, not how many people miss out.',
+          zh: 'Alberta：幾多合資格嘅配偶同子女從來冇向 CPP 申請，同埋有人過身或者生病之後，一家人由所有計劃合共攞到幾多。2026-12-25 查過：本篇引用嘅聯邦同 Alberta 網頁只講規則同金額，冇講幾多人漏咗。' }
+      ]
     }
   ];
 
@@ -2478,8 +2636,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The twenty-four dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '二十四篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The twenty-five dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '二十五篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
