@@ -42,9 +42,9 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
-               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com'],
+               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk']
   };
 
@@ -410,6 +410,22 @@
     abIllLeave: { url: 'https://www.alberta.ca/long-term-illness-injury-leave', kind: 'official', title: 'Government of Alberta — Employment standards: long-term illness and injury leave (page, read 2026-12-25)' },
     abIllDir: { url: 'https://www.alberta.ca/general-illness-leave-directive', kind: 'official', title: 'Government of Alberta — General illness leave directive, managers and opted out or excluded employees (effective 5 Mar 2019; page, read 2026-12-25)' },
     cppDisGet: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/receive-benefits.html', kind: 'official', title: 'Government of Canada — Canada Pension Plan disability benefits: Receiving your benefit (page, read 2026-12-25)' },
+    // step 39: when you can no longer decide for yourself
+    hkCap501: { url: 'https://www.elegislation.gov.hk/hk/cap501', kind: 'official', title: 'Enduring Powers of Attorney Ordinance (Cap. 501), Hong Kong e-Legislation — ss. 4, 5, 8, 12: registration, how it is signed, what it may cover, the attorney’s duties (version of 1 Dec 2013; text read through the Hong Kong Legal Information Institute’s copy)' },
+    hkCap501A: { url: 'https://www.elegislation.gov.hk/hk/cap501A', kind: 'official', title: 'Enduring Powers of Attorney (Prescribed Form) Regulation (Cap. 501A), Hong Kong e-Legislation — the list of powers a donor may tick, and the prescribed forms (text read through the Hong Kong Legal Information Institute’s copy)' },
+    hkEpaReply: { url: 'https://www.info.gov.hk/gia/general/202604/29/P2026042900338.htm', kind: 'official', title: 'Hong Kong Government — LCQ13: Enduring powers of attorney (written reply, 29 Apr 2026)' },
+    hkEpaCount: { url: 'https://gia.info.gov.hk/general/202306/28/P2023062800356_423633_1_1687928573449.pdf', kind: 'official', title: 'Hong Kong Government — Number of Enduring Powers of Attorney Registered, 2018 to 2022 (Annex 2 to a Legislative Council reply, 28 June 2023, PDF)' },
+    hkLrcPlan: { url: 'https://www.hkreform.gov.hk/en/implementation/index.htm', kind: 'official', title: 'Law Reform Commission of Hong Kong — Implementation of the recommendations: Enduring powers of attorney: personal care, latest position (page, read 2026-12-25)' },
+    hkGbFaq: { url: 'https://www.adultguardianship.org.hk/content.aspx?id=faq5&lang=en', kind: 'official', title: 'Guardianship Board (Hong Kong) — Frequently asked questions, Part V: Exercise of guardian’s powers (page, read 2026-12-25)' },
+    hkCap136: { url: 'https://www.elegislation.gov.hk/hk/cap136', kind: 'official', title: 'Mental Health Ordinance (Cap. 136), Hong Kong e-Legislation — ss. 7, 10B, 11 (the court and a committee of the estate), 44B(8), 59R (guardianship and the monthly sum) (version of 16 Nov 2026; text read through the Hong Kong Legal Information Institute’s copy)' },
+    pruAppoint: { url: 'https://www.prudential.com.hk/scws/pages/en/customer-support/SmartAppoint-Service', kind: 'market', title: 'Prudential Hong Kong — SmartAppoint Service (page, read 2026-12-25)' },
+    sunIncap: { url: 'https://www.sunlife.com.hk/content/dam/sunlife/regional/hong-kong/documents/incapacity_support_service_flyer_en.pdf', kind: 'market', title: 'Sun Life Hong Kong — Incapacity Support Service (leaflet, June 2026, PDF)' },
+    abPoaAct: { url: 'https://kings-printer.alberta.ca/documents/Acts/P20.pdf', kind: 'official', title: 'Alberta Powers of Attorney Act, RSA 2000 c P-20 (King’s Printer; read in an archived copy, current as of 1 Feb 2023) — ss. 2, 5, 7, 8, 13' },
+    abEpaPage: { url: 'https://www.alberta.ca/enduring-power-of-attorney', kind: 'official', title: 'Government of Alberta — Enduring power of attorney (page, read 2026-12-25)' },
+    caPoaGuide: { url: 'https://www.canada.ca/en/employment-social-development/corporate/seniors/forum/power-attorney-financial.html', kind: 'official', title: 'Federal, Provincial and Territorial Ministers Responsible for Seniors (Canada) — What every older Canadian should know about: Powers of attorney (for financial matters and property) and joint bank accounts (page of 7 May 2025)' },
+    abTrustPage: { url: 'https://www.alberta.ca/trusteeship', kind: 'official', title: 'Government of Alberta — Trusteeship for adults (page, read 2026-12-25)' },
+    abAgta: { url: 'https://kings-printer.alberta.ca/documents/Acts/A04P2.pdf', kind: 'official', title: 'Alberta Adult Guardianship and Trusteeship Act, SA 2008 c A-4.2 (King’s Printer, current as of 1 Apr 2026; read in the Internet Archive’s copy of 30 Oct 2026) — ss. 55, 60, 85' },
+    abActCannot: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 684, 691 (life), 738, 740 (accident and sickness): paying money into court, paying a representative' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1275,7 +1291,24 @@
     caSickOrder: { src: 'fcacDis', read: '2026-12-25', shortMonths: 6, lowPct: 60, highPct: 70, ownYears: 2, quotes: { own: 'you must make your claims through that disability plan', after: 'generally begins when the following benefits end', offset: 'reduce your benefit amount as soon as you get other sources of disability income' } },
     abSickDir: { src: 'abIllDir', read: '2026-12-25', days: 80, lowPct: 70, firstYear: [10, 70], sixthYear: [60, 20], quotes: { max: 'to a maximum of 80 work days' } },
     abSickLtd: { src: 'abGovPlan', read: '2026-12-25', wait: 80, pct: 70, otherJobPct: 60, quotes: { wait: 'your payments will begin AFTER the elimination period is over', offset: 'Your LTDI entitlement will be reduced by the amount of income you receive' } },
-    caSickCpp: { src: 'cppDisGet', read: '2026-12-25', wait: 4, back: 11, quotes: { start: 'your benefit will start 4 months after your disability was found to be severe and prolonged' } }
+    caSickCpp: { src: 'cppDisGet', read: '2026-12-25', wait: 4, back: 11, quotes: { start: 'your benefit will start 4 months after your disability was found to be severe and prolonged' } },
+    // ---- step 39: when you can no longer decide for yourself (read 2026-12-25) ----
+    // Pin with another owner: the Insurance Act's in `abKeep`. Ordinances are read through HKLII; `cap` is its number for each.
+    hkDecideLaw: { src: 'hkCap501', cap: '501', read: '2026-12-25', signDays: 28, quotes: { until: 'the attorney shall not do anything under the authority of the power unless or until it is registered', loss: 'to maintain the donor or prevent loss to his estate', conflict: 'not to enter into any transaction where a conflict of interest would arise' } },
+    hkDecideForm: { src: 'hkCap501A', cap: '501A', read: '2026-12-25', quotes: { general: 'You cannot give your attorney a general authority over all your property and financial affairs', collect: 'to collect any capital due to me', spend: 'to spend any of my income' } },
+    hkDecideSign: { src: 'hkEpaReply', read: '2026-12-25', since: 2002, quotes: { both: 'a donor must sign the EPA before a registered medical practitioner and a solicitor', any: 'there is no requirement that the doctor must be a specialist' } },
+    hkDecideCount: { src: 'hkEpaCount', read: '2026-12-25', md5: '4105c98d6ca2faca96d867a7d3f99196', registered: { 2018: 440, 2019: 502, 2020: 560, 2021: 1109, 2022: 1401 }, quotes: {} },
+    hkDecidePlan: { src: 'hkLrcPlan', read: '2026-12-25', quotes: { none: 'has no plan to implement LRC’s recommendation at this juncture' } },
+    hkDecideGuard: { src: 'hkGbFaq', read: '2026-12-25', monthly: 21000, quotes: { sell: 'An application would have to be made to the Court of First Instance' } },
+    hkDecideCourt: { src: 'hkCap136', cap: '136', read: '2026-12-25', certs: 2, firstYears: 1, renewYears: 3, quotes: { contract: 'the carrying out of any contract entered into by the mentally incapacitated person', committee: 'appoint a committee of the estate', certs: 'shall be accompanied by 2 medical certificates' } },
+    hkDecidePru: { src: 'pruAppoint', read: '2026-12-25', doctors: 2, age: 18, quotes: { not: 'must not apply for SmartAppoint', same: 'only applicable to policies where the policyholder and the insured are the same person' } },
+    hkDecideSun: { src: 'sunIncap', read: '2026-12-25', md5: 'ef7d8e58098920ea9734f14849fc70f9', people: 3, age: 18, days: 365, quotes: { epa: 'the Policy Owner has an enduring power of attorney covering the policy' } },
+    abDecideAct: { src: 'abPoaAct', read: '2026-12-25', md5: '490bb35d33b1cf0fad54ed76aa42ad3e', archived: 'https://web.archive.org/web/20241125090804id_/https://kings-printer.alberta.ca/documents/Acts/p20.pdf', doctors: 2, quotes: { any: 'has authority to do anything on behalf of the donor that the donor may lawfully do by an attorney' } },
+    abDecidePage: { src: 'abEpaPage', read: '2026-12-25', quotes: { forms: 'There are no regulated forms for creating an enduring power of attorney', court: 'This takes time and money' } },
+    caDecideBenef: { src: 'caPoaGuide', read: '2026-12-25', quotes: { benef: 'change a beneficiary on a life insurance plan' } },
+    abDecideTrust: { src: 'abTrustPage', read: '2026-12-25', months: 6, fee: 300, urgentDays: 90, quotes: { long: 'A trusteeship application usually takes 6 months' } },
+    abDecideAgta: { src: 'abAgta', read: '2026-12-25', md5: 'e9d070d5743e8f7cf23c373de0e90277', archived: 'https://web.archive.org/web/20261030231445id_/https://kings-printer.alberta.ca/documents/Acts/A04P2.pdf', quotes: { any: 'to do anything in relation to financial matters of the represented adult that the represented adult could do', will: 'a will or other disposition that has testamentary effect' } },
+    abDecidePay: { src: 'abActCannot', read: '2026-12-25', days: 30, quotes: { none: 'there is no person capable of giving and authorized to give a valid discharge for the insurance money', rep: 'or is otherwise under a legal disability' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -4946,6 +4979,109 @@
           en: 'Alberta: how many employees have short- or long-term disability cover, how long their plans make them wait, and what happens to the job when the protected leave runs out before the illness does. The federal count we use covers all of Canada, and the leave page does not say what follows. Ask the employer in writing. Searched 2026-12-25.',
           zh: 'Alberta：有幾多僱員有短期或者長期傷殘保障、佢哋嘅計劃要等幾耐，同埋病未好但受保護嘅假期已經用完，份工會點。我哋用嘅聯邦統計係全加拿大計，而假期網頁冇講之後點。用書面問僱主。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-you-can-no-longer-decide-for-yourself', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('hkCap501'), src('hkCap501A'), src('hkEpaReply'), src('hkEpaCount'), src('hkLrcPlan'), src('hkGbFaq'), src('hkCap136'), src('pruAppoint'), src('sunIncap'), src('abPoaAct'), src('abEpaPage'), src('caPoaGuide'), src('abTrustPage'), src('abAgta'), src('abActCannot')],
+      en: {
+        title: 'When you can no longer decide for yourself',
+        q: 'The person who owns our policies has had a stroke, or has dementia, and can no longer decide. Who may pay the premiums, make a claim or change anything?',
+        gist: 'Being the husband, wife or child does not by itself give you the right to act on someone’s policy. A paper called an enduring power of attorney can give it, but only if it was signed while the person could still decide. Without it, the family has to ask a court or a public body, and that takes months. Sign while you still can, keep the premiums paid, and ask a lawyer about the form. Education, never advice.',
+        body: [
+          'A policy belongs to its owner. When the owner can no longer decide, the policy does not stop, and neither do the premiums. What stops is anyone’s power to sign. So a family can hold a policy that would pay and still be unable to claim on it.',
+          'The paper to have is an enduring power of attorney. In it you name someone you trust, called the attorney, to handle your money if you lose the ability to decide. The attorney need not be a lawyer. An ordinary power of attorney is not enough, because it ends just when you need it.',
+          'Hong Kong: the form is fixed by law. You sign it before a doctor and a solicitor, and you must say which matters it covers, so think about your policies when you fill it in. Once you can no longer decide, the attorney has to register it with the High Court before using it, apart from a few urgent things.',
+          'Hong Kong, if nothing was signed: there are two doors. The Guardianship Board can appoint a guardian, who may handle only a limited sum each month. For anything larger, such as a big claim or cashing in a policy, relatives apply to the High Court, which can appoint a committee. Despite the name, a committee can be one person, who manages the estate under the court’s orders.',
+          'Alberta: an enduring power of attorney must be in writing, dated, signed and witnessed, and must say that it goes on, or begins, when you lose the ability to decide. Without one, someone has to ask the court to be made your trustee. The Public Trustee steps in only when there is nobody else.',
+          'What the person you name may not do. In Canada, an attorney cannot change who is paid by your life insurance. In Hong Kong, an attorney must stay out of deals where their own interest clashes with yours. So choose your beneficiaries yourself, while you can.',
+          'What this means for you: sign while you still can, and tell the person you name where the policies are. Keep the premiums paid, because a policy can lapse while the family waits for a court. Ask each insurer what it needs before it will deal with someone else, and ask a lawyer about the form. Education, never advice.'
+        ],
+        deeper: [
+          'Why the trouble often starts before anyone notices: Lauren Hersch Nicholas and colleagues matched American credit records with medical claims for older people living alone, and published the results in JAMA Internal Medicine. Those later found to have dementia were a little more likely to miss payments as early as six years before the diagnosis. The gap was small, but it was there long before anyone had a name for it.',
+          'Why later is a poor time to plan: Sumit Agarwal, John Driscoll, Xavier Gabaix and David Laibson studied ten kinds of credit in the United States in 2009. Costly mistakes were fewest at around age 53, and more common among both younger and older adults. They list “advance directives” among the ways to help. We read the summaries of both studies, not the full papers.',
+          'What that means for a policy: neither study looked at insurance. But a premium is a bill, and a missed bill is how a policy lapses. Our reading is that a second pair of eyes on the premiums, agreed early, is worth more than a clever plan made late. Ask the insurer whether it can send reminders to someone you trust.',
+          'Insurers’ own forms. Some insurers in Hong Kong let you name a relative in advance who may claim for you, or take over the policy. That can be quicker than a court. It covers only the policies the insurer lists, and it is not a power of attorney. Read how the two fit together: with some insurers, having one rules out the other.',
+          'Where to read on: after a death different rules apply, see “Finding and claiming a policy after a death”. For what daily care costs, see “When parents grow old”. For lost pay, see “When you are off sick for a long time”. If a premium has already been missed, see “Keeping cover when money is tight: what you can do before a policy lapses” today and not next week.'
+        ]
+      },
+      zh: {
+        title: '自己決定唔到嗰陣',
+        q: '保單持有人中風或者有認知障礙，已經決定唔到。邊個可以交保費、索償，或者改保單？',
+        gist: '就算係丈夫、太太或者仔女，都唔會自動有權處理佢張保單。有份文件叫持久授權書，可以俾到呢個權，但一定要喺佢仲決定到嗰陣簽。冇簽嘅話，屋企人就要向法庭或者公營機構申請，要等好多個月。趁仲決定到就要簽好，保費要繼續交，份文件點寫要問律師。教育，唔係建議。',
+        body: [
+          '保單屬於持有人。持有人決定唔到，保單唔會停，保費亦唔會停。停咗嘅係簽名嘅權力。所以一家人可以揸住一份會賠嘅保單，但係索償唔到。',
+          '要準備嘅文件叫持久授權書。你喺入面指定一個信得過嘅人（叫受權人），喺你決定唔到嗰陣幫你處理錢。受權人唔使係律師。普通授權書唔夠用，因為佢偏偏喺你最需要嗰陣失效。',
+          '香港：表格由法例訂明。要喺醫生同律師面前簽，仲要寫明包括邊啲事項，所以填嗰陣要諗埋啲保單。到你決定唔到，受權人要先去高等法院登記，之後先用得，只有少數緊急嘅事例外。',
+          '香港，如果乜都冇簽：有兩道門。監護委員會可以委任監護人，但監護人每個月只可以處理有限嘅一筆錢。再大嘅，例如一大筆賠償或者退保，親屬就要向高等法院申請，法院可以委任「產業受託監管人」，按法院命令管理財產。',
+          'Alberta：持久授權書要用書面，有日期、簽名同見證人，並且寫明你決定唔到嗰陣繼續有效，或者嗰陣先生效。冇嘅話，就要有人向法庭申請做你嘅受託人（trustee）。公共受託人只會喺冇其他人嗰陣先出手。',
+          '你指定嘅人唔可以做啲乜。喺加拿大，受權人唔可以改你人壽保險嘅受益人。喺香港，受權人唔可以做同你有利益衝突嘅交易。所以受益人要趁自己仲決定到，由自己揀。',
+          '對你嘅意思：趁仲決定到就要簽好，仲要話俾你指定嗰個人知保單放喺邊。保費要繼續交，因為等法庭嗰陣，保單可以斷。問清楚每間保險公司要見到咩文件先肯同另一個人處理，份文件點寫要問律師。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解好多時未有人發覺就已經出事：Lauren Hersch Nicholas 同其他研究人員將美國獨居長者嘅信貸紀錄同醫療索償紀錄對埋，喺 JAMA Internal Medicine 發表。後來確診認知障礙嘅人，早喺確診前六年，漏交錢嘅機會已經高少少。差距好細，但係早喺有人知道係咩事之前就已經有。',
+          '點解遲啲先計劃唔係好時機：Sumit Agarwal、John Driscoll、Xavier Gabaix 同 David Laibson 2009 年研究過美國十種信貸。蝕錢嘅錯喺 53 歲左右最少，後生啲同老啲嘅成年人都多啲。佢哋列出嘅幫助方法之一就係預先指示（“advance directives”）。兩份研究我哋都係讀摘要，唔係全文。',
+          '對保單嘅意思：兩份研究都冇睇保險。但保費都係一張單，漏交就係保單斷嘅原因。我哋嘅理解係：早啲講好有多一個人幫手睇住保費，好過遲咗先諗一個好叻嘅計劃。可以問保險公司，肯唔肯將提示發埋俾你信得過嘅人。',
+          '保險公司自己嘅表格：香港有啲保險公司俾你預先指定一位親屬，代你索償或者接手保單，可能快過去法庭。但只限公司列明嘅保單，亦唔係授權書。要睇清楚兩樣點夾：有啲公司，有咗其中一樣就用唔到另一樣。',
+          '想睇多啲：過身之後係另一套規則，見「有人過身之後：點樣搵保單同索償」。日常照顧要幾多錢，見「父母年紀大」。冇咗人工，見「病咗要停工一段時間」。如果已經漏咗交保費，今日就要睇「手頭緊嗰陣點樣保住保障：保單斷之前可以做啲乜」，唔好等到下個星期。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'hkEpaReply',
+          en: 'Hong Kong, how it is signed: “a donor must sign the EPA before a registered medical practitioner and a solicitor” (the EPA is the enduring power of attorney, the donor is you). Any registered doctor will do: “there is no requirement that the doctor must be a specialist”. The doctor and the solicitor may not be the attorney, the attorney’s spouse, or related to you or the attorney. Keep copies of both their practising certificates. The court has asked for them since 2002, and an old one can be hard to get.',
+          zh: '香港，點樣簽：你（授權人）一定要喺註冊醫生同律師面前簽持久授權書（“a donor must sign the EPA before a registered medical practitioner and a solicitor”）。任何註冊醫生都得，唔使係專科（“there is no requirement that the doctor must be a specialist”）。醫生同律師唔可以係受權人、受權人嘅配偶，或者同你或受權人有親屬關係。兩位嘅執業證書副本都要留低：法院由 2002 年起要求交，隔咗好耐先補好麻煩。' },
+        { label: 'official', src: 'hkCap501A',
+          en: 'Hong Kong, what to write in it: “You cannot give your attorney a general authority over all your property and financial affairs”, or the document is not valid. You tick powers from a list, or name particular property. Two boxes matter for a policy: “to spend any of my income”, for the premiums, and “to collect any capital due to me”, for a payout. That match is our reading, as the form does not mention insurance. Ask the solicitor whether to name each policy.',
+          zh: '香港，入面要寫啲乜：唔可以將所有財產同財務一嘢交晒俾受權人（“You cannot give your attorney a general authority over all your property and financial affairs”），否則份文件無效。要喺清單剔選權力，或者寫明邊樣財產。同保單有關嘅有兩格：動用收入（“to spend any of my income”），用嚟交保費；收取應得嘅資本（“to collect any capital due to me”），用嚟收賠償。呢個係我哋嘅理解，表格冇提保險。要問律師使唔使逐份保單寫明。' },
+        { label: 'official', src: 'hkCap501',
+          en: 'Hong Kong, when it can be used: once you can no longer decide, “the attorney shall not do anything under the authority of the power unless or until it is registered”. While the registration is pending, the attorney may still act “to maintain the donor or prevent loss to his estate”. The solicitor’s signing must follow within 28 days of the doctor’s. An attorney also has a duty “not to enter into any transaction where a conflict of interest would arise” with you.',
+          zh: '香港，幾時用得：你決定唔到之後，未登記之前受權人唔可以用（“the attorney shall not do anything under the authority of the power unless or until it is registered”）。申請咗登記、等緊嗰陣，仍然可以為咗供養你或者防止你嘅產業有損失而行事（“to maintain the donor or prevent loss to his estate”）。喺醫生面前簽咗之後，要喺 28 日內喺律師面前簽。受權人亦唔可以做有利益衝突嘅交易（“not to enter into any transaction where a conflict of interest would arise”）。' },
+        { label: 'official', src: 'hkEpaCount',
+          en: 'Hong Kong, how many are registered: 440 in 2018 and 1,401 in 2022, or 4,012 over the five years. Registration normally comes only when the person is losing the ability to decide, so this does not count how many people have signed one.',
+          zh: '香港，登記咗幾多份：2018 年 440 份，2022 年 1,401 份，五年合共 4,012 份。通常到當事人開始決定唔到先會登記，所以呢個數唔等於有幾多人簽咗。' },
+        { label: 'official', src: 'hkLrcPlan',
+          en: 'Hong Kong, a wider paper is not coming soon. A draft law from 2017 would have let one document cover personal care as well as money. On the Law Reform Commission’s page on what became of its proposals, the Government says it “has no plan to implement LRC’s recommendation at this juncture”. So today’s enduring power of attorney covers property and money only.',
+          zh: '香港，短期內唔會有範圍闊啲嘅文件。2017 年有條草案，想俾一份文件包埋個人照顧同錢。法律改革委員會講建議跟進情況嘅網頁寫明，政府現階段冇計劃落實（“has no plan to implement LRC’s recommendation at this juncture”）。所以而家嘅持久授權書只包財產同錢。' },
+        { label: 'official', src: 'hkGbFaq',
+          en: 'Hong Kong, a guardian and the monthly limit: the Guardianship Board can let a guardian handle a monthly sum of up to HK$21,000 (figure for the 2nd quarter of 2026, tied to median earnings). It cannot order the sale of property: “An application would have to be made to the Court of First Instance”. The guardian must keep the money apart from their own and keep records.',
+          zh: '香港，監護人同每月上限：監護委員會可以俾監護人每月處理最多 HK$21,000（2026 年第二季數字，跟入息中位數）。委員會冇權下令賣財產，要向原訟法庭申請（“An application would have to be made to the Court of First Instance”）。監護人要將呢筆錢同自己嘅錢分開，仲要有紀錄。' },
+        { label: 'official', src: 'hkCap136',
+          en: 'Hong Kong, the High Court door: relatives can apply, and the application “shall be accompanied by 2 medical certificates”. The court may “appoint a committee of the estate” and can give orders about property, including “the carrying out of any contract entered into by the mentally incapacitated person”. A first guardianship order lasts at most 1 year, and a renewed one at most 3.',
+          zh: '香港，高等法院嗰道門：親屬可以申請，要連埋 2 份醫生證明書（“shall be accompanied by 2 medical certificates”）。法院可以委任產業受託監管人（“appoint a committee of the estate”），亦可以就財產落命令，包括履行當事人之前訂立嘅合約（“the carrying out of any contract entered into by the mentally incapacitated person”）。至於監護令，第一次最長 1 年，續期最長 3 年。' },
+        { label: 'market', src: 'pruAppoint',
+          en: 'Hong Kong, one insurer’s own arrangement: Prudential’s SmartAppoint lets you name a family member aged 18 or over who can claim for you, with reports from 2 doctors. It is for selected medical and critical illness products, and “only applicable to policies where the policyholder and the insured are the same person”. It is not a power of attorney. Someone who already has an enduring power of attorney “must not apply for SmartAppoint”. An example, never a recommendation.',
+          zh: '香港，其中一間保險公司自己嘅安排：保誠嘅 SmartAppoint 俾你指定一位年滿 18 歲嘅家人代你索償，要有 2 位醫生嘅報告。只限指定嘅醫療同危疾產品，而且持有人同受保人要係同一個人（“only applicable to policies where the policyholder and the insured are the same person”）。佢唔係授權書。已經有持久授權書嘅人唔可以申請（“must not apply for SmartAppoint”）。只作例子，唔係推介。' },
+        { label: 'market', src: 'sunIncap',
+          en: 'Hong Kong, another example: with Sun Life’s Incapacity Benefit you name up to 3 relatives aged 18 or over, in order, who may cash in part or all of the policy’s value. The claim must reach the insurer within 365 days of the loss of capacity or the diagnosis. The naming is cancelled once the insurer is told that “the Policy Owner has an enduring power of attorney covering the policy”, or that a guardian or committee is in place. An example, never a recommendation.',
+          zh: '香港，另一個例子：永明嘅 Incapacity Benefit 俾你按次序指定最多 3 位年滿 18 歲嘅親屬，可以攞返保單一部分或者全部價值。要喺失去行為能力或者確診之後 365 日內向公司申請。如果公司知道持有人有涵蓋呢份保單嘅持久授權書（“the Policy Owner has an enduring power of attorney covering the policy”），或者已經有監護人或產業受託監管人，指定就會取消。只作例子，唔係推介。' },
+        { label: 'illustrative',
+          en: 'Teaching example with made-up costs. Hong Kong: care costs HK$25,000 a month and the premiums HK$3,000, so HK$28,000. A guardian who may handle HK$21,000 is HK$7,000 short every month, even if the money is there in the bank. Alberta: premiums of C$250 a month over a 6-month wait for the court come to C$1,500, due before anyone has the authority to pay them from the owner’s account.',
+          zh: '教學示範，費用係編出嚟。香港：照顧每月 HK$25,000，保費 HK$3,000，合共 HK$28,000。監護人每月最多處理 HK$21,000，即係就算銀行有錢，每個月都差 HK$7,000。Alberta：每月保費 C$250，等法庭 6 個月就係 C$1,500，而嗰段時間未有人有權由持有人戶口交。' },
+        { label: 'official', src: 'abPoaAct',
+          en: 'Alberta, what the attorney can do: unless the document limits it, an attorney “has authority to do anything on behalf of the donor that the donor may lawfully do by an attorney”. The attorney, the attorney’s spouse or partner and your own spouse or partner may not be the witness. If the paper starts only when you lose the ability to decide and names nobody to confirm it, 2 medical practitioners must declare it in writing. It ends if the court appoints a trustee for you.',
+          zh: 'Alberta，受權人可以做啲乜：除非文件有限制，凡係你可以合法授權人做嘅事，受權人都可以代你做（“has authority to do anything on behalf of the donor that the donor may lawfully do by an attorney”）。受權人、受權人嘅配偶或伴侶，同你自己嘅配偶或伴侶都唔可以做見證人。如果寫明決定唔到先生效，又冇指定由邊個確認，就要 2 位醫生書面聲明。法庭為你委任咗受託人，授權書就會終止。' },
+        { label: 'official', src: 'abEpaPage',
+          en: 'Alberta, the form: “There are no regulated forms for creating an enduring power of attorney”, and the province says it is safest to make one with a lawyer. Without one, a relative or friend may have to go to court to become your trustee. “This takes time and money.”',
+          zh: 'Alberta，表格：冇官方指定表格（“There are no regulated forms for creating an enduring power of attorney”），省政府話同律師一齊做最穩陣。冇嘅話，親友可能要上法庭申請做你嘅受託人，要時間又要錢（“This takes time and money”）。' },
+        { label: 'official', src: 'caPoaGuide',
+          en: 'Canada, what an attorney may not do: the governments’ joint guide for older Canadians says your attorney cannot make or change your will, or “change a beneficiary on a life insurance plan”. If the person you named to be paid has died or you have separated, only you can put that right, and only while you can still decide.',
+          zh: '加拿大，受權人唔可以做啲乜：各級政府合編嘅長者指南話，受權人唔可以幫你立或者改遺囑，亦唔可以改人壽保險嘅受益人（“change a beneficiary on a life insurance plan”）。如果你指定嘅受益人已經過身，或者你哋已經分開，只有你自己可以改，而且要趁仲決定到。' },
+        { label: 'official', src: 'abTrustPage',
+          en: 'Alberta, if nothing was signed: “A trusteeship application usually takes 6 months” from the time the papers are ready. The court filing fee is up to C$300, and the capacity assessment, the background check and any lawyer cost extra. If there is an immediate danger of serious financial loss, you can ask for an urgent order, which gives a temporary trustee up to 90 days.',
+          zh: 'Alberta，如果乜都冇簽：文件齊備之後，受託人申請通常要 6 個月（“A trusteeship application usually takes 6 months”）。法庭存檔費最多 C$300，能力評估、背景審查同律師費另計。如果即時有嚴重財務損失嘅危險，可以申請緊急命令，臨時受託人最多有 90 日權力。' },
+        { label: 'official', src: 'abAgta',
+          en: 'Alberta, what a court-appointed trustee can do: unless the order says otherwise, “to do anything in relation to financial matters of the represented adult that the represented adult could do”. But a trustee cannot make for you “a will or other disposition that has testamentary effect”, and may give away your property only within limits. Before a trustee touches who is paid by a policy, get legal advice.',
+          zh: 'Alberta，法庭委任嘅受託人可以做啲乜：除非命令另有規定，凡係當事人自己做到嘅財務事都可以做（“to do anything in relation to financial matters of the represented adult that the represented adult could do”）。但唔可以代你立遺囑，或者作其他有遺囑效力嘅處置（“a will or other disposition that has testamentary effect”），送走你嘅財產亦有限制。受託人想郁受益人之前，要先問律師。' },
+        { label: 'official', src: 'abActCannot',
+          en: 'Alberta, when the person to be paid cannot act: if “there is no person capable of giving and authorized to give a valid discharge for the insurance money” (nobody who can validly sign for it), a life or an accident and sickness insurer may, after 30 days, ask to pay it into court. If a beneficiary is a minor “or is otherwise under a legal disability”, the insurer may pay a representative whom the law where they live allows to accept it.',
+          zh: 'Alberta，收錢嗰個人處理唔到嗰陣：如果冇人有能力又有權簽收（“there is no person capable of giving and authorized to give a valid discharge for the insurance money”），人壽同意外及疾病保險公司都可以喺 30 日之後申請將錢交俾法庭。如果受益人未成年或者喺法律上冇行為能力（“or is otherwise under a legal disability”），而佢居住地嘅法律容許代表代收，保險公司可以將錢俾嗰位代表。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many people have signed an enduring power of attorney, how long a High Court application for a committee takes and what it costs, whether an attorney may change a beneficiary, and whether insurers accept premiums paid by a relative. We found no official answer on the pages we read. Ask the insurer in writing. Searched 2026-12-25.',
+          zh: '香港：有幾多人簽咗持久授權書、向高等法院申請產業受託監管人要幾耐同要幾多錢、受權人可唔可以改受益人，同埋保險公司收唔收親屬代交嘅保費。喺我哋讀過嘅網頁都搵唔到官方答案。用書面問保險公司。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many adults have an enduring power of attorney, how many policies lapse because the owner could no longer manage them, and what each insurer asks to see before it deals with an attorney. We found no count and no common rule. Show the insurer the document early and ask. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多成年人有持久授權書、有幾多保單係因為持有人處理唔到而斷，同埋每間保險公司要見到啲乜先肯同受權人處理。搵唔到統計，亦搵唔到統一規則。早啲將文件俾保險公司睇，問清楚。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -5037,8 +5173,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The forty-two dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '四十二篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The forty-three dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '四十三篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
