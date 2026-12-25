@@ -42,7 +42,7 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
                'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca']
@@ -347,6 +347,15 @@
     ifecFive: { url: 'https://www.ifec.org.hk/web/en/other-resources/hot-topics/5-questions-getting-right-life-insurance.page', kind: 'official', title: 'Investor and Financial Education Council (Hong Kong) — Five questions to ask if you are getting the right life insurance policy: have you reviewed your plans regularly? (page, read 2026-12-25)' },
     abActYear: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 660: naming who is paid, also when a group plan changes insurer; ss. 705, 706: statutory conditions 3 (changes in occupation) and 4 (termination of insurance)' },
     fcacGet:  { url: 'https://www.canada.ca/en/financial-consumer-agency/services/insurance/get-insurance.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Getting an insurance policy: reviewing your needs, renewing, when the insurer ends your cover (page, read 2026-12-25)' },
+    // step 34: who you are buying from
+    hkCap41Sell: { url: 'https://www.elegislation.gov.hk/hk/cap41', kind: 'official', title: 'Insurance Ordinance (Cap. 41), Hong Kong e-Legislation — ss. 64F, 64G, 64N, 64O (who must be licensed, the public register), 68 (the insurer answers for its agent), 90 (conduct requirements), 123 (exceptions) (version of 16 Nov 2026; text read through the Hong Kong Legal Information Institute’s copy of the same consolidated version)' },
+    ifecReg:  { url: 'https://www.ifec.org.hk/web/en/financial-products/insurance/regulation/regulation.page', kind: 'official', title: 'Investor and Financial Education Council (Hong Kong) — Regulation of insurance: agents, brokers and who handles complaints about them (page, read 2026-12-25)' },
+    abActSell: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 452 to 455 (certificates of authority), 488 to 491 (brokers, business names, disclosure), 502, 505 (payments to an agent, extra fees)' },
+    abFprSell: { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_128.pdf', kind: 'official', title: 'Alberta Fair Practices Regulation, AR 128/2001 (King’s Printer; consolidated to AR 56/2026, current as of 25 Mar 2026) — s. 4: prohibited tied selling practices' },
+    aicHome:  { url: 'https://www.abcouncil.ab.ca/', kind: 'official', title: 'Alberta Insurance Council, the body that licenses agents, brokers and independent adjusters — Agent Lookup (page, read 2026-12-25)' },
+    aicComp:  { url: 'https://www.abcouncil.ab.ca/complaints-enforcement/make-a-complaint/', kind: 'official', title: 'Alberta Insurance Council — Make a complaint (page, read 2026-12-25)' },
+    abGhost:  { url: 'https://www.alberta.ca/system/files/tbf-consumer-protection-alert-ghost-brokers.pdf', kind: 'official', title: 'Government of Alberta — Notice of fraudulent auto insurance from “ghost brokers” (PDF, October 2024)' },
+    abNames:  { url: 'https://www.alberta.ca/system/files/sartr-tokio-investment-and-insurance.pdf', kind: 'official', title: 'Government of Alberta — Consumer alert on an unlicensed insurance agency (PDF, on Superintendent of Insurance Notice 09-2026 of 10 November 2026)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1108,7 +1117,24 @@
     abYearAct: { src: 'abActYear', read: '2026-12-25', mailDays: 15, handDays: 5,
                  quotes: { group: 'review the existing designation to ensure it reflects the group life insured’s current intentions', job: 'classified by the insurer as more hazardous than that stated in the contract', end: 'notice of termination by recorded mail' } },
     caYearName: { src: 'fcacLife', read: '2026-12-25', quotes: { review: 'review your beneficiary designations from time to time' } },
-    caYearFcac: { src: 'fcacGet', read: '2026-12-25', quotes: { regular: 'reviewing your insurance needs on a regular basis', renew: 'Make sure to renew your policy on time', why: 'Ask for the explanation in writing' } }
+    caYearFcac: { src: 'fcacGet', read: '2026-12-25', quotes: { regular: 'reviewing your insurance needs on a regular basis', renew: 'Make sure to renew your policy on time', why: 'Ask for the explanation in writing' } },
+    // ---- step 34: who you are buying from (read 2026-12-25) ----
+    // Pins with another owner: the Alberta Act's in `abKeep`, AR 128/2001's in `abPfLaw`; the version of Cap. 41 read is `hkCap.versions.cap41`.
+    // Pay stays in `how-sellers-are-paid`, replacement papers in `switching-policies`, claim disputes in `when-a-claim-is-refused`.
+    hkSellLaw: { src: 'hkCap41Sell', read: '2026-12-25', cap: 41, fine: 1000000, jailYears: 2, recordYears: 5,
+                 quotes: { register: 'inspect a reproduction in a legible form of any information recorded in the register free of charge', record: 'every disciplinary action (except a private reprimand)',
+                           option: 'at the option of the policy holder', liable: 'the insurer is liable for any act of the person in relation to those dealings',
+                           best: 'must act honestly, fairly, in the best interests of the policy holder', conflict: 'must disclose any conflict' } },
+    hkSellWho: { src: 'ifecReg', read: '2026-12-25', since: '23 September 2019', quotes: { agent: 'sells insurance products on behalf of that/those company(ies)', broker: 'acts on behalf of clients', wrong: 'Complaints about the misconduct of insurance intermediaries are also handled by the IA' } },
+    abSellAct: { src: 'abActSell', read: '2026-12-25', brokerInsurers: 2,
+                 quotes: { valid: 'valid and subsisting insurance agent’s certificate of authority', broker: 'No insurance agent may purport to be an insurance broker', name: 'the name of the business the individual is representing',
+                           paid: 'is deemed a payment to the insurer', cheque: 'negotiable instrument payable to the agent', fee: 'agreed in writing before the service is provided to pay the fee' } },
+    abSellTied: { src: 'abFprSell', read: '2026-12-25', quotes: { tied: 'must purchase another product or service' } },
+    abSellLook: { src: 'aicHome', read: '2026-12-25', lookup: 'https://licensing.abcouncil.ab.ca/#!/aglookup', quotes: { look: 'Look up your agent and confirm you\'re getting service from a licensed insurance professional' } },
+    abSellComp: { src: 'aicComp', read: '2026-12-25', quotes: { sum: 'a summary of your concerns, including the names of companies or individuals involved', not: 'complaints about insurance companies are not investigated by AIC' } },
+    abSellGhost: { src: 'abGhost', read: '2026-12-25', md5: 'd9ce139c203e2e47846728fe9bdf2be7', quotes: { pay: 'payment in cash, personal accounts, or non-traditional methods like bitcoin or gift cards', confirm: 'to confirm the policy number is valid', stop: 'stop all contact immediately' } },
+    abSellNames: { src: 'abNames', read: '2026-12-25', md5: '9c52de7366508e98c64848ee3fb6903b', quotes: { exact: 'The names must match exactly' } },
+    caSellFcac: { src: 'fcacGet', read: '2026-12-25', quotes: { agent: 'someone who represents an insurance company and sells its insurance products', broker: 'sells the products of several insurance companies', confirm: 'Confirm that they are before dealing with them' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -4184,6 +4210,104 @@
           en: 'Alberta: how many families check their cover each year. No official count found. We also found no rule in the Insurance Act’s parts on life and on accident and sickness insurance that an insurer must send a renewal notice, so put the date in your own calendar. Searched 2026-12-25.',
           zh: 'Alberta：有幾多家庭每年檢查保障，搵唔到官方統計。《保險法》講人壽同意外及疾病保險嘅部分，亦搵唔到規定保險公司一定要寄續保通知，所以要自己將日期寫入日曆。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'who-you-are-buying-from', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('hkCap41Sell'), src('ifecReg'), src('abActSell'), src('abFprSell'), src('aicHome'), src('aicComp'), src('abGhost'), src('abNames'), src('fcacGet')],
+      en: {
+        title: 'Who you are buying from',
+        q: 'Someone friendly offers us a policy. How do we check who they are, whom they work for, and what to do if something is wrong?',
+        gist: 'Before you sign or pay, look the seller up in the official register, ask whom they act for, and ring the insurer on a number you found yourself. A licence is not a recommendation: it says the person may sell, not that the policy suits you. Pay the insurer, not a person. Amounts change. Education, never advice.',
+        body: [
+          'Do three checks before you sign or pay: the person, the firm behind them, and the insurance company. Each has its own official list. Search for it yourself. Do not use a link, a phone number or a screenshot the seller sends you.',
+          'First, the person. Ask for the full name and the licence details, then compare every letter with the register. Look at whether the licence is still valid, what kind of insurance it covers, and which company is named. A similar name is not the same name.',
+          'Second, whom they act for. In Hong Kong an agent acts for the insurer and a broker acts for you. In Alberta the law calls both of them insurance agents, and a broker is one who is free to deal with more than one insurer. Ask plainly: how many insurers can you offer me, and who are they?',
+          'Third, the money. Pay the insurer, not a person, in a way that leaves a record. Then ring the insurer on a number you found yourself, and ask whether your application and your payment have arrived. Do it again when the policy comes, and give the policy number.',
+          'If something is wrong, write down the names, dates and amounts, and keep every message. The way a seller behaved goes to the body that licenses sellers. A refused claim takes a different road: see “When a claim is refused”. If you think it is a fake, stop talking to the seller, and call the insurer and the police.',
+          'What this means for you: a licence is not a recommendation. A licensed seller can still offer you the wrong policy, and is usually paid when you buy. So check the seller first, then check the policy. Pay the insurer, not a person. Amounts change, so read the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Why licences exist: George Akerlof wrote in 1970 about markets where the seller knows more than the buyer. When buyers cannot tell good from bad, bad goods can push out good ones. He named licences, for doctors, lawyers and barbers, as one thing that makes buyers less unsure.',
+          'Why a licence is not enough: Michael Darby and Edi Karni wrote in 1973 about things a buyer cannot judge even after using them, such as whether a repair was needed at all. Insurance advice is like that. For years nothing happens, and good and bad advice look the same.',
+          'So use the check for what it can do. It can show that the person is allowed to sell, and who stands behind them. It cannot show that the advice is good. For that you need the policy itself, and a second opinion from someone who is not paid when you buy.',
+          'Questions worth asking in writing: What name are you licensed under, and with which firm? Which insurers can you offer, and which can you not? Do you have any conflict of interest here? Is there any fee besides the premium? Whom do I complain to about you?',
+          'Where to read on: for what the seller earns, see “How are the people selling insurance paid?”. If the seller wants you to give up an old policy, see “Switching policies: what replacing one policy with another costs”. For the pages to read before you sign, see “Reading a policy before you sign”. If you worry about the insurer itself, see “What happens if the insurer fails?”.'
+        ]
+      },
+      zh: {
+        title: '邊個賣保險俾你',
+        q: '有個好友善嘅人介紹份保單俾我哋。點樣查佢係邊個、幫邊個做嘢，出咗事又可以點做？',
+        gist: '簽名或者俾錢之前，喺官方登記冊查吓個賣家，問清楚佢代表邊個，再用自己搵返嚟嘅電話打去保險公司。有牌唔等於推薦：個牌只係話佢可以賣，唔係話份保單啱你。錢要交俾保險公司，唔好交俾個人。金額會變。教育，唔係建議。',
+        body: [
+          '簽名或者俾錢之前查三樣：個人、佢背後嘅公司、保險公司。每樣都有自己嘅官方名單。要自己去搵，唔好用賣家傳俾你嘅連結、電話或者截圖。',
+          '第一，個人。問佢攞全名同牌照資料，再同登記冊逐個字對。睇吓個牌仲有冇效、可以賣邊類保險、寫住邊間公司。個名似，唔等於係同一個名。',
+          '第二，佢代表邊個。喺香港，代理人代表保險公司，經紀代表你。喺 Alberta，法例將兩者都叫做 insurance agent，而經紀係可以自由同多過一間保險公司做生意嗰種。直接問：你可以俾我揀幾多間保險公司，係邊幾間？',
+          '第三，啲錢。錢要交俾保險公司，唔好交俾個人，仲要用留到紀錄嘅方法。之後用自己搵返嚟嘅電話打去保險公司，問吓你嘅申請同錢係咪收到。收到保單嗰陣再打一次，俾埋保單號碼佢查。',
+          '如果有唔妥，寫低人名、日期同金額，所有訊息都要留底。賣家嘅行為，去搵發牌俾賣家嘅機構投訴。索償俾人拒絕就行另一條路：見「索償俾人拒絕」。如果你覺得係假嘢，即刻停止同賣家聯絡，打俾保險公司同警察。',
+          '對你嘅意思：有牌唔等於推薦。持牌嘅賣家一樣可以介紹唔啱你嘅保單，而且通常你買咗佢就有錢收。所以先查賣家，再查保單。錢要交俾保險公司，唔好交俾個人。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解要有牌照：George Akerlof 喺 1970 年寫過賣家知得多過買家嘅市場。買家分唔到好壞，壞嘢就可能將好嘢逼走。佢舉醫生、律師同理髮師嘅牌照做例子，話牌照可以令買家冇咁唔確定。',
+          '點解有牌仲未夠：Michael Darby 同 Edi Karni 喺 1973 年寫過一啲買家用完都判斷唔到好壞嘅嘢，例如嗰次維修到底需唔需要。保險意見就係咁。好多年都冇事發生，好意見同壞意見睇落一樣。',
+          '所以要知道查牌做到啲乜。佢可以話你知呢個人准唔准賣，背後係邊個。佢話唔到你知意見好唔好。要知呢樣，就要睇份保單本身，再問多一個唔會因為你買而有錢收嘅人。',
+          '值得書面問嘅問題：你用咩名持牌，屬於邊間公司？你可以賣邊幾間保險公司嘅產品，邊啲唔得？今次你有冇利益衝突？除咗保費仲有冇其他收費？我想投訴你，應該搵邊個？',
+          '可以再睇：賣家賺幾多，見「賣保險嘅人點收錢？」。賣家想你放棄舊保單，見「轉保：用一張新單換走舊單要付出咩代價」。簽之前要睇邊幾頁，見「簽之前點樣睇一份保單」。擔心保險公司本身，見「如果保險公司出事，會點？」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'hkCap41Sell',
+          en: 'Hong Kong, who needs a licence (Insurance Ordinance, s. 64G): anyone who arranges insurance, or urges you to buy it, as their business or job or for reward, with some exceptions. Doing it without a licence is a crime: up to HK$1,000,000 and 2 years in prison on indictment. The exceptions are narrow: office work, for example, or a solicitor’s advice as part of legal work (s. 123). If the name is not on the register, do not sign or pay.',
+          zh: '香港，邊個要有牌（《保險業條例》第 64G 條）：以此為業務、工作或者為咗報酬，幫你安排保險或者叫你買保險嘅人都要，但有啲例外。無牌做係刑事罪行：循公訴程序定罪，最高罰 HK$1,000,000 同監禁 2 年。例外好窄，例如文書工作，或者律師喺法律工作入面附帶俾嘅意見（第 123 條）。登記冊搵唔到個名，就唔好簽名，亦唔好俾錢。' },
+        { label: 'official', src: 'hkCap41Sell',
+          en: 'Hong Kong, what the public register must show (s. 64O): the licensed name and number, how long the licence is valid, the kinds of insurance it covers, and the insurer, agency or broker company behind the person. It must also show “every disciplinary action (except a private reprimand)” of the last 5 years. Anyone may “inspect a reproduction in a legible form of any information recorded in the register free of charge”. The Insurance Authority keeps it; start from ia.org.hk.',
+          zh: '香港，公開登記冊一定要有啲乜（第 64O 條）：持牌人嘅名同編號、牌照有效期、可以賣邊類保險，同埋背後嘅保險公司、代理機構或者經紀公司。仲要有過去 5 年嘅紀律行動，私下譴責除外（“every disciplinary action (except a private reprimand)”）。任何人都可以免費查閱（“inspect a reproduction in a legible form of any information recorded in the register free of charge”）。登記冊由保險業監管局備存，由 ia.org.hk 入去搵。' },
+        { label: 'official', src: 'ifecReg',
+          en: 'Hong Kong, whom the seller works for, from the Investor and Financial Education Council: a licensed agent “sells insurance products on behalf of that/those company(ies)” that appointed them; a licensed broker “acts on behalf of clients” to look for suitable products from different insurers. So an agent can show you only what their own insurers sell.',
+          zh: '香港，賣家幫邊個做嘢，投資者及理財教育委員會咁講：持牌保險代理人代表委任佢嘅保險公司賣產品（“sells insurance products on behalf of that/those company(ies)”）；持牌保險經紀就代表客人（“acts on behalf of clients”），向唔同保險公司搵合適嘅產品。所以代理人只可以俾你睇佢自己嗰幾間公司賣嘅嘢。' },
+        { label: 'official', src: 'hkCap41Sell',
+          en: 'Hong Kong, how a licensed seller must behave (s. 90): they “must act honestly, fairly, in the best interests of the policy holder”, look at your circumstances, tell you what you need to know to decide, try to avoid a conflict of interest and, if there is one, they “must disclose any conflict”. This covers agents and brokers alike. It is a duty you can point to when you complain, not a promise that the policy is the best one.',
+          zh: '香港，持牌賣家要點做（第 90 條）：要誠實、公平，以保單持有人嘅最佳利益行事（“must act honestly, fairly, in the best interests of the policy holder”），要考慮你嘅情況，講足你做決定要知嘅嘢，盡力避免利益衝突；有衝突就一定要講（“must disclose any conflict”）。代理人同經紀都一樣要守。投訴嗰陣你可以引用呢個責任，但佢唔係保證份保單係最好。' },
+        { label: 'official', src: 'hkCap41Sell',
+          en: 'Hong Kong, when the seller did wrong. If the seller was the insurer’s appointed agent, the general rule is that “the insurer is liable for any act of the person in relation to those dealings” (s. 68), with exceptions, for example where the agent clearly told you first that they had no authority. If an insurer took your business through someone unlicensed, the policy can be enforced or cancelled “at the option of the policy holder”, and cancelling gets back what you paid (s. 64N). Neither rule helps if no real insurer ever issued the policy.',
+          zh: '香港，賣家做錯咗點算。如果賣家係保險公司委任嘅代理人，一般規則係保險公司要為佢喺呢單交易嘅行為負責（“the insurer is liable for any act of the person in relation to those dealings”，第 68 條），但有例外，例如代理人一早清楚話咗你知佢冇權咁做。如果保險公司經無牌嘅人做咗你單生意，份保單有效定取消由你揀（“at the option of the policy holder”），取消可以攞返已付嘅錢（第 64N 條）。如果根本冇真嘅保險公司出過份保單，兩條都幫唔到你。' },
+        { label: 'official', src: 'ifecReg',
+          en: 'Hong Kong, where to report a seller: the Insurance Authority has licensed and supervised sellers since 23 September 2019. “Complaints about the misconduct of insurance intermediaries are also handled by the IA”, as the council puts it. Disputes over a claim go to the Insurance Complaints Bureau instead.',
+          zh: '香港，邊度投訴賣家：由 2019 年 9 月 23 日起，保險業監管局負責發牌同監管賣家，亦處理佢哋行為不當嘅投訴（委員會原文：“Complaints about the misconduct of insurance intermediaries are also handled by the IA”）。索償爭議就去保險投訴局。' },
+        { label: 'official', src: 'abActSell',
+          en: 'Alberta, who needs a licence (Insurance Act, s. 452): a person or firm selling insurance needs a “valid and subsisting insurance agent’s certificate of authority” for that class of insurance. Staff of a bank, travel agency, car dealer or similar business can sell under the business’s own restricted certificate (ss. 452, 454), and a fraternal society’s unpaid members are outside the rule (s. 453). So if you cannot find the person, look up the business.',
+          zh: 'Alberta，邊個要有牌（《保險法》第 452 條）：賣保險嘅人同公司，都要有嗰類保險嘅有效牌照（“valid and subsisting insurance agent’s certificate of authority”）。銀行、旅行社、車行或者類似生意嘅員工，可以用公司自己嘅限制牌照去賣（第 452、454 條）；互助會嘅無薪會員亦唔受呢條管（第 453 條）。所以查唔到個人，就查間公司。' },
+        { label: 'official', src: 'aicHome',
+          en: 'Alberta, where to look: the Alberta Insurance Council licenses agents, brokers and independent adjusters, and its website has an Agent Lookup: “Look up your agent and confirm you\'re getting service from a licensed insurance professional”. Insurance companies are on a separate list, kept by the Superintendent of Insurance on alberta.ca.',
+          zh: 'Alberta，去邊度查：Alberta Insurance Council 負責發牌俾代理人、經紀同獨立理賠員，網站有 Agent Lookup 俾你查（“Look up your agent and confirm you\'re getting service from a licensed insurance professional”）。保險公司就喺另一張名單，由 Superintendent of Insurance 放喺 alberta.ca。' },
+        { label: 'official', src: 'abNames',
+          en: 'Alberta, why every letter counts: in November 2026 the government warned about an unlicensed agency whose name looked like that of a licensed insurer with no connection to it. Its advice when you check the lists: “The names must match exactly”.',
+          zh: 'Alberta，點解要逐個字對：2026 年 11 月，政府警告有間無牌代理公司，個名好似一間持牌保險公司，但兩者完全冇關係。政府提你查名單嗰陣，個名一定要完全一樣（“The names must match exactly”）。' },
+        { label: 'official', src: 'abActSell',
+          en: 'Alberta, whom the seller works for and what they must say: “No insurance agent may purport to be an insurance broker” unless they have contracts with at least 2 insurers and none of those contracts ties them to one insurer (s. 488). A person who sells for 2 or more businesses must tell you in writing, before you buy, “the name of the business the individual is representing” (s. 491).',
+          zh: 'Alberta，賣家幫邊個做嘢、要講啲乜：除非同最少 2 間保險公司有合約，而且冇一份限佢只可以賣一間，否則唔可以自稱經紀（“No insurance agent may purport to be an insurance broker”，第 488 條）。幫 2 間或以上公司賣保險嘅人，要喺你買之前書面話你知佢代表邊間（“the name of the business the individual is representing”，第 491 條）。' },
+        { label: 'official', src: 'abActSell',
+          en: 'Alberta, your money: a premium paid to an agent who represents the insurer “is deemed a payment to the insurer” (s. 502). For life insurance an agent may not take a cheque or other “negotiable instrument payable to the agent”, with an exception for banks and similar institutions. An agent may charge a fee on top only if you “agreed in writing before the service is provided to pay the fee” (s. 505). None of this protects money given to someone who represents no insurer.',
+          zh: 'Alberta，你啲錢：保費交咗俾代表保險公司嘅代理人，當作已經交咗俾保險公司（“is deemed a payment to the insurer”，第 502 條）。人壽保險嘅代理人唔可以收抬頭寫自己嘅支票或者類似票據（“negotiable instrument payable to the agent”），銀行一類機構例外。想另外收費，要你喺服務之前書面同意（“agreed in writing before the service is provided to pay the fee”，第 505 條）。如果對方根本唔代表任何保險公司，以上都保護唔到你啲錢。' },
+        { label: 'official', src: 'abFprSell',
+          en: 'Alberta, a sentence that is not allowed (Fair Practices Regulation, s. 4): when you ask for one policy, an insurer or agent may not tell you that you “must purchase another product or service” from them first. The rule for agents does not reach sellers with a restricted certificate.',
+          zh: 'Alberta，有句說話唔准講（Fair Practices Regulation 第 4 條）：你想買一份保單，保險公司或者代理人唔可以話你一定要先買佢另一樣產品或者服務（“must purchase another product or service”）。呢條對代理人嘅規定，唔包持限制牌照嘅賣家。' },
+        { label: 'official', src: 'abGhost',
+          en: 'Alberta, warning signs, from the government’s 2024 notice about fake car insurance: avoid agents who ask for “payment in cash, personal accounts, or non-traditional methods like bitcoin or gift cards”, be careful with a personal email address, and contact the insurer named on the policy “to confirm the policy number is valid”. If you suspect fraud, “stop all contact immediately” and report it to the police. The notice is about car insurance; the same checks make sense for any policy.',
+          zh: 'Alberta，危險訊號，出自政府 2024 年關於假汽車保險嘅通告：避開要你俾現金、入私人戶口，或者用比特幣、禮品卡俾錢嘅代理人（“payment in cash, personal accounts, or non-traditional methods like bitcoin or gift cards”）；對方用私人電郵就要小心；聯絡保單上面嗰間保險公司，確認保單號碼係真（“to confirm the policy number is valid”）。懷疑係詐騙，就即刻停止聯絡（“stop all contact immediately”），再報警。通告講嘅係汽車保險，但同樣嘅檢查用喺任何保單都合理。' },
+        { label: 'official', src: 'aicComp',
+          en: 'Alberta, where to report a seller: the Alberta Insurance Council has a complaint form. Give “a summary of your concerns, including the names of companies or individuals involved”, with your papers. It can look into whether the law was broken; “complaints about insurance companies are not investigated by AIC” and go to the Superintendent of Insurance.',
+          zh: 'Alberta，邊度投訴賣家：Alberta Insurance Council 有投訴表格。寫低你擔心嘅事同涉及嘅公司或者人名（“a summary of your concerns, including the names of companies or individuals involved”），附埋文件。佢可以查有冇違反法例；投訴保險公司就唔歸佢查（“complaints about insurance companies are not investigated by AIC”），要去 Superintendent of Insurance。' },
+        { label: 'official', src: 'fcacGet',
+          en: 'Canada, the federal consumer agency on agents and brokers: an agent is “someone who represents an insurance company and sells its insurance products”; a broker “sells the products of several insurance companies”, and some life agents also represent several. Both must be licensed where they do business: “Confirm that they are before dealing with them”. It suggests asking for references, training and how long they have worked.',
+          zh: '加拿大，聯邦金融消費者局（FCAC）講代理人同經紀：代理人代表一間保險公司賣佢嘅產品（“someone who represents an insurance company and sells its insurance products”）；經紀賣幾間保險公司嘅產品（“sells the products of several insurance companies”），有啲人壽保險代理人亦代表幾間。兩者都要喺做生意嘅地方有牌，同佢哋打交道之前要先確認（“Confirm that they are before dealing with them”）。佢建議你問推薦人、受過咩訓練同做咗幾耐。' },
+        { label: 'unverified',
+          en: 'Hong Kong: what the Insurance Authority’s online register looks like today, and its own steps for complaining about a seller. Its websites refuse automated reading (HTTP 403), so we describe the register from the law and have not opened the search page. We also found no readable official count of families sold a policy by someone unlicensed. Searched 2026-12-25.',
+          zh: '香港：保險業監管局網上登記冊而家係咩樣，同埋佢自己嘅投訴賣家步驟。佢嘅網站拒絕自動讀取（HTTP 403），所以我哋係按法例描述登記冊，未開過個搜尋頁。亦搵唔到讀得到嘅官方統計，有幾多家庭向無牌嘅人買咗保單。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many families bought a policy from someone unlicensed, and how many check a licence before they buy. We found no official count. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多家庭向無牌嘅人買咗保單，又有幾多人買之前查過牌。搵唔到官方統計。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -4275,8 +4399,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The thirty-seven dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '三十七篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The thirty-eight dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '三十八篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
