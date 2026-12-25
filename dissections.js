@@ -1,4 +1,4 @@
-/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) one on where the rest goes (step 12) one on what happens if the insurer fails (step 13) and one on bonuses promised and paid (step 14) and one on switching policies (step 15) and one on borrowing against a policy (step 16) and one on premium financing (step 17).
+/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) one on where the rest goes (step 12) one on what happens if the insurer fails (step 13) and one on bonuses promised and paid (step 14) and one on switching policies (step 15) and one on borrowing against a policy (step 16) and one on premium financing (step 17) and one on keeping cover when money is tight (step 18).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -142,6 +142,12 @@
     clIfa:    { url: 'https://www.canadalife.com/campaigns/large-case-support/the-immediate-financing-arrangement.html', kind: 'market', title: 'Canada Life — The immediate financing arrangement (article for advisors, undated, read 2026-12-25)' },
     tdIfa:    { url: 'https://advisors.td.com/ken.wu/mediahandler/media/313789/IFAs_EN1.pdf', kind: 'market', title: 'TD Wealth — Immediate Financing Arrangements (October 2019, PDF)' },
     eqbCsv:   { url: 'https://www.equitablebank.ca/insurance-lending-solutions', kind: 'market', title: 'Equitable Bank (Canada) — Insurance Lending Solutions: its CSV Prime Rate and notice on new applications (page, read 2026-12-25)' },
+    hsbcWlp:  { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/insurance/life/wholife-protection/policy-jan18.pdf', kind: 'market', title: 'HSBC Life — WholeLife Protection Plan, product brochure (January 2018 edition, PDF): grace period, non-forfeiture options, automatic premium loan' },
+    hsbcWgip: { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/insurance/life/wealth-goal/2026-jun-wgip-provisions.pdf', kind: 'market', title: 'HSBC Life — HSBC Wealth Goal Insurance Plan, policy provisions (WGIP-E-V02, 2026, PDF): A7–A9 grace, lapse and reinstatement, A16 reduction of sum insured, E non-forfeiture' },
+    hkmaPh:   { url: 'https://www.hkma.gov.hk/media/eng/doc/key-information/insight/20130422e1.pdf', kind: 'official', title: 'Hong Kong Monetary Authority — How can you benefit from the new Important Facts Statement? Tips for potential investors in investment-linked policies (22 April 2013, PDF)' },
+    chubbIfs: { url: 'https://www.chubb.com/content/dam/chubb-sites/chubb/hk-en/pdf/nb339a_0125.pdf', kind: 'market', title: 'Chubb Life Hong Kong — Important Facts Statement and Applicant’s Declarations, Infinite – Regular Premium Investment Plan (form NB339A 01/25, PDF): item 8, premium holiday' },
+    clOffset: { url: 'https://www.canadalife.com/insurance/life-insurance/permanent-life-insurance/participating-whole-life-insurance/premium-offset/i-was-on-premium-offset--but-i-got-a-notification-saying-i-have-.html', kind: 'market', title: 'Canada Life — I was on premium offset, but I got a notification saying I have to start paying premiums again (page, undated, read 2026-12-25)' },
+    abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
   };
@@ -273,7 +279,10 @@
     // C$, as printed in its table of guaranteed values (p. 3). Premiums paid by year n = n x annual (annual mode), computed.
     caCashValue: { src: 'empireSol100', read: '2026-12-09', md5: 'b1557fc1b9372bade5325e89233e3c3b', currency: 'C$',
                    annual: 3340, sum: 500000, age: 28,
-                   cv: [0, 0, 0, 0, 0, 0, 0, 0, 0, 10550, 16180, 23560, 30900, 36105, 41805, 48030, 54800, 62150, 66755, 71500] },
+                   cv: [0, 0, 0, 0, 0, 0, 0, 0, 0, 10550, 16180, 23560, 30900, 36105, 41805, 48030, 54800, 62150, 66755, 71500],
+                   // step 18: the same table's other column, "Guaranteed Paid-Up Value" (years 1–20), and how many yearly premiums the schedule runs for (2023–2094)
+                   paidUp: [0, 0, 0, 0, 0, 0, 0, 0, 0, 64796, 96173, 135481, 171839, 194124, 217260, 241212, 265865, 291238, 302087, 312432],
+                   premiums: 72 },
     // Alberta: the Insurance Act's lapse rules (s. 651(3) grace, s. 658 reinstatement). Days and years as enacted.
     abLapseRules: { src: 'abActLapse', read: '2026-12-09', graceDays: 30, industrialGraceDays: 28, reinstateDays: 30, reinstateYears: 2 },
     // ---- step 11: what comes back as claims (read 2026-12-09) ----
@@ -541,7 +550,38 @@
               quotes: { choice: 'must either post additional collateral, partially repay the line of credit, or surrender the policy',
                         rule: 'a client should not consider an IFA unless they have the necessary assets required to support the annual premium, without borrowing' } },
     caPfEqb: { src: 'eqbCsv', read: '2026-12-25', rate: 4.95, asOf: '2026-12-10', up: 2, years: 10,
-               quotes: { closed: 'will no longer be accepting any new applications for insurance lending needs', change: 'Rates are subject to change at any time without notice' } }
+               quotes: { closed: 'will no longer be accepting any new applications for insurance lending needs', change: 'Rates are subject to change at any time without notice' } },
+    // ---- step 18: keeping cover when money is tight (read 2026-12-25) ----
+    // Hong Kong, official: the same pinned HKMA annex as step 15 (footnote 1) names both conversions as signs of replacement.
+    hkKeepSign: { src: 'hkmaRepl', read: '2026-12-25', quotes: { paidUp: 'conversion to reduced paid-up insurance', extended: 'conversion to extended term insurance' } },
+    // Hong Kong, official: the IA's 2024 lapse file (hkLapse.files.lapse, same md5) has a policy-count column headed "Cash Value Options",
+    // not defined in the file. Rows par / other / linked and the file's own Total. Negative adjustments make it unusable as a count.
+    hkCvo: { src: 'iaLt', file: 'lapse', read: '2026-12-25', period: '2024', par: 4234, other: -4186, linked: 0, total: 48 },
+    // Hong Kong, official: the VHIS Standard Plan template (md5 pinned). Medical cover: no value inside it, and no reinstatement clause.
+    hkVhisGrace: { src: 'vhisTpl', read: '2026-12-25', md5: '2b681f4147a432edfc8de87794e7b0e4', graceDays: 30,
+                   quotes: { grace: 'This Policy shall continue to be in effect during the grace period but no benefits shall be payable unless the premium is paid' } },
+    // Hong Kong, official: the HKMA's 2013 tips on premium holidays in investment-linked policies (md5 pinned).
+    hkHoliday: { src: 'hkmaPh', read: '2026-12-25', md5: '0184b8534f66b46cefa76c97d9490bee', dated: '22 April 2013',
+                 quotes: { need: 'unexpected short-term needs', fees: 'all relevant fees and charges will continue to be deducted' } },
+    // Hong Kong, market: one insurer's two plans and another's form (md5 pinned). Examples, never a recommendation.
+    hkKeepWlp: { src: 'hsbcWlp', read: '2026-12-25', md5: '5d0aeb0454545b0de9b4eaaada0fcc18', edition: 'January 2018', graceDays: 30,
+                 quotes: { paidUp: 'Reduced Paid-up Insurance', extended: 'Extended Term Insurance', notice: 'by written notice to the Company to be received by the Company before the end of the Grace Period',
+                           term: 'your Policy may be continued as a term insurance for a certain period' } },
+    hkKeepWgip: { src: 'hsbcWgip', read: '2026-12-25', md5: '0a0770d8f79afd51e75d6dc452ae1260', form: 'WGIP-E-V02', graceDays: 30, reinstateYears: 1,
+                  quotes: { reduce: 'You may request to partially surrender this Policy by reducing the Sum insured', discretion: 'It will be at our sole discretion whether to accept any application for reinstatement of this Policy' } },
+    hkKeepChubb: { src: 'chubbIfs', read: '2026-12-25', md5: '02a3b676366696ca361af968908aa2c3', form: 'NB339A 01/25', noHolidayYears: 3,
+                   quotes: { not: 'Premium holiday is not allowed for first three policy years', value: 'the value of your ILAS policy may be significantly reduced' } },
+    // Alberta, official: the Act's own words. Read 2026-12-25 in the Internet Archive's copy of the King's Printer PDF (24 Oct 2026, md5
+    // pinned) because the King's Printer answered 503; days and years stay in abLapseRules (one owner).
+    abKeep: { src: 'abActKeep', read: '2026-12-25', md5: '2a065d09a54832511835fbd648aeb371', archived: 'https://web.archive.org/web/20261024010618id_/https://kings-printer.alberta.ca/documents/Acts/I03.pdf',
+              quotes: { options: 'of obtaining paid-up or extended insurance', effect: 'the contract is deemed to be in effect as if the premium had been paid at the time it was due',
+                        notIf: 'the cash surrender value has been paid or an option of taking paid-up or extended insurance has been exercised' } },
+    // Canada, market: step 10's Empire Life sample contract again (same pinned copy), its paid-up, grace and reinstatement provisions.
+    caKeep: { src: 'empireSol100', read: '2026-12-25', graceDays: 31, reinstateYears: 2, minPaidUp: 5000, example: [10, 15, 20],
+              quotes: { noEvidence: 'without any further evidence of insurability', none: 'no premiums will be due or payable' } },
+    caKeepCl: { src: 'clOffset', read: '2026-12-25',
+                quotes: { base: 'decrease your base coverage to lower your premium payments, but you may have to pay taxes', paidUp: 'You can request to change your policy to reduced paid-up', tax: 'your policy could lose its tax-exempt status' } },
+    caKeepFcac: { src: 'fcacLife', read: '2026-12-25', quote: 'Term insurance policies don’t include cash value' }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -577,6 +617,13 @@
   function yearlyGrowth(a, b, years) { return Math.round((Math.pow(b / a, 1 / years) - 1) * 10000) / 100; }
   // Borrowing the same amount at the start of every year, interest added once a year, nothing repaid: the balance after `years`.
   function borrowedPremiums(annual, ratePct, years) { var t = 0; for (var i = 0; i < years; i++) t = (t + annual) * (1 + ratePct / 100); return Math.round(t); }
+  // Step 18: stop paying at the end of policy year n and keep a paid-up policy — what cash a surrender would give, what cover stays,
+  // that cover per 100 of the original, cover kept per 1 of cash not taken, and the later premiums no longer due. From one block
+  // shaped like caCashValue; computed by OpenInsurance, nothing borrowed on the policy.
+  function keepCase(b, n) {
+    var cash = b.cv[n - 1], cover = b.paidUp[n - 1];
+    return { cash: cash, cover: cover, keptPct: per100(cover, b.sum, 2), perCash: cash ? Math.round(cover / cash * 100) / 100 : null, premiumsSaved: (b.premiums - n) * b.annual };
+  }
   function scaleMoves(r) { var m = { down: 0, up: 0, same: 0 }; for (var i = 1; i < r.length; i++) m[r[i] < r[i - 1] ? 'down' : r[i] > r[i - 1] ? 'up' : 'same']++; return m; }
   // Step 13: what a policyholder keeps under a "full up to X, then a share" rule, both computed by OpenInsurance from the block.
   // Proposed HK scheme (not law): 100% of the first `full`, `pct`% of the rest, never above `limit`.
@@ -1970,6 +2017,94 @@
           en: 'How many Canadian or Alberta families have an immediate financing arrangement, how much is owed, and how often a lender asks for more security or ends the policy. Searched 2026-12-25: no count was found from a regulator; the insurer’s and lenders’ pages read give terms and warnings, not outcomes. No Alberta guidance written for premium financing was found.',
           zh: '加拿大或者 Alberta 有幾多家庭做咗即時融資安排、總共欠幾多、貸款方幾常要求加抵押或者終止保單。2026-12-25 查過：搵唔到監管機構公布嘅數字；讀過嘅保險公司同貸款方網頁只有條款同警告，冇結果。亦搵唔到 Alberta 專為保費融資而寫嘅指引。' }
       ]
+    },
+    {
+      id: 'keeping-cover-when-money-is-tight', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('hsbcWlp'), src('hsbcWgip'), src('hkmaPh'), src('chubbIfs'), src('vhisTpl'), src('hkmaRepl'), src('iaLt'), src('abActKeep'), src('empireSol100'), src('clOffset'), src('fcacLife')],
+      en: {
+        title: 'Keeping cover when money is tight: what you can do before a policy lapses',
+        q: 'We may not manage the next premium. Is there anything between paying in full and losing the policy?',
+        gist: 'Usually, yes, if you ask in time. Depending on the policy you may be able to lower the cover and the premium, stop paying and keep a smaller policy, turn the value into cover for a set time, or pause premiums. If a payment is already missed there is a period of grace, and after a lapse there may be a way back. Less cover is still cover. Each option gives something up, and not every policy has every option. Ask the insurer in writing before a payment is missed. Education, never advice.',
+        body: [
+          'Before a payment is missed, any policy: ask whether the cover can be lowered, or an extra benefit dropped, to bring the premium down. You keep the policy, its start date and a smaller payout. You give up the part you cut, and getting it back later may mean new health questions.',
+          'Before a payment is missed, a policy with cash value: two older options may be written in it. Reduced paid-up means you stop paying and keep a smaller policy for the rest of its term. Extended term means the cover amount stays, but only for as long as the value can buy; if you outlive it, there is nothing left. Extra benefits attached to the policy usually end in both.',
+          'A policy with no cash value, such as most term and medical cover, has nothing inside it to pay with. Its choices are fewer: lower the cover, pay within the period of grace, or apply to have it back after a lapse.',
+          'A premium holiday pauses payments on some flexible or investment-linked plans. The charges keep coming out of the policy’s value while nothing goes in, so it suits a short gap. If the value runs down, the policy can end. An automatic premium loan also fills a gap, but it is a debt that grows (see the dissection on borrowing against a policy).',
+          'After a missed payment: the period of grace keeps life cover going for a short time, and an unpaid premium is normally taken from any payout. Medical cover may pay nothing until the premium is in. After a lapse, getting the policy back usually needs the missed premiums with interest and fresh proof of health, and someone whose health has changed may be refused.',
+          'Hong Kong: these options come from the policy, not from a general right we could find in a rule. Two plans from the same insurer can differ: one lists reduced paid-up and extended term, the other does not. Alberta: the law sets a minimum period of grace, a short window to pay and get the policy back, and a longer one in which the insurer must take it back if the health proof is good. That way back closes once you have taken the cash value or a paid-up or extended option.',
+          'What this means for you: write to the insurer before the premium date and ask for each option your policy has, in figures: the new cover, the new premium, how long it lasts, which benefits end, any charge or tax, and whether it can be undone. Do not cancel until you have the answers. Less cover is still cover, each option gives something up, and the family’s need decides which loss matters least. Education, never advice.'
+        ],
+        deeper: [
+          'Where paid-up and extended cover come from: in the nineteenth century a missed premium could wipe out years of payments. Elizur Wright, the insurance commissioner of Massachusetts, argued that the value built up belonged to the policyholder and pressed for a law that kept it working as cover. The options in today’s policies descend from that idea.',
+          'Paid-up and extended term are the same value cut in two shapes: a smaller amount for a long time, or the full amount for a short time. Neither is a gift. Which one leaves less of a gap depends on how long the family needs the money for.',
+          'Why early years are the hard ones: a policy that has built no value yet has nothing to turn into paid-up cover. That is when lowering the cover, or buying less at the start, matters most.',
+          'A warning from the replacement rules: regulators list paid-up and extended term conversions among the signs that a policy is being replaced. If someone suggests cutting this policy in order to buy a new one, that is a switch, with a switch’s costs, not a way of saving money.'
+        ]
+      },
+      zh: {
+        title: '手頭緊嗰陣點樣保住保障：保單斷之前可以做啲乜',
+        q: '下一期保費可能畀唔到。喺「照畀足」同「冇咗張單」之間，仲有冇其他選擇？',
+        gist: '通常有，但要趕得切問。視乎保單，你可能可以減保額兼減保費、停止供款而留低一張細啲嘅保單、將價值換成一段限定時間嘅保障，或者暫停供款。如果已經漏咗一期，有寬限期；斷咗之後，亦可能有路返轉頭。少啲保障都仍然係保障。每個選擇都要放棄啲嘢，亦唔係每張保單都有齊。漏供之前，用書面問保險公司。教育，唔係建議。',
+        body: [
+          '漏供之前，任何保單：問可唔可以減保額，或者取消附加保障，令保費降低。你保住張單、佢嘅生效日期同一筆細啲嘅賠償；放棄嘅係減咗嗰部分，將來想加返，可能要再答健康問題。',
+          '漏供之前，有現金價值嘅保單：合約可能寫明兩個老牌選擇。減額繳清：停止供款，保留一張細啲嘅保單直到原本年期完結。展期定期：保額唔變，但只保到價值買得起嘅一段時間；過咗嗰段時間仍然在生，就乜都冇。兩種做法，附加保障通常都會終止。',
+          '冇現金價值嘅保單，例如大部分定期壽險同醫療保險，入面冇錢可以用嚟頂。選擇少啲：減保額、喺寬限期內補交，或者斷咗之後申請復效。',
+          '保費假期係部分靈活計劃或者投資相連計劃可以暫停供款。但收費會繼續喺保單價值度扣，而冇新錢入去，所以只適合短期周轉。價值跌得太低，保單可以終止。自動墊繳保費亦可以頂一陣，但佢係一筆會滾大嘅債（見「用保單借錢」嗰篇）。',
+          '漏咗供款之後：寬限期內人壽保障會維持一段短時間，未交嘅保費通常喺賠償度扣。醫療保險可能要交咗保費先會賠。斷咗之後想攞返張單，通常要補交欠供連利息，再證明健康；健康變差咗嘅人可能會被拒絕。',
+          '香港：呢啲選擇嚟自保單合約，我哋搵唔到有規例寫明嘅一般權利。同一間保險公司兩個計劃都可以唔同：一個列明減額繳清同展期定期，另一個冇。Alberta：法例定咗最短寬限期、一段短時間可以補交攞返保單，同一段較長時間，只要健康證明過關，保險公司就必須恢復。但一旦攞咗現金價值，或者用咗減額繳清或展期選擇，呢條返轉頭嘅路就會關閉。',
+          '對你嘅意思：喺保費到期日之前寫信問保險公司，要佢逐個選擇用數字答：新保額、新保費、保幾耐、邊啲保障會終止、有冇收費或者稅、可唔可以還原。未有答案之前唔好取消。少啲保障都仍然係保障，每個選擇都要放棄啲嘢，邊種損失最輕，要睇屋企需要乜。教育，唔係建議。'
+        ],
+        deeper: [
+          '減額繳清同展期定期點嚟：十九世紀嗰陣，漏一期保費可以令多年供款化為烏有。美國麻省保險專員 Elizur Wright 主張累積落嚟嘅價值屬於保單持有人，推動立法令佢繼續用嚟提供保障。今日保單入面嘅選擇，就係由呢個諗法傳落嚟。',
+          '減額繳清同展期定期係同一筆價值嘅兩種切法：細啲但長，或者足額但短。兩樣都唔係送嘅。邊樣留低嘅缺口細啲，要睇屋企需要嗰筆錢幾耐。',
+          '點解頭幾年最難：保單仲未累積到價值，就冇嘢可以換成繳清保障。嗰陣減保額，或者一開始就買少啲，先至最重要。',
+          '轉保規則嘅提醒：監管機構將轉做減額繳清同展期定期列為轉保跡象。如果有人叫你縮細呢張單去買張新單，嗰個係轉保，有轉保嘅代價，唔係慳錢嘅方法。'
+        ]
+      },
+      figures: [
+        { label: 'market', src: 'hsbcWlp',
+          en: 'Hong Kong, HSBC Life’s WholeLife Protection Plan brochure (January 2018 edition; it may no longer be on sale): if a premium is missed and the policy has value, the owner may choose surrender, “Reduced Paid-up Insurance” or “Extended Term Insurance”, “by written notice to the Company to be received by the Company before the end of the Grace Period” of 30 days. With no choice made, an automatic premium loan pays the premium while the value is enough; when it is not, “your Policy may be continued as a term insurance for a certain period”, and all the supplementary benefits end. One plan from one insurer.',
+          zh: '香港，滙豐人壽 WholeLife Protection Plan 小冊子（2018 年 1 月版，可能已停售）：漏咗保費而保單有價值，持有人可以揀退保、減額繳清（“Reduced Paid-up Insurance”）或者展期定期（“Extended Term Insurance”），要喺 30 日寬限期完結前以書面通知送達（原文：“by written notice to the Company to be received by the Company before the end of the Grace Period”）。冇揀嘅話，價值夠就自動墊繳保費；唔夠，保單可能以定期壽險形式延續一段時間（“your Policy may be continued as a term insurance for a certain period”），所有附加保障終止。一間保險公司嘅一個計劃。' },
+        { label: 'market', src: 'hsbcWgip',
+          en: 'Hong Kong, the same insurer’s Wealth Goal plan (policy provisions WGIP-E-V02, 2026) has no paid-up or extended term option: its non-forfeiture section holds only surrender and an automatic premium loan. It does allow a smaller policy: “You may request to partially surrender this Policy by reducing the Sum insured”, within minimum amounts the insurer sets. The grace period is 30 days. After a lapse the owner may apply for reinstatement within 1 year, with proof of insurability and all overdue premiums and debts with interest, and “It will be at our sole discretion whether to accept any application for reinstatement of this Policy”. One plan from one insurer.',
+          zh: '香港，同一間保險公司嘅 Wealth Goal 計劃（保單條款 WGIP-E-V02，2026 年）冇減額繳清或者展期定期：條款嘅不能作廢部分只有退保同自動墊繳保費。但可以縮細保單，即係透過減保額部分退保（原文：“You may request to partially surrender this Policy by reducing the Sum insured”），要符合保險公司定嘅最低金額。寬限期 30 日。斷咗之後可以喺 1 年內申請復效，要證明仍然受保，補交所有欠供同欠款連利息，而批唔批由保險公司全權決定（“It will be at our sole discretion whether to accept any application for reinstatement of this Policy”）。一間保險公司嘅一個計劃。' },
+        { label: 'official', src: 'hkmaPh',
+          en: 'Hong Kong Monetary Authority, tips on investment-linked policies (22 April 2013): a premium holiday is a temporary suspension meant for “unexpected short-term needs”. During it “all relevant fees and charges will continue to be deducted”, so the policy’s value may fall a lot. If the value drops below a set level the owner generally has to start paying again, or the policy may be ended early, with the surrender charge if it is still in the lock-in period.',
+          zh: '香港金融管理局，投資相連保單提示（2013 年 4 月 22 日）：保費假期係暫時停供，用嚟應付突發嘅短期需要（原文：“unexpected short-term needs”）。期間所有相關收費會繼續扣（“all relevant fees and charges will continue to be deducted”），所以保單價值可以跌好多。價值跌穿指定水平，一般就要恢復供款，否則保單可能提早終止，仲喺鎖定期內就要畀退保收費。' },
+        { label: 'market', src: 'chubbIfs',
+          en: 'Hong Kong, Chubb Life’s Important Facts Statement for its Infinite regular-premium investment-linked plan (form NB339A 01/25): “Premium holiday is not allowed for first three policy years”. When one is taken, charges go on and “the value of your ILAS policy may be significantly reduced”; the policy establishment charge stays based on the original planned premium. One plan from one insurer.',
+          zh: '香港，安達人壽 Infinite 定期供款投資相連計劃嘅《重要資料聲明書》（表格 NB339A 01/25）：頭三個保單年度唔准放保費假期（原文：“Premium holiday is not allowed for first three policy years”）。放假期間照收費，保單價值可能大幅減少（“the value of your ILAS policy may be significantly reduced”）；保單設立費仍然按原本嘅計劃保費計。一間保險公司嘅一個計劃。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong medical cover, the government’s VHIS Standard Plan template: the grace period must be at least 30 days. “This Policy shall continue to be in effect during the grace period but no benefits shall be payable unless the premium is paid”. If the premium is still unpaid at the end, the policy ends from the date it was due. The template has no reinstatement clause, so ask the insurer what a late payer can do.',
+          zh: '香港醫療保險，政府自願醫保標準計劃範本：寬限期最少 30 日。寬限期內保單繼續有效，但未交保費就唔會賠（原文：“This Policy shall continue to be in effect during the grace period but no benefits shall be payable unless the premium is paid”）。寬限期完結仍未交，保單由到期日起終止。範本冇復效條款，遲咗交可以點做，要問保險公司。' },
+        { label: 'official', src: 'hkmaRepl',
+          en: 'Hong Kong Monetary Authority, circular to banks selling insurance, 20 October 2020, footnote 1: “conversion to reduced paid-up insurance” and “conversion to extended term insurance” are among the changes that can show an old policy is being replaced, next to lapse, policy loans, premium holidays and lower premiums. A bank selling a new policy has to look for them.',
+          zh: '香港金融管理局致賣保險嘅銀行通函，2020 年 10 月 20 日，註腳 1：轉做減額繳清（原文：“conversion to reduced paid-up insurance”）同轉做展期定期（“conversion to extended term insurance”），同斷供、保單貸款、保費假期、減保費並列，都係舊保單可能被轉走嘅跡象。銀行賣新保單時要留意。' },
+        { label: 'official', src: 'iaLt',
+          en: 'How many Hong Kong policies end instead of being kept smaller: 607,890 individual policies lapsed or were surrendered in 2024 (total by OpenInsurance from the Insurance Authority’s file “LT QR (Lapse)”). The same file has a column headed “Cash Value Options”, which it does not define: 4,234 participating policies, minus 4,186 other policies, 48 in all. A negative count means corrections are mixed in, so it cannot tell us how many families kept a paid-up or extended policy.',
+          zh: '香港有幾多保單係斷咗，而唔係縮細咗留低：2024 年有 607,890 張個人保單斷供或者退保（OpenInsurance 由保險業監管局檔案「LT QR (Lapse)」加總）。同一個檔案有一欄叫「Cash Value Options」，但冇解釋定義：分紅保單 4,234 張、其他保單負 4,186 張、合共 48 張。出現負數即係夾雜咗更正，所以講唔到有幾多家庭保留咗繳清或者展期保單。' },
+        { label: 'unverified',
+          en: 'How many Hong Kong families lower their cover, take paid-up or extended cover, pause premiums or get a lapsed policy back, and any Insurance Authority rule that obliges an insurer to offer these. Searched 2026-12-25: the Authority’s 2024 lapse file gives no usable count, its site refuses automated reading (HTTP 403), and the files it has on the banking regulator’s site that we read set no such duty.',
+          zh: '香港有幾多家庭減保額、轉做繳清或者展期、暫停供款，或者攞返斷咗嘅保單；同埋保險業監管局有冇規定保險公司一定要提供呢啲選擇。2026-12-25 查過：監管局 2024 年斷供檔案冇可用嘅數，佢嘅網站拒絕自動讀取（HTTP 403），而我哋喺銀行監管機構網站讀過嘅監管局檔案冇定呢個責任。' },
+        { label: 'official', src: 'abActKeep',
+          en: 'Alberta Insurance Act. A policy must set out its options, if any, including “of obtaining paid-up or extended insurance” (s. 643(2)(f)(iii)); the law does not say every policy must have them. The period of grace is at least 30 days (28 for an industrial contract), and if the person dies in it “the contract is deemed to be in effect as if the premium had been paid at the time it was due”, less the premium (s. 651(3)–(4)). After it, a further 30 days to pay and get the policy back while the person is alive (s. 658(2)): 60 days from the due date in all, with no health proof asked (computed by OpenInsurance, using the minimum grace). Then up to 2 years in which the insurer must reinstate if premiums and debts are paid with interest and the proof of health is satisfactory (s. 658(3)). Neither applies if “the cash surrender value has been paid or an option of taking paid-up or extended insurance has been exercised” (s. 658(4)). Group and creditor’s group insurance are outside s. 658.',
+          zh: 'Alberta《保險法》。保單要寫明有咩選擇（如有），包括取得繳清或者展期保險（原文：“of obtaining paid-up or extended insurance”，第 643(2)(f)(iii) 條）；法例冇話每張保單都一定要有。寬限期最少 30 日（industrial contract 係 28 日），期間身故，合約當作有效，好似準時交咗保費咁（“the contract is deemed to be in effect as if the premium had been paid at the time it was due”），再扣返保費（第 651(3)–(4) 條）。之後仲有 30 日，只要受保人在生，補交就攞得返保單（第 658(2) 條）：由到期日起計合共 60 日，唔使健康證明（OpenInsurance 計算，用最短寬限期）。再之後最多 2 年內，補交保費同欠款連利息，健康證明又令保險公司滿意，保險公司就必須恢復（第 658(3) 條）。如果已經攞咗現金退保價值，或者用咗繳清或展期選擇，兩條路都唔適用（“the cash surrender value has been paid or an option of taking paid-up or extended insurance has been exercised”，第 658(4) 條）。團體同債權人團體保險唔受第 658 條管。' },
+        { label: 'market', src: 'empireSol100',
+          en: 'What paid-up keeps, on step 10’s Empire Life sample contract (same pinned copy; C$500,000 paid on the second of two deaths, C$3,340 a year for 72 years). The paid-up option is taken “without any further evidence of insurability”, and afterwards “no premiums will be due or payable”. Stop after year 10: C$64,796 of cover stays, 12.96 of every 100, instead of C$10,550 in cash and no cover. After year 15: C$217,260 stays, 43.45 of every 100, instead of C$41,805. After year 20: C$312,432 stays, 62.49 of every 100, instead of C$71,500, and C$173,680 of later premiums are no longer due. After years 1 to 9 the paid-up value is C$0. Amounts are guaranteed in the contract, before any loan on the policy; the shares and premiums are computed by OpenInsurance. The insurer may refuse a paid-up amount under C$5,000. One company, one product.',
+          zh: '繳清保險留得住幾多，用第十步嘅 Empire Life 樣本合約睇（同一份固定副本；兩人之中第二位身故時賠 C$500,000，每年供 C$3,340，供 72 年）。轉做繳清唔使再證明受保條件（原文：“without any further evidence of insurability”），之後唔使再交保費（“no premiums will be due or payable”）。第 10 年後停供：留低 C$64,796 保障，即每 100 留 12.96，而唔係攞 C$10,550 現金兼冇晒保障。第 15 年後：留低 C$217,260，每 100 留 43.45，而唔係 C$41,805。第 20 年後：留低 C$312,432，每 100 留 62.49，而唔係 C$71,500，之後 C$173,680 保費唔使再交。第 1 至 9 年後，繳清價值係 C$0。金額係合約保證，未扣保單貸款；比例同保費由 OpenInsurance 計算。繳清金額低過 C$5,000，保險公司可以拒絕。一間公司、一個產品。' },
+        { label: 'market', src: 'empireSol100',
+          en: 'The same contract when a payment is missed: a grace period of 31 days with the cover running, then an automatic premium loan if there is cash value, and a lapse if there is none. After a lapse the owner can apply for reinstatement within 2 years, with all overdue premiums and debts plus interest and proof of good health that satisfies the insurer. In this sample there is no cash value until year 10, so before that a missed premium leads straight from grace to lapse.',
+          zh: '同一份合約，漏咗供款會點：31 日寬限期，期間保障照行；之後有現金價值就自動墊繳保費，冇就斷。斷咗之後可以喺 2 年內申請復效，要補交所有欠供同欠款連利息，健康證明亦要令保險公司滿意。呢個樣本去到第 10 年先有現金價值，所以之前漏供，寬限期一過就斷。' },
+        { label: 'market', src: 'clOffset',
+          en: 'Canada, an insurer’s own list for owners who must start paying again (Canada Life, participating whole life). You may be able to “decrease your base coverage to lower your premium payments, but you may have to pay taxes”. “You can request to change your policy to reduced paid-up”: no more base premiums and a smaller payout. Done too soon after buying, “your policy could lose its tax-exempt status”. One company.',
+          zh: '加拿大，一間保險公司畀要重新供款嘅客戶嘅選擇清單（Canada Life，分紅終身壽險）。你可能可以減基本保額嚟降低保費，但可能要交稅（原文：“decrease your base coverage to lower your premium payments, but you may have to pay taxes”）。可以申請轉做減額繳清（“You can request to change your policy to reduced paid-up”）：唔使再交基本保費，賠償減少。買咗冇耐就做，保單可能失去免稅地位（“your policy could lose its tax-exempt status”）。一間公司。' },
+        { label: 'official', src: 'fcacLife',
+          en: 'Canada, the Financial Consumer Agency: “Term insurance policies don’t include cash value”. So a term policy has nothing to turn into paid-up or extended cover; lowering the cover, the period of grace and reinstatement are what is left.',
+          zh: '加拿大金融消費者管理局：定期壽險冇現金價值（原文：“Term insurance policies don’t include cash value”）。所以定期保單冇嘢可以換成繳清或者展期保障；剩返減保額、寬限期同復效。' },
+        { label: 'unverified',
+          en: 'How many Canadian or Alberta families keep a smaller policy instead of losing it, and how many reinstatement requests are refused. Searched 2026-12-25: no count was found from a regulator, and the insurers’ documents read give terms, not outcomes. We did not read any insurer’s extended term table, so no length of time is given here for that option.',
+          zh: '加拿大或者 Alberta 有幾多家庭係縮細保單而唔係失去保單，同埋幾多復效申請被拒絕。2026-12-25 查過：搵唔到監管機構公布嘅數字，讀過嘅保險公司文件只有條款，冇結果。我哋冇讀到任何保險公司嘅展期定期年期表，所以呢度唔會寫嗰個選擇保到幾耐。' }
+      ]
     }
   ];
 
@@ -2061,8 +2196,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The twenty-one dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '二十一篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The twenty-two dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '二十二篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -2127,7 +2262,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    financeCase: financeCase, daysInterest: daysInterest, yearlyGrowth: yearlyGrowth, borrowedPremiums: borrowedPremiums,
+    financeCase: financeCase, daysInterest: daysInterest, yearlyGrowth: yearlyGrowth, borrowedPremiums: borrowedPremiums, keepCase: keepCase,
     REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves, replaceAt: replaceAt, loanBalance: loanBalance, loanYears: loanYears,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };

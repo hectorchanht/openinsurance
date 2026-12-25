@@ -38,8 +38,8 @@ ok(mut(d => { d.figures.push({ label: 'market', src: 'icb', en: 'a', zh: 'b' });
 ok(D.hostAllowed('https://www.vhis.gov.hk/x', 'official') && !D.hostAllowed('https://vhis.gov.hk.example/x', 'official') && !D.hostAllowed('https://www.bowtie.com.hk/x', 'official'), 'host allow-list match');
 
 // --- the shipped pack ------------------------------------------------------------
-const PACK = 21; // eight seed (step 1) + two real-data (step 5) + one (step 6) + one money-flows (step 7) + one on lapse (step 9) + one on what a lapse costs (step 10) + one on what comes back as claims (step 11) + one on where the rest goes (step 12) + one on if the insurer fails (step 13) + one on bonuses promised and paid (step 14) + one on switching policies (step 15) + one on borrowing against a policy (step 16) + one on premium financing (step 17); STATUS and the index heading say twenty-one
-ok(D.DISSECTIONS.length === PACK, 'pack has the twenty-one dissections (STATUS says twenty-one): ' + D.DISSECTIONS.length);
+const PACK = 22; // eight seed (step 1) + two real-data (step 5) + one (step 6) + one money-flows (step 7) + one on lapse (step 9) + one on what a lapse costs (step 10) + one on what comes back as claims (step 11) + one on where the rest goes (step 12) + one on if the insurer fails (step 13) + one on bonuses promised and paid (step 14) + one on switching policies (step 15) + one on borrowing against a policy (step 16) + one on premium financing (step 17) + one on keeping cover when money is tight (step 18); STATUS and the index heading say twenty-two
+ok(D.DISSECTIONS.length === PACK, 'pack has the twenty-two dissections (STATUS says twenty-two): ' + D.DISSECTIONS.length);
 D.DISSECTIONS.forEach(d => ok(D.dissectionProblems(d, NOW).length === 0, 'dissection ' + d.id + ' valid: ' + D.dissectionProblems(d, NOW).join('; ')));
 const ids = D.DISSECTIONS.map(d => d.id);
 ok(new Set(ids).size === ids.length, 'dissection ids unique');
@@ -754,6 +754,39 @@ global.DawnSpace = loadShared();
     && /保單上面再加一筆貸款/.test(zh) && /利率會變/.test(zh) && /要求加抵押/.test(zh) && /將保單退保/.test(zh) && /蝕錢/.test(zh) && /教育，唔係建議/.test(zh), 'step 17 caveats in ' + (i ? 'the closing point' : 'the gist') + ', EN + 繁中'));
 }
 
+// --- roadmap step 18: keeping cover when money is tight, one owner (REAL_DATA) --------------------------------
+{
+  const R = D.REAL_DATA, d = D.DISSECTIONS.find(x => x.id === 'keeping-cover-when-money-is-tight'), n = v => v.toLocaleString('en-US'), c$ = v => 'C$' + n(v);
+  ok(!!d && d.jur.join() === 'hk,ab' && d.checked === '2026-12-25' && D.live(NOW).includes(d), 'step 18 dissection keeping-cover-when-money-is-tight is published, Hong Kong + Alberta, checked 2026-12-25');
+  const fig = s => d.figures.filter(f => f.src === s), both = (f, xs) => !!f && xs.every(x => f.en.includes(x) && f.zh.includes(x)), quoted = (f, b) => both(f, Object.values(b.quotes));
+  const srcOf = id => d.sources.find(x => x.id === id), anySrc = id => D.DISSECTIONS.filter(x => x !== d).flatMap(x => x.sources).find(x => x.id === id);
+  const kinds = { hsbcWlp: 'market', hsbcWgip: 'market', hkmaPh: 'official', chubbIfs: 'market', vhisTpl: 'official', hkmaRepl: 'official', iaLt: 'official', abActKeep: 'official', empireSol100: 'market', clOffset: 'market', fcacLife: 'official' };
+  ok(Object.entries(kinds).every(([id, k]) => srcOf(id) && srcOf(id).kind === k && fig(id).length === (id === 'empireSol100' ? 2 : 1) && fig(id).every(f => f.label === k)) && d.sources.length === Object.keys(kinds).length, 'step 18 labels: law, regulators and the VHIS template official, insurers market; every source is cited');
+  ok(['vhisTpl', 'hkmaRepl', 'iaLt', 'empireSol100', 'fcacLife'].every(id => anySrc(id) && anySrc(id).url === srcOf(id).url) && srcOf('abActKeep').url === anySrc('abActLapse').url, 'step 18 reuses the earlier sources and the one Alberta Act PDF (same URLs, one owner in S)');
+  const W = R.hkKeepWlp, G = R.hkKeepWgip, C = R.hkKeepChubb, V = R.hkVhisGrace, H = R.hkHoliday, [w] = fig('hsbcWlp'), [g] = fig('hsbcWgip'), [cb] = fig('chubbIfs'), [vh] = fig('vhisTpl'), [ph] = fig('hkmaPh'), [rp] = fig('hkmaRepl'), [ia] = fig('iaLt');
+  ok(quoted(w, W) && both(w, [W.graceDays + ' ']) && w.en.includes(W.edition), 'step 18 HSBC WholeLife: paid-up, extended term, written notice and the fallback term cover == block');
+  ok(quoted(g, G) && both(g, [G.graceDays + ' ', G.reinstateYears + ' ', G.form]) && /has no paid-up or extended term option/.test(g.en) && /冇減額繳清或者展期定期/.test(g.zh), 'step 18 HSBC Wealth Goal: smaller sum insured, reinstatement at its discretion, and no paid-up option said plainly');
+  ok(quoted(cb, C) && cb.en.includes(C.form) && C.noHolidayYears === 3 && quoted(ph, H) && ph.en.includes(H.dated), 'step 18 premium holiday: Chubb’s limit and the HKMA’s warning == block');
+  ok(quoted(vh, V) && both(vh, [V.graceDays + ' ']) && /no reinstatement clause/.test(vh.en) && /冇復效條款/.test(vh.zh), 'step 18 VHIS template: grace days, no benefit until paid, no reinstatement clause');
+  ok(quoted(rp, R.hkKeepSign) && rp.en.includes(R.hkmaRepl.dated), 'step 18 HKMA footnote names both conversions as signs of replacement');
+  const O = R.hkCvo, L18 = R.hkLapse;
+  ok(O.par + O.other + O.linked === O.total && O.other < 0 && both(ia, [n(D.sum(L18.lapsed)), n(O.par), n(-O.other), ' ' + O.total + ' ', 'Cash Value Options', 'OpenInsurance']) && /cannot tell us/.test(ia.en) && /講唔到/.test(ia.zh), 'step 18 IA column adds up to the file’s total, holds a negative, and the copy refuses to use it as a count');
+  const A = R.abLapseRules, [ab] = fig('abActKeep');
+  ok(quoted(ab, R.abKeep) && both(ab, [A.graceDays + ' ', A.industrialGraceDays + ' ', (A.graceDays + A.reinstateDays) + ' ', A.reinstateYears + ' ', '658(4)', '651(3)', '643(2)(f)(iii)']), 'step 18 Alberta: days and years from abLapseRules, ' + (A.graceDays + A.reinstateDays) + ' days without health proof, and when the way back closes');
+  const cv = R.caCashValue, K = R.caKeep, [pu, gr] = fig('empireSol100'), k = K.example.map(y => D.keepCase(cv, y));
+  ok(cv.paidUp.length === cv.cv.length && cv.paidUp.every((v, i) => (v > 0) === (cv.cv[i] > 0) && v >= cv.cv[i] && v < cv.sum && (i === 0 || v >= cv.paidUp[i - 1])), 'step 18 paid-up column: same years as the cash values, 0 where there is no value, rising, never above the original cover');
+  ok(k[0].cash === 10550 && k[0].cover === 64796 && k[0].keptPct === 12.96 && k[1].keptPct === 43.45 && k[2].keptPct === 62.49 && k[2].premiumsSaved === 52 * 3340 && D.keepCase(cv, 1).perCash === null, 'step 18 keepCase arithmetic: ' + JSON.stringify(k));
+  ok(both(pu, k.flatMap(x => [c$(x.cash), c$(x.cover), String(x.keptPct)]).concat([c$(cv.sum), c$(cv.annual), ' ' + cv.premiums + ' ', c$(k[2].premiumsSaved), c$(K.minPaidUp), 'C$0', 'OpenInsurance'], Object.values(K.quotes))), 'step 18 paid-up text == keepCase on the block');
+  ok(both(gr, [K.graceDays + ' ', K.reinstateYears + ' ']) && gr.en.includes('until year ' + (cv.cv.findIndex(v => v > 0) + 1)) && gr.zh.includes('第 ' + (cv.cv.findIndex(v => v > 0) + 1) + ' 年'), 'step 18 missed payment on the sample contract: grace, reinstatement and the first year with value == block');
+  const [cl] = fig('clOffset'), [fc] = fig('fcacLife');
+  ok(quoted(cl, R.caKeepCl) && both(fc, [R.caKeepFcac.quote]), 'step 18 Canada Life and FCAC words == block');
+  const u = d.figures.filter(f => f.label === 'unverified');
+  ok(u.length === 2 && u.every(f => !/\d+%|HK\$|C\$|US\$/.test(f.en + f.zh) && /Searched 2026-12-25/.test(f.en) && /2026-12-25 查過/.test(f.zh)), 'step 18 says plainly, without a number, what is unpublished in both places');
+  // the caveats in every copy: gist and the closing point, EN + 繁中
+  [[d.en.gist, d.zh.gist], [d.en.body[d.en.body.length - 1], d.zh.body[d.zh.body.length - 1]]].forEach(([en, zh], i) => ok(/less cover is still cover/i.test(en) && /each option gives something up/i.test(en) && /(Ask the insurer in writing before a payment is missed|write to the insurer before the premium date)/.test(en) && /Education, never advice/.test(en)
+    && /少啲保障都仍然係保障/.test(zh) && /每個選擇都要放棄啲嘢/.test(zh) && /(漏供之前，用書面問保險公司|保費到期日之前寫信問保險公司)/.test(zh) && /教育，唔係建議/.test(zh), 'step 18 caveats in ' + (i ? 'the closing point' : 'the gist') + ', EN + 繁中'));
+}
+
 // --- the Space (roadmap step 2) ---------------------------------------------------------
 const SP = require('./space.js');
 const spSrc = fs.readFileSync(path.join(__dirname, 'space.js'), 'utf8');
@@ -899,11 +932,11 @@ const lMatch = /const L=(\{.*?\});function setLang/s.exec(page);
 ok(!!lMatch, 'i18n block found');
 const L = lMatch ? JSON.parse(lMatch[1]) : {};
 ok(Object.values(L).every(v => Array.isArray(v) && v.length === 2 && v[0] && v[1]), 'every i18n key has EN and 繁中');
-ok(/twenty-one dissections/.test(L.k7[0]) && /二十一篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The twenty-one dissections') && D.renderHTML('zh', NOW).includes('二十一篇拆解'), 'STATUS pill and the index heading match the shipped pack (twenty-one)');
+ok(/twenty-two dissections/.test(L.k7[0]) && /二十二篇拆解/.test(L.k7[1]) && D.DISSECTIONS.length === PACK && D.renderHTML('en', NOW).includes('The twenty-two dissections') && D.renderHTML('zh', NOW).includes('二十二篇拆解'), 'STATUS pill and the index heading match the shipped pack (twenty-two)');
 // design lint T15 (text wall): the first screen opens with a TL;DR right under the title, ahead of the founder's promise and the STATUS pill
 ok(/<h1 data-i="k5"><\/h1><p class="tldr" data-tldr><b data-i="k21"><\/b> <span data-i="k20"><\/span><\/p><p class="promise"/.test(page) && /\.hero \.tldr\{/.test(page), 'hero: a .tldr / [data-tldr] line sits directly under the h1, before the promise');
 ok(L.k21 && L.k21[0] === 'TL;DR' && L.k21[1] === '重點' && L.k20 && /sells no insurance and takes no commission/.test(L.k20[0]) && /唔賣保險、唔收佣金/.test(L.k20[1]) && L.k20.every(x => x.length <= 220 && !/%|HK\$|US\$|C\$/.test(x)), 'TL;DR (k20/k21): labelled TL;DR / 重點, says no insurance sold and no commission, EN + 繁中, short and number-free');
-ok(L.k14[0] === 'The twenty-one dissections' && L.k14[1] === '二十一篇拆解', 'the section heading (k14) says twenty-one, like the pack');
+ok(L.k14[0] === 'The twenty-two dissections' && L.k14[1] === '二十二篇拆解', 'the section heading (k14) says twenty-two, like the pack');
 ok(/step 1 done \(2026-12-06\)/.test(L.k13[0]) && /第一步已完成/.test(L.k13[1]), 'STATUS body records step 1 done');
 ok(!/first release in preparation/.test(page) && !/No features are live yet/.test(page), 'STATUS no longer claims nothing is live');
 ok(/Done 2026-12-06/.test(page), 'ROADMAP marks step 1 done');
@@ -945,7 +978,8 @@ ok(/<div class="n">Step 14<\/div><h3>Bonuses promised and paid<\/h3><p>[^<]*<a h
 ok(/<div class="n">Step 15<\/div><h3>Switching policies<\/h3><p>[^<]*<a href="#d-switching-policies">Done 2026-12-10/.test(page) && D.renderHTML('en', NOW).includes('id="d-switching-policies"'), 'ROADMAP marks step 15 done and links the switching-policies dissection that renders');
 ok(/<div class="n">Step 16<\/div><h3>Borrowing against a policy<\/h3><p>[^<]*<a href="#d-borrowing-against-a-policy">Done 2026-12-10/.test(page) && D.renderHTML('en', NOW).includes('id="d-borrowing-against-a-policy"'), 'ROADMAP marks step 16 done and links the borrowing-against-a-policy dissection that renders');
 ok(/<div class="n">Step 17<\/div><h3>Premium financing<\/h3><p>[^<]*<a href="#d-premium-financing">Done 2026-12-25/.test(page) && D.renderHTML('en', NOW).includes('id="d-premium-financing"'), 'ROADMAP marks step 17 done and links the premium-financing dissection that renders');
-ok(/<div class="n">Step 18<\/div><h3>Keeping cover when money is tight<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 18 (keeping cover when money is tight) as the one next step');
+ok(/<div class="n">Step 18<\/div><h3>Keeping cover when money is tight<\/h3><p>[^<]*<a href="#d-keeping-cover-when-money-is-tight">Done 2026-12-25/.test(page) && D.renderHTML('en', NOW).includes('id="d-keeping-cover-when-money-is-tight"'), 'ROADMAP marks step 18 done and links the keeping-cover dissection that renders');
+ok(/<div class="n">Step 19<\/div><h3>Finding and claiming a policy after a death<\/h3><p>Next:/.test(page) && (page.match(/<p>Next:/g) || []).length === 1, 'ROADMAP names step 19 (finding and claiming a policy after a death) as the one next step');
 ok(/Roadmap step 8 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第八步已完成（2026-12-08）/.test(L.k13[1]) && /step 9, lapse in real data|step 9 done/.test(L.k13[0]) && !/Next: step 8/.test(L.k13[0]), 'STATUS records step 8 done');
 ok(/Roadmap step 9 done \(2026-12-08\)/.test(L.k13[0]) && /路線圖第九步已完成（2026-12-08）/.test(L.k13[1]) && /step 10, what a lapse costs|step 10 done/.test(L.k13[0]) && !/Next: step 9/.test(L.k13[0]), 'STATUS records step 9 done');
 ok(/Roadmap step 10 done \(2026-12-09\)/.test(L.k13[0]) && /路線圖第十步已完成（2026-12-09）/.test(L.k13[1]) && !/Next: step 10/.test(L.k13[0]) && !/下一步：第十步/.test(L.k13[1]), 'STATUS records step 10 done');
@@ -955,7 +989,9 @@ ok(/Roadmap step 13 done \(2026-12-09\)/.test(L.k13[0]) && /路線圖第十三�
 ok(/Roadmap step 14 done \(2026-12-10\)/.test(L.k13[0]) && /路線圖第十四步已完成（2026-12-10）/.test(L.k13[1]) && !/Next: step 14/.test(L.k13[0]) && !/下一步：第十四步/.test(L.k13[1]) && /Past fulfilment is not a promise/.test(L.k13[0]) && /以往嘅實現率唔係承諾/.test(L.k13[1]), 'STATUS records step 14 done (past fulfilment is not a promise)');
 ok(/Roadmap step 15 done \(2026-12-10\)/.test(L.k13[0]) && /路線圖第十五步已完成（2026-12-10）/.test(L.k13[1]) && !/Next: step 15/.test(L.k13[0]) && !/下一步：第十五步/.test(L.k13[1]) && /Switching is sometimes right; the costs are real and front-loaded/.test(L.k13[0]) && /轉保有時係啱嘅；但代價係真嘅，而且集中喺開頭/.test(L.k13[1]), 'STATUS records step 15 done (switching is sometimes right; costs real and front-loaded)');
 ok(/Roadmap step 16 done \(2026-12-10\)/.test(L.k13[0]) && /路線圖第十六步已完成（2026-12-10）/.test(L.k13[1]) && !/Next: step 16/.test(L.k13[0]) && !/下一步：第十六步/.test(L.k13[1]) && /A policy loan is a loan: the interest compounds, and it can end the policy and the cover/.test(L.k13[0]) && /保單貸款係一筆貸款：利息利疊利，可以令保單同保障一齊終止/.test(L.k13[1]), 'STATUS records step 16 done (a policy loan is a loan; it compounds; it can end the cover)');
-ok(/Roadmap step 17 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第十七步已完成（2026-12-25）/.test(L.k13[1]) && /Next: step 18, keeping cover when money is tight/.test(L.k13[0]) && /下一步：第十八步，手頭緊嗰陣點樣保住保障/.test(L.k13[1]) && !/Next: step 17/.test(L.k13[0]) && !/下一步：第十七步/.test(L.k13[1]) && /It is a loan on top of a policy: rates move/.test(L.k13[0]) && /呢個係保單上面再加一筆貸款：利率會變/.test(L.k13[1]), 'STATUS records step 17 done (a loan on top of a policy) and names step 18');
+ok(/Roadmap step 17 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第十七步已完成（2026-12-25）/.test(L.k13[1]) && !/Next: step 17/.test(L.k13[0]) && !/下一步：第十七步/.test(L.k13[1]) && /It is a loan on top of a policy: rates move/.test(L.k13[0]) && /呢個係保單上面再加一筆貸款：利率會變/.test(L.k13[1]), 'STATUS records step 17 done (a loan on top of a policy)');
+ok(/Roadmap step 18 done \(2026-12-25\)/.test(L.k13[0]) && /路線圖第十八步已完成（2026-12-25）/.test(L.k13[1]) && /Next: step 19, finding and claiming a policy after a death/.test(L.k13[0]) && /下一步：第十九步，有人過身之後點樣搵保單同索償/.test(L.k13[1]) && !/Next: step 18/.test(L.k13[0]) && !/下一步：第十八步/.test(L.k13[1]) && /Less cover is still cover, each option gives something up/.test(L.k13[0]) && /少啲保障都仍然係保障，每個選擇都要放棄啲嘢/.test(L.k13[1]), 'STATUS records step 18 done (less cover is still cover) and names step 19');
+ok(/keeping cover when money is tight/.test(L.k7[0]) && /手頭緊點樣保住保障/.test(L.k7[1]), 'STATUS headline (k7) names keeping cover when money is tight, EN + 繁中');
 ok(/premium financing/.test(L.k7[0]) && /保費融資/.test(L.k7[1]), 'STATUS headline (k7) names premium financing, EN + 繁中');
 ok(/borrowing against a policy/.test(L.k7[0]) && /用保單借錢/.test(L.k7[1]), 'STATUS headline (k7) names borrowing against a policy, EN + 繁中');
 ok(/switching policies/.test(L.k7[0]) && /轉保代價/.test(L.k7[1]), 'STATUS headline (k7) names switching policies, EN + 繁中');
@@ -966,7 +1002,7 @@ ok(/what comes back as claims/.test(L.k7[0]) && /索償攞返幾多/.test(L.k7[1
 ok(/what a lapse costs/.test(L.k7[0]) && /斷供代價/.test(L.k7[1]), 'STATUS headline (k7) names what a lapse costs, EN + 繁中');
 ok(/lapse tables/.test(L.k7[0]) && /斷供數據表/.test(L.k7[1]), 'STATUS headline (k7) names the lapse tables, EN + 繁中');
 ok(/what commission costs in total/.test(L.k7[0]) && /佣金總共幾多錢/.test(L.k7[1]), 'STATUS headline (k7) names the commission totals, EN + 繁中');
-{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /step 9 \(lapse in real data\) is done/.test(rm) && /step 10 \(what a lapse costs\) is done/.test(rm) && /step 11 \(what comes back as claims\) is done/.test(rm) && /step 12 \(where the rest goes\) is done/.test(rm) && /step 13 \(if the insurer fails\) is done/.test(rm) && /step 14 \(bonuses promised and paid\) is done/.test(rm) && /step 15 \(switching policies\) is done/.test(rm) && /step 16 \(borrowing against a policy\) is done/.test(rm) && /step 17 \(premium financing\) is done/.test(rm) && /next is step 18/.test(rm) && !/next is step 17/.test(rm), 'README Status line matches STATUS (step 17 done, step 18 next)'); }
+{ const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 8 \(money flows, part 2\) is done/.test(rm) && /step 9 \(lapse in real data\) is done/.test(rm) && /step 10 \(what a lapse costs\) is done/.test(rm) && /step 11 \(what comes back as claims\) is done/.test(rm) && /step 12 \(where the rest goes\) is done/.test(rm) && /step 13 \(if the insurer fails\) is done/.test(rm) && /step 14 \(bonuses promised and paid\) is done/.test(rm) && /step 15 \(switching policies\) is done/.test(rm) && /step 16 \(borrowing against a policy\) is done/.test(rm) && /step 17 \(premium financing\) is done/.test(rm) && /step 18 \(keeping cover when money is tight\) is done/.test(rm) && /next is step 19/.test(rm) && !/next is step 18/.test(rm), 'README Status line matches STATUS (step 18 done, step 19 next)'); }
 ok(/step 6 done \(2026-12-07\)/.test(L.k13[0]) && /第六步已完成/.test(L.k13[1]) && /step 7 done \(2026-12-08\)/.test(L.k13[0]) && /第七步已完成（2026-12-08）/.test(L.k13[1]) && /step 8, money flows part 2/.test(L.k13[0]) && /第八步，錢點流第二部分/.test(L.k13[1]) && !/Next: step 7/.test(L.k13[0]), 'STATUS records step 7 done and names step 8');
 { const rm = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8'); ok(/step 6 \(real data, part 2\) is done/.test(rm) && /step 7 \(money flows\) is done/.test(rm), 'README Status line matches STATUS (step 7 done)'); }
 ok(/step 4 \(the teaching calculator\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')) && /step 5 \(real data\) is done/.test(fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8')), 'README Status line matches STATUS (step 5 done)');
@@ -1078,14 +1114,14 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
     return { els, texts, mounts, replaced, calcs, doc: ctx.document };
   };
   const en = boot('', '', {});
-  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The twenty-one dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
+  ok(en.doc.documentElement.lang === 'en' && en.texts[0].textContent === 'The twenty-two dissections' && en.texts[1].textContent === 'keep', 'page boots in English; unknown i18n keys are left alone');
   ok(en.els['b-en'].attrs['aria-pressed'] === 'true' && en.els['b-zh'].attrs['aria-pressed'] === 'false', 'language buttons report aria-pressed');
   ok(en.els.dx.innerHTML === D.renderHTML('en', NOW), 'page renders the pack into #dx');
   ok(en.mounts.length === 1 && en.mounts[0].l === 'en' && en.mounts[0].rows.length === PACK && en.mounts[0].rows[0].title === D.live(NOW)[0].en.title && Object.keys(en.mounts[0].rows[0]).join() === 'id,title', 'Space mounts with id + title rows from the live pack');
   ok(en.replaced.length === 0, 'boot does not rewrite the URL');
   ok(en.calcs.length === 1 && en.calcs[0].node === en.els.calc && en.calcs[0].spNode === en.els.sp && en.calcs[0].l === 'en' && en.calcs[0].deps.D === D && en.calcs[0].deps.SP === en.calcs[0].deps.SP && en.calcs[0].deps.SP.mount, 'page mounts the calculator into #calc, reading #sp, with the pack\'s method');
   const zh = boot('?lang=zh', '#d-term-vs-whole', {});
-  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '二十一篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
+  ok(zh.doc.documentElement.lang === 'zh-Hant' && zh.texts[0].textContent === '二十二篇拆解' && zh.mounts[0].l === 'zh' && zh.mounts[0].rows[0].title === D.live(NOW)[0].zh.title, '?lang=zh boots in 繁中 (pack, Space, html lang)');
   ok(zh.els['d-term-vs-whole'].scrolled, '#d-<id> deep link scrolls into view');
   ok(zh.els['d-term-vs-whole'].more.open && !en.els['d-term-vs-whole'].more.open, '#d-<id> deep link opens that card\'s full text (T17: closed by default)');
   ok(boot('?lang=fr', '', {}).doc.documentElement.lang === 'en', 'unknown ?lang= falls back to English');
@@ -1559,6 +1595,19 @@ async function live() {
     const eb = got.eqbCsv ? got.eqbCsv.toString('utf8') : ''; ok(Object.values(R.caPfEqb.quotes).every(q => eb.includes(q)), 'live Equitable Bank page still closes insurance lending to new applicants and says rates can change');
     const it = await justice(S17('itaIns'));
     ok((it.st === 200 || it.st === 403) && Object.values(R.caPfTax.quotes).every(q => it.body.includes(q)), 'live Justice Canada XML ' + it.act + ' (current to ' + it.current + ', page ' + it.st + ') still holds ITA s. 20(1)(e.2) as quoted');
+  }
+  // step 18: keeping cover when money is tight. The Hong Kong PDFs and the Internet Archive's copy of the Alberta Act (read while the
+  // King's Printer answered 503) pinned by md5; Canada Life's and the FCAC's pages re-read for the quoted words (canada.ca through
+  // plain curl: it resets Node and any curl that calls itself Mozilla, 2026-12-25).
+  {
+    const R = D.REAL_DATA, S18 = id => D.DISSECTIONS.find(x => x.id === 'keeping-cover-when-money-is-tight').sources.find(x => x.id === id).url;
+    const curl18 = (u, ua) => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(ua ? ['-A', ua] : []), '--retry', '2', '-m', '90', u], { encoding: 'buffer', maxBuffer: 32e6 }, (e, out) => res(e ? null : out)));
+    const text18 = b => b ? b.toString('utf8').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#0?39;|&rsquo;|&#8217;|’/g, "'").replace(/\s+/g, ' ') : '';
+    const pins = [['hsbcWlp', S18('hsbcWlp'), R.hkKeepWlp.md5], ['hsbcWgip', S18('hsbcWgip'), R.hkKeepWgip.md5], ['chubbIfs', S18('chubbIfs'), R.hkKeepChubb.md5], ['hkmaPh', S18('hkmaPh'), R.hkHoliday.md5], ['vhisTpl', S18('vhisTpl'), R.hkVhisGrace.md5], ['abActKeep (archived copy)', R.abKeep.archived, R.abKeep.md5]];
+    const [bufs, cl, fc] = await Promise.all([Promise.all(pins.map(p => curl18(p[1], 'Mozilla/5.0'))), curl18(S18('clOffset'), 'Mozilla/5.0'), curl18(S18('fcacLife'))]);
+    pins.forEach(([id, , want], i) => ok(!!bufs[i] && md5(bufs[i]) === want, 'live step-18 source ' + id + ' is the copy read 2026-12-25 (md5 ' + (bufs[i] && md5(bufs[i])) + ')'));
+    ok(Object.values(R.caKeepCl.quotes).every(q => text18(cl).includes(q)), 'live Canada Life page still lists a lower base coverage and reduced paid-up, with the tax warnings');
+    ok(text18(fc).includes(R.caKeepFcac.quote.replace(/’/g, "'")), 'live FCAC page still says term policies have no cash value');
   }
   // bridges: the sibling anchors the Space links to must exist on the live sibling sites
   const get = async u => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' }); if (r.ok) return await r.text(); } catch (e) {} } return ''; };
