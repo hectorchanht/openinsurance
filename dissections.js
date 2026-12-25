@@ -42,7 +42,7 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
                'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca']
@@ -327,6 +327,17 @@
     abActIll: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 652, 653 (life), 719, 720, 722 (accident and sickness): what must be disclosed, the two years, pre-existing conditions' },
     gnda: { url: 'https://laws-lois.justice.gc.ca/eng/acts/G-2.5/FullText.html', kind: 'official', title: 'Genetic Non-Discrimination Act (Canada), SC 2017 c 3 — ss. 2 to 7' },
     pmGi: { url: 'https://www.policyme.com/guaranteed-issue-life-insurance', kind: 'market', title: 'PolicyMe (Canada) — Guaranteed issue life insurance (page, read 2026-12-25)' },
+    // step 31: when a claim is refused
+    hkfiCode: { url: 'https://files.hkfi.org.hk/codes%20%26%20best%20practices/e_abt_code_2018.pdf', kind: 'official', title: 'The Hong Kong Federation of Insurers — The Code of Conduct for Insurers, clauses 24, 29, 48 and 49 (PDF; the industry stating its own rules; its page says “subject to update”)' },
+    icbPower: { url: 'https://www.icb.org.hk/en/power_complaints_panel.html', kind: 'official', title: 'Insurance Complaints Bureau (Hong Kong) — Power of the Complaints Panel (page, read 2026-12-25)' },
+    hkSct:    { url: 'https://www.judiciary.hk/en/court_services_facilities/sc.html', kind: 'official', title: 'Hong Kong Judiciary — Small Claims Tribunal: before you start a claim (page, read 2026-12-25)' },
+    hkDc:     { url: 'https://www.judiciary.hk/en/court_services_facilities/dc.html', kind: 'official', title: 'Hong Kong Judiciary — The District Court: civil jurisdiction (page, read 2026-12-25)' },
+    abInsComp: { url: 'https://www.alberta.ca/insurance-consumer-complaints', kind: 'official', title: 'Government of Alberta — Insurance consumer complaints (page, read 2026-12-25)' },
+    abFprDeny: { url: 'https://kings-printer.alberta.ca/documents/Regs/2001_128.pdf', kind: 'official', title: 'Alberta Fair Practices Regulation, AR 128/2001 (King’s Printer; consolidated to AR 56/2026, current as of 25 Mar 2026) — s. 5.3: notice of limitation period; s. 5.5: membership of an ombudservice' },
+    abActDeny: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 677, 708: limitation of actions; ss. 671, 735: a group member’s own right to enforce; s. 705: statutory conditions 5 and 8' },
+    olhiProc: { url: 'https://olhi-oap.ca/en/complaints/our-process/', kind: 'official', title: 'OLHI (Canada) — Our process (page, read 2026-12-25)' },
+    olhiFaq:  { url: 'https://olhi-oap.ca/en/complaints/frenquently-asked-questions/', kind: 'official', title: 'OLHI (Canada) — Frequently asked questions (page, read 2026-12-25)' },
+    abCourt:  { url: 'https://albertacourts.ca/cj/areas-of-law/civil/claims/before-you-sue', kind: 'official', title: 'Alberta Court of Justice — Civil claims: Before You Sue (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1043,7 +1054,27 @@
     abIllAct: { src: 'abActIll', read: '2026-12-25', years: 2, quotes: { tell: 'every fact within the applicant’s or person’s knowledge that is material to the insurance', group: 'evidence of insurability specifically requested by the insurer', told: 'if the disease or physical condition was disclosed in the application for the contract' } },
     caIllGene: { src: 'gnda', read: '2026-12-25', act: 'G-2.5', fine: 1000000, jail: 5, quotes: { ask: 'to disclose the results of a genetic test', refuse: 'has refused to undergo a genetic test' } },
     abIllDrug: { src: 'abNonGroup', read: '2026-12-25', quotes: { pre: 'cover pre-existing health conditions' } },
-    caIllPm: { src: 'pmGi', read: '2026-12-25', min: 5000, max: 100000, maxOver70: 50000, waitYears: 2, quotes: { ask: 'No health questions or medical exams needed to be approved', early: 'will generally return the premiums paid', price: 'usually more expensive per dollar of coverage' } }
+    caIllPm: { src: 'pmGi', read: '2026-12-25', min: 5000, max: 100000, maxOver70: 50000, waitYears: 2, quotes: { ask: 'No health questions or medical exams needed to be approved', early: 'will generally return the premiums paid', price: 'usually more expensive per dollar of coverage' } },
+    // ---- step 31: when a claim is refused (read 2026-12-25) ----
+    // Pins with another owner: the VHIS template's in `hkVhisGrace`, the Alberta Act's in `abKeep`, AR 128/2001's in `abPfLaw`. Complaint counts stay
+    // in `icb` / `olhi`, the six years of Cap. 347 in `hkClaimLaw`, the two and six years after a death in `abClaim`.
+    hkDenyCode: { src: 'hkfiCode', read: '2026-12-25', md5: '58aaf9d8dbdf360a39f33c1aea9a75bc', clauses: [24, 29, 48],
+                  quotes: { grounds: 'advise the claimant of the grounds, in general terms at least, for this rejection', writing: 'advised in writing of the outcome of the complaint', known: 'could not reasonably have been expected to disclose' } },
+    hkDenyIcb: { src: 'icb', read: '2026-12-25', limit: 1500000, months: 6, takes: [4, 6],
+                 quotes: { final: 'complaints which the insurer has made its final decision', court: 'subject to or have completed legal proceedings or arbitration' } },
+    hkDenyPanel: { src: 'icbPower', read: '2026-12-25', quotes: { beyond: 'to look beyond the strict interpretation of policy terms' } },
+    hkDenyBind: { src: 'icbAr', read: '2026-12-25', quotes: { bind: 'Its decisions are binding on ICB Member Insurers only', rights: 'Complainants retain full legal rights' } },
+    hkDenyVhis: { src: 'vhisTpl', read: '2026-12-25', claimDays: 90, suitDays: 60, quotes: { adr: 'may (but is not obliged to) be referred to any form of alternative dispute resolution' } },
+    hkDenySct: { src: 'hkSct', read: '2026-12-25', limit: 75000, quotes: { lawyer: 'No legal representation is allowed', costs: 'will not be recoverable even if you win the case' } },
+    hkDenyDc: { src: 'hkDc', read: '2026-12-25', over: 75000, upToM: 3 },
+    abDenyRoute: { src: 'abInsComp', read: '2026-12-25', quotes: { officer: 'all insurers are required to have an ombudsperson', settle: 'do not formally arbitrate or settle claims', order: 'do not have the ability to order settlement of a claim' } },
+    abDenyNotice: { src: 'abFprDeny', read: '2026-12-25', deniedDays: 5, openDays: 60, quotes: { denied: 'within 5 business days from the date the claimant’s claim is denied', extend: 'order that the applicable limitation period be extended' } },
+    abDenyAct: { src: 'abActDeny', read: '2026-12-25', years: 2, proofDays: 90, lateYears: 1, payDays: 60,
+                 quotes: { first: 'knew or ought to have known of the first instance of the loss or occurrence', next: '2 years after the date the next payment would have been payable', own: 'in his or her own name, enforce a right' } },
+    caDenyOlhi: { src: 'olhiProc', read: '2026-12-25', days: 120, officerDays: 45, quotes: { letter: 'You must have a final position letter from your insurer', aso: 'only administers on behalf of the employer' } },
+    caDenyFaq: { src: 'olhiFaq', read: '2026-12-25', quotes: { bind: 'Our settlement recommendations are voluntary', clock: 'sign an agreement suspending the limitation period while OLHI reviews your complaint' } },
+    caDenyAccept: { src: 'olhiAr', read: '2026-12-25', quotes: { always: 'Insurers have always accepted SAO recommendations' } },
+    abDenyCourt: { src: 'abCourt', read: '2026-12-25', limit: 100000, feeStep: 7500, fees: [100, 200], quotes: { one: 'generally the time limit is one year' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -3846,6 +3877,110 @@
           en: 'Alberta: how many people are refused life, disability or health cover because of an illness, and how many policies are undone for something left off the form. No official count found. Searched 2026-12-25.',
           zh: 'Alberta：有幾多人因為有病買唔到人壽、傷殘或者健康保險，又有幾多保單因為張表漏咗嘢而俾人撤銷。搵唔到官方統計。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-a-claim-is-refused', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('hkfiCode'), src('icb'), src('icbPower'), src('icbAr'), src('vhisTpl'), src('hkSct'), src('hkDc'), src('hkCap347'), src('abInsComp'), src('abFprDeny'), src('abActDeny'), src('abActClaim'), src('olhiProc'), src('olhiFaq'), src('olhiAr'), src('abCourt')],
+      en: {
+        title: 'When a claim is refused',
+        q: 'The insurer has said no. Who can look at it again, what does it cost, and how long does the family have?',
+        gist: 'A refusal is not the last word. Ask for the reason in writing, and write down the deadline the same day. Then go in order: the insurer’s own complaint officer, the free complaint body, and a court if you must. The time limit for court can keep running while you complain. Amounts change. Education, never advice; for a legal question, ask a lawyer.',
+        body: [
+          'A refusal is not the last word. It is one company’s reading of one contract. Someone else can read it again, and in both places the first two readings are free: the insurer’s own complaint officer, then an outside complaint body.',
+          'Start with paper. Ask for the reason in writing, and ask which clause of the policy it rests on. Keep the letter and its envelope or email, because the date matters. Then put the clause beside what happened. If the reason is a missing document, send it. If it is a medical word, ask your doctor to answer that exact word in a letter.',
+          'Next, complain to the insurer and ask for its final decision in writing. This step can feel pointless, but it opens the next door: the complaint body in each place will not start without that final letter.',
+          'Then the free complaint body. In Hong Kong it can order a member insurer to pay, and you may still go to court if you disagree. In Canada it can only recommend. Neither takes a case that is already in court, so think about the order before you file anything. In Hong Kong it does not take group policies from work.',
+          'Watch two clocks, not one. The complaint body has its own deadline or can turn away an old case. The court has a separate one, set by law, and it may have started before the refusal. In Alberta the insurer must tell most people in writing what that limit is. Small claims courts exist in both places for smaller sums.',
+          'What this means for you: ask for the reason in writing, and write down the deadline the same day. Keep one folder with the policy, the application form, the claim form, the letters and a note of every call. Use the free steps first, but do not let the court’s time limit pass while you wait. Amounts change, so check the official page. Education, never advice; for a legal question, ask a lawyer.'
+        ],
+        deeper: [
+          'William Felstiner, Richard Abel and Austin Sarat described in 1980 how a loss becomes a dispute in three steps: naming it, blaming someone, and claiming. Most losses drop out along the way. A refusal letter is where many families stop, so the figures count only those who went on.',
+          'Marc Galanter asked in 1974 why the side with more tends to come out ahead in court. One answer is practice. An insurer handles claims every day and can plan for the next case; a family may do it once. Free complaint bodies, plain forms and written reasons narrow that gap. So does a tidy folder.',
+          'Why can one body bind and the other not? Hong Kong’s insurers agreed, by joining the bureau, to accept its panel’s decisions. The panel may look past the strict wording when the result would be unfair. Canada’s service relies on persuasion, and on naming any insurer that says no.',
+          'The sum decides the court. The smallest court in Hong Kong keeps lawyers out of the hearing on both sides, which helps a family facing a company. You may drop the part of the claim above its limit to stay there, but you cannot split one claim into several. A larger sum goes to a higher court, where a lawyer’s help matters more and losing can cost more.',
+          'Where to read on: for the causes, see “Why claims are refused”. For an answer left off the form, see “When you already have an illness”. For plans from an employer, see “Cover through work”. For a claim after a death, see “Finding and claiming a policy after a death”. Suing, legal aid and finding a lawyer belong to OpenLaw.'
+        ]
+      },
+      zh: {
+        title: '索償俾人拒絕',
+        q: '保險公司話唔賠。仲有邊個可以再睇一次？要幾多錢？屋企人有幾多時間？',
+        gist: '拒賠唔係最後一句。叫佢書面講原因，即日寫低限期。跟住順住次序行：保險公司自己嘅投訴主任、免費嘅投訴機構，真係要先至上法庭。你投訴緊嗰陣，上法庭嘅時限可能照樣計緊。金額會變。教育，唔係建議；法律問題要問律師。',
+        body: [
+          '拒賠唔係最後一句。嗰個只係一間公司對一份合約嘅理解。其他人可以再睇一次，而兩地頭兩次都係免費：先係保險公司自己嘅投訴主任，跟住係外面嘅投訴機構。',
+          '由文件開始。叫佢書面講原因，再問係根據保單邊一條。封信連信封或者電郵都要留低，因為日期好重要。然後將嗰條條款同發生咗嘅事並排睇。如果話欠文件，就補交。如果爭緊一個醫學字眼，請醫生寫信，正正答返嗰個字。',
+          '跟住向保險公司投訴，要佢書面俾最終決定。呢步睇落好似多餘，但下一道門要靠佢開：兩地嘅投訴機構，冇呢封最終信都唔會開始處理。',
+          '之後先到免費嘅投訴機構。喺香港，佢可以裁定會員保險公司要賠，而你唔同意仍然可以上法庭。喺加拿大，佢只可以建議。已經上咗法庭嘅個案，兩邊都唔會接，所以入稟之前要諗清楚次序。香港嗰間唔處理公司嘅團體保單。',
+          '要睇住兩個鐘，唔係一個。投訴機構有自己嘅限期，或者可以唔接太舊嘅個案。法庭另外有一個，由法律定，而且可能喺拒賠之前已經開始計。喺 Alberta，保險公司要書面話俾大部分人知個時限係點。細額嘅索償，兩地都有專門嘅法庭。',
+          '對你嘅意思：叫佢書面講原因，即日寫低限期。用一個文件夾放齊保單、投保申請表、索償表、來往信件，同每次通話嘅紀錄。先用免費嘅步驟，但唔好等到過咗上法庭嘅時限。金額會變，要睇官方網頁。教育，唔係建議；法律問題要問律師。'
+        ],
+        deeper: [
+          'William Felstiner、Richard Abel 同 Austin Sarat 喺 1980 年講過，一個損失點樣變成一場爭議，有三步：認得出、搵到邊個要負責、開口追討。大部分損失喺中途就冇咗下文。好多家庭收到拒賠信就停咗，所以啲數字只係計到繼續行落去嘅人。',
+          'Marc Galanter 喺 1974 年問，點解上到法庭，有本錢嗰邊往往佔上風。其中一個答案係熟手。保險公司日日處理索償，可以為下一單預先打算；一個家庭可能一世先做一次。免費嘅投訴機構、淺白嘅表格同書面原因，可以拉近呢個距離。一個齊整嘅文件夾都得。',
+          '點解一間機構有約束力，另一間冇？香港嘅保險公司加入投訴局，就係同意接受佢個委員會嘅裁決。如果照字面解釋會唔公平，委員會可以睇闊啲。加拿大嗰間靠游說，同埋公開唔肯接受建議嘅公司個名。',
+          '去邊個法庭，睇金額。香港最細額嗰個，雙方都唔可以有律師出庭，對住一間公司嘅家庭會有利啲。你可以放棄超出上限嘅部分留喺嗰度，但唔可以將一宗索償拆開幾宗。金額大啲就要去高一級嘅法庭，律師嘅幫助更加重要，輸咗亦可能蝕得更多。',
+          '想再睇：原因，見「Claim 點解會被拒？」。張表漏咗嘢，見「本身已經有病」。僱主嘅計劃，見「公司提供嘅保障」。有人過身之後嘅索償，見「有人過身之後：點樣搵保單同索償」。打官司、法律援助同搵律師，屬於 OpenLaw。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'hkfiCode',
+          en: 'Hong Kong, what the insurer should tell you, in the insurers’ own Code of Conduct: if a claim is rejected it should “advise the claimant of the grounds, in general terms at least, for this rejection” (clause 29). Its complaint process should be free, have a complaints officer, and see that you are “advised in writing of the outcome of the complaint” (clause 48). It should not refuse over a fact you “could not reasonably have been expected to disclose” (clause 24). This is the industry’s code, not a law, and its page says it may be updated.',
+          zh: '香港，保險公司應該話你知啲乜，保險業自己嘅《承保商專業守則》咁寫：拒賠嘅話，最少要講個大概原因（“advise the claimant of the grounds, in general terms at least, for this rejection”，第 29 條）。投訴程序應該免費、有投訴主任，並且書面話你知結果（“advised in writing of the outcome of the complaint”，第 48 條）。如果嗰件事按理你唔會知道要講（“could not reasonably have been expected to disclose”），就唔應該因此拒賠（第 24 條）。呢份係行業守則，唔係法例，網頁亦話可能會更新。' },
+        { label: 'official', src: 'icb',
+          en: 'Hong Kong, the Insurance Complaints Bureau: free, for personal policies, for disputes up to HK$1,500,000. Complain within 6 months of being told the insurer’s final decision. It takes only “complaints which the insurer has made its final decision”, and none that are “subject to or have completed legal proceedings or arbitration”. A case takes about 4 to 6 months. Group policies from work are outside it. An agent’s misconduct goes to the Insurance Authority, not here.',
+          zh: '香港，保險投訴局：免費，處理個人保單，爭議金額上限 HK$1,500,000。收到保險公司最終決定通知之後 6 個月內要投訴。佢只接保險公司已經有最終決定嘅投訴（“complaints which the insurer has made its final decision”），已經入咗法律程序或者仲裁嘅就唔接（“subject to or have completed legal proceedings or arbitration”）。一宗大約要 4 至 6 個月。公司嘅團體保單唔包。代理操守問題要搵保險業監管局，唔係呢度。' },
+        { label: 'official', src: 'icbPower',
+          en: 'Hong Kong, how the bureau’s panel decides: the policy’s words come first, unless the panel thinks they give a result that is unfair and unreasonable to you. Its members let it “to look beyond the strict interpretation of policy terms”. It is not bound by its own earlier decisions, so a past case is a guide and not a promise.',
+          zh: '香港，投訴局個委員會點樣決定：先睇保單字眼，除非委員會認為結果對你唔公平、唔合理。會員公司容許佢睇得闊過條款嘅字面解釋（“to look beyond the strict interpretation of policy terms”）。佢唔受自己以前嘅裁決約束，所以舊個案係參考，唔係保證。' },
+        { label: 'official', src: 'icbAr',
+          en: 'Hong Kong, whom the decision binds: “Its decisions are binding on ICB Member Insurers only”. “Complainants retain full legal rights”, so you may still go to court. Of 447 claim complaints closed in 2025, 113 were settled and the panel ruled for the complainant in 11 of the 56 it decided: 124 people were paid, about 28 in every 100 (computed by OpenInsurance). These are people who complained, not everyone who was refused.',
+          zh: '香港，裁決約束邊個：只係約束會員保險公司（“Its decisions are binding on ICB Member Insurers only”）。投訴人保留所有法律權利（“Complainants retain full legal rights”），仍然可以上法庭。2025 年完結嘅 447 宗索償投訴，113 宗和解；委員會裁決嘅 56 宗之中，11 宗投訴人得直：合共 124 人收到錢，每 100 宗大約 28 宗（OpenInsurance 計算）。呢啲係有去投訴嘅人，唔係所有俾人拒絕嘅人。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, the government’s standard medical plan (VHIS template): the insurer must give you at least 90 days after leaving hospital, or after the treatment, to send in a claim. You cannot sue in the first days after it has all your proof, a wait it may set at up to 60 days. A dispute “may (but is not obliged to) be referred to any form of alternative dispute resolution”, such as mediation, and each side pays its own costs for that. Other policies have their own terms.',
+          zh: '香港，政府標準醫療計劃（自願醫保範本）：出院或者完成治療之後，保險公司最少要俾你 90 日交索償。佢收齊證明之後嘅頭一段日子你唔可以起訴，呢段等候期最長 60 日。有爭議可以但唔一定要用調解之類嘅方法（“may (but is not obliged to) be referred to any form of alternative dispute resolution”），費用各自負責。其他保單有自己嘅條款。' },
+        { label: 'official', src: 'hkSct',
+          en: 'Hong Kong, the Small Claims Tribunal: money claims up to HK$75,000. “No legal representation is allowed”, for you or the insurer. You may ask a lawyer for advice first, but that cost “will not be recoverable even if you win the case”. You may give up the part above the limit, but not split a claim. There is a filing fee, and it can take months.',
+          zh: '香港，小額錢債審裁處：處理 HK$75,000 或以下嘅金錢申索。雙方都唔可以由律師代表出庭（“No legal representation is allowed”）。你可以事先搵律師俾意見，但嗰筆費用贏咗都攞唔返（“will not be recoverable even if you win the case”）。可以放棄超出上限嘅部分，但唔可以拆開幾宗。要交入稟費，亦可能要幾個月。' },
+        { label: 'official', src: 'hkDc',
+          en: 'Hong Kong, the District Court: contract claims over HK$75,000 and up to HK$3 million. Above that, the High Court. Lawyers may appear in both, and the loser may have to pay part of the other side’s costs, so ask a lawyer first.',
+          zh: '香港，區域法院：超過 HK$75,000 至 HK$3 million（300 萬港元）嘅合約申索。再高就去高等法院。兩個法院都可以有律師出庭，輸咗可能要付對方部分訟費，所以要先問律師。' },
+        { label: 'official', src: 'hkCap347',
+          en: 'Hong Kong, the court’s clock (Cap. 347 s. 4): a case on a simple contract “shall not be brought after the expiration of 6 years from the date on which the cause of action accrued”. When that date is can be argued, and the policy may set shorter steps. We found nothing on the bureau’s pages saying that a complaint stops this clock.',
+          zh: '香港，法庭嘅時限（第 347 章第 4 條）：簡單合約嘅訴訟，由訴訟因由產生起計滿 6 年就唔可以再提出（“shall not be brought after the expiration of 6 years from the date on which the cause of action accrued”）。邊日開始計可以有爭拗，保單亦可能有更短嘅步驟。我哋喺投訴局嘅網頁搵唔到話投訴會令呢個時限停低。' },
+        { label: 'official', src: 'abInsComp',
+          en: 'Alberta, the first steps: the adjuster, then the claims manager, then the complaint officer; “all insurers are required to have an ombudsperson”, and the province keeps the list. The free ombudservices “do not have the ability to order settlement of a claim”. The Superintendent of Insurance takes concerns about how a company behaves, and the Alberta Insurance Council those about an agent, broker or adjuster, but these offices “do not formally arbitrate or settle claims”.',
+          zh: 'Alberta，頭幾步：先搵理賠員，再搵佢上司，然後搵投訴主任；所有保險公司都要有一位（“all insurers are required to have an ombudsperson”），名單由省政府保存。免費嘅申訴服務冇權命令公司賠錢（“do not have the ability to order settlement of a claim”）。公司嘅行為有問題，搵保險監理官（Superintendent of Insurance）；代理、經紀或者理賠員有問題，搵 Alberta Insurance Council。不過呢啲部門唔會正式仲裁或者解決索償（“do not formally arbitrate or settle claims”）。' },
+        { label: 'official', src: 'abFprDeny',
+          en: 'Alberta, the letter you are owed (Fair Practices Regulation s. 5.3): the insurer must tell you the time limit for suing in writing, “within 5 business days from the date the claimant’s claim is denied”, and within 60 days of your notice of claim if it is still not settled. If it does not, a court may “order that the applicable limitation period be extended”. No letter is owed if it knows you have a lawyer, or for a group health claim that is not about disability.',
+          zh: 'Alberta，佢欠你嘅一封信（Fair Practices Regulation 第 5.3 條）：拒賠後 5 個工作天內（“within 5 business days from the date the claimant’s claim is denied”），保險公司要書面話你知起訴時限；如果由你通知索償起 60 日仲未解決，亦要通知。佢冇做，法庭可以延長時限（“order that the applicable limitation period be extended”）。如果佢知道你有律師，或者係傷殘以外嘅團體健康索償，就唔使發呢封信。' },
+        { label: 'official', src: 'abActDeny',
+          en: 'Alberta, the court’s clock when nobody has died (Insurance Act ss. 677, 708): 2 years from when you “knew or ought to have known of the first instance of the loss or occurrence”. That is the loss, not the refusal. For benefits paid month by month that then stop, you have until at least “2 years after the date the next payment would have been payable”.',
+          zh: 'Alberta，冇人過身嘅索償，法庭嘅時限（《保險法》第 677、708 條）：由你知道或者應該知道第一次損失起計 2 年（“knew or ought to have known of the first instance of the loss or occurrence”）。係由損失計，唔係由拒賠計。如果係按月賠、後來停咗，最少有到下一期本來應付日之後 2 年（“2 years after the date the next payment would have been payable”）。' },
+        { label: 'official', src: 'abActClaim',
+          en: 'Alberta, the court’s clock after a death (s. 677): the earlier of 2 years after the proof was sent in and 6 years after the death. “Finding and claiming a policy after a death” has the details.',
+          zh: 'Alberta，有人過身之後，法庭嘅時限（第 677 條）：交證據後 2 年，或者過身後 6 年，以較早嗰個為準。詳情見「有人過身之後：點樣搵保單同索償」。' },
+        { label: 'official', src: 'abActDeny',
+          en: 'Alberta, sent in late? For a personal health or disability policy (s. 705), proof is due within 90 days, but lateness does not end the claim if it was sent as soon as reasonably possible, no later than 1 year, and you can show why. The insurer must pay within 60 days of getting proof, sooner for lost income. For a group plan, a member may “in his or her own name, enforce a right” under it (ss. 671, 735).',
+          zh: 'Alberta，遲咗交？個人健康或者傷殘保單（第 705 條），證明要喺 90 日內交，但如果你盡快交、唔遲過 1 年，又講得出原因，遲交本身唔會令索償失效。保險公司收到證明後 60 日內要賠，收入損失就更快。團體計劃嘅成員，可以用自己個名追討權利（“in his or her own name, enforce a right”，第 671、735 條）。' },
+        { label: 'official', src: 'olhiProc',
+          en: 'Canada, OLHI, the ombudservice for life and health insurance: “You must have a final position letter from your insurer”. It aims to finish a review within 120 days, and an officer’s investigation in 45. It does not take a plan the insurer “only administers on behalf of the employer”, a case already in court, or one where you have accepted the insurer’s offer. It may turn away a case that is too old.',
+          zh: '加拿大，人壽及健康保險申訴服務 OLHI：一定要有保險公司嘅最終立場信（“You must have a final position letter from your insurer”）。目標係 120 日內完成審閱，如果要主任調查，目標 45 日。保險公司只係代僱主打理嘅計劃（“only administers on behalf of the employer”）、已經上咗法庭嘅，或者你已經接受咗保險公司提議嘅，佢都唔接。太舊嘅個案亦可能唔接。' },
+        { label: 'official', src: 'olhiFaq',
+          en: 'Canada, what OLHI’s answer is worth: “Our settlement recommendations are voluntary”, so neither side has to accept. It is free. You and the insurer are asked to “sign an agreement suspending the limitation period while OLHI reviews your complaint”. Until that is signed, assume the clock is running.',
+          zh: '加拿大，OLHI 嘅答案有幾大效力：和解建議係自願（“Our settlement recommendations are voluntary”），雙方都可以唔接受。服務免費。佢會請你同保險公司簽一份協議，審閱期間暫停計算時限（“sign an agreement suspending the limitation period while OLHI reviews your complaint”）。未簽之前，當個時限照計。' },
+        { label: 'official', src: 'olhiAr',
+          en: 'Canada, how many go there: OLHI reviewed 486 complaints in the year ended 31 Mar 2026, 317 of them about a claim. At its last stage it makes a recommendation and names any insurer that refuses; its report says “Insurers have always accepted SAO recommendations” (SAO is its senior officer). It does not say how many complaints ended with money paid.',
+          zh: '加拿大，有幾多人去到：截至 2026 年 3 月 31 日嘅年度，OLHI 審閱咗 486 宗投訴，317 宗關於索償。去到最後一步，佢會提出建議，並公開唔接受嘅公司個名；年報話保險公司一直都接受（“Insurers have always accepted SAO recommendations”，SAO 係佢嘅高級主任）。年報冇講有幾多宗最後有錢賠。' },
+        { label: 'official', src: 'abCourt',
+          en: 'Alberta, the Court of Justice: civil claims up to C$100,000. Filing costs C$100 for a claim up to C$7,500 and C$200 above that; you may apply to have it waived. You may drop the part above the limit; otherwise the Court of King’s Bench. For suing your own insurer after an accident, this page says “generally the time limit is one year”, shorter than the 2 years in the Insurance Act today. Do not guess: act by the earlier date and ask a lawyer.',
+          zh: 'Alberta，Court of Justice：處理 C$100,000 或以下嘅民事申索。申索 C$7,500 或以下，入稟費 C$100，以上就 C$200，可以申請豁免。可以放棄超出上限嘅部分，唔係就去 Court of King’s Bench。意外之後告自己嘅保險公司，呢頁話時限一般係一年（“generally the time limit is one year”），短過而家《保險法》嘅 2 年。唔好估：以較早嗰日為準，再問律師。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many refusals an insurer reverses when asked again, how many families stop at the first letter, and how many sue. No official count found, and the Insurance Authority’s site refuses automated reading, so ask it directly. Searched 2026-12-25.',
+          zh: '香港：再問一次之後，保險公司改變決定嘅有幾多；有幾多家庭收到第一封信就停低；又有幾多人上法庭。搵唔到官方統計；保險業監管局網站拒絕自動讀取，所以要直接問佢。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many claims are refused, how many refusals are reversed after a complaint, and how many people never get the letter about the time limit. No official count found. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多索償俾人拒絕，投訴之後改變決定嘅有幾多，又有幾多人從來冇收過嗰封講時限嘅信。搵唔到官方統計。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -3937,8 +4072,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The thirty-four dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '三十四篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The thirty-five dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '三十五篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
