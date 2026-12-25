@@ -147,6 +147,20 @@
     hkmaPh:   { url: 'https://www.hkma.gov.hk/media/eng/doc/key-information/insight/20130422e1.pdf', kind: 'official', title: 'Hong Kong Monetary Authority — How can you benefit from the new Important Facts Statement? Tips for potential investors in investment-linked policies (22 April 2013, PDF)' },
     chubbIfs: { url: 'https://www.chubb.com/content/dam/chubb-sites/chubb/hk-en/pdf/nb339a_0125.pdf', kind: 'market', title: 'Chubb Life Hong Kong — Important Facts Statement and Applicant’s Declarations, Infinite – Regular Premium Investment Plan (form NB339A 01/25, PDF): item 8, premium holiday' },
     clOffset: { url: 'https://www.canadalife.com/insurance/life-insurance/permanent-life-insurance/participating-whole-life-insurance/premium-offset/i-was-on-premium-offset--but-i-got-a-notification-saying-i-have-.html', kind: 'market', title: 'Canada Life — I was on premium offset, but I got a notification saying I have to start paying premiums again (page, undated, read 2026-12-25)' },
+    // step 19: finding and claiming a policy after a death
+    hkCap182: { url: 'https://www.elegislation.gov.hk/hk/cap182', kind: 'official', title: 'Married Persons Status Ordinance (Cap. 182), Hong Kong e-Legislation — s. 13, insurance for benefit of spouse or children (version of 20 Jun 2019; text read through the Hong Kong Legal Information Institute’s copy of the same consolidated version)' },
+    hkCap10:  { url: 'https://www.elegislation.gov.hk/hk/cap10', kind: 'official', title: 'Probate and Administration Ordinance (Cap. 10), Hong Kong e-Legislation — ss. 60J, 60K (version of 18 Dec 2025; text read through the Hong Kong Legal Information Institute’s copy)' },
+    hkCap347: { url: 'https://www.elegislation.gov.hk/hk/cap347', kind: 'official', title: 'Limitation Ordinance (Cap. 347), Hong Kong e-Legislation — s. 4(1)(a) (version of 9 Jul 2020; text read through the Hong Kong Legal Information Institute’s copy)' },
+    bowtieFind: { url: 'https://www.bowtie.com.hk/learn/deceased-life-insurance-check/', kind: 'market', title: 'Bowtie (Hong Kong) — How to Check Unclaimed Life Insurance of Deceased Loved One? (page, read 2026-12-25)' },
+    aiaFaq:   { url: 'https://www.aia.com.hk/en/help-and-support/health-care-and-claims/how-to-file-a-claim/claims-faq', kind: 'market', title: 'AIA Hong Kong — Claims FAQ, section “Death” (page, read 2026-12-25)' },
+    aiaList:  { url: 'https://www.aia.com.hk/content/dam/hk/eform/pdf/Claims_document_checklist_en.pdf', kind: 'market', title: 'AIA Hong Kong — Claims document checklist (PDF)' },
+    hsbcDeath: { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/insurance/life/compassionate-death-claim.pdf', kind: 'market', title: 'HSBC Life (Hong Kong) — Death Claim Form (INHK013R25, 01/26, PDF)' },
+    sunDeath: { url: 'https://www.sunlife.com.hk/en/claims/individual-insurance-claims/death-claims-procedure/', kind: 'market', title: 'Sun Life Hong Kong — Death Claims Procedure (page, read 2026-12-25)' },
+    olhiFind: { url: 'https://olhi-oap.ca/en/search-for-a-policy/search-for-a-policy-of-a-deceased-person/', kind: 'official', title: 'OLHI (Canada) — Search for a Deceased Person’s Life Insurance Policy (page, updated 27 Aug 2026)' },
+    fcacClaim: { url: 'https://www.canada.ca/en/financial-consumer-agency/services/insurance/make-claim.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Making an insurance claim (page dated 16 Oct 2025)' },
+    abActClaim: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 674, 677, 680, 688: proof of claim, limitation of actions, presumption of death, court order for payment' },
+    clDeath:  { url: 'https://www.canadalife.com/insurance/life-insurance/what-is-life-insurance-death-benefit.html', kind: 'market', title: 'Canada Life — What is a death benefit? (page, read 2026-12-25)' },
+    abUncl:   { url: 'https://www.alberta.ca/unclaimed-property', kind: 'official', title: 'Government of Alberta — Unclaimed property (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -581,7 +595,36 @@
               quotes: { noEvidence: 'without any further evidence of insurability', none: 'no premiums will be due or payable' } },
     caKeepCl: { src: 'clOffset', read: '2026-12-25',
                 quotes: { base: 'decrease your base coverage to lower your premium payments, but you may have to pay taxes', paidUp: 'You can request to change your policy to reduced paid-up', tax: 'your policy could lose its tax-exempt status' } },
-    caKeepFcac: { src: 'fcacLife', read: '2026-12-25', quote: 'Term insurance policies don’t include cash value' }
+    caKeepFcac: { src: 'fcacLife', read: '2026-12-25', quote: 'Term insurance policies don’t include cash value' },
+    // ---- step 19: finding and claiming a policy after a death (read 2026-12-25) ----
+    // Hong Kong, official: three ordinances, words read through HKLII's copy of the consolidated version named here (cap -> version id).
+    hkClaimLaw: { read: '2026-12-25', versions: { 182: 35571, 10: 52018, 347: 17489 }, limitYears: 6, moneyOnly: 50000,
+                  quotes: { 182: { trust: 'The policy shall create a trust in favour of the objects therein named', estate: 'form part of the estate of the insured or be subject to his or her debts' },
+                            10: { deals: 'without lawful authority or reasonable excuse, deals with', offence: 'commits an offence' },
+                            347: { six: 'shall not be brought after the expiration of 6 years from the date on which the cause of action accrued', contract: 'actions founded on simple contract or on tort' } } },
+    // Hong Kong, market: four insurers' own claim pages and forms. Examples, never a recommendation.
+    hkFindBowtie: { src: 'bowtieFind', read: '2026-12-25', quotes: { each: 'check with each one individually' } },
+    hkClaimAia: { src: 'aiaFaq', read: '2026-12-25', submitDays: 90, missingYears: 7,
+                  quotes: { late: 'please supplement reason for our consideration', first: 'You may submit proof of death to us for recording first', court: 'we would only accept the legal document issued by the Judiciary of Hong Kong' } },
+    hkClaimAiaList: { src: 'aiaList', read: '2026-12-25', md5: '99001861a6f5e7e6203cb0c79e837bf9', earlyYears: 2,
+                      quotes: { lost: 'Original Policy or Policy Lost Declaration', more: 'We may ask for other documents on a case by case basis' } },
+    hkClaimHsbc: { src: 'hsbcDeath', read: '2026-12-25', md5: '4c7f46088761666e58ff16916f2de088', form: 'INHK013R25', days: 7, historyYears: 5,
+                   quotes: { lost: 'I declare loss of the Original Policy Document', outcome: 'upon the receipt of all required documents' } },
+    hkClaimSun: { src: 'sunDeath', read: '2026-12-25', days: 7, quotes: { from: 'Calculated from the date of claim received to the date of the first pending claim notice' } },
+    // Canada, official: OLHI's search service and its own count of policy searches (same pinned annual report as step 6; the three
+    // kinds of inquiry add up to olhi.inquiries).
+    caFind: { src: 'olhiFind', read: '2026-12-25', minMonths: 3, maxYears: 2,
+              quotes: { evidence: 'specific information suggesting that a policy exists', notSelf: 'OLHI does not search insurers’ records directly', silent: 'OLHI does not follow up on search results', contact: 'the insurer will contact the beneficiary or the estate directly' } },
+    caFindCount: { src: 'olhiAr', read: '2026-12-25', period: '2025-2026', page: 11, searches: 3537, assistance: 1018, complaints: 2258, quote: 'Our services are free to consumers' },
+    caClaimFcac: { src: 'fcacClaim', read: '2026-12-25', fromDays: 90, toMonths: 12,
+                   quotes: { limit: 'The limit usually varies from 90 days to 12 months from the date of the loss or event', cert: 'a death certificate for a life insurance claim' } },
+    // Alberta, official: the Act's words, from the archived King's Printer copy pinned in abKeep (md5 and address live there).
+    abClaim: { src: 'abActClaim', read: '2026-12-25', payDays: 30, afterProofYears: 2, afterDeathYears: 6, missingYears: 7,
+               quotes: { pay: 'within 30 days after receiving the evidence, pay the insurance money to the person entitled to it', earlier: 'must be commenced not later than the earlier of',
+                         proof: '2 years after the date evidence is furnished under section 674', death: '6 years after the date of the death' } },
+    caClaimCl: { src: 'clDeath', read: '2026-12-25', pct: 90, days: 8, year: 2022, quotes: { file: 'Their beneficiary must file a claim with the insurer', fast: '90% of death benefits are paid to beneficiaries within 8 business days' } },
+    abUnclaimed: { src: 'abUncl', read: '2026-12-25', afterYears: 3, claimYears: 10, feeCapPct: 10, items: 325631, valueM: 178, asOf: 'March 31, 2026',
+                   quotes: { row: 'Amount owed by insurer on a life or endowment policy or an annuity', free: 'There is no charge to submit a claim' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -1075,8 +1118,8 @@
           en: 'Financial Consumer Agency of Canada: a death benefit is a one-time, tax-free payment; if your estate is the beneficiary, the money becomes part of the estate and creditors may claim it; review beneficiary designations from time to time and consider naming a contingent beneficiary.',
           zh: '加拿大金融消費者局：身故賠償係一筆過、免稅嘅款項；以遺產為受益人，錢就成為遺產一部分，債主可以追討；應不時檢討受益人指定，並考慮指定後備受益人。' },
         { label: 'unverified',
-          en: 'Hong Kong: that a death benefit paid to a named beneficiary sits outside the estate and is paid without waiting for probate is widely stated by insurers; we found no Hong Kong statute or regulator page we could read to cite it.',
-          zh: '香港：「指定受益人嘅身故賠償唔屬遺產、唔使等遺產承辦」係保險公司普遍講法；我哋搵唔到可以讀到並引用嘅香港法例或監管頁面。' }
+          en: 'Hong Kong: that a death benefit paid to any named beneficiary sits outside the estate and is paid without waiting for probate is widely stated by insurers; we found no Hong Kong statute or regulator page that says it for every beneficiary. The one law we have read covers a policy expressed to be for the insured’s spouse or child (Cap. 182 s. 13; see the dissection on finding and claiming a policy).',
+          zh: '香港：「任何指定受益人嘅身故賠償都唔屬遺產、唔使等遺產承辦」係保險公司普遍講法；我哋搵唔到有香港法例或監管頁面對所有受益人都咁講。讀到嘅唯一一條法例，只涵蓋寫明為受保人配偶或子女利益而設嘅保單（第 182 章第 13 條，見「搵保單同索償」嗰篇）。' }
       ]
     },
 
@@ -2105,6 +2148,103 @@
           en: 'How many Canadian or Alberta families keep a smaller policy instead of losing it, and how many reinstatement requests are refused. Searched 2026-12-25: no count was found from a regulator, and the insurers’ documents read give terms, not outcomes. We did not read any insurer’s extended term table, so no length of time is given here for that option.',
           zh: '加拿大或者 Alberta 有幾多家庭係縮細保單而唔係失去保單，同埋幾多復效申請被拒絕。2026-12-25 查過：搵唔到監管機構公布嘅數字，讀過嘅保險公司文件只有條款，冇結果。我哋冇讀到任何保險公司嘅展期定期年期表，所以呢度唔會寫嗰個選擇保到幾耐。' }
       ]
+    },
+    {
+      id: 'finding-and-claiming-a-policy', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('bowtieFind'), src('aiaFaq'), src('aiaList'), src('hsbcDeath'), src('sunDeath'), src('hkCap182'), src('hkCap10'), src('hkCap347'), src('icb'), src('olhiFind'), src('olhiAr'), src('fcacClaim'), src('abActClaim'), src('clDeath'), src('abUncl')],
+      en: {
+        title: 'Finding and claiming a policy after a death',
+        q: 'Someone we love has died. Was there a policy, who can claim it, and what do we have to do, by when?',
+        gist: 'Grief first: very little of this has to happen in the first days. When you are ready, look for signs of a policy, tell the insurer about the death, and ask in writing what it needs. The person named in the policy claims; if nobody is named, the estate usually does, and that takes court papers. Nothing pays out by itself, so somebody has to ask. None of the claim pages we read asks a family to hire a paid agent. Education, never advice.',
+        body: [
+          'First, look. Search papers, email and the phone for an insurer’s name; go through bank and card statements for regular premiums; ask the agent, the lawyer, the accountant, and every past employer, union or association, because cover through work leaves few papers at home. Premiums paid once a year are easy to miss, so look back at least a full year.',
+          'If you find a sign but no policy. Hong Kong: we found no single place that searches every insurer, so a family asks them one by one. Canada: an ombudservice passes a family’s request to the insurers that take part. It needs real evidence that a policy existed, it opens only some months after the death and closes later, and it will not tell you if nothing was found.',
+          'Who can claim. The named beneficiary claims directly from the insurer. If no one is named, or that person died first, the money usually goes to the policy’s owner or the owner’s estate, and the insurer will ask for the court’s grant: probate if there is a will, letters of administration if there is not. Wills and grants belong to OpenLaw; what to do in the first days belongs to OpenHealth.',
+          'Which papers. Expect a claim form, proof of the death, identity papers for the person who died and for the claimant, often proof of the relationship, and bank details. A lost policy document is not the end: the insurers we read accept a signed declaration that it is lost. Order several certified copies of the death certificate, since each insurer may want one. A death soon after the policy began usually means more questions about health.',
+          'How long. Report the death early, even with papers missing, and keep proof of the date. Hong Kong: the insurers we read give their own working-day targets, which start only when the papers are complete, and we found no legal deadline for paying. Alberta: the law sets a deadline for the insurer once it has enough proof, and a separate deadline for the family to go to court.',
+          'What this means for you: make one list with each insurer, the date you told it, what it asked for and what you sent. Ask for any refusal in writing, with the policy term it relies on; free complaint bodies exist in both places. Be careful with anyone who asks for a fee or a share of the money before helping. And while everyone is well, tell the family which policies exist and where they are. Grief first, paperwork second. Education, never advice.'
+        ],
+        deeper: [
+          'Why claims go missing: Pamela Herd and Donald Moynihan, who study administrative burden, name three costs that stop people getting what is already theirs: learning that it exists, doing the paperwork, and the stress of both. A death brings all three at once. One written list and one person making the calls lowers each of them.',
+          'What a shared search looks like: in the United States the state regulators’ association runs a free online policy locator that passes a family’s request to insurers. Canada’s ombudservice does a similar job on a smaller scale. We found no Hong Kong equivalent.',
+          'Hong Kong, spouse and children: an old law treats a policy written for the benefit of the insured’s husband, wife or child as held in trust for them, outside the estate and its debts. Whether a particular form of words meets that law is a question for a lawyer, and it does not speak for other beneficiaries, such as a parent, a partner or a friend.',
+          'Two clocks that are easy to mix up: the insurer’s own date for sending in a claim, and the law’s date for starting a court case. Missing the first may only need an explanation; missing the second can end the right to sue. If a claim is disputed, ask a lawyer about the second one early, because complaining does not necessarily stop it.',
+          'If the money was never claimed: in Alberta an insurer must in time hand unclaimed policy money to the province, which keeps a public register that anyone can search at no charge. That right ends too, after some years. We found no such public register for insurance money in Hong Kong.'
+        ]
+      },
+      zh: {
+        title: '有人過身之後：點樣搵保單同索償',
+        q: '屋企人走咗。佢有冇買保險、邊個可以索償、要做啲乜、幾時之前要做？',
+        gist: '先顧住傷心：頭幾日真係必須做嘅好少。準備好之後，搵吓有冇保單嘅痕跡，通知保險公司有人過身，用書面問佢要啲乜。保單寫明嘅受益人去索償；冇寫明，通常由遺產收，要法庭文件。錢唔會自己到，一定要有人開口問。我哋讀過嘅索償頁面，冇一個要家屬請收費代理。教育，唔係建議。',
+        body: [
+          '首先，搵。喺文件、電郵同電話度搵保險公司嘅名；睇銀行同信用卡月結單有冇定期保費；問保險 agent、律師、會計師，同每一個舊僱主、工會或者專業團體，因為公司提供嘅保障喺屋企好少留低文件。年繳保費好易睇漏，所以最少要睇返足一年。',
+          '搵到痕跡但搵唔到保單。香港：我哋搵唔到有一個地方可以一次過查晒所有保險公司，所以家屬要逐間問。加拿大：有申訴服務會將家屬嘅要求轉交參與嘅保險公司。要有實在證據顯示有保單，過身幾個月之後先開始接受，過咗一段時間就截止，而且搵唔到係唔會通知你。',
+          '邊個可以索償。寫明嘅受益人直接向保險公司索償。如果冇寫明，或者受益人先走一步，錢通常歸保單持有人或者佢嘅遺產，保險公司會要法庭嘅授予書：有遺囑就係遺囑認證，冇就係遺產管理書。遺囑同授予書屬於 OpenLaw；頭幾日要做乜屬於 OpenHealth。',
+          '要乜文件。預咗要索償表格、死亡證明、死者同索償人嘅身份證明，好多時仲要關係證明同銀行戶口資料。唔見咗保單正本唔等於冇得索償：我哋讀過嘅保險公司接受簽署遺失聲明。死亡證可以申請多幾份認證副本，因為每間保險公司都可能要一份。保單生效冇耐就過身，通常會多啲關於健康嘅查問。',
+          '要幾耐。就算文件未齊，都盡早通知，留低日期證明。香港：我哋讀過嘅保險公司各有自己嘅工作天目標，文件齊先開始計，而我哋搵唔到法例定明幾時之前要賠。Alberta：法例定明保險公司收到足夠證明之後要幾時之前賠，另外亦定明家屬要幾時之前入稟法庭。',
+          '對你嘅意思：開一張清單，寫低每間保險公司、幾時通知、佢要乜、你交咗乜。俾人拒賠，要佢用書面講明根據邊條條款；兩地都有免費嘅投訴機構。有人未幫手就要收費或者要分成，要小心。趁大家都健康，話畀屋企人知有邊幾張保單、放喺邊。先顧傷心，後理文件。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解會冇人索償：研究行政負擔嘅學者 Pamela Herd 同 Donald Moynihan 指出，有三種代價令人攞唔到本來屬於自己嘅嘢：要知道有呢樣嘢、要做晒啲文件、同埋兩樣帶嚟嘅壓力。有人過身，三樣一齊嚟。一張清單、由一個人負責打電話，三樣都會輕啲。',
+          '共用搜尋係點樣：美國各州監管機構嘅協會有免費網上保單搜尋，將家屬嘅要求轉交保險公司。加拿大嘅申訴服務做類似嘅事，規模細啲。香港，我哋搵唔到同類服務。',
+          '香港，配偶同子女：有一條舊法例，將寫明為受保人丈夫、妻子或子女利益而設嘅保單，當作以信託形式為佢哋持有，唔入遺產，亦唔使用嚟還死者嘅債。某種寫法符唔符合呢條法例，要問律師；而佢亦冇講其他受益人，例如父母、伴侶或者朋友。',
+          '兩個好易撈亂嘅限期：保險公司自己定嘅交表日期，同法例定嘅入稟日期。過咗第一個，可能解釋吓就得；過咗第二個，可以失去控告嘅權利。索償有爭拗，盡早問律師第二個限期，因為投訴唔一定會令佢停低。',
+          '如果一直冇人索償：喺 Alberta，保險公司過咗一段時間就要將無人認領嘅保單款項交畀省政府，省政府有公開登記冊，任何人都可以免費查。呢個權利過咗若干年都會完。香港，我哋搵唔到保險款項嘅同類公開登記冊。'
+        ]
+      },
+      figures: [
+        { label: 'market', src: 'bowtieFind',
+          en: 'Hong Kong, how to look: Bowtie, an insurer, tells families who do not know which company issued a policy that they will have to “check with each one individually”, using the Insurance Authority’s register of insurers for contact details. One insurer’s guide.',
+          zh: '香港，點樣搵：保險公司 Bowtie 話畀唔知邊間公司出單嘅家屬聽，要逐間查（原文：“check with each one individually”），聯絡資料可以睇保險業監管局嘅保險公司登記冊。一間保險公司嘅指引。' },
+        { label: 'market', src: 'aiaFaq',
+          en: 'Hong Kong, AIA’s claims FAQ: send the form and papers within 90 days of the death; if later, “please supplement reason for our consideration”. “You may submit proof of death to us for recording first” and the rest when ready. A named beneficiary is paid; if the beneficiary died first, the policy’s owner; if there is no beneficiary and the owner has died, the owner’s estate, with a Grant of Probate or Letters of Administration, and for a policy issued in Hong Kong “we would only accept the legal document issued by the Judiciary of Hong Kong”. For a missing person, a court can be asked to presume death after 7 years. One insurer’s own rules.',
+          zh: '香港，AIA 索償常見問題：過身後 90 日內交表格同文件；遲咗就要補充原因（“please supplement reason for our consideration”）。可以先交死亡證明備案（“You may submit proof of death to us for recording first”），其他齊咗再交。有指定受益人就賠畀受益人；受益人先走，就賠畀保單持有人；冇受益人而持有人亦已過身，就賠入持有人嘅遺產，要遺囑認證或者遺產管理書，而香港簽發嘅保單只接受香港司法機構發出嘅文件（“we would only accept the legal document issued by the Judiciary of Hong Kong”）。失蹤人士，7 年後可以向法庭申請推定死亡。一間保險公司自己嘅規則。' },
+        { label: 'market', src: 'aiaList',
+          en: 'Hong Kong, AIA’s document checklist for a death claim: the claim form, the death certificate (original or certified copy), the identity card of the person who died and of the beneficiary, and the “Original Policy or Policy Lost Declaration”. A doctor’s report is required if the death comes within 2 years after the policy was issued or reinstated, and a post-mortem or coroner’s report for an accidental or unnatural death. “We may ask for other documents on a case by case basis”. One insurer’s list.',
+          zh: '香港，AIA 身故索償文件清單：索償表格、死亡證（正本或認證副本）、死者同受益人嘅身份證，同保單正本或者遺失聲明（“Original Policy or Policy Lost Declaration”）。保單簽發或復效後 2 年內過身，要醫生報告；意外或非自然死亡，要驗屍或死因裁判官報告。亦可能按個案要其他文件（“We may ask for other documents on a case by case basis”）。一間保險公司嘅清單。' },
+        { label: 'market', src: 'hsbcDeath',
+          en: 'Hong Kong, HSBC Life’s death claim form (INHK013R25): it aims to give the outcome within 7 business days “upon the receipt of all required documents”. It asks for proof of the relationship, for the doctors and hospitals seen in the last 5 years, and for the policy, or a tick beside “I declare loss of the Original Policy Document”. With no named beneficiary it asks for the probate or letters of administration, listing the policy number. One insurer’s form.',
+          zh: '香港，滙豐人壽身故索償表格（INHK013R25）：目標係收齊所有文件之後（“upon the receipt of all required documents”）7 個工作天內通知結果。要關係證明、過去 5 年睇過嘅醫生同醫院，同保單正本，或者剔選遺失聲明（“I declare loss of the Original Policy Document”）。冇指定受益人，就要列明保單號碼嘅遺囑認證或遺產管理書。一間保險公司嘅表格。' },
+        { label: 'market', src: 'sunDeath',
+          en: 'Hong Kong, Sun Life: a claim is processed within 7 working days after the required papers arrive. Read the footnote: “Calculated from the date of claim received to the date of the first pending claim notice” or the claim result, so a request for more papers also meets the target. One insurer’s target, not a legal deadline.',
+          zh: '香港，永明金融：收到所需文件後 7 個工作天內處理。要睇埋註腳：由收到索償起，計到第一次發出待補文件通知（“Calculated from the date of claim received to the date of the first pending claim notice”）或者索償結果為止，所以叫你補文件都當達標。一間保險公司嘅目標，唔係法定限期。' },
+        { label: 'official', src: 'hkCap182',
+          en: 'Hong Kong, Married Persons Status Ordinance (Cap. 182) s. 13: for a policy expressed to be for the benefit of the insured’s wife, husband or child, “The policy shall create a trust in favour of the objects therein named”, and while that trust is unperformed the money does not “form part of the estate of the insured or be subject to his or her debts”. Exception: if the policy was taken out to defraud creditors, they can recover the premiums paid. Other beneficiaries are not mentioned.',
+          zh: '香港《已婚者地位條例》（第 182 章）第 13 條：保單寫明係為受保人嘅妻子、丈夫或子女嘅利益而設，就會為佢哋產生信託（“The policy shall create a trust in favour of the objects therein named”）；信託未履行完之前，保險金唔會成為受保人遺產嘅一部分，亦唔使用嚟還佢嘅債（原文否定：“form part of the estate of the insured or be subject to his or her debts”）。例外：如果買保單係為咗詐騙債權人，債權人可以追返已交嘅保費。條文冇提其他受益人。' },
+        { label: 'official', src: 'hkCap10',
+          en: 'Hong Kong, Probate and Administration Ordinance (Cap. 10) s. 60J: a person who, “without lawful authority or reasonable excuse, deals with” any part of an estate that is not set out in the schedule filed with the court or attached to the grant “commits an offence”. So when a policy pays into the estate, its number belongs in that schedule. Section 60K has a simpler route for estates that are only money, up to HK$50,000.',
+          zh: '香港《遺囑認證及遺產管理條例》（第 10 章）第 60J 條：冇合法權限或合理辯解而處理遺產（“without lawful authority or reasonable excuse, deals with”），而嗰部分冇列喺交畀法庭或者附喺授予書嘅清單，即屬犯罪（“commits an offence”）。所以保單賠入遺產嘅話，保單號碼要寫入清單。第 60K 條對只有金錢、總額唔超過 HK$50,000 嘅遺產有簡單啲嘅做法。' },
+        { label: 'official', src: 'hkCap347',
+          en: 'Hong Kong, Limitation Ordinance (Cap. 347) s. 4(1)(a): “actions founded on simple contract or on tort” “shall not be brought after the expiration of 6 years from the date on which the cause of action accrued”. We found no separate period for life policies in that ordinance. When the clock starts on a particular claim, and whether the policy sets shorter dates, are questions for a lawyer.',
+          zh: '香港《時效條例》（第 347 章）第 4(1)(a) 條：基於簡單合約或侵權嘅訴訟（“actions founded on simple contract or on tort”），由訴訟因由產生起計滿 6 年就唔可以再提出（“shall not be brought after the expiration of 6 years from the date on which the cause of action accrued”）。我哋喺呢條條例搵唔到人壽保單嘅特別期限。某宗索償幾時開始計、保單有冇更短嘅日期，要問律師。' },
+        { label: 'official', src: 'icb',
+          en: 'Hong Kong, if a claim is refused: the Insurance Complaints Bureau is free to complainants, takes personal policies only, handles disputes up to HK$1,500,000, and must be asked within 6 months of the insurer’s final decision.',
+          zh: '香港，索償俾人拒絕：保險投訴局對投訴人免費，只處理個人保單，處理上限 HK$1,500,000 嘅爭議，要喺保險公司最終決定後 6 個月內投訴。' },
+        { label: 'official', src: 'olhiFind',
+          en: 'Canada, OLHI’s search for a deceased person’s policy: the death must be more than 3 months and less than 2 years ago, the policy a life policy issued in Canada, and the family must have searched first and hold “specific information suggesting that a policy exists”, such as a line in a will. “OLHI does not search insurers’ records directly”: it adds the name to a list sent monthly to the insurers that take part. If one finds a policy, “the insurer will contact the beneficiary or the estate directly”, if it is permitted to; otherwise you hear nothing (“OLHI does not follow up on search results”). Some group policies, and insurers that do not take part, are missed.',
+          zh: '加拿大，OLHI 嘅已故人士保單搜尋：過身要超過 3 個月、少過 2 年；要係加拿大簽發嘅人壽保單；家屬要自己搵過先，並且有具體資料顯示有保單（“specific information suggesting that a policy exists”），例如遺囑提過。OLHI 唔會直接查保險公司紀錄（“OLHI does not search insurers’ records directly”），而係將名加入每月發畀參與公司嘅名單。搵到嘅話，保險公司會直接聯絡受益人或遺產（“the insurer will contact the beneficiary or the estate directly”），前提係佢獲准咁做；搵唔到就冇消息（“OLHI does not follow up on search results”）。部分團體保單同冇參與嘅公司會查漏。' },
+        { label: 'official', src: 'olhiAr',
+          en: 'Canada, how many families look: OLHI’s 2026 Annual Report counts 3,537 policy searches among 6,813 inquiries in the year ended 31 Mar 2026, next to 2,258 about complaints and 1,018 asking for help: about 52 in every 100 (computed by OpenInsurance). “Our services are free to consumers”. How many searches found a policy is not published, and Alberta’s searches are not split out.',
+          zh: '加拿大，幾多家庭喺度搵：OLHI 2026 年報，截至 2026 年 3 月 31 日嘅年度，6,813 宗查詢之中 3,537 宗係搵保單，另外 2,258 宗關於投訴、1,018 宗求助：每 100 宗大約 52 宗（OpenInsurance 計算）。服務對消費者免費（“Our services are free to consumers”）。幾多宗真係搵到保單冇公布，Alberta 嘅搜尋亦冇分開列。' },
+        { label: 'official', src: 'fcacClaim',
+          en: 'Financial Consumer Agency of Canada: contact the insurer as soon as possible, because most insurers set a date for sending in a claim. “The limit usually varies from 90 days to 12 months from the date of the loss or event”; the policy says which. Expect to give “a death certificate for a life insurance claim”. The page covers all kinds of insurance, and points families with a lost policy to OLHI.',
+          zh: '加拿大金融消費者局：盡快聯絡保險公司，因為大部分都有交索償嘅限期，通常由事發起計 90 日至 12 個月（“The limit usually varies from 90 days to 12 months from the date of the loss or event”），以保單為準。預咗要交死亡證（“a death certificate for a life insurance claim”）。呢頁講所有種類嘅保險，搵唔到保單嘅家屬就指去 OLHI。' },
+        { label: 'official', src: 'abActClaim',
+          en: 'Alberta Insurance Act s. 674: once the insurer has sufficient evidence of the death, the age of the person insured, the claimant’s right and the beneficiary’s name and age, it must “within 30 days after receiving the evidence, pay the insurance money to the person entitled to it”. If it does not, s. 688 lets anyone ask the court to order payment. Section 677: a court case over a death benefit “must be commenced not later than the earlier of” “2 years after the date evidence is furnished under section 674” and “6 years after the date of the death”. Section 680: a court may presume death when a person has not been heard of for 7 years.',
+          zh: 'Alberta《保險法》第 674 條：保險公司收到足夠證據，證明有人過身、受保人年齡、索償人嘅權利同受益人姓名年齡之後，要喺 30 日內賠（“within 30 days after receiving the evidence, pay the insurance money to the person entitled to it”）。唔賠，第 688 條容許任何人向法庭申請命令付款。第 677 條：身故賠償嘅訴訟要喺兩個日期之中較早嗰個之前提出（“must be commenced not later than the earlier of”）：交證據後 2 年（“2 years after the date evidence is furnished under section 674”），或者過身後 6 年（“6 years after the date of the death”）。第 680 條：7 年冇音訊，法庭可以推定死亡。' },
+        { label: 'market', src: 'clDeath',
+          en: 'Canada, Canada Life: the money is not paid automatically. “Their beneficiary must file a claim with the insurer”, with a completed form and a copy of the death certificate. It says “90% of death benefits are paid to beneficiaries within 8 business days” of getting the information it needs (individual life claims paid in 2022). One insurer’s own figure.',
+          zh: '加拿大，Canada Life：賠償唔會自動發放，受益人一定要提出索償（“Their beneficiary must file a claim with the insurer”），交填好嘅表格同死亡證副本。佢話收齊所需資料之後，90% 嘅身故賠償喺 8 個工作天內賠出（“90% of death benefits are paid to beneficiaries within 8 business days”；2022 年賠出嘅個人人壽索償）。一間保險公司自己嘅數字。' },
+        { label: 'official', src: 'abUncl',
+          en: 'Alberta’s unclaimed property register: “Amount owed by insurer on a life or endowment policy or an annuity” counts as abandoned after 3 years and must then be handed to the province. Searching costs nothing and “There is no charge to submit a claim”, though holding costs may be deducted. A claim must be made within 10 years after the province received the money. Someone paid to find it needs a written agreement and may take at most 10% of the value. On 31 March 2026 the register held about 325,631 items worth about C$178 million, all kinds of property; insurance is not split out.',
+          zh: 'Alberta 無人認領財產登記冊：保險公司喺人壽、儲蓄壽險或年金保單欠嘅款項（“Amount owed by insurer on a life or endowment policy or an annuity”），3 年後當作被放棄，要交畀省政府。查冊免費，提出申領都唔收費（“There is no charge to submit a claim”），但可能扣保管成本。要喺省政府收到款項後 10 年內申領。收費幫人搵嘅，要有書面協議，最多收價值嘅 10%。2026 年 3 月 31 日，登記冊有大約 325,631 項，總值約 C$178 million（一億七千八百萬加元），包括所有種類嘅財產，保險冇分開列。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many policies are never claimed, how long death claims really take across the market, and whether any official body will search all insurers for a family. Searched 2026-12-25: the insurers’ federation’s home page, the insurers’ pages cited here, the Insurance Ordinance and open web search show no such count, legal payment deadline or shared search; the Insurance Authority’s website refuses automated reading, so ask it directly.',
+          zh: '香港：幾多保單一直冇人索償、全市場身故索償實際要幾耐、有冇官方機構可以幫家屬查晒所有保險公司。2026-12-25 查過：保險業聯會主頁、本篇引用嘅保險公司頁面、《保險業條例》同公開網上搜尋，都見唔到呢啲數字、法定賠付限期或者共用搜尋；保險業監管局網站拒絕自動讀取，所以要直接問佢。' },
+        { label: 'unverified',
+          en: 'Canada and Alberta: how many life policies are never claimed, how often a search finds one, and how much of the unclaimed property register is insurance money. Searched 2026-12-25: OLHI’s annual report and search page, the consumer agency’s claim page and Alberta’s unclaimed property page publish none of these.',
+          zh: '加拿大同 Alberta：幾多人壽保單一直冇人索償、搜尋有幾常搵到、無人認領財產登記冊入面有幾多係保險款項。2026-12-25 查過：OLHI 年報同搜尋頁、消費者局索償頁、Alberta 無人認領財產頁都冇公布。' }
+      ]
     }
   ];
 
@@ -2196,8 +2336,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The twenty-two dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '二十二篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The twenty-three dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '二十三篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
