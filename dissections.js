@@ -42,9 +42,9 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk', 'td.gov.hk', 'mibhk.com.hk', 'immd.gov.hk', 'travel.gc.ca', 'landsd.gov.hk', 'had.gov.hk', 'buildingmgt.gov.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk', 'td.gov.hk', 'mibhk.com.hk', 'immd.gov.hk', 'travel.gc.ca', 'landsd.gov.hk', 'had.gov.hk', 'buildingmgt.gov.hk', 'gov.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
-               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk', 'tdinsurance.com', 'qbe.com', 'aig.com.hk'],
+               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk', 'tdinsurance.com', 'qbe.com', 'aig.com.hk', 'intactinsurance.com', 'ibc.ca'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk']
   };
 
@@ -510,6 +510,19 @@
     abCondoUnit: { url: 'https://open.alberta.ca/dataset/b47b53e4-9ff4-4d00-8c68-487b2c8d5e44/resource/c2e9b1e2-84ff-4871-aaa0-ab83c3913bef/download/sa-standard-insurable-unit-description-2020-09.pdf', kind: 'official', title: 'Government of Alberta — Standard insurable unit description (fact sheet, Sep 2020, PDF)' },
     abCondoLevy: { url: 'https://www.alberta.ca/special-levies', kind: 'official', title: 'Government of Alberta — Special levies (page, read 2026-12-25)' },
     tdCondo: { url: 'https://www.tdinsurance.com/content/dam/tdinsurance/document/pdf/products-services/condo-en.pdf', kind: 'market', title: 'TD Insurance — Home coverage, condo, principal residence: the policy wording (form dated Feb 2026, PDF)' },
+    // step 46: when you rent out your home
+    hkCap7Let: { url: 'https://www.elegislation.gov.hk/hk/cap7', kind: 'official', title: 'Landlord and Tenant (Consolidation) Ordinance (Cap. 7), Hong Kong e-Legislation — s. 119L and Schedule 7 (text read through the Hong Kong Legal Information Institute’s copy, 2026-12-25)' },
+    hkCap123Let: { url: 'https://www.elegislation.gov.hk/hk/cap123', kind: 'official', title: 'Buildings Ordinance (Cap. 123), Hong Kong e-Legislation — ss. 30C and 40(1BD) (text read through the Hong Kong Legal Information Institute’s copy, 2026-12-25)' },
+    hkCap228Let: { url: 'https://www.elegislation.gov.hk/hk/cap228', kind: 'official', title: 'Summary Offences Ordinance (Cap. 228), Hong Kong e-Legislation — s. 4B (text read through the Hong Kong Legal Information Institute’s copy, 2026-12-25)' },
+    govLet: { url: 'https://www.gov.hk/en/residents/housing/private/buying/rentingDomesticProperty.htm', kind: 'official', title: 'GovHK — Renting a Domestic Property: mortgaged properties (page, read 2026-12-25)' },
+    lcqMipLet: { url: 'https://www.info.gov.hk/gia/general/202507/09/P2025070800733.htm', kind: 'official', title: 'Hong Kong Government — LCQ8: approving property lettings under the Mortgage Insurance Programme (9 Jul 2025)' },
+    clicRepair: { url: 'https://clic.org.hk/en/topics/landlord_tenant/repairing_MaintenanceObligations/landlords-repair-obligations', kind: 'reported', title: 'Community Legal Information Centre (Hong Kong) — Landlord’s repair obligations (page, read 2026-12-25)' },
+    abActRisk: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026; read in the Internet Archive’s copy) — s. 540, Statutory Condition 4: material change in risk' },
+    abRtaLet: { url: 'https://kings-printer.alberta.ca/documents/Acts/R17P1.pdf', kind: 'official', title: 'Alberta Residential Tenancies Act, SA 2004 c R-17.1 (King’s Printer, current as of 15 May 2025; read in the Internet Archive’s copy of 2 Mar 2026) — ss. 16 and 43' },
+    abHousingStd: { url: 'https://open.alberta.ca/dataset/2eac3fa0-43c5-4e4d-9a25-fd0a7bf96293/resource/4d3c2c51-43f1-4d85-b47c-cf92d1cad9c5/download/standards-housing-minimum.pdf', kind: 'official', title: 'Government of Alberta — Minimum Housing and Health Standards (revised 2012, PDF)' },
+    abRights: { url: 'https://www.alberta.ca/rights-and-responsibilities', kind: 'official', title: 'Government of Alberta — Landlords and tenants: rights and responsibilities (page, read 2026-12-25)' },
+    intactRent: { url: 'https://portal.intactinsurance.com/system/files/mydocuments/80724%20%2812-2022%29%20Rented%20Dwelling%20Fire%20and%20Extended%20Coverages%20Form.pdf', kind: 'market', title: 'Intact Insurance — Rented Dwelling Fire and Extended Coverages Form (form 80724, Dec 2022, PDF)' },
+    ibcRent: { url: 'https://www.ibc.ca/news-insights/in-focus/renting-out-a-room-what-you-need-to-know-about-insurance', kind: 'market', title: 'Insurance Bureau of Canada, the insurers’ own association — Renting out a room (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1500,7 +1513,28 @@
     abFlatUnit: { src: 'abCondoUnit', read: '2026-12-25', md5: 'a7b2aaeb8e5036e0ac6bcab94acf36c3', year: 2020, quotes: { what: 'a description of what the corporation’s insurance will cover', not: 'are not covered by the corporation’s insurance' } },
     abFlatLevy: { src: 'abCondoLevy', read: '2026-12-25', quotes: { what: 'a one-time or temporary assessment imposed on owners', why: 'an unexpected insurance deductible', worst: 'commence foreclosure proceedings on the unit' } },
     // `most`: C$, the policy's limit when the claim comes from the corporation's deductible
-    caFlatTd: { src: 'tdCondo', read: '2026-12-25', md5: 'b52c28eb5eb4ff89e5f9d0d5a400fb85', most: 25000, quotes: { share: 'We will pay your share of any special assessment', peril: 'insured peril under this insurance policy', only: 'has no insurance or if its insurance is inadequate' } }
+    caFlatTd: { src: 'tdCondo', read: '2026-12-25', md5: 'b52c28eb5eb4ff89e5f9d0d5a400fb85', most: 25000, quotes: { share: 'We will pay your share of any special assessment', peril: 'insured peril under this insurance policy', only: 'has no insurance or if its insurance is inadequate' } },
+    // ---- step 46: when you rent out your home (read 2026-12-25) ----
+    // The three laws are read through HKLII. A leak and who may be sued stays with hkRentLeak; the bank's own rules stay with hkMort*.
+    hkLetLaw: { src: 'hkCap7Let', cap: '7', read: '2026-12-25', freeMonths: 1, quotes: { sue: 'shall not be entitled to maintain an action to recover rent', fix: 'must maintain and keep in repair' } },
+    hkLetWin: { src: 'hkCap123Let', cap: '123', read: '2026-12-25', years: 10, jailMonths: 3, quotes: { who: 'served only on that owner' } },
+    hkLetDrop: { src: 'hkCap228Let', cap: '228', read: '2026-12-25', jailMonths: 6, quotes: { who: 'the person who drops that thing or allows it to fall' } },
+    hkLetBank: { src: 'govLet', read: '2026-12-25', quotes: { ask: 'prior consent to the letting of the property', lose: 'may be recovered by the mortgagee' } },
+    hkLetMip: { src: 'lcqMipLet', read: '2026-12-25', applied: 1800, approved: 1697, liveMonths: 12, quotes: { rule: 'the owner occupancy requirement remains a key eligibility criterion' } },
+    hkLetFix: { src: 'clicRepair', read: '2026-12-25', quotes: { none: 'generally under no common law liability towards the tenant', keep: 'retains possession or control of common parts or adjoining property' } },
+    // HK$, landlord Plans A and B; `unpaid` is the limit when the tenant does not pay
+    hkLetAxa: { src: 'axaHome', read: '2026-12-25', md5: 'bb452f948d4290860ed9bcfe8206ec19', things: [100000, 300000], rentMonth: [15000, 25000], rentMonths: 3, firstWeeks: 2, unpaid: 25000, emptyDays: 30, liability: 20000000, quotes: { tell: 'any change in Your occupation of the premises', court: 'court judgment is obtained against the tenant' } },
+    hkLetFire: { src: 'axaFire', read: '2026-12-25', md5: '478d7c38af1994c2f3e48aca38a10361', emptyDays: 30, quotes: { stop: 'the insurance ceases to attach', risk: 'as to increase the risk of Damage' } },
+    hkLetQbe: { src: 'qbeHome', read: '2026-12-25', md5: 'd304f0b4933065d5f686a08d0df56a3d', rentMonths: 6, leaseYears: 1, depositMonths: 2, sueDays: 14, quotes: { stamp: 'duly stamped Tenancy Agreement', theft: 'Theft or vandalism' } },
+    abLetAct: { src: 'abActRisk', read: '2026-12-25', md5: '2a065d09a54832511835fbd648aeb371', archived: 'https://web.archive.org/web/20261024010618id_/https://kings-printer.alberta.ca/documents/Acts/I03.pdf', payDays: 15, quotes: { tell: 'promptly give notice in writing', void: 'the contract is void as to the part affected by the change' } },
+    abLetRta: { src: 'abRtaLet', read: '2026-12-25', md5: '946d2d9a17cdf276e2017406dac8e5a8', archived: 'https://web.archive.org/web/20260302094601id_/https://kings-printer.alberta.ca/documents/Acts/R17P1.pdf', depositMonths: 1, quotes: { meet: 'that the premises will meet at least the minimum standards' } },
+    abLetStd: { src: 'abHousingStd', read: '2026-12-25', md5: '4bb86cb07174ec92d02a61fc29103292', year: 2012, quotes: { sound: 'must be structurally sound', alarm: 'operational and in good repair at all times' } },
+    // `deposit`: C$, or one month's rent if that is more
+    abLetUnit: { src: 'abRights', read: '2026-12-25', noticeDays: 20, deposit: 1000, quotes: { harm: 'damaged, destroyed, lost or removed by the tenant' } },
+    abLetBurn: { src: 'abFireTen', read: '2026-12-25', md5: 'bab3d7771115536071c5790da7650492', quotes: { most: 'In most cases', soon: 'landlords should attempt to repair the unit within a reasonable time' } },
+    caLetTd: { src: 'tdHome', read: '2026-12-25', md5: '7e5b69c4a830dcae2a376e4b3495aceb', days: 30, quotes: { not: 'WE DO NOT INSURE occurrences resulting from rental of all or part of your dwelling' } },
+    caLetForm: { src: 'intactRent', read: '2026-12-25', md5: 'c14067984dd3899946410451e3239341', emptyDays: 30, vandalTimes: 2, quotes: { limit: 'only if a limit of insurance is shown for it', unfit: 'unfit for occupancy', lease: 'We do not insure the cancellation of a lease or agreement' } },
+    caLetIbc: { src: 'ibcRent', read: '2026-12-25', quotes: { void: 'may void your home insurance policy', own: 'you need a separate insurance policy' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -5878,6 +5912,119 @@
           en: 'Alberta: how often owners are charged for a deductible, how large a usual special levy is, and the exact words of the regulation since its 2026 amendment. We found no official count, and the King’s Printer site did not answer; the newest copy of the regulation we could open is from 2024, so we did not quote it. Searched 2026-12-25.',
           zh: 'Alberta：業主有幾常俾人追收自付額，一般特別徵費有幾大筆，同埋規例喺 2026 年修訂之後嘅確實字眼。搵唔到官方統計，而 King’s Printer 網站冇回應；我哋打得開嘅最新規例版本係 2024 年，所以冇引用。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-you-rent-out-your-home', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('hkCap7Let'), src('hkCap123Let'), src('hkCap228Let'), src('govLet'), src('lcqMipLet'), src('clicRepair'), src('axaHome'), src('axaFire'), src('qbeHome'), src('abActRisk'), src('abRtaLet'), src('abHousingStd'), src('abRights'), src('abFireTen'), src('tdHome'), src('intactRent'), src('ibcRent')],
+      en: {
+        title: 'When you rent out your home',
+        q: 'We are moving out and letting our flat to a tenant. We already have home insurance. Is that enough, and what do we still answer for?',
+        gist: 'Do not assume your old policy still works. A home policy may stop paying once a tenant moves in. Tell the insurer, and the bank if there is a mortgage, in writing before you hand over the keys. You still answer for much of the home. Read what the policy leaves out, above all on lost rent. Amounts change. Education, never advice.',
+        body: [
+          'Letting your home changes three things at once. Who lives there, so the insurer’s risk is different. What you can lose, because rent is now part of your income. And what you owe, because a stranger is relying on the home being safe. Your old policy was written before all three.',
+          'Tell people first. The two Hong Kong home policies we read want to know in writing when an owner becomes a landlord, and in Alberta the law asks for changes like this in writing. If there is a mortgage, the Hong Kong government says to get the bank’s consent before letting. Do both before the tenant moves in, and keep the replies.',
+          'Hong Kong, what you still answer for: orders about the building come to the owner. If a window must be inspected, the notice goes to the owner even when only the tenant uses it. Repairs inside an ordinary flat depend mostly on the tenancy agreement, so write down who fixes what. For subdivided units the law itself puts key repairs on the landlord.',
+          'Hong Kong, when the rent stops: there are two different losses. The home is damaged and nobody can live in it, or the tenant simply does not pay. The two policies we read pay for unpaid rent only after a court has ruled against the tenant. To go to court for the rent at all, you normally need the letting notice stamped by the Rating and Valuation Department.',
+          'Alberta, what you still answer for: the home must meet the province’s minimum housing standards, and that promise is part of every tenancy agreement, written or not. After a fire, the landlord or the landlord’s insurer usually pays to repair the unit. The tenant’s belongings are for the tenant’s own policy.',
+          'Alberta, why silence is dangerous: the Insurance Act tells you to report a change that matters to the risk. If you do not, the part of the policy touched by that change is void. One homeowner policy we read also says plainly that it does not insure losses that result from letting beyond a short time each year. A policy made for rented homes is a separate thing.',
+          'What this means for you: a home policy may stop paying once a tenant moves in. This week, write to your insurer and your bank, and ask three questions. Am I covered as a landlord? What do you pay if the home cannot be lived in? What do you pay if the tenant does not? Read what the policy leaves out. Amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Do rented homes wear out faster? Shinichiro Iwata and Hisaki Yamaga studied single-family homes in Japan in 2008. Rented ones were in poorer condition than owned ones, which fits the idea that a user who does not own the home, and an owner who does not live there, each look after it less. We read the abstract, not the whole paper.',
+          'Where the idea comes from: J. Vernon Henderson and Yannis Ioannides described this problem of rented homes in 1983. We know their paper only through later studies, and did not read it ourselves. Neither study is about insurance, Hong Kong or Alberta.',
+          'What to do with that: our reading is that neither side sees the whole picture. The tenant sees the drip and the owner pays for the ceiling. So make it easy to report small faults, look at the home at agreed times, and answer quickly. Wear and slow leaks are commonly left out of policies, so early repair is your real cover.',
+          'Before the tenant moves in: take dated photos of every room, test the smoke alarms, and list the furniture that stays. Put in the agreement who repairs what, who insures what, and how to report a fault. Ask the tenant to insure their own things and their liability to others.',
+          'Watch the empty weeks. Between two tenants a home may stand empty, and several policies we read stop paying for some or all losses after about a month. Tell the insurer when the home becomes empty, and visit it.',
+          'If you let only a room, or only for short stays, do not assume the same rules. Some policies treat short stays as a business and leave them out. The building’s rules, the bank and local law may also say no. We did not study short stays here, so ask before you list the home.',
+          'Where to read on: the tenant’s side, and who can be sued for a leak, are in “When you rent your home”. The building’s own policy is in “When you own a flat in a shared building”. The bank is in “When you take a mortgage”. Storm and flood are in “When disaster hits your home”. How to check the wording is in “Reading a policy before you sign”. If the insurer says no, see “When a claim is refused”.'
+        ]
+      },
+      zh: {
+        title: '將屋企租俾人',
+        q: '我哋搬走，將層樓租俾人。家居保險本身有買。咁夠唔夠？仲有啲乜要我哋負責？',
+        gist: '唔好當舊保單照樣有效。租客搬入之後，家居保單可能唔再賠。交鎖匙之前，要用書面通知保險公司；有按揭就連銀行都要。間屋好多嘢仍然係你負責。要睇清楚保單唔包啲乜，尤其係租金損失。金額會變。教育，唔係建議。',
+        body: [
+          '將屋企租出去，會同時改變三樣嘢。住嘅人唔同咗，保險公司承擔嘅風險就唔同。你可以損失嘅嘢多咗，因為租金變成收入一部分。你嘅責任亦多咗，因為有個外人要靠間屋安全。你份舊保單，係呢三樣嘢改變之前寫嘅。',
+          '首先要通知人。我哋睇過嘅兩份香港家居保單，都要求業主變成房東時用書面通知；喺 Alberta，法例亦要求呢類改變要書面通報。如果有按揭，香港政府話要先攞銀行同意先好出租。兩樣都要喺租客搬入之前做好，並且留低回覆。',
+          '香港，你仍然要負責啲乜：關於樓宇嘅命令，係搵業主。如果有隻窗要檢驗，就算淨係租客用，通知都係發俾業主。普通單位入面嘅維修，主要睇租約點寫，所以要寫清楚邊樣由邊個整。至於劏房，法例就直接要房東負責主要嘅維修。',
+          '香港，冇租收嗰陣：有兩種唔同嘅損失。一種係間屋損毀到住唔到人；另一種係租客就係唔交租。我哋睇過嘅兩份保單，都要法庭判咗租客輸，先會賠欠租。而要上法庭追租，通常要有差餉物業估價署簽署過嘅出租通知書。',
+          'Alberta，你仍然要負責啲乜：間屋一定要符合省政府嘅最低房屋標準，而呢個承諾係每份租約嘅一部分，有冇寫低都一樣。火災之後，通常由房東或者房東嘅保險公司俾錢維修單位。租客嘅財物，就靠租客自己嘅保單。',
+          'Alberta，點解唔出聲好危險：《保險法》要你通報影響風險嘅改變。唔講，保單受嗰個改變影響嘅部分就會無效。我哋睇過嘅其中一份業主保單，亦寫明每年出租超過一段短時間，因出租引起嘅損失就唔保。專為出租屋而設嘅保單，係另一樣嘢。',
+          '對你嘅意思：租客搬入之後，家居保單可能唔再賠。今個星期就寫信俾保險公司同銀行，問三條問題。我做房東，仲有冇保障？間屋住唔到人，你哋賠幾多？租客唔交租，你哋賠幾多？要睇清楚保單唔包啲乜。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '租出去嘅屋係咪殘得快啲？Shinichiro Iwata 同 Hisaki Yamaga 喺 2008 年研究過日本嘅獨立屋。出租嘅屋，狀況比自住嘅差。呢個結果符合一個講法：住嘅人唔係業主，業主又唔住喺度，兩邊都會少啲打理。我哋讀咗摘要，冇讀全文。',
+          '呢個講法由邊度嚟：J. Vernon Henderson 同 Yannis Ioannides 喺 1983 年講過出租屋嘅呢個問題。我哋係透過之後嘅研究認識佢哋篇論文，自己冇讀過。兩份研究都唔係講保險，亦唔係講香港或者 Alberta。',
+          '可以點用：我哋嘅理解係，兩邊都睇唔到全貌。租客見到滴水，業主就要俾錢整天花。所以要令租客容易通報小問題，約好時間去睇下間屋，並且快啲回覆。自然損耗同慢慢滲漏，保單通常都唔包，所以早啲維修先係你真正嘅保障。',
+          '租客搬入之前：每間房影低有日期嘅相，試下煙霧警報器，列低留低嘅傢俬。租約要寫明邊樣由邊個整、邊樣由邊個買保險、有問題點樣通報。叫租客為自己嘅財物同對人哋嘅責任買保險。',
+          '小心空置嘅幾個星期。兩個租客之間，間屋可能冇人住，而我哋睇過嘅幾份保單，空置大約一個月之後，就會有部分或者全部損失唔賠。間屋一空置就要通知保險公司，亦要去睇下。',
+          '如果淨係租一間房，或者只做短租，唔好當係同一套規則。有啲保單當短租係生意，唔包。大廈規則、銀行同當地法例，亦可能唔准。我哋今次冇研究短租，所以放上網之前要問清楚。',
+          '想睇多啲：租客嗰邊同漏水可以告邊個，見「租屋住嗰陣」。大廈自己嘅保單，見「喺多層大廈擁有一個單位」。銀行嗰邊，見「借錢買樓嗰陣」。風暴同水浸，見「屋企遇上天災」。點樣睇保單條文，見「簽之前點樣睇一份保單」。如果保險公司唔賠，見「索償俾人拒絕」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'govLet',
+          en: 'Hong Kong, the bank comes first: the government’s guide says the owner of a mortgaged home should seek the bank’s “prior consent to the letting of the property”. A home let without it “may be recovered by the mortgagee”, meaning the bank can take it back, and the tenant may be evicted at short notice.',
+          zh: '香港，先問銀行：政府嘅指南話，有按揭嘅業主出租之前，要先攞銀行同意（“prior consent to the letting of the property”）。冇同意就出租，銀行可以收回間屋（“may be recovered by the mortgagee”），租客亦可能好快就要搬走。' },
+        { label: 'official', src: 'lcqMipLet',
+          en: 'Hong Kong, if your loan has mortgage insurance: “the owner occupancy requirement remains a key eligibility criterion”, so you are expected to live there. Since August 2024 an owner can apply to let, for example with a baby on the way, after losing a job, or for other special needs after living there for at least 12 months. By the end of June 2025 there were about 1,800 applications, and 1,697 had been approved. So ask; do not just move out.',
+          zh: '香港，如果你份按揭有按揭保險：業主自住仍然係重要條件（“the owner occupancy requirement remains a key eligibility criterion”），即係預咗你自己住。由 2024 年 8 月起，業主可以申請出租，例如就快有小朋友、失業，或者住滿最少 12 個月而有其他特別需要。到 2025 年 6 月底，大約有 1,800 宗申請，其中 1,697 宗已經批准。所以要申請，唔好就咁搬走。' },
+        { label: 'official', src: 'hkCap123Let',
+          en: 'Hong Kong, windows: in a building aged 10 years or more, the Building Authority can order an inspection and repair. Where a window is used only by the owner or by someone living in the owner’s flat, the notice is “served only on that owner”. Ignoring it without a reasonable excuse can mean a fine and up to 3 months in prison. So a tenant’s window is still your letter to answer.',
+          zh: '香港，窗：樓齡 10 年或以上嘅大廈，建築事務監督可以下令驗窗同維修。如果隻窗淨係業主或者住喺佢單位嘅人用，通知只會發俾業主（“served only on that owner”）。冇合理解釋而唔理，可以罰款同監禁最多 3 個月。所以租客用嘅窗，封信仍然係你要處理。' },
+        { label: 'official', src: 'hkCap228Let',
+          en: 'Hong Kong, things that fall: when something falls from a building and endangers or hurts someone in or near a public place, the offence belongs to “the person who drops that thing or allows it to fall”, with up to 6 months in prison. That may be the tenant, or it may be an owner who left a loose fitting. The criminal law looks at who did it; a claim for money is a separate matter.',
+          zh: '香港，跌落街嘅嘢：有嘢由大廈跌落，危及或者整傷公眾地方入面或者附近嘅人，犯法嘅係掉嘢或者任由佢跌落嘅人（“the person who drops that thing or allows it to fall”），最高監禁 6 個月。可能係租客，亦可能係任由裝置鬆脫嘅業主。刑事責任睇邊個做；追討賠償係另一回事。' },
+        { label: 'official', src: 'hkCap7Let',
+          en: 'Hong Kong, the notice that lets you sue for rent: for most home lettings the landlord must lodge a notice with the Commissioner of Rating and Valuation, free of charge within 1 month and for a fee after that. Without the endorsed notice, a landlord “shall not be entitled to maintain an action to recover rent”. For subdivided units, the law adds that the landlord “must maintain and keep in repair” the unit’s own drains, pipes, wiring and windows.',
+          zh: '香港，可以追租嘅通知書：大部分住宅出租，房東都要向差餉物業估價署署長遞交通知書，1 個月內免費，之後要收費。冇簽署過嘅通知書，房東就冇權上法庭追租（“shall not be entitled to maintain an action to recover rent”）。如果係劏房，法例仲要房東維修單位自己嘅排水渠、喉管、電線同窗（“must maintain and keep in repair”）。' },
+        { label: 'reported', src: 'clicRepair',
+          en: 'Hong Kong, repairs inside an ordinary flat: the Community Legal Information Centre says that without a clause or a law that says otherwise, a landlord is “generally under no common law liability towards the tenant” to repair an unfurnished home. The main exception is where the landlord “retains possession or control of common parts or adjoining property”, such as a roof or stairs. So the agreement decides most things. This is a legal information site, not the law itself.',
+          zh: '香港，普通單位入面嘅維修：社區法網話，如果租約同法例都冇另外寫明，房東一般冇普通法責任為租客維修冇傢俬嘅單位（“generally under no common law liability towards the tenant”）。主要例外係房東仍然管住嘅公用部分或者相連地方，例如天台同樓梯（“retains possession or control of common parts or adjoining property”）。所以大部分嘢都係睇租約。呢個係法律資訊網站，唔係法例本身。' },
+        { label: 'market', src: 'axaHome',
+          en: 'Hong Kong, a home policy with landlord plans (AXA’s ResidenceSurance, sold by HSBC): you must report in writing “any change in Your occupation of the premises”, including from owner to landlord, and the insurer may change the price or the terms. Plans A and B are for landlords. They cover contents up to HK$100,000 or HK$300,000, and liability up to HK$20,000,000. If damage to the contents makes the home unlivable, they pay rent up to HK$15,000 or HK$25,000 a month for up to 3 months, but not the first 2 weeks. For unpaid rent they pay up to HK$25,000, only once “court judgment is obtained against the tenant”. The rent section does not pay for damage after the home has had no tenant for more than 30 days in a row, or if it is sublet. An example, never a recommendation.',
+          zh: '香港，一份有房東計劃嘅家居保單（AXA 嘅 ResidenceSurance，經滙豐銷售）：住嘅情況有任何改變，例如由自住變成出租，都要用書面通知（“any change in Your occupation of the premises”），保險公司可以改保費或者條款。Plan A 同 Plan B 係俾房東嘅。財物最多保 HK$100,000 或者 HK$300,000，責任最多保 HK$20,000,000。如果財物損毀令間屋住唔到人，租金每月最多賠 HK$15,000 或者 HK$25,000，最長 3 個月，但頭 2 個星期唔賠。欠租最多賠 HK$25,000，而且要法庭判咗租客輸先賠（“court judgment is obtained against the tenant”）。如果損毀之前連續超過 30 日冇租客，或者間屋分租咗出去，租金部分就唔賠。只作例子，唔係推介。' },
+        { label: 'market', src: 'axaFire',
+          en: 'Hong Kong, the fire policy behind it (AXA, sold by HSBC): unless the insurer agrees in writing first, “the insurance ceases to attach” if things change in such a way “as to increase the risk of Damage”, or if the home stays empty for more than 30 days. It does not say whether a tenant counts as more risk, so ask and keep the answer. An example, never a recommendation.',
+          zh: '香港，背後嗰份火險（AXA，經滙豐銷售）：除非保險公司事先書面同意，如果情況改變到增加損毀風險（“as to increase the risk of Damage”），或者間屋空置超過 30 日，保障就會停止（“the insurance ceases to attach”）。佢冇講有租客算唔算風險增加，所以要問，並且留低答覆。只作例子，唔係推介。' },
+        { label: 'market', src: 'qbeHome',
+          en: 'Hong Kong, a second policy (QBE, Home Plus): if you insure the building section and damage it covers makes the home unlivable, it pays lost rent for up to 6 months. It also pays unpaid rent after a court judgment, less the deposit. Its conditions are strict: a lease of at least 1 year, a “duly stamped Tenancy Agreement”, a deposit of at least 2 months’ rent before the tenant moves in, and court action within 14 days once the unpaid rent is more than the deposit. It does not pay for “Theft or vandalism” by your tenants while they are lawfully in the home. An example, never a recommendation.',
+          zh: '香港，第二份保單（昆士蘭聯保，Home Plus）：如果買咗樓宇嗰部分，而承保嘅損毀令間屋住唔到人，租金損失最長賠 6 個月。法庭判決之後，欠租扣除按金都會賠。條件好嚴：租約最少 1 年，要妥為打釐印（“duly stamped Tenancy Agreement”），租客搬入之前要收最少 2 個月租金做按金，欠租多過按金之後 14 日內要入稟法庭。租客合法住喺度期間偷竊或者惡意破壞（“Theft or vandalism”），佢唔賠。只作例子，唔係推介。' },
+        { label: 'illustrative',
+          en: 'Teaching example with made-up losses. Hong Kong: rent is HK$18,000 a month and the tenant stops paying for 4 months, so HK$72,000 is owed. The deposit of 2 months covers HK$36,000. A plan that pays up to HK$25,000 after a court judgment leaves the family HK$11,000 short, before legal costs. Without the endorsed letting notice there can be no judgment, so the gap is the whole HK$36,000. Alberta: a tenant’s kitchen fire costs C$60,000 to repair and 5 months of rent at C$1,900, C$69,500 in all. An old homeowner policy that leaves out letting may pay nothing. A landlord policy that accepts the claim, with enough cover for both losses and a deductible of C$1,000, pays C$68,500. If instead the tenant smashes things worth C$5,000 on purpose, a policy like the one below takes off 2 deductibles and pays C$3,000.',
+          zh: '教學示範，損失係編出嚟。香港：月租 HK$18,000，租客 4 個月冇交租，即係欠 HK$72,000。2 個月按金抵咗 HK$36,000。有份計劃喺法庭判決之後最多賠 HK$25,000，一家人仲差 HK$11,000，未計律師費。如果冇簽署過嘅出租通知書，就攞唔到判決，差額就係成筆 HK$36,000。Alberta：租客煮食引起火災，維修要 C$60,000，再加 5 個月租金，每月 C$1,900，總共 C$69,500。唔包出租嘅舊業主保單，可能一蚊都唔賠。接納索償嘅房東保單，如果兩種損失都有足夠保額，自付額 C$1,000，就賠 C$68,500。如果係租客故意打爛嘢，損失 C$5,000，好似下面嗰份保單就會扣 2 次自付額，賠 C$3,000。' },
+        { label: 'official', src: 'abActRisk',
+          en: 'Alberta, the law on staying silent: a condition that the Insurance Act puts into home policies says you must “promptly give notice in writing” of a change that matters to the risk and that you know about and control. If you do not, “the contract is void as to the part affected by the change”. If you do, the insurer may end the policy, or ask for more premium, which you must pay within 15 days to keep it. The Act does not name letting; our reading is that a tenant moving in is the kind of change to report.',
+          zh: 'Alberta，唔出聲嘅法律後果：《保險法》放入家居保單嘅一項條件話，影響風險、而你知道又控制到嘅改變，要盡快用書面通知（“promptly give notice in writing”）。唔通知，保單受嗰個改變影響嘅部分就無效（“the contract is void as to the part affected by the change”）。通知咗，保險公司可以終止保單，或者要求加保費，你要喺 15 日內交先可以保住保單。法例冇點名講出租；我哋嘅理解係，有租客搬入就屬於要通報嘅改變。' },
+        { label: 'official', src: 'abRtaLet',
+          en: 'Alberta, what every landlord promises: the Residential Tenancies Act (the version current as of 15 May 2025) makes it part of every tenancy agreement “that the premises will meet at least the minimum standards” for housing. The security deposit cannot be more than 1 month’s rent, so it is a thin cushion against damage and unpaid rent.',
+          zh: 'Alberta，每個房東都要承諾嘅嘢：《住宅租務法》（截至 2025 年 5 月 15 日嘅版本）規定，每份租約都包含間屋最少符合房屋最低標準（“that the premises will meet at least the minimum standards”）。按金唔可以多過 1 個月租金，所以對住損毀同欠租，呢筆錢好薄。' },
+        { label: 'official', src: 'abHousingStd',
+          en: 'Alberta, what the standards ask for: the home “must be structurally sound” and kept waterproof, windproof and weatherproof, with adequate heat, drinkable water and working plumbing. Smoke alarms must be “operational and in good repair at all times”. This is the 2012 revision, the version on the province’s site when we read it.',
+          zh: 'Alberta，標準要求啲乜：間屋結構一定要穩固（“must be structurally sound”），防水、防風、擋到天氣，有足夠暖氣、可以飲用嘅水同正常嘅水喉。煙霧警報器要時刻運作正常（“operational and in good repair at all times”）。呢份係 2012 年修訂版，即係我哋睇嗰陣省政府網站上嘅版本。' },
+        { label: 'official', src: 'abRights',
+          en: 'Alberta, if the home is a condominium unit: tell the condominium corporation in writing that you are letting, give the tenant’s name within 20 days of the start, and tell it again within 20 days of the end. The corporation may ask you, not the tenant, for a deposit of up to C$1,000 or one month’s rent, whichever is more, for shared property “damaged, destroyed, lost or removed by the tenant”.',
+          zh: 'Alberta，如果係共管公寓單位：要用書面通知法團你會出租，租約開始 20 日內交代租客姓名，完結後 20 日內再通知。法團可以向你（唔係租客）收按金，最多 C$1,000 或者一個月租金，邊個多計邊個，用嚟賠償租客整壞、整爛、整唔見或者攞走嘅公用財物（“damaged, destroyed, lost or removed by the tenant”）。' },
+        { label: 'official', src: 'abFireTen',
+          en: 'Alberta, after a fire (the province’s wildfire tips, August 2024): “In most cases” the landlord or the landlord’s insurance company pays for repairs to the unit. There is no fixed deadline unless a health officer has ordered one, but “landlords should attempt to repair the unit within a reasonable time”. The tenancy may also end, and the rent with it, so ask what your policy pays while the home stands empty for repairs.',
+          zh: 'Alberta，火災之後（省政府嘅山火提示，2024 年 8 月）：多數情況下（“In most cases”），單位嘅維修由房東或者房東嘅保險公司俾錢。除非衛生人員下咗命令，否則冇固定期限，但房東應該喺合理時間內維修（“landlords should attempt to repair the unit within a reasonable time”）。租約亦可能完結，租金就冇埋，所以要問清楚維修期間間屋空置，保單賠啲乜。' },
+        { label: 'market', src: 'tdHome',
+          en: 'Canada, one homeowner policy that stops at letting (TD Insurance, for a home you live in yourself): “WE DO NOT INSURE occurrences resulting from rental of all or part of your dwelling” for more than 30 days in a calendar year, in a row or not. So a family that moves out and lets for a year should not count on it. An example, never a recommendation. Ask what an Alberta policy says.',
+          zh: '加拿大，一份去到出租就停嘅業主保單（TD Insurance，為自住屋而設）：一個曆年出租超過 30 日，唔理係咪連續，因出租成間屋或者部分而引起嘅事故就唔保（“WE DO NOT INSURE occurrences resulting from rental of all or part of your dwelling”）。所以搬走再租出去一年嘅家庭，唔好指望佢。只作例子，唔係推介。要問 Alberta 嘅保單點寫。' },
+        { label: 'market', src: 'intactRent',
+          en: 'Canada, one policy made for rented homes (Intact Insurance, form dated December 2022): it covers the building against a list of named causes, such as fire, some water damage, wind and hail, and your liability as owner. Lost rent is covered “only if a limit of insurance is shown for it” on your summary page, and only while a cause it insures makes the home “unfit for occupancy”. “We do not insure the cancellation of a lease or agreement”. For malicious damage by tenants it pays only what is above 2 times the deductible. It stops after the home has, to your knowledge, been vacant for more than 30 days in a row. We found no promise to pay when a tenant simply does not pay. An example, never a recommendation. Ask what an Alberta policy says.',
+          zh: '加拿大，一份專為出租屋而設嘅保單（Intact Insurance，表格日期 2022 年 12 月）：間屋只保列明嘅原因，例如火災、部分水損、風同冰雹，亦保你做業主嘅責任。租金損失要摘要頁有寫保額先有得賠（“only if a limit of insurance is shown for it”），而且要承保嘅原因令間屋住唔到人（“unfit for occupancy”）。租約取消就唔賠（“We do not insure the cancellation of a lease or agreement”）。租客惡意破壞，只賠超過自付額 2 倍嘅部分。你知道間屋連續空置超過 30 日之後，保障就停。我哋搵唔到佢承諾會賠租客單純唔交租。只作例子，唔係推介。要問 Alberta 嘅保單點寫。' },
+        { label: 'market', src: 'ibcRent',
+          en: 'Canada, what the insurers’ own association says (Insurance Bureau of Canada): not telling the insurer who lives there “may void your home insurance policy”. If you own a rental property that you do not live in, “you need a separate insurance policy”. It speaks for insurers, who sell those policies. An example of the industry’s view, never a recommendation.',
+          zh: '加拿大，保險公司自己嘅協會點講（Insurance Bureau of Canada）：唔向保險公司交代邊個住喺度，可能令家居保單無效（“may void your home insurance policy”）。如果你擁有出租物業而自己唔住，就要另外買一份保單（“you need a separate insurance policy”）。佢代表保險公司，而嗰啲保單正正係保險公司賣嘅。只作業界睇法嘅例子，唔係推介。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many landlords have told their insurer or their bank about the letting, how many have cover for lost rent, and how often a claim is refused because of a tenant nobody mentioned. We found no official count. Ask your own insurer and bank in writing. Searched 2026-12-25.',
+          zh: '香港：有幾多房東通知咗保險公司或者銀行、有幾多人有租金損失保障，又有幾常因為冇申報租客而唔獲賠償。搵唔到官方統計。要用書面問返自己嘅保險公司同銀行。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many landlords have a policy made for rented homes, what it usually costs, and how often an insurer refuses to pay because it was not told about a tenant. We found no official count. The wordings above are published for Canada, not for Alberta alone. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多房東買咗專為出租屋而設嘅保單、通常要幾多錢，又有幾常因為保險公司唔知有租客而唔賠。搵唔到官方統計。上面嘅保單條文係為全加拿大發布，唔係淨係俾 Alberta。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -5969,8 +6116,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The forty-nine dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '四十九篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The fifty dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '五十篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
