@@ -42,7 +42,7 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
                'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk']
@@ -397,6 +397,19 @@
     abBirth: { url: 'https://www.alberta.ca/register-birth', kind: 'official', title: 'Government of Alberta — Register a birth (page, read 2026-12-25)' },
     ahcipAdd: { url: 'https://www.alberta.ca/ahcip-update-status', kind: 'official', title: 'Government of Alberta — Alberta Health Care Insurance Plan, health card updates: adding a child (page, read 2026-12-25)' },
     ahcipKid: { url: 'https://www.alberta.ca/ahcip-temporary-residents', kind: 'official', title: 'Government of Alberta — Health care coverage for temporary residents: children of parents not eligible (page, read 2026-12-25)' },
+    // step 38: when you are off sick for a long time
+    ldSick: { url: 'https://www.labour.gov.hk/eng/public/wcp/ConciseGuide/05.pdf', kind: 'official', title: 'Labour Department (Hong Kong) — A Concise Guide to the Employment Ordinance, chapter 5: Sickness Allowance (PDF)' },
+    ldEnd: { url: 'https://www.labour.gov.hk/eng/public/wcp/ConciseGuide/09.pdf', kind: 'official', title: 'Labour Department (Hong Kong) — A Concise Guide to the Employment Ordinance, chapter 9: Termination of Contract of Employment (PDF)' },
+    ldProt: { url: 'https://www.labour.gov.hk/eng/public/wcp/ConciseGuide/10.pdf', kind: 'official', title: 'Labour Department (Hong Kong) — A Concise Guide to the Employment Ordinance, chapter 10: Employment Protection (PDF)' },
+    eocCode: { url: 'https://www.eoc.org.hk/Upload/cc26d004-b785-4ee7-8673-f92925df889f/ddocop_e_8969.pdf', kind: 'official', title: 'Equal Opportunities Commission (Hong Kong) — Disability Discrimination Ordinance, Code of Practice on Employment (2011, PDF), chapter 7' },
+    yfIncome: { url: 'https://www.yflife.com/sites/default/files/brochure/QI_MDI_E.pdf', kind: 'market', title: 'YF Life (Hong Kong) — Money-back Disability Income Protector (brochure PSP-181-V2-0626H-E, PDF)' },
+    msigCare: { url: 'https://www.msig.com.hk/en/personal-insurance/careplus-hospital-cash-insurance', kind: 'market', title: 'MSIG Insurance (Hong Kong) — CarePlus Hospital Cash Insurance (page, read 2026-12-25)' },
+    eiSickTop: { url: 'https://www.canada.ca/en/services/benefits/ei/ei-sickness.html', kind: 'official', title: 'Government of Canada — EI sickness benefits: What these benefits offer (page of 14 Dec 2026)' },
+    eiSickApply: { url: 'https://www.canada.ca/en/services/benefits/ei/ei-sickness/apply.html', kind: 'official', title: 'Government of Canada — EI sickness benefits: Apply (page of 22 Oct 2026)' },
+    eiSickAfter: { url: 'https://www.canada.ca/en/services/benefits/ei/ei-sickness/after-applying.html', kind: 'official', title: 'Government of Canada — EI sickness benefits: After you apply (page of 22 Oct 2026)' },
+    abIllLeave: { url: 'https://www.alberta.ca/long-term-illness-injury-leave', kind: 'official', title: 'Government of Alberta — Employment standards: long-term illness and injury leave (page, read 2026-12-25)' },
+    abIllDir: { url: 'https://www.alberta.ca/general-illness-leave-directive', kind: 'official', title: 'Government of Alberta — General illness leave directive, managers and opted out or excluded employees (effective 5 Mar 2019; page, read 2026-12-25)' },
+    cppDisGet: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/cpp-disability-benefit/receive-benefits.html', kind: 'official', title: 'Government of Canada — Canada Pension Plan disability benefits: Receiving your benefit (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1243,7 +1256,26 @@
     abBabyBirth: { src: 'abBirth', read: '2026-12-25', weeks: 3, cert: 40, quotes: { soon: 'as soon as is possible after the birth' } },
     abBabyAdd: { src: 'ahcipAdd', read: '2026-12-25', quotes: { add: 'Your children should be registered as dependants under your AHCIP account.' } },
     abBabyKid: { src: 'ahcipKid', read: '2026-12-25', months: 12, quotes: { kid: 'might be eligible for AHCIP coverage, regardless of the parent or guardian\'s eligibility' } },
-    abBabyWork: { src: 'abGovPlan', read: '2026-12-25', days: 31, quotes: { event: 'Life Event', days: 'Benefit changes must be completed within 31 days', born: 'effective upon live birth' } }
+    abBabyWork: { src: 'abGovPlan', read: '2026-12-25', days: 31, quotes: { event: 'Life Event', days: 'Benefit changes must be completed within 31 days', born: 'effective upon live birth' } },
+    // ---- step 38: when you are off sick for a long time (read 2026-12-25) ----
+    // Values with another owner: EI weeks, share, hours and the 2027 maximum in `caPubEiAmt` / `caPubEi`, the 2026 maximum in `caBabyEi`, the CPP disability test and amounts in
+    // `caPubDis` / `caPubDisAmt`. Pins with another owner: the work-injury guide's in `hkWorkDeath`, the staff handbook's in `abGov`.
+    hkSickPay: { src: 'ldSick', read: '2026-12-25', md5: 'e0537b80846172a19e70105cdad3f964', minDays: 4, pct: 80, first: 2, firstMonths: 12, later: 4, cap: 120, open: 36, checked: 84, fine: 50000, quotes: { four: 'not less than four consecutive days', rate: 'four-fifths of the average daily wages', cap: 'shall not exceed 120 days at any one time', hosp: 'as an out-patient or in-patient in a hospital' } },
+    hkSickEnd: { src: 'ldEnd', read: '2026-12-25', md5: '8acdc94753760062c6fa96d60dcbbdef', fine: 100000, quotes: { paid: 'whilst the employee is on paid sick leave' } },
+    hkSickProt: { src: 'ldProt', read: '2026-12-25', md5: 'ca5cfcd0cf0d08356e1ba1fb0cbb87b8', months: 24, claimMonths: 3, quotes: { able: 'the capability or qualifications of the employee for performing his work' } },
+    hkSickEoc: { src: 'eocCode', read: '2026-12-25', md5: 'f80d75d966b93a7ec59b7ba246ecb3d6', quotes: { form: 'could take the form of sick leave afforded for recovery of illnesses and injuries', rule: 'There is no empirical rule on the length of sick leave' } },
+    hkSickWork: { src: 'ldGuide', read: '2026-12-25', pct: 80, months: 24, more: 12, quotes: { during: 'during the period of temporary incapacity' } },
+    hkSickYf: { src: 'yfIncome', read: '2026-12-25', md5: 'cf5e04a7e714ec4e9cdaa80abd4ce761', waits: [90, 180], arrears: 30, pct: 75, upTo: 40000, restPct: 50, years: 5, toAge: 65, ages: [18, 50], ownMonths: 24, newDays: 30, quotes: { none: 'No Total Disability Benefit will be paid during the waiting period', total: 'will not exceed 75% of the Insured’s pre-disability monthly earnings' } },
+    hkSickMsig: { src: 'msigCare', read: '2026-12-25', days: 750, low: 500, high: 1500, wait: 30, quotes: { stay: 'you will receive a daily cash benefit of up to HK$1,500 for as long as 750 days' } },
+    caSickEi: { src: 'eiSickTop', read: '2026-12-25', quotes: { first: 'check with your employer to find out if they have a plan in place' } },
+    caSickCert: { src: 'eiSick', read: '2026-12-25', quotes: { cert: 'signed by the treating medical professional' } },
+    caSickApply: { src: 'eiSickApply', read: '2026-12-25', weeks: 4, quotes: { late: 'If you apply more than 4 weeks after your last day of work, you may lose benefits.' } },
+    caSickWait: { src: 'eiSickAfter', read: '2026-12-25', wait: 1, firstDays: 28, reviewDays: 30, quotes: { wait: '1 week for which you won’t be paid' } },
+    abSickLeave: { src: 'abIllLeave', read: '2026-12-25', after: 90, weeks: 27, backWeeks: 1, quotes: { unpaid: 'without pay without risk of losing their job', cert: 'must be provided to the employer before the leave begins' } },
+    caSickOrder: { src: 'fcacDis', read: '2026-12-25', shortMonths: 6, lowPct: 60, highPct: 70, ownYears: 2, quotes: { own: 'you must make your claims through that disability plan', after: 'generally begins when the following benefits end', offset: 'reduce your benefit amount as soon as you get other sources of disability income' } },
+    abSickDir: { src: 'abIllDir', read: '2026-12-25', days: 80, lowPct: 70, firstYear: [10, 70], sixthYear: [60, 20], quotes: { max: 'to a maximum of 80 work days' } },
+    abSickLtd: { src: 'abGovPlan', read: '2026-12-25', wait: 80, pct: 70, otherJobPct: 60, quotes: { wait: 'your payments will begin AFTER the elimination period is over', offset: 'Your LTDI entitlement will be reduced by the amount of income you receive' } },
+    caSickCpp: { src: 'cppDisGet', read: '2026-12-25', wait: 4, back: 11, quotes: { start: 'your benefit will start 4 months after your disability was found to be severe and prolonged' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -1295,6 +1327,8 @@
   // earnings over 52 weeks. Both computed by OpenInsurance.
   function leavePay(wage, pct, units) { return Math.round(wage * pct / 100 * units); }
   function eiWeekly(insurable, pct) { return Math.round(insurable * pct / 100 / 52); }
+  // Step 38: the paid sickness days an employee has built up under Hong Kong's Employment Ordinance if none was used, after whole months under a continuous contract.
+  function paidSickDays(months) { var p = REAL_DATA.hkSickPay; return Math.min(p.cap, p.first * Math.min(months, p.firstMonths) + p.later * Math.max(0, months - p.firstMonths)); }
   function taxSaved(deduction, ratePct) { return Math.round(deduction * ratePct / 100); }
   function policyGain(received, acb) { return Math.max(0, received - acb); }
   function scaleMoves(r) { var m = { down: 0, up: 0, same: 0 }; for (var i = 1; i < r.length; i++) m[r[i] < r[i - 1] ? 'down' : r[i] > r[i - 1] ? 'up' : 'same']++; return m; }
@@ -4794,6 +4828,124 @@
           en: 'Alberta: an official time limit for adding a newborn to the health plan, and one rule for every plan at work. We found neither on the pages cited here, only the advice to register the baby and one employer’s own limit. So do both in the first weeks. Searched 2026-12-25.',
           zh: 'Alberta：將初生嬰兒加入公共醫療計劃嘅官方期限，同埋適用於所有公司計劃嘅統一規則。喺本篇引用嘅網頁都搵唔到，只搵到要登記 BB 嘅提示，同其中一個僱主自己嘅期限。所以兩樣都要喺頭幾個星期做好。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-you-are-off-sick-for-a-long-time', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('ldSick'), src('ldEnd'), src('ldProt'), src('eocCode'), src('ldGuide'), src('yfIncome'), src('msigCare'), src('eiSickTop'), src('eiSick'), src('eiRates'), src('eiSickApply'), src('eiSickAfter'), src('abIllLeave'), src('fcacDis'), src('abIllDir'), src('abGovPlan'), src('cppDisGet')],
+      en: {
+        title: 'When you are off sick for a long time',
+        q: 'One of us earns the money and is now too ill to work for months. Who pays, for how long, is the job safe, and when would a policy start to help?',
+        gist: 'The first months are often covered in part: by the employer in Hong Kong, by an employer plan or a federal benefit in Alberta. Then the money can stop while the illness goes on. Get the medical certificate and apply in time. Check the waiting period of a policy, because many pay nothing for the first months. Amounts change. Education, never advice.',
+        body: [
+          'Think of a long illness as a line of payers, one after another. Each has a start day, an end day and a share of the wage. A family gets into trouble in the gaps between them, so draw the line before you look at any policy.',
+          'Hong Kong: the employer pays first. An employee builds up paid sickness days with each month worked and gets four-fifths of the daily wage while they last. Someone new to a job has very few. After the paid days end, we found no public benefit that replaces part of a wage. What is left is savings, a policy, and the public help described in “What public cover already gives”.',
+          'Alberta: ask about the plan at work first. If there is none, the federal sickness benefit pays part of a wage for up to 26 weeks, after one week with no pay. A long-term plan, if you have one, usually starts when those end. The federal disability pension is for a disability that is both severe and long, and has its own wait.',
+          'Is the job safe? For a while. Hong Kong bars dismissal on a paid sickness day. Once the paid days are used up, that bar no longer helps, though the law on unfair dismissal and disability discrimination may. Alberta gives up to 27 weeks of leave in a calendar year with the job held open, but without pay. Do not resign before you know what you would give up.',
+          'What a policy adds. Income cover pays a monthly sum when you cannot work, but only after a wait that is often counted in months. A shorter wait costs more. Daily hospital cash is a different thing: it counts days in a hospital bed, and most of a long illness is spent at home. Medical cover pays the bills and not the rent.',
+          'The word “disabled” decides the claim. Many plans first ask whether you can do your own job, and later whether you can do any suitable job. The second test is much harder to meet. Many also take off what you get from elsewhere, so two sources seldom add up to two payments.',
+          'What this means for you: write down how many paid days you have, when the next payer starts, and how many months your savings must carry. Get the medical certificate and apply in time. Check the waiting period of a policy before you count on it. Amounts change, so read the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Why there is a wait at all: David Autor, Mark Duggan and Jonathan Gruber studied long-term disability plans at American employers and published the results in 2014. They found that “a shorter waiting period and a higher replacement rate increase the incidence” of claims. Part of that is simple: with a long wait, short illnesses are over before it ends. The rest is people who decide not to claim.',
+          'Why plans do not pay the full wage: Bruce Meyer, Kip Viscusi and David Durbin looked at Kentucky and Michigan, where the top weekly payment for a work injury rose by about half for higher earners. Those workers then stayed off longer, and workers whose payment did not change did not. We read the summary of their 1990 working paper, which came before the 1995 article.',
+          'What that explains here: the wait and the missing share of the wage are there by design, in public schemes and in policies alike. It says nothing about whether you are really ill. It does mean that a family has to carry the first months and part of every month after. This is our reading, not a line from either paper.',
+          'How to choose a wait: count the months that paid leave, a public benefit and savings can cover, then match the wait to that. Paying for a short wait that your employer already covers is money spent twice. A long wait with no savings behind it is a hole. Ask what happens if you go back to work and fall ill again.',
+          'Where to read on: for the public floor under a lasting disability, see “What public cover already gives”. For the booklet at work, see “Cover through work”. If you have no employer, see “When you work for yourself”. If the premiums become hard to pay, see “Keeping cover when money is tight: what you can do before a policy lapses” before you stop anything.'
+        ]
+      },
+      zh: {
+        title: '病咗要停工一段時間',
+        q: '屋企賺錢嗰個病到幾個月返唔到工。邊個出錢、出幾耐、份工保唔保得住、保單又要幾時先開始幫到手？',
+        gist: '頭幾個月好多時有人俾返部分人工：香港係僱主，Alberta 係公司計劃或者聯邦福利。之後錢可以停咗，但病仲未好。醫生紙要攞齊，申請要趕喺期限之前。要查清楚保單嘅等候期，因為好多保單頭幾個月乜都唔賠。金額會變。教育，唔係建議。',
+        body: [
+          '將長病諗成一條隊，出錢嘅人一個接一個。每個都有開始日、完結日，同埋俾幾成人工。一家人出事，好多時就係喺兩個之間嘅空檔。所以未睇保單之前，先畫好呢條線。',
+          '香港：僱主行先。僱員每做滿一個月就儲到有薪病假日數，有日數就有每日人工嘅五分四。啱啱轉工嘅人儲得好少。有薪日數用完之後，我哋搵唔到有公共福利會補返部分人工。剩低嘅就係積蓄、保單，同埋「公共保障本身已經俾到啲乜」講嘅公共援助。',
+          'Alberta：先問公司有冇計劃。冇嘅話，聯邦疾病福利喺一週冇錢收之後，俾部分人工，最多 26 週。如果有長期傷殘計劃，通常喺呢啲完咗之後先開始。聯邦傷殘退休金係俾又嚴重又長期嘅傷殘，亦有自己嘅等候時間。',
+          '份工保唔保得住？保得住一段時間。香港唔准喺有薪病假日解僱員工。有薪日數用完，呢條就幫唔到手，不過不合理解僱同殘疾歧視嘅法例仍然可能用得着。Alberta 每個曆年有最多 27 週假，保留職位，但冇人工。未搞清楚會冇咗啲乜之前，唔好辭職。',
+          '保單加到啲乜。入息保障喺你做唔到嘢嗰陣每月賠一筆錢，但要先等，好多時係以月計。等得越短，保費越貴。每日住院現金係另一回事：佢計瞓醫院嘅日數，而長病大部分時間都係喺屋企。醫療保險俾嘅係醫藥費，唔係租金。',
+          '「傷殘」兩個字決定賠唔賠。好多計劃初時問你做唔做到自己份工，之後就問你做唔做到任何適合嘅工。第二關難過好多。好多計劃仲會扣返你喺其他地方攞到嘅錢，所以有兩個來源，好少會等於有兩份錢。',
+          '對你嘅意思：寫低你有幾多日有薪病假、下一個出錢嘅幾時開始、積蓄要捱幾多個月。醫生紙要攞齊，申請要趕喺期限之前。未靠保單之前，要查清楚保單嘅等候期。金額會變，要睇返官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解要等：David Autor、Mark Duggan 同 Jonathan Gruber 研究過美國僱主嘅長期傷殘計劃，2014 年發表。佢哋發現等候期短啲、賠嘅比例高啲，索償就會多啲（“a shorter waiting period and a higher replacement rate increase the incidence”）。部分原因好簡單：等候期長，短病未等完就好返。其餘就係有人決定唔索償。',
+          '點解唔賠足人工：Bruce Meyer、Kip Viscusi 同 David Durbin 睇過 Kentucky 同 Michigan，嗰度高收入工人嘅工傷每週賠償上限加咗大約一半。之後呢班人停工耐咗，而賠償冇變嘅工人就冇變。我哋讀嘅係佢哋 1990 年工作論文嘅摘要，正式文章 1995 年先出。',
+          '用嚟解釋呢度嘅嘢：等候期同唔賠足人工，都係特登咁設計，公共計劃同保單都一樣。呢樣嘢唔係話你詐病。但即係話，頭幾個月同之後每個月嘅一部分，都要一家人自己捱。呢個係我哋嘅理解，唔係兩篇論文嘅原文。',
+          '點揀等候期：數吓有薪病假、公共福利同積蓄加埋捱到幾多個月，再揀差唔多長嘅等候期。僱主已經保咗嘅月份，再俾錢買短等候期，等於俾兩次。冇積蓄又揀長等候期，就係一個窿。仲要問清楚：返咗工之後再病，要唔要由頭等過。',
+          '想睇多啲：長期傷殘嘅公共保障，見「公共保障本身已經俾到啲乜」。公司嘅福利小冊子，見「公司提供嘅保障：份工俾到啲乜，走嗰日剩返啲乜」。冇僱主嘅話，見「自己做老闆嗰陣」。保費開始難俾，停任何嘢之前先睇「手頭緊嗰陣點樣保住保障：保單斷之前可以做啲乜」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'ldSick',
+          en: 'Hong Kong, what the employer must pay: sickness allowance, at “four-fifths of the average daily wages” of the past 12 months. It needs a continuous contract, sick leave of “not less than four consecutive days”, enough paid days built up, and a proper medical certificate. So a sick leave of one to three days carries no such right, unless your contract gives more.',
+          zh: '香港，僱主一定要俾嘅：疾病津貼，係過去 12 個月平均每日工資嘅五分四（“four-fifths of the average daily wages”）。條件係連續性合約、連續病假最少 4 日（“not less than four consecutive days”）、儲夠有薪病假日數，同埋有合適嘅醫生證明書。所以病一至三日冇呢個權利，除非合約寫得好啲。' },
+        { label: 'official', src: 'ldSick',
+          en: 'Hong Kong, how many paid days: 2 for each month worked in the first 12 months, then 4 a month, and the total “shall not exceed 120 days at any one time”. With none used, that makes 24 days after one year, 72 after two and the full 120 after three (computed by OpenInsurance). Days you have already used come off. You have the right to see the employer’s record.',
+          zh: '香港，有幾多日有薪：頭 12 個月每做滿一個月有 2 日，之後每個月 4 日，合共最多 120 日（“shall not exceed 120 days at any one time”）。完全冇用過嘅話，做滿一年有 24 日，兩年 72 日，三年就儲滿 120 日（OpenInsurance 計算）。用咗嘅會扣返。你有權睇僱主嘅紀錄。' },
+        { label: 'official', src: 'ldSick',
+          en: 'Hong Kong, the certificate gets stricter in a long illness. The first 36 paid days need a certificate from a registered doctor, Chinese medicine practitioner or dentist. For the other 84, the employer may ask for one from the practitioner who treats you “as an out-patient or in-patient in a hospital”, with a short record of the tests and treatment. Ask the hospital for it at the time.',
+          zh: '香港，病得耐，醫生紙嘅要求會嚴啲。頭 36 日有薪病假，要註冊醫生、註冊中醫或者註冊牙醫嘅證明書。其餘 84 日，僱主可以要求由醫院門診或者住院時（“as an out-patient or in-patient in a hospital”）醫你嗰位發出，連埋檢查同治療嘅簡短紀錄。睇醫生嗰陣就要向醫院攞。' },
+        { label: 'official', src: 'ldEnd',
+          en: 'Hong Kong, the job during paid sick leave: an employer may not dismiss an employee “whilst the employee is on paid sick leave”, on pain of a fine of up to HK$100,000. Serious misconduct is an exception. The words that matter are “paid sick leave”. Once the paid days are used up, this rule no longer protects you.',
+          zh: '香港，放有薪病假期間份工點：僱主唔可以喺員工放有薪病假嗰陣解僱佢（“whilst the employee is on paid sick leave”），違者最高罰款 HK$100,000。嚴重過失係例外。關鍵係「有薪病假」：有薪日數用完，呢條規則就保護唔到你。' },
+        { label: 'official', src: 'ldProt',
+          en: 'Hong Kong, after that: an employee with at least 24 months under a continuous contract can challenge a dismissal that has no valid reason. But “the capability or qualifications of the employee for performing his work” is one of the valid reasons, so a very long illness may count against you. Written notice of a claim is due within 3 months of the dismissal. Ask the Labour Department early.',
+          zh: '香港，之後呢：連續性合約做滿 24 個月嘅員工，可以就冇正當理由嘅解僱提出申索。但員工嘅工作能力（“the capability or qualifications of the employee for performing his work”）係正當理由之一，所以病得好耐可能對你不利。要喺解僱後 3 個月內書面通知僱主。早啲問勞工處。' },
+        { label: 'official', src: 'eocCode',
+          en: 'Hong Kong, illness and discrimination: the Equal Opportunities Commission’s code says that adjusting for a disability, which includes a serious illness, “could take the form of sick leave afforded for recovery of illnesses and injuries”. It gives no number: “There is no empirical rule on the length of sick leave”. The test is what is reasonable without unjustifiable hardship for the employer. The Commission takes complaints.',
+          zh: '香港，患病同歧視：平等機會委員會嘅實務守則話，為殘疾（包括嚴重疾病）作出遷就，可以係俾病假養病養傷（“could take the form of sick leave afforded for recovery of illnesses and injuries”）。守則冇講幾多日（“There is no empirical rule on the length of sick leave”），睇嘅係合唔合理，同埋會唔會令僱主有不合情理嘅困難。可以向平機會投訴。' },
+        { label: 'official', src: 'ldGuide',
+          en: 'Hong Kong, if work caused it, a different law pays: “during the period of temporary incapacity” the employer pays four-fifths of the difference between your earnings before and after the accident, for up to 24 months, or up to 12 more if the court allows. You cannot have sickness allowance for the same days. Report the injury at once, because an ordinary illness and a work injury follow separate rules.',
+          zh: '香港，如果係因工受傷，就用另一條法例：暫時喪失工作能力期間（“during the period of temporary incapacity”），僱主要俾意外前後收入差額嘅五分四，最長 24 個月，法庭批准可以再加最多 12 個月。同一日唔可以再攞疾病津貼。受傷要即刻報告，因為普通病同工傷係兩套規則。' },
+        { label: 'market', src: 'yfIncome',
+          en: 'Hong Kong, a policy that replaces pay: YF Life’s Money-back Disability Income Protector (brochure of June 2026) lets you choose a wait of 90 or 180 days, and “No Total Disability Benefit will be paid during the waiting period”. The first payment comes 30 days after that. It pays at most 75% of the first HK$40,000 of monthly income and 50% of the rest, for up to 5 years or to age 65. You must be 18 to 50 to buy it. An example, never a recommendation.',
+          zh: '香港，賠返人工嘅保單例子：萬通保險 Money-back Disability Income Protector（2026 年 6 月小冊子），等候期可以揀 90 日或者 180 日，等候期內唔賠（“No Total Disability Benefit will be paid during the waiting period”），之後再過 30 日先收到第一筆。每月最多賠月入頭 HK$40,000 嘅 75% 加其餘嘅 50%，最長 5 年或者到 65 歲。18 至 50 歲先買得。只作例子，唔係推介。' },
+        { label: 'market', src: 'yfIncome',
+          en: 'Hong Kong, the small print of the same policy: for the first 24 monthly payments the test is your own occupation, and after that any gainful job that suits your training. The total from this plan, other plans and work compensation “will not exceed 75% of the Insured’s pre-disability monthly earnings”. It leaves out conditions you already had, sickness in the first 30 days and diagnosed mental disorders. An example, never a recommendation.',
+          zh: '香港，同一份保單嘅細字：頭 24 期每月賠償，睇你做唔做到自己嘅職業；之後就睇你做唔做到任何適合你學歷經驗嘅有薪工作。連埋其他計劃同工傷賠償，總數唔會多過傷殘之前每月收入嘅 75%（“will not exceed 75% of the Insured’s pre-disability monthly earnings”）。投保前已有嘅病、頭 30 日內出現嘅病，同已確診嘅精神病都唔賠。只作例子，唔係推介。' },
+        { label: 'market', src: 'msigCare',
+          en: 'Hong Kong, what daily hospital cash counts: with MSIG’s CarePlus, if you are in hospital “you will receive a daily cash benefit of up to HK$1,500 for as long as 750 days”; the lowest plan pays HK$500 a day. Sickness in the first 30 days is not covered. Seven months of illness with ten days in hospital would count as ten days. An example, never a recommendation.',
+          zh: '香港，每日住院現金計啲乜：MSIG 嘅 CarePlus，住院嗰陣每日最多賠 HK$1,500，最長 750 日（“you will receive a daily cash benefit of up to HK$1,500 for as long as 750 days”）；最低級別每日 HK$500。頭 30 日內嘅病唔賠。病七個月，其中十日瞓醫院，就只計十日。只作例子，唔係推介。' },
+        { label: 'illustrative',
+          en: 'Teaching example with made-up wages, before any tax. Hong Kong: an average of HK$1,000 a day gives HK$800 for each paid sickness day, so HK$96,000 over the full 120 days. After one year in the job, with none used, there are 24 days: HK$19,200. Alberta: C$1,000 a week gives C$550 a week, so C$14,300 over 26 weeks. If the illness lasts a year of 52 weeks, 25 weeks of it have no federal payment, and the first week has none either.',
+          zh: '教學示範，人工係編出嚟，未計稅。香港：平均每日 HK$1,000，即係每個有薪病假日有 HK$800，儲滿 120 日共 HK$96,000。做滿一年而冇用過，有 24 日：HK$19,200。Alberta：每週 C$1,000，即係每週有 C$550，26 週共 C$14,300。如果病足一年，即係 52 週，除咗第一週冇錢收，後面仲有 25 週冇聯邦福利。' },
+        { label: 'official', src: 'eiSickTop',
+          en: 'Alberta, start with the employer: the federal page says that before you apply for the sickness benefit (Employment Insurance), “check with your employer to find out if they have a plan in place”. The federal benefit runs for up to 26 weeks at 55% of earnings, at most C$729 a week for claims starting in 2026.',
+          zh: 'Alberta，由僱主開始：聯邦網頁話，申請疾病福利（就業保險，EI）之前，先問清楚僱主有冇計劃（“check with your employer to find out if they have a plan in place”）。聯邦福利最長 26 週，俾收入嘅 55%，2026 年開始嘅申請每週最多 C$729。' },
+        { label: 'official', src: 'eiRates',
+          en: 'Alberta, the same benefit for claims starting in 2027: “The maximum weekly benefit rate for 2027 is $749, an increase from $729 in 2026”. Someone who earned C$1,800 a week would get C$749, about 42% of the wage and not 55% (computed by OpenInsurance).',
+          zh: 'Alberta，2027 年開始嘅申請：每週上限係 C$749（“The maximum weekly benefit rate for 2027 is $749, an increase from $729 in 2026”）。每週賺 C$1,800 嘅人會攞到 C$749，大約係人工嘅 42%，唔係 55%（OpenInsurance 計算）。' },
+        { label: 'official', src: 'eiSick',
+          en: 'Alberta, who gets it: an employee with 600 insured hours in the last 52 weeks, or since the last claim if that is shorter, whose weekly earnings fell by more than 40%. You need a medical certificate “signed by the treating medical professional”. If it is not asked for, keep it for 6 years.',
+          zh: 'Alberta，邊個攞到：過去 52 週（或者由上次申請起計，取較短）有 600 個受保工時，而每週收入跌多過 40% 嘅僱員。要有主診醫護人員簽名嘅醫生證明書（“signed by the treating medical professional”）。就算冇叫你交，都要留 6 年。' },
+        { label: 'official', src: 'eiSickApply',
+          en: 'Alberta, the deadline that costs money: “If you apply more than 4 weeks after your last day of work, you may lose benefits.” Apply before you have every paper, and send the rest later.',
+          zh: 'Alberta，遲咗會蝕錢嘅期限：最後工作日之後過咗 4 週先申請，可能會少咗福利（“If you apply more than 4 weeks after your last day of work, you may lose benefits.”）。文件未齊都可以先申請，之後再補交。' },
+        { label: 'official', src: 'eiSickAfter',
+          en: 'Alberta, the first weeks without money: there is “1 week for which you won’t be paid”, and the first payment comes about 28 days after you apply. If you are refused, you have 30 days to ask for the decision to be looked at again. Keep at least a month of costs in savings.',
+          zh: 'Alberta，頭幾週冇錢收：有 1 週係冇錢俾（“1 week for which you won’t be paid”），第一筆錢大約喺申請之後 28 日先到。俾人拒絕嘅話，有 30 日要求重新考慮。積蓄最少要捱到一個月開支。' },
+        { label: 'official', src: 'abIllLeave',
+          en: 'Alberta, keeping the job: after 90 days with the same employer, up to 27 weeks of long-term illness and injury leave each calendar year, “without pay without risk of losing their job”. The medical certificate “must be provided to the employer before the leave begins”, or as soon as is reasonable. Give at least 1 week’s written notice before you go back. If you do not, the employer need not take you back.',
+          zh: 'Alberta，保住份工：同一個僱主做滿 90 日，每個曆年有最多 27 週長期病假或者傷假，冇人工，但唔會因此冇咗份工（“without pay without risk of losing their job”）。醫生證明書要喺放假之前交俾僱主（“must be provided to the employer before the leave begins”），趕唔切就要盡快。返工之前最少 1 週要書面通知，否則僱主可以唔俾你返去。' },
+        { label: 'official', src: 'fcacDis',
+          en: 'Canada, the order in which they pay, from the federal consumer agency. Short-term plan at work: up to 6 months, and if there is one “you must make your claims through that disability plan”. Long-term cover “generally begins when the following benefits end”: the short-term plan, sick leave or the federal benefit. Most long-term plans pay 60% to 70% of normal income, and some ask after 2 years whether you can do any job. Many “reduce your benefit amount as soon as you get other sources of disability income”.',
+          zh: '加拿大，邊個先賠，聯邦金融消費者局咁講。公司短期計劃：最長 6 個月，有嘅話就一定要經佢索償（“you must make your claims through that disability plan”）。長期保障通常喺短期計劃、病假或者聯邦福利完咗之後先開始（“generally begins when the following benefits end”）。多數長期計劃賠平時收入嘅 60% 至 70%，有啲過咗 2 年就改問你做唔做到任何工作。好多計劃會因為你有其他傷殘收入而減少賠償（“reduce your benefit amount as soon as you get other sources of disability income”）。' },
+        { label: 'official', src: 'abIllDir',
+          en: 'Alberta, one employer’s sick pay, the province’s own rule for its managers and non-union staff: illness of more than 3 work days in a row, “to a maximum of 80 work days”. In months 2 to 12 of the job, 10 days are at full pay and 70 days at 70%. From the sixth year, 60 days are at full pay and 20 at 70%. Unionised staff have their own agreement. Other employers may give far less.',
+          zh: 'Alberta，其中一個僱主嘅有薪病假，省政府對自己管理層同非工會員工嘅規則：連續病多過 3 個工作日，最多 80 個工作日（“to a maximum of 80 work days”）。入職第 2 至 12 個月，10 日全薪、70 日七成人工。由第六年起，60 日全薪、20 日七成人工。工會員工有自己嘅協議。其他僱主可能少好多。' },
+        { label: 'official', src: 'abGovPlan',
+          en: 'Alberta, the same employer’s long-term plan (July 2026): after 80 work days in a row off sick, it pays 70% of salary, and “your payments will begin AFTER the elimination period is over”. “Your LTDI entitlement will be reduced by the amount of income you receive” from the federal disability pension, work injury compensation and some other sources. It ends if you resign. It can also end once you are fit for another suitable job that pays at least 60% of your old salary.',
+          zh: 'Alberta，同一個僱主嘅長期計劃（2026 年 7 月）：連續病足 80 個工作日之後，賠人工嘅 70%，等候期完咗先開始（“your payments will begin AFTER the elimination period is over”）。聯邦傷殘退休金、工傷賠償同部分其他收入會扣返（“Your LTDI entitlement will be reduced by the amount of income you receive”）。辭職就會完。如果你身體做到另一份適合嘅工，而人工有原本嘅最少 60%，都可以完。' },
+        { label: 'official', src: 'cppDisGet',
+          en: 'Alberta, if it turns out to be lasting: a federal disability pension (Canada Pension Plan) can follow, for people who paid in and cannot regularly do any job. “If you qualify, your benefit will start 4 months after your disability was found to be severe and prolonged”, and up to 11 months can be paid back from the date of your application. So apply early. The amounts and the test are in “What public cover already gives”.',
+          zh: 'Alberta，如果發覺係長期：供過款而又長期做唔到任何工作嘅人，之後可以有聯邦傷殘退休金（加拿大退休金計劃，CPP）。喺確定傷殘屬嚴重而長期之後 4 個月開始（“your benefit will start 4 months after your disability was found to be severe and prolonged”），由申請日起計最多可以追返 11 個月，所以要早啲申請。金額同條件見「公共保障本身已經俾到啲乜」。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many employees run out of paid sickness days in a long illness, how many have cover that replaces income, and any public scheme that pays part of a wage during an ordinary illness. We found none of these in the official pages we read. The insurers’ regulator refuses automated reading, so we could not check its pages. Searched 2026-12-25.',
+          zh: '香港：有幾多僱員長病期間用晒有薪病假、有幾多人有賠返人工嘅保障，同埋有冇公共計劃喺普通病期間補返部分人工。喺我哋讀過嘅官方網頁都搵唔到。保險業監管局嘅網頁拒絕自動讀取，所以我哋核對唔到。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many employees have short- or long-term disability cover, how long their plans make them wait, and what happens to the job when the protected leave runs out before the illness does. The federal count we use covers all of Canada, and the leave page does not say what follows. Ask the employer in writing. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多僱員有短期或者長期傷殘保障、佢哋嘅計劃要等幾耐，同埋病未好但受保護嘅假期已經用完，份工會點。我哋用嘅聯邦統計係全加拿大計，而假期網頁冇講之後點。用書面問僱主。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -4885,8 +5037,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The forty-one dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '四十一篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The forty-two dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '四十二篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -4951,7 +5103,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    financeCase: financeCase, daysInterest: daysInterest, yearlyGrowth: yearlyGrowth, borrowedPremiums: borrowedPremiums, keepCase: keepCase, taxSaved: taxSaved, secondPays: secondPays, leavePay: leavePay, eiWeekly: eiWeekly, policyGain: policyGain,
+    financeCase: financeCase, daysInterest: daysInterest, yearlyGrowth: yearlyGrowth, borrowedPremiums: borrowedPremiums, keepCase: keepCase, taxSaved: taxSaved, secondPays: secondPays, leavePay: leavePay, eiWeekly: eiWeekly, paidSickDays: paidSickDays, policyGain: policyGain,
     REAL_DATA: REAL_DATA, per100k: per100k, bankLoanPrice: bankLoanPrice, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves, replaceAt: replaceAt, loanBalance: loanBalance, loanYears: loanYears,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
