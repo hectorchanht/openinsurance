@@ -1539,6 +1539,33 @@ ok(D.live().length === D.live(NOW).length, 'live() with no date uses today');
   ok(jl.every(s => ['wura', 'icaDir', 'icaPar', 'itaIns', 'itaPolicy', 'itaAccrual', 'itaMove', 'itaNonres', 'caDivAct', 'caCsg'].includes(s.id)), 'every Justice Laws source is re-read by --live through Justice Canada XML: ' + jl.map(s => s.id).join(', '));
 }
 
+// Bowtie's article pages (/learn/) sit behind a bot check: after many automated reads they answer HTTP 202 with an empty body and
+// `x-amzn-waf-action: challenge` (seen 2026-12-25). We do not work around it. That answer is its own case: a NOTE that the words were
+// not re-read, never a pass. Every other answer goes to the word check, so an empty 200, a 404, a curl error or missing words stay red.
+const REFUSED = Symbol('refused'), refusedPages = [];
+const isBowtiePage = u => /^https:\/\/www\.bowtie\.com\.hk\/learn\//.test(u);
+const botAnswer = (st, waf, body) => st === 202 && (waf === 'challenge' || !body.length) ? REFUSED : body;
+// url -> REFUSED, the body, or null when curl fails (network error, 4xx, 5xx)
+const readGuarded = u => new Promise(res => require('child_process').execFile('curl', ['-sSfL', '-A', 'Mozilla/5.0', '--retry', '2', '-m', '60', '-w', '%{stderr}\n%{http_code} %header{x-amzn-waf-action}', u], { encoding: 'buffer', maxBuffer: 32e6 }, (e, out, err) => {
+  const m = String(err).match(/(\d{3}) (\S*)\s*$/); res(e || !m ? null : botAnswer(Number(m[1]), m[2], out)); }));
+const readPage = (u, read) => isBowtiePage(u) ? readGuarded(u) : read(u);
+const skipRefused = (b, what) => b === REFUSED && (refusedPages.push(what), console.log('NOTE: ' + what + ' refused: bot challenge (HTTP 202), quoted words not re-read'), true);
+// the seam, through real curl against a local server: only the bot check is REFUSED
+async function botCheckSeam() {
+  const words = 'the quoted words', answers = { challenge: [202, { 'x-amzn-waf-action': 'challenge' }, ''], challengeBody: [202, { 'x-amzn-waf-action': 'challenge' }, '<script></script>'], empty202: [202, {}, ''], other202: [202, {}, 'accepted'], empty200: [200, {}, ''], gone: [404, {}, ''], changed: [200, {}, 'other words'], good: [200, {}, words] };
+  const srv = require('http').createServer((q, r) => { const a = answers[q.url.slice(1)]; r.writeHead(a[0], a[1]); r.end(a[2]); });
+  await new Promise(res => srv.listen(0, '127.0.0.1', res));
+  const port = srv.address().port, got = {};
+  for (const k of Object.keys(answers)) got[k] = await readGuarded('http://127.0.0.1:' + port + '/' + k);
+  await new Promise(res => srv.close(res));
+  const dead = await readGuarded('http://127.0.0.1:' + port + '/good'), holds = b => !!b && b !== REFUSED && b.toString().includes(words);
+  ok(['challenge', 'challengeBody', 'empty202'].every(k => got[k] === REFUSED), 'bot check: a 202 challenge, or an empty 202, is "refused"');
+  ok(['other202', 'empty200', 'gone', 'changed'].every(k => got[k] !== REFUSED && !holds(got[k])) && got.gone === null && dead === null, 'bot check: another 202, an empty 200, a 404, changed words and a curl error are not "refused" and fail the word check');
+  ok(holds(got.good), 'bot check: a page that answers is read');
+  const urls = D.DISSECTIONS.flatMap(x => x.sources).filter(x => ['bowtieFind', 'btMove', 'btSenior', 'btBenef'].includes(x.id)).map(x => x.url), other = Buffer.from('x');
+  ok(urls.length >= 4 && urls.every(isBowtiePage) && await readPage('https://www.bowtie.com.hk.example/learn/x/', () => other) === other, 'bot check: the four Bowtie pages go through it, other sites keep their own reader');
+}
+
 // --- live --------------------------------------------------------------------------------
 async function live() {
   const md5 = b => crypto.createHash('md5').update(b).digest('hex');
@@ -1959,10 +1986,10 @@ async function live() {
     const UA19 = 'Mozilla/5.0', pages = { bowtieFind: R.hkFindBowtie.quotes, aiaFaq: R.hkClaimAia.quotes, sunDeath: R.hkClaimSun.quotes, olhiFind: R.caFind.quotes, fcacClaim: R.caClaimFcac.quotes, clDeath: R.caClaimCl.quotes, abUncl: R.abUnclaimed.quotes };
     const law19 = async c => { try { const v = JSON.parse(await curl19('https://www.hklii.hk/api/getcapversions?lang=en&cap=' + c, UA19)); return { id: v[0].id, body: flat(JSON.parse(await curl19('https://www.hklii.hk/api/getcapversiontoc?id=' + v[0].id, UA19)).map(x => x.content || '').join(' ').replace(/<[^>]+>/g, ' ')) }; } catch (e) { return { id: null, body: '' }; } };
     const pk = Object.keys(pages), caps = Object.keys(R.hkClaimLaw.quotes);
-    const [aia, hsbc, bodies, laws, cites] = await Promise.all([curl19(S19('aiaList'), UA19), curl19(S19('hsbcDeath'), UA19), Promise.all(pk.map(id => curl19(S19(id), id === 'fcacClaim' ? '' : UA19))), Promise.all(caps.map(law19)), Promise.all(caps.map(c => curl19(S19('hkCap' + c), UA19)))]);
+    const [aia, hsbc, bodies, laws, cites] = await Promise.all([curl19(S19('aiaList'), UA19), curl19(S19('hsbcDeath'), UA19), Promise.all(pk.map(id => readPage(S19(id), u => curl19(u, id === 'fcacClaim' ? '' : UA19)))), Promise.all(caps.map(law19)), Promise.all(caps.map(c => curl19(S19('hkCap' + c), UA19)))]);
     ok(!!aia && md5(aia) === R.hkClaimAiaList.md5, 'live step-19 source aiaList is the copy read 2026-12-25 (md5 ' + (aia && md5(aia)) + ')');
     ok(!!hsbc && md5(hsbc) === R.hkClaimHsbc.md5, 'live step-19 source hsbcDeath is the copy read 2026-12-25 (md5 ' + (hsbc && md5(hsbc)) + ')');
-    pk.forEach((id, i) => { const b = text19(bodies[i]), miss = Object.values(pages[id]).filter(q => !b.includes(flat(q))); ok(!miss.length, 'live step-19 page ' + id + ' still holds every quoted line' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
+    pk.forEach((id, i) => { if (skipRefused(bodies[i], 'live step-19 page ' + id)) return; const b = text19(bodies[i]), miss = Object.values(pages[id]).filter(q => !b.includes(flat(q))); ok(!miss.length, 'live step-19 page ' + id + ' still holds every quoted line' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
     caps.forEach((c, i) => { const miss = Object.values(R.hkClaimLaw.quotes[c]).filter(q => !laws[i].body.includes(flat(q))); ok(!miss.length, 'live HKLII Cap. ' + c + ' (version ' + laws[i].id + ', read ' + R.hkClaimLaw.versions[c] + ') still says it' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); ok(!!cites[i], 'live step-19 source hkCap' + c + ' (e-Legislation) answers'); });
     const un = text19(bodies[pk.indexOf('abUncl')]), U = R.abUnclaimed;
     ok(un.includes(U.quotes.row + ' ' + U.afterYears + ' ') && un.includes('within ' + U.claimYears + ' years') && un.includes('cannot be greater than ' + U.feeCapPct + '%'), 'live Alberta page still says ' + U.afterYears + ' years to abandonment, ' + U.claimYears + ' to claim, a locator fee of at most ' + U.feeCapPct + '%');
@@ -2033,10 +2060,10 @@ async function live() {
     const n = v => v.toLocaleString('en-US'), H = R.hkMoveHa;
     const rules = { hkMoveSun: ['overseas offices in Canada'], hkMoveBt: ['May 28, 2022'], hkMoveMpf: [], hkMoveHa: ['$' + n(H.nepDay) + ' per day', '$' + n(H.nepAe) + ' per attendance', '$' + n(R.hkPubFees.bedDay) + ' per day', 'under ' + H.childUnder + ' years of age'], abMoveIn: [], abMoveElig: [], abMoveAway: [R.abMoveAway.workMonths + ' months'], abMoveOut: [],
       caMoveArrive: [], caMoveForeign: ['$' + n(R.caMoveForeign.over), 'its fair market value at the time he or she first became resident in Canada'], caMoveLeave: ['$' + n(R.caMoveLeave.over)], caMovePm: ['Coverage outside of Canada'] };
-    const rk = Object.keys(rules), [prov, reg, bodies, mv, nr] = await Promise.all([curl23(S23('btTermProv')), curl23(R.abMoveReg.archived), Promise.all(rk.map(k => curl23(S23(R[k].src)))), justice(S23('itaMove')), justice(S23('itaNonres'))]);
+    const rk = Object.keys(rules), [prov, reg, bodies, mv, nr] = await Promise.all([curl23(S23('btTermProv')), curl23(R.abMoveReg.archived), Promise.all(rk.map(k => readPage(S23(R[k].src), u => curl23(u)))), justice(S23('itaMove')), justice(S23('itaNonres'))]);
     ok(!!prov && md5(prov) === R.hkMoveBtProv.md5, 'live step-23 source btTermProv is the copy read 2026-12-25 (md5 ' + (prov && md5(prov)) + ')');
     ok(!!reg && md5(reg) === R.abMoveReg.md5, 'live archived Alberta Health Care Insurance Regulation is the copy read 2026-12-25 (md5 ' + (reg && md5(reg)) + ')');
-    rk.forEach((k, i) => { const b = text23(bodies[i]), miss = Object.values(R[k].quotes).concat(rules[k]).filter(q => !b.includes(flat(q))); ok(b.length > 500 && !miss.length, 'live step-23 page ' + R[k].src + ' still says its rules' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
+    rk.forEach((k, i) => { if (skipRefused(bodies[i], 'live step-23 page ' + R[k].src)) return; const b = text23(bodies[i]), miss = Object.values(R[k].quotes).concat(rules[k]).filter(q => !b.includes(flat(q))); ok(b.length > 500 && !miss.length, 'live step-23 page ' + R[k].src + ' still says its rules' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
     [['caMoveLaw', mv, ['during the 120-month period', 'for more than ' + R.caMoveLaw.months + ' months']], ['caMoveNonres', nr, []]].forEach(([k, j, more]) => { const b = flat(j.body), miss = Object.values(R[k].quotes).concat(more).filter(q => !b.includes(flat(q))); ok((j.st === 200 || j.st === 403) && !miss.length, 'live Income Tax Act ' + R[k].src + ' (page ' + j.st + ', XML current to ' + j.current + ') still says it' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
   }
   // step 24: when parents grow old. Four PDFs pinned by md5 (the VHIS template and the allowance pamphlet are pinned in steps 18 and 21); pages re-read:
@@ -2055,9 +2082,10 @@ async function live() {
       abOldCover: [c(R.abOldCover.copayMax)], abOldFee: [F.shared, F.priv, F.suite, F.left].map(c), abOldBenefit: [B.single, B.couple, B.home, B.care].map(c), caOldOas: [O.oas65, O.oas75, O.gis, O.gisIncome].map(c) };
     const dirPage = async i => { const b = text24(await curl24(S24('swdDir') + '?page=' + i)); return { total: Number((b.match(/out of (\d+)/) || [])[1]), fees: [...b.matchAll(/Monthly Basic Fee: ?(-|\$[\d,]+(?: - \$[\d,]+)?)/g)].map(m => (m[1].match(/[\d,]+/g) || []).map(x => Number(x.replace(/,/g, '')))) }; };
     const directory = async () => { const first = await dirPage(0), pages = [first], last = Math.ceil((first.total || 0) / 10); let next = 1; await Promise.all(Array.from({ length: 8 }, async () => { while (next < last) { const i = next++; pages[i] = await dirPage(i); } })); return { total: first.total, fees: pages.flatMap(p => p.fees) }; };
-    const rk = Object.keys(rules), [pdfs, bodies, dir] = await Promise.all([Promise.all(pins.map(k => curl24(S24(R[k].src)))), Promise.all(rk.map(k => curl24(S24(R[k].src)))), directory()]);
+    const rk = Object.keys(rules), [pdfs, bodies, dir] = await Promise.all([Promise.all(pins.map(k => curl24(S24(R[k].src)))), Promise.all(rk.map(k => readPage(S24(R[k].src), u => curl24(u)))), directory()]);
     pins.forEach((k, i) => ok(!!pdfs[i] && md5(pdfs[i]) === R[k].md5, 'live step-24 source ' + R[k].src + ' is the copy read 2026-12-25 (md5 ' + (pdfs[i] && md5(pdfs[i])) + ')'));
     rk.forEach((k, i) => {
+      if (skipRefused(bodies[i], 'live step-24 page ' + R[k].src)) return;
       const b = text24(bodies[i]), miss = Object.values(R[k].quotes || {}).concat(rules[k]).filter(q => !b.includes(flat(q)));
       ok(b.length > 300 && !miss.length, 'live step-24 page ' + R[k].src + ' still says its rules' + (miss.length ? '; missing: ' + miss.join(' | ') : ''));
       const old = (amounts[k] || []).filter(x => !b.includes(x)); if (b && old.length) console.log('NOTE: ' + R[k].src + ' has new amounts (gone: ' + old.join(', ') + '): re-read ' + k);
@@ -2095,8 +2123,6 @@ async function live() {
   }
   // step 26: when a marriage ends. PDFs pinned by md5 (the Insurance Act and the staff handbook keep their owners' pins); four ordinances re-read through
   // HKLII, two federal texts through Justice Canada's XML, both divorce tables and the pages re-read; a newer year of divorces prints a NOTE.
-  // Bowtie answers repeated requests with an empty HTTP 202 (a bot check, seen 2026-12-25): the page is there but refuses us, so that prints a NOTE; any
-  // other answer must still hold the quoted words.
   {
     const R = D.REAL_DATA, S26 = id => D.DISSECTIONS.find(x => x.id === 'when-a-marriage-ends').sources.find(x => x.id === id).url;
     const curl26 = (u, more = []) => new Promise(res => require('child_process').execFile('curl', ['-sSfL', ...(/canada\.ca/.test(u) ? [] : ['-A', 'Mozilla/5.0']), '--retry', '2', '-m', '60', ...more, u], { encoding: 'buffer', maxBuffer: 64e6 }, (e, out) => res(e ? null : out)));
@@ -2109,15 +2135,14 @@ async function live() {
     const JL = 'https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/', fed = [['caSplitSupport', JL + 'acts/D-3.4.xml'], ['caSplitChild', JL + 'regulations/SOR-97-175.xml']];
     const rules = { hkSplitReply: [], hkSplitBowtie: [], abSplitHealth: ['but not both'], caSplitCredit: ['at least ' + C.liveMonths + ' consecutive months', 'living apart for at least ' + C.apartMonths + ' consecutive months', 'within ' + C.deathMonths + ' months of the date of death', 'British Columbia and Alberta that have a provincial law allowing couples to agree not to split'], caSplitSurv: ['January ' + R.caSplitSurv.from + ' or later'], caSplitStatus: ['separated for more than ' + R.caSplitStatus.days + ' days'], caSplitPm: [] }, rk = Object.keys(rules);
     const [pdfs, laws, cites, xmls, fcites, bodies, hk, ab] = await Promise.all([Promise.all(pins.map(p => curl26(p[1]))), Promise.all(caps.map(k => law26(R[k].cap))), Promise.all(caps.map(k => curl26(S26(R[k].src)))), Promise.all(fed.map(f => curl26(f[1]))),
-      Promise.all(fed.map(f => fetch(S26(R[f[0]].src), { headers: { 'User-Agent': 'Mozilla/5.0' } }).then(r => r.status, () => 0))), Promise.all(rk.map(k => curl26(S26(R[k].src)))), curl26('https://www.censtatd.gov.hk/api/get.php?id=115-92001&lang=en&full_series=1'),
+      Promise.all(fed.map(f => fetch(S26(R[f[0]].src), { headers: { 'User-Agent': 'Mozilla/5.0' } }).then(r => r.status, () => 0))), Promise.all(rk.map(k => readPage(S26(R[k].src), u => curl26(u)))), curl26('https://www.censtatd.gov.hk/api/get.php?id=115-92001&lang=en&full_series=1'),
       curl26('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', ['-H', 'Content-Type: application/json', '-d', JSON.stringify([{ vectorId: A.vector, latestN: 6 }])])]);
     pins.forEach(([id, , want], i) => ok(!!pdfs[i] && md5(pdfs[i]) === want, 'live step-26 source ' + id + ' is the copy read 2026-12-25 (md5 ' + (pdfs[i] && md5(pdfs[i])) + ')'));
     caps.forEach((k, i) => { const miss = Object.values(R[k].quotes).filter(q => !laws[i].body.includes(flat(q))); ok(laws[i].body.length > 500 && !miss.length && !!cites[i], 'live HKLII Cap. ' + R[k].cap + ' (version ' + laws[i].id + ') still says it and e-Legislation answers' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
     ok(!/insurance/i.test(laws[1].body + laws[2].body) && laws[1].body && laws[2].body, 'live Cap. 30 and Cap. 192 still do not name insurance, as the figures say');
     fed.forEach(([k], i) => { const b = text26(xmls[i]), miss = Object.values(R[k].quotes).filter(q => !b.includes(flat(q))); ok(b.length > 500 && !miss.length && [200, 403].includes(fcites[i]), 'live Justice Canada text of ' + R[k].src + ' still says it (cited page ' + fcites[i] + ')' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
     ok(!!xmls[0] && !/insur/i.test(text26(xmls[0])), 'live Divorce Act still does not mention insurance, as the figure says');
-    const refused = (k, b) => k === 'hkSplitBowtie' && !!b && !b.length; // curl succeeded, nothing inside: the 202; an error or a changed page is not this
-    rk.forEach((k, i) => { if (refused(k, bodies[i])) return console.log('NOTE: ' + R[k].src + ' refuses automated reading right now (empty HTTP 202): quoted words not re-read'); const b = text26(bodies[i]), miss = Object.values(R[k].quotes).concat(rules[k]).filter(q => !b.includes(flat(q))); ok(b.length > 500 && !miss.length, 'live step-26 page ' + R[k].src + ' still says its rules' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
+    rk.forEach((k, i) => { if (skipRefused(bodies[i], 'live step-26 page ' + R[k].src)) return; const b = text26(bodies[i]), miss = Object.values(R[k].quotes).concat(rules[k]).filter(q => !b.includes(flat(q))); ok(b.length > 500 && !miss.length, 'live step-26 page ' + R[k].src + ' still says its rules' + (miss.length ? '; missing: ' + miss.join(' | ') : '')); });
     const ds = ((json(hk) || {}).dataSet || []).filter(x => x.TYPE_DIVDesc === 'Divorce decrees'), dec = y => (ds.find(x => x.period === String(y)) || {}).figure;
     ok(dec(H.year) === H.decrees && dec(H.wasYear) === H.was, 'live C&SD 115-92001 divorce decrees ' + H.wasYear + ', ' + H.year + ' == pack: ' + dec(H.wasYear) + ', ' + dec(H.year));
     const pts = ((((json(ab) || [])[0] || {}).object || {}).vectorDataPoint || []), div = y => (pts.find(p => p.refPer === y + '-01-01') || {}).value;
@@ -2163,7 +2188,7 @@ async function live() {
   }
 }
 
-(process.argv.includes('--live') ? live() : Promise.resolve()).catch(e => ok(false, 'live: ' + e.message)).then(() => {
-  console.log(passed + ' passed, ' + failed + ' failed' + (knownBugs ? ', ' + knownBugs + ' known bugs (not failing)' : ''));
+botCheckSeam().catch(e => ok(false, 'bot check: ' + e.message)).then(() => process.argv.includes('--live') ? live() : null).catch(e => ok(false, 'live: ' + e.message)).then(() => {
+  console.log(passed + ' passed, ' + failed + ' failed' + (knownBugs ? ', ' + knownBugs + ' known bugs (not failing)' : '') + (refusedPages.length ? ', ' + refusedPages.length + ' pages refused, not re-read' : ''));
   process.exit(failed ? 1 : 0);
 });
