@@ -42,9 +42,9 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
-               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca'],
+               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net']
   };
 
@@ -161,6 +161,18 @@
     abActClaim: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 674, 677, 680, 688: proof of claim, limitation of actions, presumption of death, court order for payment' },
     clDeath:  { url: 'https://www.canadalife.com/insurance/life-insurance/what-is-life-insurance-death-benefit.html', kind: 'market', title: 'Canada Life — What is a death benefit? (page, read 2026-12-25)' },
     abUncl:   { url: 'https://www.alberta.ca/unclaimed-property', kind: 'official', title: 'Government of Alberta — Unclaimed property (page, read 2026-12-25)' },
+    // step 20: cover through work
+    ths84:    { url: 'https://www.info.gov.hk/gia/general/202603/19/P2026031900340.htm', kind: 'official', title: 'Census and Statistics Department (Hong Kong) — Thematic Household Survey Report No. 84 published (press release, 19 Mar 2026; survey of Oct 2024 to Jan 2025)' },
+    ldInsure: { url: 'https://www.labour.gov.hk/eng/news/employers_must_take_out_employees_compensation_insurance.htm', kind: 'official', title: 'Labour Department (Hong Kong) — Employers Must Take out Employees’ Compensation Insurance (page, read 2026-12-25)' },
+    ldGuide:  { url: 'https://www.labour.gov.hk/eng/public/ecd/pco360.pdf', kind: 'official', title: 'Labour Department (Hong Kong) — A Concise Guide to the Employees’ Compensation Ordinance (April 2026 edition, PDF), chapters 2 and 5' },
+    aiaExec:  { url: 'https://www.aia.com.hk/content/dam/hk/en/pdf/product-brochure/employee-benefits/sme-solution/executive-protect-en.pdf.coredownload.inline.pdf', kind: 'market', title: 'AIA Hong Kong — Executive Protect Group Insurance Plan (brochure PTA999984.0824, PDF): Conversion Option' },
+    aiaStep:  { url: 'https://www.aia.com.hk/content/dam/hk/en/pdf/product-brochure/employee-benefits/employee-voluntary-solutions/stepup2/StepUp2_en_hk.pdf', kind: 'market', title: 'AIA Hong Kong — StepUp Medical Protection Plan 2 (brochure, PDF): member enrolment guidelines' },
+    cignaConv: { url: 'https://www.cigna.com.hk/iwov-resources/docs/en/product/Cigna_Employee_Health_Value%20Portable_Plan_Book_En.pdf', kind: 'market', title: 'Cigna Hong Kong — Employee Health Value+ Portable Plan (brochure CA/Brochure/0029/0321, PDF): Conversion Plan' },
+    scWork:   { url: 'https://www150.statcan.gc.ca/n1/daily-quotidien/261112/dq261112b-eng.htm', kind: 'official', title: 'Statistics Canada — The Daily, Characteristics of self-employed workers, 2026 (12 Nov 2026; Labour Force Survey supplement, July 2026)' },
+    clhiaFacts: { url: 'https://www.clhia.ca/en-CA/media-and-publications/Canadian-Life-and-Health-Insurance-Facts', kind: 'market', title: 'Canadian Life and Health Insurance Association (the insurers’ trade body) — Canadian Life & Health Insurance Facts, 2026 edition (PDF linked on the page), pp. 12–14' },
+    abActGroup: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 642(5), 645(1)(c), 659, 671, 702, 703(1)(c): group insurance' },
+    abGovPlan: { url: 'https://www.alberta.ca/system/files/custom_downloaded_images/psc-benefits-1stchoice-handbook.pdf', kind: 'official', title: 'Government of Alberta, Public Service Commission — 1stchoice Benefit Handbook, managers and non-union employees (July 2026, PDF)' },
+    clConv:   { url: 'https://www.canadalife.com/contact-us/i-have-questions-about-my-products/group-life-insurance-conversion.html', kind: 'market', title: 'Canada Life — Workplace Life Insurance, Converting to Personal Products (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -624,7 +636,34 @@
                          proof: '2 years after the date evidence is furnished under section 674', death: '6 years after the date of the death' } },
     caClaimCl: { src: 'clDeath', read: '2026-12-25', pct: 90, days: 8, year: 2022, quotes: { file: 'Their beneficiary must file a claim with the insurer', fast: '90% of death benefits are paid to beneficiaries within 8 business days' } },
     abUnclaimed: { src: 'abUncl', read: '2026-12-25', afterYears: 3, claimYears: 10, feeCapPct: 10, items: 325631, valueM: 178, asOf: 'March 31, 2026',
-                   quotes: { row: 'Amount owed by insurer on a life or endowment policy or an annuity', free: 'There is no charge to submit a claim' } }
+                   quotes: { row: 'Amount owed by insurer on a life or endowment policy or an annuity', free: 'There is no charge to submit a claim' } },
+    // ---- step 20: cover through work (read 2026-12-25) ----
+    // Hong Kong, official: people, dependants included, by source of medical cover. The three parts add up to `covered`.
+    hkWorkCover: { src: 'ths84', read: '2026-12-25', period: 'Oct 2024 – Jan 2025', covered: 3632100, both: 1176800, workOnly: 1112900, ownOnly: 1342400, coveredPct: 51 },
+    hkWorkInjury: { src: 'ldInsure', read: '2026-12-25', section: 40, maxFine: 100000, prisonYears: 2,
+                    quotes: { all: 'irrespective of the length of employment contract or working hours, full-time or part-time' } },
+    hkWorkDeath: { src: 'ldGuide', read: '2026-12-25', md5: '0ebd04cdbec5bc39e3587c0fc65bb0d3', months: { under40: 84, to56: 60, from56: 36 },
+                   quotes: { scope: 'arising out of and in the course of', family: 'to pay compensation for death to his surviving members of the family' } },
+    // Hong Kong, market: what two insurers let a leaver keep. Medical cover only; examples, never a recommendation.
+    hkWorkAiaExec: { src: 'aiaExec', read: '2026-12-25', md5: '549487c0490b214c0463c618391773b7', minStaff: 10, maxAge: 65,
+                     quotes: { chosen: 'you can select Conversion Option for your executives', years: 'covered in the same plan for at least two consecutive years', noInfo: 'without requiring additional health information' } },
+    hkWorkAiaStep: { src: 'aiaStep', read: '2026-12-25', md5: 'ce63f6da89816a54788394cfb1d794cf', days: 30,
+                     quotes: { window: 'Within 30 days prior to or after termination of their coverage', room: 'same as or lower than what the insured is entitled to' } },
+    hkWorkCigna: { src: 'cignaConv', read: '2026-12-25', md5: '61749e8416820829ffbfbac761214cf3', days: 30, minMonths: 12, minStaff: 10,
+                   quotes: { window: 'Within 30 days prior to or after termination', months: 'for at least 12 months in total at the time of conversion' } },
+    // Canada: employees with access through the job (official, all provinces) and the trade body's own counts (market; `pdf` is the pinned file).
+    caWorkCover: { src: 'scWork', read: '2026-12-25', period: 'July 2026', medDentalPct: 63.8, disabilityPct: 52.8, selfHealthPct: 39.4,
+                   quote: '63.8% of employees had access to either medical or dental benefits through their job and 52.8% had access to disability benefits' },
+    caWorkClhia: { src: 'clhiaFacts', read: '2026-12-25', md5: '6d14263b818328c90c2f08e434d6649d', year: 2025, drugPeopleM: 27, healthGroupPct: 92, lifeIndividualPct: 84, lifeValueIndividualPct: 66,
+                   pdf: 'https://edge.sitecorecloud.io/canadianlif6db0-clhiae7ca-prodc652-d83e/media/Project/CLHIA/CLHIA/Documents/Public/Resources/2026/CLHIA-2026-Factbook-ENGLISH.pdf',
+                   quotes: { health: 'Ninety-two per cent of health insurance is purchased through a group plan' } },
+    // Alberta, official: the Act's words, from the archived King's Printer copy pinned in abKeep (md5 and address live there).
+    abWork: { src: 'abActGroup', read: '2026-12-25', reportMonths: 6,
+              quotes: { ends: 'the circumstances in which the insurance terminates and the rights, if any, on termination of the insurance', own: 'may, in his or her own name, enforce a right given to the group life insured under a contract', report: 'reported to the insurer within the 6-month period following the termination' } },
+    // Alberta, official: the government's plan for its own managers and non-union staff. One employer's plan, not a rule for others.
+    abGov: { src: 'abGovPlan', read: '2026-12-25', md5: '1f8052de92a2e31006163ff70823f589', coreTimes: [1, 2.5], coreMax: 400000, days: 31, maxAge: 70, perPolicy: 200000, total: 400000, survivorDays: 90,
+             quotes: { ends: 'on the last day of the pay period', convert: 'without providing evidence of insurability, if you apply within 31 days from the reduction or termination' } },
+    caWorkCl: { src: 'clConv', read: '2026-12-25', days: 31, beforeAge: 65, quotes: { may: 'You may be able to convert your group life insurance coverage to an individual policy', window: 'within the first 31 days after the reduction or loss of your group coverage and before the age of 65' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -2245,6 +2284,94 @@
           en: 'Canada and Alberta: how many life policies are never claimed, how often a search finds one, and how much of the unclaimed property register is insurance money. Searched 2026-12-25: OLHI’s annual report and search page, the consumer agency’s claim page and Alberta’s unclaimed property page publish none of these.',
           zh: '加拿大同 Alberta：幾多人壽保單一直冇人索償、搜尋有幾常搵到、無人認領財產登記冊入面有幾多係保險款項。2026-12-25 查過：OLHI 年報同搜尋頁、消費者局索償頁、Alberta 無人認領財產頁都冇公布。' }
       ]
+    },
+    {
+      id: 'cover-through-work', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('ths84'), src('ldInsure'), src('ldGuide'), src('aiaExec'), src('aiaStep'), src('cignaConv'), src('icb'), src('scWork'), src('clhiaFacts'), src('abActGroup'), src('abGovPlan'), src('clConv')],
+      en: {
+        title: 'Cover through work',
+        q: 'My job gives us life or medical cover. What does it really give, and what is left on the day the job ends?',
+        gist: 'Cover through work is real cover, often with no health questions, so use it. But the contract belongs to the employer: it can change, and it usually ends with the job, sometimes just when the family’s health has changed. Some plans let a leaver keep part of it, for a few weeks only. Check the booklet, and ask HR in writing before the last day what ends, when, and what can be kept. Education, never advice.',
+        body: [
+          'What it gives. Medical cover through work helps with bills for the employee and, in some plans, the family. Life cover through work, where there is any, pays a sum if the employee dies, often tied to salary. Because the insurer takes the whole group at once, people whose own applications might be refused can be covered. That is worth a great deal to a family with an illness.',
+          'What it leaves out. The amount is set by the plan, not by what your family needs. The plan can have limits, exclusions and waiting periods like any other. The employer can change insurer, cut the plan or stop it. And a job that offers medical cover may offer no life cover at all: they are two separate things, so ask about each.',
+          'The insurance every Hong Kong employer must buy is something else. It pays for injury and death caused by work. It does not pay for an ordinary illness, or for a death that has nothing to do with the job. It is not life insurance and it is not medical insurance, even though it comes with every job.',
+          'What ends with the job. Usually all of it, for the whole family, on the last day of work or soon after. The date is in the booklet. A new employer’s plan may start later, may be smaller, or may not exist, and a new policy of your own may ask about every illness since. The gap between the two is where a family is most exposed.',
+          'What can be kept. Hong Kong: the insurers we read offer some leavers a personal medical plan without new health questions, inside a short window; in one plan only if the employer chose that option. Alberta: many group life plans let a leaver turn the cover into a personal policy without health questions, also inside a short window. The personal policy is priced for you alone and may give less. We found no law in either place that promises this to everyone.',
+          'What this means for you: count cover through work, but do not lean on it alone. Now, while nothing is wrong, check the booklet for the amounts, the end date and any right to convert. Before the last day, ask HR in writing for the same things and for the name of the insurer, then ask the insurer for the form and the price. Do not cancel anything of your own until the new cover has started. Education, never advice.'
+        ],
+        deeper: [
+          'Why the group gets in without health questions: Michael Rothschild and Joseph Stiglitz showed in 1976 what happens when buyers know their own risk better than the insurer does: people who expect to claim buy more, and prices or terms shift against everyone. A workplace group forms for another reason, the job, so the insurer worries less about who is joining.',
+          'Why the window to convert is so short: the same reason in reverse. Leavers who are ill have the most to gain from converting, and healthy ones can shop elsewhere. A short window and a higher price are how insurers limit that. For a family with an illness the right can be worth far more than its price suggests, so the date matters most to those least able to miss it.',
+          'Staying for the insurance: the economist Brigitte Madrian found in 1994 that Americans with health cover through work changed jobs less often when they had no other cover to fall back on. It is called job lock. Hong Kong and Alberta have public hospitals, so the pull should be weaker, but we found no measurement of it in either place.',
+          'Alberta’s paper trail: the law makes the insurer issue a certificate for each employee, which must say when the cover ends and what rights, if any, remain. “If any” matters: the law asks for the rights to be written down, not for them to exist. The employee can also ask for a copy of the group policy, and can enforce the cover in their own name.',
+          'If a claim is disputed: Hong Kong’s free complaints bureau takes personal policies only, so a dispute under an employer’s group policy falls outside it. Ask the insurer and HR for the reason in writing, and ask a lawyer or the Labour Department where the matter concerns the employment terms.'
+        ]
+      },
+      zh: {
+        title: '公司提供嘅保障：份工俾到啲乜，走嗰日剩返啲乜',
+        q: '份工有人壽或者醫療保障。實際上保到啲乜？離職嗰日，仲剩低啲乜？',
+        gist: '公司提供嘅保障係真保障，好多時唔使答健康問題，有就好好利用。但份合約屬於僱主：可以改，通常亦會同份工一齊完，有時偏偏係屋企人健康啱啱轉差嗰陣。有啲計劃容許離職嘅人留返一部分，但只有幾個星期時間。睇清楚福利手冊，喺最後一日之前用書面問人事部：邊啲會完、幾時完、邊啲可以留。教育，唔係建議。',
+        body: [
+          '俾到啲乜。公司醫療保障幫手俾員工嘅醫療費，有啲計劃連屋企人都保。公司人壽保障（如果有）喺員工過身時賠一筆錢，好多時同人工掛鈎。因為保險公司一次過收成班人，自己去買可能會俾人拒絕嘅人都可以受保。屋企有人有病，呢樣嘢好有價值。',
+          '保唔到啲乜。保額由計劃定，唔係按你屋企嘅需要定。計劃同其他保險一樣，可以有上限、不保事項同等候期。僱主可以轉保險公司、削減計劃或者停咗佢。有醫療保障嘅工，亦可能完全冇人壽保障：呢兩樣係分開嘅，要逐樣問。',
+          '香港每個僱主都一定要買嗰份保險，係另一回事。佢賠嘅係因工受傷同因工死亡。普通病唔賠，同份工無關嘅死亡都唔賠。雖然每份工都有，但佢唔係人壽保險，亦唔係醫療保險。',
+          '份工完咗，邊啲會完。通常係全部，連屋企人嗰份，喺最後工作日或者之後好快就完。日期寫喺福利手冊。新僱主嘅計劃可能遲啲先開始、可能細啲、亦可能冇；自己買新保單，就可能要交代呢幾年所有病歷。兩份保障之間嘅空檔，就係一家人最冇遮掩嘅時候。',
+          '邊啲可以留。香港：我哋讀過嘅保險公司，容許部分離職員工喺一段短時間內轉做個人醫療計劃，唔使再答健康問題；其中一個計劃，要僱主當初揀咗呢個選項先有。Alberta：好多團體人壽計劃容許離職員工喺短時間內轉做個人保單，亦唔使答健康問題。個人保單按你自己一個人計價，保障可能少啲。兩地我哋都搵唔到有法例保證人人都有呢個權利。',
+          '對你嘅意思：公司保障要計入去，但唔好淨係靠佢。趁而家冇事，睇清楚福利手冊寫嘅保額、終止日期同有冇轉換權。最後一日之前，用書面問人事部同樣嘅嘢，連埋保險公司個名，再問保險公司攞表格同價錢。新保障未開始之前，唔好取消自己手上嘅保單。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解成班人入唔使答健康問題：Michael Rothschild 同 Joseph Stiglitz 喺 1976 年指出，如果買家比保險公司更清楚自己嘅風險，預計會索償嘅人就會買多啲，價錢或者條款就會變到對所有人都差咗。一間公司嘅員工係因為份工先走埋一齊，所以保險公司冇咁擔心係邊啲人加入。',
+          '點解轉換嘅時間咁短：同一個道理，反轉嚟睇。有病嘅離職員工最著數，健康嘅可以去第二度買。時間短、價錢貴，就係保險公司限制呢件事嘅方法。對屋企有病人嘅家庭，呢個權利嘅價值可以遠高過佢個價錢，所以最唔可以錯過日期嘅，正正係佢哋。',
+          '為咗保險而唔轉工：經濟學家 Brigitte Madrian 喺 1994 年發現，美國有公司醫療保障嘅人，如果冇其他保障可以依靠，就會少啲轉工。呢個現象叫 job lock。香港同 Alberta 都有公立醫院，影響理應細啲，但兩地我哋都搵唔到有人量度過。',
+          'Alberta 嘅文件：法例要保險公司為每個員工發一份證明書，寫明保障幾時完，同埋之後仲有咩權利（如果有）。「如果有」好重要：法例要求寫低啲權利，冇要求一定要有。員工亦可以索取團體保單副本，並且用自己名義追討保障。',
+          '索償有爭拗：香港免費嘅投訴機構只處理個人保單，所以僱主團體保單嘅爭議佢唔受理。用書面向保險公司同人事部問清楚理由；如果涉及僱傭條款，就問律師或者勞工處。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'ths84',
+          en: 'Hong Kong, how many people: in the household survey of October 2024 to January 2025, 3,632,100 people (51% of the population) had medical benefits from an employer, medical insurance they bought, or both. 1,176,800 had both, 1,112,900 had only the employer’s, 1,342,400 only their own. So of 2,289,700 people with an employer’s medical benefits, about 49 in every 100 had no medical insurance of their own (computed by OpenInsurance). The release does not count life cover.',
+          zh: '香港，幾多人有：2024 年 10 月至 2025 年 1 月嘅住戶統計調查，3,632,100 人（人口嘅 51%）有僱主醫療福利、自己買嘅醫療保險，或者兩樣都有。1,176,800 人兩樣都有，1,112,900 人只有僱主嗰份，1,342,400 人只有自己買嗰份。即係 2,289,700 個有僱主醫療福利嘅人之中，每 100 個大約 49 個冇自己嘅醫療保險（OpenInsurance 計算）。新聞公報冇統計人壽保障。' },
+        { label: 'official', src: 'ldInsure',
+          en: 'Hong Kong, the insurance every employer must have: section 40 of the Employees’ Compensation Ordinance makes all employers insure their liability for injuries at work, for all employees, “irrespective of the length of employment contract or working hours, full-time or part-time”. An employer without it can be fined up to HK$100,000 and jailed for 2 years. It covers the employer’s liability for work injuries. It is not life or medical cover.',
+          zh: '香港，每個僱主都要有嘅保險：《僱員補償條例》第 40 條規定所有僱主為所有員工嘅工傷責任投保，唔理合約長短、全職定兼職（“irrespective of the length of employment contract or working hours, full-time or part-time”）。冇買嘅僱主最高可以罰款 HK$100,000 同監禁 2 年。佢保嘅係僱主對工傷嘅責任，唔係人壽或者醫療保障。' },
+        { label: 'official', src: 'ldGuide',
+          en: 'Hong Kong, what is paid if work causes the death: for an accident or listed occupational disease “arising out of and in the course of” employment, the employer is liable “to pay compensation for death to his surviving members of the family”: 84 months’ earnings if the employee was under 40, 60 months’ from 40 to under 56, 36 months’ at 56 or above. The guide’s notes set floors and ceilings on these sums. A death with no link to work is outside it.',
+          zh: '香港，因工死亡賠幾多：意外或者指明嘅職業病，要係因工並且喺受僱期間發生（“arising out of and in the course of”），僱主先要向家屬賠償（“to pay compensation for death to his surviving members of the family”）：員工未滿 40 歲，賠 84 個月收入；40 歲至未滿 56 歲，60 個月；56 歲或以上，36 個月。指南嘅附註為金額設咗上下限。同工作無關嘅死亡唔包。' },
+        { label: 'market', src: 'aiaExec',
+          en: 'Hong Kong, a right the employer has to choose: in AIA’s Executive Protect group plan, a company with 10 or more employees is told “you can select Conversion Option for your executives”. Then a leaver or retiree aged 65 or below who passed the health check on joining and was “covered in the same plan for at least two consecutive years” can move to a specified personal medical plan “without requiring additional health information”. If the employer did not select it, the brochure gives no such right. One insurer’s plan.',
+          zh: '香港，要僱主揀先有嘅權利：AIA 嘅 Executive Protect 團體計劃，有 10 個或以上員工嘅公司可以為行政人員揀轉換選項（“you can select Conversion Option for your executives”）。咁樣，65 歲或以下、加入時通過健康審核、並且連續受保最少兩年（“covered in the same plan for at least two consecutive years”）嘅人，離職或者退休時可以轉去指定嘅個人醫療計劃，唔使再交健康資料（“without requiring additional health information”）。僱主冇揀，小冊子就冇寫有呢個權利。一間保險公司嘅計劃。' },
+        { label: 'market', src: 'aiaStep',
+          en: 'Hong Kong, a plan the employee buys: members of an AIA group medical scheme can apply for StepUp Medical Protection Plan 2 “Within 30 days prior to or after termination of their coverage”, among other windows. No health check applies if the room type is the “same as or lower than what the insured is entitled to” under the group scheme; a higher one needs a check. The member pays the premium. One insurer’s plan.',
+          zh: '香港，員工自己買嘅計劃：AIA 團體醫療計劃成員可以喺團體保障終止前後 30 日內（“Within 30 days prior to or after termination of their coverage”）申請 StepUp Medical Protection Plan 2，另外仲有其他申請時段。病房級別同團體計劃一樣或者低啲（“same as or lower than what the insured is entitled to”），唔使健康審核；高啲就要。保費由成員自己俾。一間保險公司嘅計劃。' },
+        { label: 'market', src: 'cignaConv',
+          en: 'Hong Kong, Cigna’s Conversion Plan: leavers and their dependants apply “Within 30 days prior to or after termination” of the group cover, and must have been in Cigna’s group plan “for at least 12 months in total at the time of conversion”, at a company with at least 10 full-time employees. No health check if the room type is the same or lower. Family members on the group plan must move together with the employee, unless they already hold the top-up plan. The brochure’s code points to 2021: ask whether it is still offered.',
+          zh: '香港，Cigna 嘅轉換計劃：離職員工同家屬要喺團體保障終止前後 30 日內申請（“Within 30 days prior to or after termination”），並且轉換時合共受 Cigna 團體計劃保障最少 12 個月（“for at least 12 months in total at the time of conversion”），公司要有最少 10 個全職員工。病房級別一樣或者低啲，唔使健康審核。團體計劃內嘅家屬要同員工一齊轉，除非已經有附加計劃。小冊子編號似係 2021 年：要問清楚而家仲有冇。' },
+        { label: 'official', src: 'icb',
+          en: 'Hong Kong, if a claim is disputed: the Insurance Complaints Bureau is free but takes personal insurance policies only, not group policies. A dispute under an employer’s group policy falls outside it.',
+          zh: '香港，索償有爭拗：保險投訴局免費，但只處理個人保單，唔包團體保單。僱主團體保單嘅爭議佢唔受理。' },
+        { label: 'official', src: 'scWork',
+          en: 'Canada, how many employees: in July 2026, “63.8% of employees had access to either medical or dental benefits through their job and 52.8% had access to disability benefits” (aged 15 and older). Among the self-employed, 39.4% had supplementary health cover from any private plan. All provinces together: this release does not split out Alberta, and does not count life cover.',
+          zh: '加拿大，幾多員工有：2026 年 7 月，63.8% 員工透過份工有醫療或者牙科福利，52.8% 有傷殘福利（“63.8% of employees had access to either medical or dental benefits through their job and 52.8% had access to disability benefits”；15 歲或以上）。自僱人士之中，39.4% 有私人補充醫療保障。全部省份合計：呢份公布冇分開列 Alberta，亦冇統計人壽保障。' },
+        { label: 'market', src: 'clhiaFacts',
+          en: 'Canada, the insurers’ trade body: “Ninety-two per cent of health insurance is purchased through a group plan”, and 27 million Canadians can get prescription drugs through workplace benefits. Life insurance is the other way round: 84% is bought by individuals, and individual policies hold 66% of the total cover in force. Figures for 2025, the industry’s own count, all provinces together.',
+          zh: '加拿大，保險公司嘅行業公會：92% 嘅健康保險係經團體計劃買（“Ninety-two per cent of health insurance is purchased through a group plan”），2,700 萬（27 million）加拿大人透過公司福利攞到處方藥。人壽保險就倒轉：84% 由個人購買，個人保單佔有效總保額嘅 66%。2025 年數字，業界自己統計，全部省份合計。' },
+        { label: 'official', src: 'abActGroup',
+          en: 'Alberta Insurance Act: each employee must get a certificate that sets out “the circumstances in which the insurance terminates and the rights, if any, on termination of the insurance” (s. 645 for life, s. 703 for accident and sickness). A group life insured “may, in his or her own name, enforce a right given to the group life insured under a contract” (s. 671) and can ask for a copy of the group policy (s. 642(5)). If the group contract itself ends, the insurer stays liable for a disability that began before, if it is “reported to the insurer within the 6-month period following the termination” or a longer one in the contract (ss. 659, 702). We found no right to convert in the Act’s life or accident and sickness parts; we did not read every regulation.',
+          zh: 'Alberta《保險法》：每個員工都要收到證明書，寫明保障幾時終止同終止時嘅權利（如果有）（“the circumstances in which the insurance terminates and the rights, if any, on termination of the insurance”；人壽第 645 條，意外及疾病第 703 條）。團體人壽受保人可以用自己名義追討合約俾佢嘅權利（“may, in his or her own name, enforce a right given to the group life insured under a contract”；第 671 條），亦可以索取團體保單副本（第 642(5) 條）。如果係成份團體合約終止，之前已經開始嘅傷殘，只要喺 6 個月內或者合約寫明嘅更長時間內通知（“reported to the insurer within the 6-month period following the termination”），保險公司仍然要負責（第 659、702 條）。我哋喺條例嘅人壽同意外及疾病部分搵唔到轉換權；規例就冇逐條讀晒。' },
+        { label: 'official', src: 'abGovPlan',
+          en: 'Alberta, one employer’s plan in full view: the province’s handbook for its own managers and non-union staff (July 2026). Core life cover is 1 or 2.5 times salary, up to C$400,000. Life, dental, medical and drug cover all end “on the last day of the pay period” in which the job ends. Life cover can become a personal policy with Canada Life “without providing evidence of insurability, if you apply within 31 days from the reduction or termination”, for employees aged 70 or younger, up to C$200,000 per policy and C$400,000 in total. If the employee dies, eligible dependants keep medical, dental and drug cover for 90 days. One employer’s plan, not a rule for others.',
+          zh: 'Alberta，睇吓一個僱主嘅計劃：省政府俾自己管理層同非工會員工嘅福利手冊（2026 年 7 月）。基本人壽保障係年薪嘅 1 倍或者 2.5 倍，上限 C$400,000。人壽、牙科、醫療同藥物保障，全部喺離職嗰個支薪期嘅最後一日終止（“on the last day of the pay period”）。人壽保障可以轉做 Canada Life 個人保單，唔使健康證明，但要喺減少或者終止後 31 日內申請（“without providing evidence of insurability, if you apply within 31 days from the reduction or termination”），限 70 歲或以下，每張保單上限 C$200,000，合共 C$400,000。員工過身，合資格家屬嘅醫療、牙科同藥物保障保留 90 日。一個僱主嘅計劃，唔係其他僱主嘅規則。' },
+        { label: 'market', src: 'clConv',
+          en: 'Canada, Canada Life: “You may be able to convert your group life insurance coverage to an individual policy” when the job status changes or you reach a certain age. In most cases it must happen “within the first 31 days after the reduction or loss of your group coverage and before the age of 65”. One insurer’s page; the plan’s own booklet decides.',
+          zh: '加拿大，Canada Life：工作狀況改變或者到咗某個年齡，你或者可以將團體人壽轉做個人保單（“You may be able to convert your group life insurance coverage to an individual policy”）。多數情況要喺保障減少或者失去後 31 日內，並且未滿 65 歲（“within the first 31 days after the reduction or loss of your group coverage and before the age of 65”）。一間保險公司嘅網頁；以計劃自己嘅手冊為準。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many people have life cover through work, how large it is, how many leavers convert their medical cover, and what the personal plan then costs them. Searched 2026-12-25: the survey release counts medical benefits only, the insurers’ brochures cited here give rules and not take-up, and we found no Hong Kong law that gives a leaver a right to convert. The Insurance Authority’s website refuses automated reading, so ask it directly.',
+          zh: '香港：幾多人有公司人壽保障、保額幾大、幾多離職員工有轉換醫療保障，同埋轉咗之後個人計劃要幾錢。2026-12-25 查過：統計調查公報只計醫療福利，本篇引用嘅保險公司小冊子只講規則，冇講幾多人用；我哋亦搵唔到有香港法例俾離職員工轉換權。保險業監管局網站拒絕自動讀取，所以要直接問佢。' },
+        { label: 'unverified',
+          en: 'Alberta: how many employees have life cover through work, how many convert it in time, and how many are left with none. Searched 2026-12-25: the federal release, the trade body’s fact book, the Act and the pages cited here publish none of these. Statistics Canada has an article that splits medical and dental benefits by province, but it refuses automated reading, so it is not quoted.',
+          zh: 'Alberta：幾多員工有公司人壽保障、幾多人趕得切轉換、幾多人最後乜都冇。2026-12-25 查過：聯邦統計公布、行業公會年報、保險法同本篇引用嘅網頁都冇公布。加拿大統計局有一篇文章按省份列出醫療同牙科福利，但佢拒絕自動讀取，所以呢度冇引用。' }
+      ]
     }
   ];
 
@@ -2336,8 +2463,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The twenty-three dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '二十三篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The twenty-four dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '二十四篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
