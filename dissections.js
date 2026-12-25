@@ -42,7 +42,7 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk', 'td.gov.hk', 'mibhk.com.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
                'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk', 'tdinsurance.com', 'qbe.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk']
@@ -456,6 +456,24 @@
     abFireTen: { url: 'https://www.alberta.ca/system/files/sartr-landlords-tenants-wildfires.pdf', kind: 'official', title: 'Government of Alberta — Landlords and Tenants: tips to follow during wildfires and the recovery (9 Aug 2024, PDF)' },
     fcacHome: { url: 'https://www.canada.ca/en/financial-consumer-agency/services/insurance/home.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Home insurance, with a section on tenant’s insurance (page, read 2026-12-25)' },
     tdTenant: { url: 'https://www.tdinsurance.com/content/dam/tdinsurance/document/pdf/products-services/tenant.pdf', kind: 'market', title: 'TD Insurance (Canada) — Tenant: the policy wording (Feb 2026, PDF)' },
+    // step 42: when you drive
+    hkCap272: { url: 'https://www.elegislation.gov.hk/hk/cap272', kind: 'official', title: 'Motor Vehicles Insurance (Third Party Risks) Ordinance (Cap. 272), Hong Kong e-Legislation — ss. 4, 6 and 12 (version of 24 Aug 2025; text read through the Hong Kong Legal Information Institute’s copy)' },
+    hkCap272a: { url: 'https://www.elegislation.gov.hk/hk/cap272A', kind: 'official', title: 'Motor Vehicles Insurance (Third Party Risks) Regulations (Cap. 272A), Hong Kong e-Legislation — reg. 27 (version of 24 Aug 2025; text read through the Hong Kong Legal Information Institute’s copy)' },
+    tdMotor: { url: 'https://www.td.gov.hk/en/public_services/licences_and_permits/motor_vehicle_insurance_scam/index.html', kind: 'official', title: 'Transport Department (Hong Kong) — Motor vehicle insurance scam, with the penalties for driving uninsured (page, read 2026-12-25)' },
+    mibHelp: { url: 'https://www.mibhk.com.hk/eng/ClaimingCompensation_HowWeCanHelp.php', kind: 'official', title: 'Motor Insurers’ Bureau of Hong Kong — How we can help (page, read 2026-12-25)' },
+    mibStats: { url: 'https://www.mibhk.com.hk/diymodule/docBimg_pdf/2607141710512_TOCI_2025.pdf', kind: 'official', title: 'Motor Insurers’ Bureau of Hong Kong — First Fund statistics: types of claims incurred, to 2025 (PDF)' },
+    ccMotor: { url: 'https://www.consumer.org.hk/en/press-release/489-motor-insurance', kind: 'official', title: 'Consumer Council (Hong Kong) — Premiums of comprehensive car insurance (17 Jul 2017; page read 2026-12-25)' },
+    axaCar: { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/insurance/car/the-policy.pdf', kind: 'market', title: 'AXA General Insurance Hong Kong, sold by HSBC — Motor Insurance, the policy (PDF, read 2026-12-25)' },
+    qbeCar: { url: 'https://www.qbe.com/media/qbe/asia/hongkong/files/qtouch/policy-wording/private-motor_policy-wording.pdf', kind: 'market', title: 'QBE Hongkong & Shanghai Insurance — Motor Supersurance, the private car policy wording (PDF, read 2026-12-25)' },
+    abAutoPage: { url: 'https://www.alberta.ca/automobile-insurance', kind: 'official', title: 'Government of Alberta — Automobile insurance (page, read 2026-12-25)' },
+    abInsAuto: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026; read in the Internet Archive’s copy of 24 Oct 2026) — s. 571: the least a liability policy must cover' },
+    abTsaIns: { url: 'https://kings-printer.alberta.ca/documents/Acts/T06.pdf', kind: 'official', title: 'Alberta Traffic Safety Act, RSA 2000 c T-6 (King’s Printer, current as of 2 Jul 2026; read in the Internet Archive’s copy of 4 Dec 2026) — s. 54: insurance required' },
+    abSpf1: { url: 'https://open.alberta.ca/dataset/2df20e09-0659-474b-a97a-058a81fd1b7c/resource/f01cfb6b-2550-4ddc-af8b-56e58bccd5ba/download/tbf-insurance-spf1-standard-automobile-policy-2022-01.pdf', kind: 'official', title: 'Alberta Superintendent of Insurance — Standard Owner’s Automobile Policy, S.P.F. No. 1 (effective 1 Jan 2022; replaced on 1 Jan 2027, PDF)' },
+    abCare25: { url: 'https://open.alberta.ca/dataset/05d7b6b1-ed14-40f6-8044-87f050b521b1/resource/a89fb33a-e4d2-4118-a982-2ee2cf465ac6/download/tbf-care-first-auto-insurance-2025-08.pdf', kind: 'official', title: 'Government of Alberta — Care-First Auto Insurance, intentions paper (Aug 2025, PDF)' },
+    abReform: { url: 'https://www.alberta.ca/automobile-insurance-reform', kind: 'official', title: 'Government of Alberta — Automobile insurance reform: Care-First (page, read 2026-12-25)' },
+    abBenefits: { url: 'https://open.alberta.ca/dataset/76feee6f-7a5c-47ac-958d-8181c74bc5ab/resource/a0b11540-1c80-4a77-bd51-71109adbbd39/download/tbf-care-first-official-benefits-table.pdf', kind: 'official', title: 'Government of Alberta — Care-First Official Benefits Table (Dec 2026, in effect from 1 Jan 2027, PDF)' },
+    abMvac: { url: 'https://www.alberta.ca/injured-by-an-uninsured-or-unknown-driver', kind: 'official', title: 'Government of Alberta — Motor Vehicle Accident Claims Program: injured by an uninsured or unknown driver (page, read 2026-12-25)' },
+    abMvacOwe: { url: 'https://www.alberta.ca/uninsured-drivers', kind: 'official', title: 'Government of Alberta — Motor Vehicle Accident Claims Program: uninsured drivers (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1372,7 +1390,28 @@
     abRentStart: { src: 'abStartTen', read: '2026-12-25', quotes: { terms: 'insurance requirements' } },
     abRentFire: { src: 'abFireTen', read: '2026-12-25', md5: 'bab3d7771115536071c5790da7650492', quotes: { things: 'Tenants are usually responsible for their belongings', stay: 'unless otherwise stated in their rental agreement', unit: 'will pay for repairs to the unit', deposit: 'cannot use the security deposit to pay for repairs due to fire damage' } },
     caRentFcac: { src: 'fcacHome', read: '2026-12-25', quotes: { damage: 'accidental damage you cause to any part of the apartment building or home', flood: 'earthquakes and floods are usually not covered', all: 'cost of replacing everything in your home' } },
-    caRentTd: { src: 'tdTenant', read: '2026-12-25', md5: '511d57604887acb4a88a0c16f3a5d6c2', evacDays: 30, quotes: { stay: 'makes your dwelling unfit for occupancy', flood: 'caused directly or indirectly by flood', slow: 'continuous or repeated escape, overflow or backing up of water' } }
+    caRentTd: { src: 'tdTenant', read: '2026-12-25', md5: '511d57604887acb4a88a0c16f3a5d6c2', evacDays: 30, quotes: { stay: 'makes your dwelling unfit for occupancy', flood: 'caused directly or indirectly by flood', slow: 'continuous or repeated escape, overflow or backing up of water' } },
+    // ---- step 42: when you drive (read 2026-12-25) ----
+    // Alberta changes system on 1 Jan 2027, by the date of the accident: `abCarForm` holds until 31 Dec 2026, `abCarNew` from 1 Jan 2027.
+    hkCarLaw: { src: 'hkCap272', cap: '272', read: '2026-12-25', jailMonths: 12, banMonths: 12, banYears: 3, quotes: { who: 'to cause or permit any other person to use', what: 'the death of or bodily injury to any person' } },
+    hkCarReg: { src: 'hkCap272a', cap: '272A', read: '2026-12-25', millions: 100, quotes: { sum: 'the amount of $100 million is prescribed' } },
+    hkCarTd: { src: 'tdMotor', read: '2026-12-25', fine: 10000, quotes: { owner: 'including the registered vehicle owner', check: 'contact and confirm with the relevant insurer direct' } },
+    hkCarMib: { src: 'mibHelp', read: '2026-12-25', unpaidDays: 28, writeDays: 7, quotes: { none: 'MIB will settle the judgment', gone: 'may consider to make ex-gratia payments' } },
+    // reporting year 2025; amounts in thousands of HK$, as printed
+    hkCarMibStats: { src: 'mibStats', read: '2026-12-25', md5: 'a151e28857c775c53a8d4986c0528c93', year: 2025, none: { cases: 33, thousands: 21248 }, run: { cases: 6, thousands: 3721 }, quotes: { none: 'No Insurance', run: 'Hit and Run' } },
+    hkCarCc: { src: 'ccMotor', read: '2026-12-25', year: 2017, times: 1.4, theft: [1000, 34993], property: [2, 5], quotes: { look: 'never solely focus on policy premium' } },
+    // `discount`: percent off the next premium after 1, 2, 3, 4 and 5 years without a claim
+    hkCarAxa: { src: 'axaCar', read: '2026-12-25', md5: '49b0a7648c3e420f12e6d03eacc8d322', injury: 100000000, property: 2000000, medical: 6000, youngAge: 25, newYears: 2, discount: [20, 30, 40, 50, 60], quotes: { own: 'reasonable Market Value', home: 'a member of the same household', drink: 'exceeds the prescribed limit', back: 'shall forthwith repay such amount to Us' } },
+    hkCarQbe: { src: 'qbeCar', read: '2026-12-25', md5: 'a921980748556c17eb3b2b336ce96e79', property: 2000000, quotes: { fire: 'resulting from fire self-ignition lightning explosion theft or attempted theft' } },
+    abCarMust: { src: 'abAutoPage', read: '2026-12-25', quotes: { must: 'accident benefits and third-party liability', may: 'such as collision and comprehensive' } },
+    abCarMin: { src: 'abInsAuto', read: '2026-12-25', md5: '2a065d09a54832511835fbd648aeb371', archived: 'https://web.archive.org/web/20261024010618id_/https://kings-printer.alberta.ca/documents/Acts/I03.pdf', least: 200000, quotes: { least: 'in respect of any one accident, to a limit of not less than' } },
+    abCarFine: { src: 'abTsaIns', read: '2026-12-25', md5: '95f0b097a890200f4217e59597520967', archived: 'https://web.archive.org/web/20261204182919id_/https://kings-printer.alberta.ca/documents/Acts/T06.pdf', first: [2500, 10000], again: [5000, 20000], againYears: 5, quotes: { drive: 'unless the motor vehicle is an insured motor vehicle' } },
+    abCarForm: { src: 'abSpf1', read: '2026-12-25', md5: '93f75a6c9f3feaec8601a9c7f10c62ab', medical: 50000, medicalYears: 2, week: 600, pct: 80, weeks: 104, quotes: { share: 'the percentage to which the Insured or driver was not at fault', drink: 'while under the influence of alcohol or drugs' } },
+    abCarPaper: { src: 'abCare25', read: '2026-12-25', md5: '090f4409f043e87046fabeed030ea348', usual: [1000000, 2000000], quotes: { fault: 'only available through optional collision coverage', sue: 'will still be able to sue an at-fault driver in certain cases' } },
+    abCarDate: { src: 'abReform', read: '2026-12-25', quotes: { date: 'accidents that occur on or after January 1, 2027', fault: 'Benefits are available no matter who caused the accident' } },
+    abCarNew: { src: 'abBenefits', read: '2026-12-25', md5: '8ccff4183cd6d3d9b413990d533c7c40', pct: 90, gross: 128000, quotes: { medical: 'No overall coverage limit for medical expenses', other: 'in excess of other insurance you may have' } },
+    abCarFund: { src: 'abMvac', read: '2026-12-25', most: 200000, runDays: 90, quotes: { last: 'a last resort for victims', things: 'property damage is not eligible' } },
+    abCarOwe: { src: 'abMvacOwe', read: '2026-12-25', quotes: { debt: 'the amount paid to the victim is a debt you will owe' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -5346,6 +5385,117 @@
           en: 'Alberta: how many tenants in the province have insurance, how often a landlord’s insurer goes after a tenant who caused a fire or a leak, and what happens to a tenancy if the tenant lets a required policy lapse. We found no official count and no official page. Ask the landlord before you sign. Searched 2026-12-25.',
           zh: 'Alberta：省內有幾多租客買咗保險、業主嘅保險公司有幾常向引致火災或者漏水嘅租客追討，同埋租約要求嘅保單斷咗會點。搵唔到官方統計，亦搵唔到官方網頁。簽之前要問業主。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-you-drive', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('hkCap272'), src('hkCap272a'), src('tdMotor'), src('mibHelp'), src('mibStats'), src('ccMotor'), src('axaCar'), src('qbeCar'), src('abAutoPage'), src('abInsAuto'), src('abTsaIns'), src('abSpf1'), src('abCare25'), src('abReform'), src('abBenefits'), src('abMvac'), src('abMvacOwe')],
+      en: {
+        title: 'When you drive',
+        q: 'We have a car. What does the law make us insure, what can we choose, and who pays when someone is hurt?',
+        gist: 'The cover the law demands is there first for people you may hurt. It will not repair your own car after a crash you caused: that is cover you choose and pay extra for. Never let anyone drive your car uninsured. Read what the policy leaves out. Amounts change, and Alberta’s rules change for accidents from 1 January 2027. Education, never advice.',
+        body: [
+          'Split a crash into four bills. People you hurt. Other people’s property, such as their car or a wall. Your own injuries. Your own car. For each one, ask whether the law makes you insure it, whether you chose to, and who pays if nobody did.',
+          'Hong Kong, what the law demands: cover for death or injury you cause to other people, your passengers included. The law stops there. It does not require cover for other people’s property, for your own injuries or for your own car. Using a car without this cover is a crime, and so is letting someone else use it.',
+          'Hong Kong, what you choose: third party cover usually adds damage to other people’s property. Some insurers sell a middle level that adds fire and theft of your car. Comprehensive cover adds accidental damage to your own car. Every level has limits, and an excess, which is the first part of a claim that you pay yourself.',
+          'Hong Kong, when the other driver has no insurance: the Motor Insurers’ Bureau can pay a court judgment for injury or death that stays unpaid. If the driver cannot be found, it may pay, but does not have to. It does not pay for property damage. Report the accident to the police and get legal help early, because the Bureau must be told in time.',
+          'Alberta, what the law demands: cover for harm you cause to others, and accident benefits, which pay for injuries whoever was at fault. When another insured driver is at fault, your own insurer also pays for your car, for the share that was not your fault. Your own share needs collision cover, and theft, hail or fire needs comprehensive cover. Both are optional.',
+          'Alberta, the date matters. For an accident up to 31 December 2026, accident benefits are limited, and an injured person can sue the driver at fault for more. For an accident from 1 January 2027, a new system called Care-First pays much wider benefits whoever was at fault, and the right to sue is much narrower. The date of the accident decides, not the date you renew.',
+          'What this means for you: the cover the law demands will not repair your own car after a crash you caused. Check who is allowed to drive, how much is covered for other people’s property, and what you pay first. Never drive uninsured, not even for one day between two policies. Read what the policy leaves out. Amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Why the law steps in: the person who is hurt did not choose your policy and may never have met you. If you cannot pay, they carry the loss. So both places make you insure the harm to others, and both keep a last-resort fund for victims of drivers who did not. That fund is not a free policy for the driver: in Alberta the driver owes the money back.',
+          'A driver’s cost to others: William Vickrey, who later won the Nobel prize in economics, wrote about car accidents, the law and insurance in 1968. His point, as the economist Aaron Edlin describes it, is that one more car on the road raises the risk for everyone else, even when its driver is careful. We read Edlin’s account, not Vickrey’s full paper.',
+          'Insurance can change driving: Alma Cohen and Rajeev Dehejia studied the United States from 1970 to 1998. They found that more insurance, and no-fault laws that make it harder to sue, went together with more deaths on the road. They also noted that insurance pays victims. We read the summary. It is not about Hong Kong or Alberta, and it is no reason to drive uninsured. It is a reason to drive as if you had no cover.',
+          'How to choose: start with the bill that could ruin you. A very large claim from others matters more than a dent in your own car. Then ask what your car is worth today. For an old car, the extra price of comprehensive cover may be close to what it could ever pay back. For a new or borrowed-for car, losing it could hurt for years, and the lender may demand cover.',
+          'After a crash: stop, help, call the police if anyone is hurt, take photos, and swap names and insurer details. Do not admit fault or promise to pay before you speak to your insurer, because a policy may forbid it. Tell the insurer the same day. If you drank, the insurer may refuse to pay for your car and may claim back from you what it had to pay others.',
+          'Where to read on: how to spot a fake policy is in “Who you are buying from”. How to check the wording is in “Reading a policy before you sign”. If an injury keeps you off work, see “When you are off sick for a long time”. If the insurer says no, see “When a claim is refused”.'
+        ]
+      },
+      zh: {
+        title: '揸車嗰陣',
+        q: '我哋有架車。法例要我哋保啲乜？邊啲可以自己揀？有人受傷嗰陣，邊個俾錢？',
+        gist: '法例強制嘅保險，首先係為咗俾你撞傷嘅人。如果意外係你造成，佢唔會賠錢整返你架車：嗰部分要自己揀、另外俾錢買。千祈唔好俾人喺冇保險嘅情況下揸你架車。要睇清楚保單唔包啲乜。金額會變，而 Alberta 由 2027 年 1 月 1 日起嘅意外會用新規則。教育，唔係建議。',
+        body: [
+          '將一單車禍拆成四張單：俾你撞傷嘅人、人哋嘅財物（例如佢架車或者一幅牆）、你自己嘅傷、你自己架車。逐張問：法例有冇強制你保？你自己有冇揀到要保？兩樣都冇嘅話，邊個俾錢？',
+          '香港，法例強制嘅：你令其他人死亡或者受傷嘅責任，包括你車上嘅乘客。法例就去到呢度。佢冇規定要保人哋嘅財物、你自己嘅傷，或者你自己架車。冇呢份保險而用車係犯法，俾人用你架冇保險嘅車一樣係犯法。',
+          '香港，自己揀嘅：第三者保險通常會加埋人哋嘅財物損失。有啲保險公司有中間嗰級，再加你架車嘅火燭同失竊。綜合保險（俗稱全保）就再加你架車嘅意外損毀。每一級都有上限，亦有自負額（墊底費），即係每次索償自己要先俾嗰部分。',
+          '香港，對方冇保險：如果法庭判咗傷亡賠償而對方冇俾，汽車保險局可以代為支付。如果搵唔到個司機，佢可以酌情俾錢，但冇責任一定要俾。財物損失佢唔賠。要報警，亦要及早搵法律協助，因為一定要趕得切通知汽車保險局。',
+          'Alberta，法例強制嘅：你對其他人造成嘅損害，加上意外福利；意外福利係唔理邊個錯，都會賠受傷嘅開支。如果係另一個有保險嘅司機錯，你自己嘅保險公司亦會賠你架車，賠嘅係唔關你事嗰個比例。你自己有錯嗰份，要有碰撞保險先賠；失竊、冰雹或者火燭，就要有綜合保險。兩樣都係自選。',
+          'Alberta，日期好緊要。2026 年 12 月 31 日或之前嘅意外，意外福利有上限，傷者可以告有錯嘅司機攞多啲。2027 年 1 月 1 日起嘅意外，會用叫 Care-First 嘅新制度：唔理邊個錯，福利都闊好多，但可以告人嘅情況就少好多。睇嘅係意外嗰日，唔係你續保嗰日。',
+          '對你嘅意思：如果意外係你造成，法例強制嘅保險唔會賠錢整返你架車。要查清楚邊個可以揸、人哋嘅財物保到幾多、自己要先俾幾多。千祈唔好冇保險揸車，兩份保單之間爭一日都唔得。要睇清楚保單唔包啲乜。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解法例要插手：受傷嗰個人冇份揀你張保單，可能亦從來唔識你。如果你冇錢賠，損失就由佢承受。所以兩個地方都強制你為對人哋嘅損害買保險，亦都留咗一個最後嘅基金，幫俾冇保險司機撞傷嘅人。嗰個基金唔係送俾司機嘅免費保單：喺 Alberta，司機要還返筆錢。',
+          '揸車嘅人令其他人承受幾多：後來攞到諾貝爾經濟學獎嘅 William Vickrey，喺 1968 年寫過車禍、法律同保險。照經濟學家 Aaron Edlin 嘅講法，佢嘅重點係：路上多一架車，就算個司機好小心，其他人嘅風險都會高咗。我哋讀嘅係 Edlin 嘅轉述，唔係 Vickrey 篇文嘅全文。',
+          '保險可以改變人點揸車：Alma Cohen 同 Rajeev Dehejia 研究過美國 1970 至 1998 年嘅情況。佢哋發現，多咗人有保險，同埋令人難啲告人嘅「無過失」法例，都同路上多咗人死一齊出現。佢哋亦指出保險令傷者有錢賠。我哋讀嘅係摘要。研究唔係講香港或者 Alberta，亦唔係叫你冇保險揸車，而係提你要當自己冇保險咁小心揸。',
+          '點樣揀：由可以搞到你破產嗰張單開始諗。人哋向你追討一筆好大嘅錢，緊要過你架車凹咗一笪。之後再問架車今日值幾多。如果係舊車，綜合保險貴咗嗰截，可能同佢最多賠到嘅錢差唔多。如果係新車或者借錢買嘅車，冇咗可能會痛好多年，而且貸款機構可能要求你買。',
+          '撞咗車之後：停車、救人，有人受傷就報警，影相，交換姓名同保險公司資料。未同保險公司講之前，唔好認錯，亦唔好應承賠錢，因為保單可能唔准。即日通知保險公司。如果你飲咗酒，保險公司可以唔賠你架車，亦可能向你追返佢賠咗俾人哋嘅錢。',
+          '想睇多啲：點樣認出假保單，見「邊個賣保險俾你」。點樣睇保單條文，見「簽之前點樣睇一份保單」。如果受傷返唔到工，見「病咗要停工一段時間」。如果保險公司唔賠，見「索償俾人拒絕」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'hkCap272',
+          en: 'Hong Kong, the law: nobody may use a motor vehicle on a road, or “to cause or permit any other person to use” one, without insurance for third party risks. The policy must cover liability for “the death of or bodily injury to any person” arising from the use of the car on a road. An employee hurt at work is dealt with by other insurance. The penalty is a fine and up to 12 months in prison, and the court normally bans the person from driving for 12 months to 3 years.',
+          zh: '香港，法例：冇第三者風險保險，任何人都唔可以喺路上用車，亦唔可以令或者准許其他人用（“to cause or permit any other person to use”）。保單要保嘅，係喺路上用車令任何人死亡或者身體受傷嘅責任（“the death of or bodily injury to any person”）。僱員工作期間受傷，屬於另一種保險。罰則係罰款同最長監禁 12 個月，法庭通常仲會停牌 12 個月至 3 年。' },
+        { label: 'official', src: 'hkCap272a',
+          en: 'Hong Kong, how much: “the amount of $100 million is prescribed”. So the policy has to cover at least HK$100 million for one event. That minimum is for people who are killed or hurt. It says nothing about damaged property.',
+          zh: '香港，要保幾多：法例訂明嘅金額係一億港元（“the amount of $100 million is prescribed”），即係每宗事故最少要保 HK$100 million。呢個下限係為咗死傷嘅人，冇提財物損失。' },
+        { label: 'official', src: 'tdMotor',
+          en: 'Hong Kong, the fine: up to HK$10,000, on top of prison and the driving ban. The Transport Department says this applies to the people concerned, “including the registered vehicle owner”, and that it may refuse or cancel the vehicle licence. If you doubt your policy is real, it says to “contact and confirm with the relevant insurer direct”.',
+          zh: '香港，罰款：最高 HK$10,000，另加監禁同停牌。運輸署話，涉及嘅人都會犯法，包括登記車主（“including the registered vehicle owner”），署方仲可以拒絕發出或者取消車輛牌照。如果懷疑張保單係假，就要直接向保險公司查證（“contact and confirm with the relevant insurer direct”）。' },
+        { label: 'official', src: 'mibHelp',
+          en: 'Hong Kong, when the driver has no insurance: if a Hong Kong court judgment against the owner or driver is not paid within 28 days, “MIB will settle the judgment”. If the vehicle cannot be traced, the Bureau “may consider to make ex-gratia payments” to victims, which means it has a choice. It does not pay for property damage. Write to it before court proceedings start, or within 7 days after. It is for injury and death, and it tells victims to get advice from a solicitor or the Legal Aid Department.',
+          zh: '香港，對方冇保險：如果香港法庭判咗車主或者司機要賠，而 28 日內都冇俾，汽車保險局就會支付（“MIB will settle the judgment”）。如果搵唔到架車，佢可以考慮發放恩恤金（“may consider to make ex-gratia payments”），即係佢有權決定俾唔俾。財物損失佢唔賠。要喺法律程序開始之前，或者開始後 7 日內，用書面通知佢。佢處理嘅係傷亡，亦叫傷者搵律師或者法律援助署幫手。' },
+        { label: 'official', src: 'mibStats',
+          en: 'Hong Kong, how often: in its 2025 figures the Bureau counted 33 cases under “No Insurance”, for about HK$21.2 million, and 6 under “Hit and Run”, for about HK$3.7 million. These are claims that reached the Bureau, not every accident with an uninsured driver, and the amounts for a case can change in later years.',
+          zh: '香港，有幾常見：汽車保險局 2025 年嘅數字，冇保險（“No Insurance”）有 33 宗，涉及約 HK$21.2 million（二千一百二十萬港元）；不顧而去（“Hit and Run”）有 6 宗，涉及約 HK$3.7 million（三百七十萬港元）。呢啲係去到汽車保險局嘅索償，唔係所有涉及冇保險司機嘅意外，而每宗嘅金額之後仲可以變。' },
+        { label: 'official', src: 'ccMotor',
+          en: 'Hong Kong, how far policies differ: in 2017 the Consumer Council compared comprehensive cover for private cars. For the same driver and car, quotes could differ by nearly 1.4 times. For one car model, the excess for theft ran from HK$1,000 to HK$34,993. The limit for other people’s property ran from HK$2 million to HK$5 million. Its advice was to “never solely focus on policy premium”. The figures are old, so use them only to see how far policies differ.',
+          zh: '香港，保單可以差幾遠：消費者委員會喺 2017 年比較過私家車綜合保險。同一個司機、同一款車，報價可以相差近 1.4 倍。其中一款車嘅失竊自負額，由 HK$1,000 至 HK$34,993 不等。人哋財物損失嘅上限，由 HK$2 million（二百萬）至 HK$5 million（五百萬）不等。佢提醒，唔好淨係睇保費（“never solely focus on policy premium”）。數字已經好舊，只適合用嚟睇保單可以差幾遠。' },
+        { label: 'market', src: 'axaCar',
+          en: 'Hong Kong, one policy (AXA, sold by HSBC): both levels cover injury to others up to HK$100,000,000 and other people’s property up to HK$2,000,000 for one event. Only comprehensive cover pays for your own car, up to its “reasonable Market Value”, and medical costs for people in the car, up to HK$6,000 in all. Property of “a member of the same household” is left out. You pay a larger first part if the driver is not named, is under 25, or has held a licence for less than 2 years. Nothing is covered if the driver’s alcohol “exceeds the prescribed limit”. If the law still makes the insurer pay a victim, you “shall forthwith repay such amount to Us”. Years without a claim cut the next premium, from 20% after one year to 60% after five. An example, never a recommendation.',
+          zh: '香港，其中一份保單（安盛承保，滙豐銷售）：兩級都保其他人傷亡，每宗事故最多 HK$100,000,000，人哋嘅財物最多 HK$2,000,000。只有綜合保險先賠你自己架車，最多賠到合理市值（“reasonable Market Value”），同埋車上人士嘅醫療費，合共最多 HK$6,000。同住家人嘅財物唔包（“a member of the same household”）。如果揸車嗰個唔係記名司機、未夠 25 歲，或者攞牌未夠 2 年，自負額會高啲。司機酒精超標就乜都唔保（“exceeds the prescribed limit”）。如果法例仍然要保險公司賠俾傷者，你就要即刻還返筆錢（“shall forthwith repay such amount to Us”）。冇索償嘅年數可以減下一年保費，由一年減 20% 到五年減 60%。只作例子，唔係推介。' },
+        { label: 'market', src: 'qbeCar',
+          en: 'Hong Kong, a second wording (QBE, Motor Supersurance): it has a middle level, third party, fire and theft. There, your own car is covered only for loss “resulting from fire self-ignition lightning explosion theft or attempted theft”, not for a crash. Other people’s property is covered up to HK$2,000,000 for one event. An example, never a recommendation.',
+          zh: '香港，第二份條文（昆士蘭聯保，Motor Supersurance）：佢有中間嗰級，即係第三者、火險同盜竊。喺呢級，你自己架車只保火燭、自燃、雷擊、爆炸同失竊（“resulting from fire self-ignition lightning explosion theft or attempted theft”），撞車唔保。人哋嘅財物每宗事故最多保 HK$2,000,000。只作例子，唔係推介。' },
+        { label: 'illustrative',
+          en: 'Teaching example with made-up bills. Hong Kong: you hit a shop front and two cars, and the damage is HK$2,300,000. A policy that pays up to HK$2,000,000 for other people’s property leaves you HK$300,000. Your own repair costs HK$60,000: a third party policy pays none of it, and a comprehensive one with the first HK$8,000 to pay leaves the insurer HK$52,000. Alberta, an accident in 2026: a court awards C$1,200,000 against you. The legal minimum of C$200,000 leaves C$1,000,000; cover of C$2,000,000 leaves nothing. If you earned C$1,000 a week, 80% is C$800, but the accident benefit stops at C$600.',
+          zh: '教學示範，帳單係編出嚟。香港：你撞爛舖面同兩架車，損失 HK$2,300,000。保單對人哋嘅財物最多賠 HK$2,000,000，自己仲要俾 HK$300,000。你自己架車維修要 HK$60,000：第三者保險一蚊都唔賠；綜合保險如果首 HK$8,000 自己俾，保險公司就俾 HK$52,000。Alberta，2026 年嘅意外：法庭判你要賠 C$1,200,000。法例下限 C$200,000 仲差 C$1,000,000；保額有 C$2,000,000 就夠賠。如果你每週賺 C$1,000，80% 係 C$800，但意外福利最多去到 C$600。' },
+        { label: 'official', src: 'abAutoPage',
+          en: 'Alberta, what is required: basic automobile insurance, meaning “accident benefits and third-party liability”, is required by law. Additional cover, “such as collision and comprehensive”, is not. Insurers use standard policy forms approved by the Superintendent of Insurance, so the main wording is the same from one company to the next.',
+          zh: 'Alberta，咩係強制：法例規定要有基本汽車保險，即係意外福利同第三者責任（“accident benefits and third-party liability”）。額外保障，例如碰撞同綜合保險（“such as collision and comprehensive”），就唔係強制。保險公司用嘅係保險監督批准嘅標準保單，所以主要條文間間都一樣。' },
+        { label: 'official', src: 'abInsAuto',
+          en: 'Alberta, how much for harm to others: a liability policy covers, “in respect of any one accident, to a limit of not less than” C$200,000, for injury, death and property together. That is the minimum in the Insurance Act as we read it (current as of 14 May 2026). It is one amount for everyone hurt in the accident. If the claims are larger, the rest can fall on you.',
+          zh: 'Alberta，對其他人嘅責任要保幾多：責任保險每宗意外嘅上限唔可以少過 C$200,000（“in respect of any one accident, to a limit of not less than”），傷亡同財物加埋計。呢個係我哋讀到嘅《Insurance Act》版本（截至 2026 年 5 月 14 日）嘅下限，而且係同一宗意外所有傷者一齊分。索償大過呢個數，差額就可能要你自己俾。' },
+        { label: 'official', src: 'abTsaIns',
+          en: 'Alberta, driving uninsured: the Traffic Safety Act says not to drive, or let someone drive your car, “unless the motor vehicle is an insured motor vehicle”. On a finding of guilt, the fine is C$2,500 to C$10,000 the first time, and C$5,000 to C$20,000 for another within 5 years, with jail if it is not paid. The Registrar may also stop the person from driving until they prove they are insured. We read the version current as of 2 July 2026.',
+          zh: 'Alberta，冇保險揸車：《Traffic Safety Act》規定，除非架車有保險（“unless the motor vehicle is an insured motor vehicle”），否則唔可以揸，亦唔可以俾人揸你架車。一經定罪，初犯罰款 C$2,500 至 C$10,000；5 年內再犯罰 C$5,000 至 C$20,000，唔交罰款可以坐監。登記官亦可以唔准佢揸車，直到證明有保險為止。我哋讀嘅係截至 2026 年 7 月 2 日嘅版本。' },
+        { label: 'official', src: 'abSpf1',
+          en: 'Alberta, accidents up to 31 December 2026 (the standard policy in force since 2022): medical costs are covered up to C$50,000 a person, for 2 years after the accident. If you cannot work, you get 80% of your average gross weekly pay, up to C$600 a week, for up to 104 weeks, but nothing for the first seven days. For your own car, your insurer pays “the percentage to which the Insured or driver was not at fault”, less any deductible. The optional cover for your car does not pay if you drive “while under the influence of alcohol or drugs” to the point where you cannot control it, or if you are convicted of impaired driving.',
+          zh: 'Alberta，2026 年 12 月 31 日或之前嘅意外（2022 年起生效嘅標準保單）：醫療費每人最多賠 C$50,000，計到意外後 2 年。返唔到工，就賠平均每週稅前人工嘅 80%，每週最多 C$600，最長 104 週，但頭七日冇得賠。你自己架車，保險公司按唔係你錯嗰個比例賠（“the percentage to which the Insured or driver was not at fault”），再減自負額。如果你受酒精或者藥物影響（“while under the influence of alcohol or drugs”）到控制唔到架車，或者因為咁樣揸車被定罪，自選嗰部分就唔會賠你架車。' },
+        { label: 'official', src: 'abReform',
+          en: 'Alberta, the new system: Care-First applies to “accidents that occur on or after January 1, 2027”. The government says “Benefits are available no matter who caused the accident”. Earlier accidents stay under the old rules. Tell your insurer about an accident as soon as you can, and say whether you were hurt.',
+          zh: 'Alberta，新制度：Care-First 適用於 2027 年 1 月 1 日或之後嘅意外（“accidents that occur on or after January 1, 2027”）。政府話，唔理邊個造成意外，都有福利（“Benefits are available no matter who caused the accident”）。之前嘅意外仍然跟舊規則。有意外就要盡快通知保險公司，亦要講明有冇受傷。' },
+        { label: 'official', src: 'abBenefits',
+          en: 'Alberta, accidents from 1 January 2027: “No overall coverage limit for medical expenses”. If you cannot work, you get 90% of net income, “in excess of other insurance you may have”, counted on gross income of up to C$128,000 a year. The government adjusts these amounts every year, and conditions apply to each benefit.',
+          zh: 'Alberta，2027 年 1 月 1 日起嘅意外：醫療開支冇整體上限（“No overall coverage limit for medical expenses”）。返唔到工，就賠淨收入嘅 90%，會先扣你其他保險賠嘅部分（“in excess of other insurance you may have”），而計算用嘅稅前年薪最多去到 C$128,000。政府每年都會調整金額，每項福利都有條件。' },
+        { label: 'official', src: 'abCare25',
+          en: 'Alberta, your own car and the right to sue (the government’s paper of August 2025): cover for your own share of fault is “only available through optional collision coverage”, and that stays the same under Care-First. Most drivers choose C$1,000,000 or C$2,000,000 of liability cover, not the minimum. From 2027 Albertans “will still be able to sue an at-fault driver in certain cases”, such as when the driver is convicted of certain serious offences, or for costs above the benefit limits. The paper says its contents may change, so ask a lawyer about a real case.',
+          zh: 'Alberta，你自己架車同告人嘅權利（政府 2025 年 8 月嘅文件）：你自己有錯嗰份，要有自選嘅碰撞保險先賠（“only available through optional collision coverage”），Care-First 之下都一樣。多數司機揀 C$1,000,000 或者 C$2,000,000 嘅責任保額，唔係得最低嗰個數。2027 年起，喺某啲情況仍然可以告有錯嘅司機（“will still be able to sue an at-fault driver in certain cases”），例如對方被裁定犯咗某啲嚴重罪行，或者開支超過福利上限。文件講明內容可能會改，真係有事就要問律師。' },
+        { label: 'official', src: 'abMvac',
+          en: 'Alberta, when the driver is uninsured or unknown: the province’s accident claims program is “a last resort for victims”. It pays up to C$200,000 in all, shared if more than one person is hurt, and “property damage is not eligible”. After a hit and run, notify the program within 90 days. The page describes claims made through a lawsuit. For an accident from 1 January 2027, talk to your own insurer first and ask the program what has changed.',
+          zh: 'Alberta，司機冇保險或者搵唔到：省政府嘅車禍索償計劃係傷者最後嘅依靠（“a last resort for victims”）。合共最多賠 C$200,000，多過一個人受傷就要分，財物損失唔賠（“property damage is not eligible”）。對方不顧而去，就要喺 90 日內通知計劃。網頁講嘅係經訴訟索償。如果係 2027 年 1 月 1 日起嘅意外，先問自己嘅保險公司，再問計劃有啲乜改咗。' },
+        { label: 'official', src: 'abMvacOwe',
+          en: 'Alberta, if you are the uninsured driver: when the program pays the person you hurt, “the amount paid to the victim is a debt you will owe”. If you do not pay, the province can suspend your licence and registration, and take money from your pay or bank account.',
+          zh: 'Alberta，如果冇保險嘅司機係你：計劃賠咗俾傷者，嗰筆錢就係你欠嘅債（“the amount paid to the victim is a debt you will owe”）。唔還嘅話，省政府可以暫停你嘅車牌同車輛登記，亦可以由你份人工或者銀行戶口扣錢。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many cars on the road have no insurance today, how many private cars have comprehensive cover, and what a typical family pays. We found no current official count on the pages we could read. The Insurance Authority’s site refuses automated reading. Searched 2026-12-25.',
+          zh: '香港：而家路上有幾多架車冇保險、有幾多私家車買咗綜合保險，同埋一般家庭要俾幾多保費。喺我哋讀到嘅網頁，搵唔到最新嘅官方統計。保險業監管局嘅網站拒絕自動讀取。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many drivers have no insurance, the full list of offences that will let an injured person sue from 2027, and whether the minimum for harm to others changes under the new Act. The King’s Printer site did not answer, so we could not read the new Act and its regulations. Ask your insurer. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多司機冇保險、2027 年起邊啲罪行會令傷者可以告人嘅完整清單，同埋新法例之下對其他人責任嘅下限有冇改。King’s Printer 網站冇回應，所以我哋讀唔到新法例同規例。要問保險公司。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -5437,8 +5587,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The forty-five dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '四十五篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The forty-six dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '四十六篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
