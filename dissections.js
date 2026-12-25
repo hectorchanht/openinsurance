@@ -42,9 +42,9 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk', 'td.gov.hk', 'mibhk.com.hk', 'immd.gov.hk', 'travel.gc.ca', 'landsd.gov.hk', 'had.gov.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk', 'td.gov.hk', 'mibhk.com.hk', 'immd.gov.hk', 'travel.gc.ca', 'landsd.gov.hk', 'had.gov.hk', 'buildingmgt.gov.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
-               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk', 'tdinsurance.com', 'qbe.com'],
+               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk', 'tdinsurance.com', 'qbe.com', 'aig.com.hk'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk']
   };
 
@@ -496,6 +496,20 @@
     abInsDis: { url: 'https://www.alberta.ca/insurance-and-disasters', kind: 'official', title: 'Government of Alberta — Insurance and disasters (page, read 2026-12-25)' },
     harpIns: { url: 'https://open.alberta.ca/dataset/7616157d-5e08-417c-94a6-724861639706/resource/b7fe7c72-8b54-4748-bfd5-5fc4a5e5d9f9/download/pses-harp-interpretation-bulletin-no5-2026-07.pdf', kind: 'official', title: 'Government of Alberta — Hazard Assistance and Resilience Program, Interpretation Bulletin No. 5: 2026 insurance (Jul 2026, PDF)' },
     abEvac: { url: 'https://www.alberta.ca/emergency', kind: 'official', title: 'Government of Alberta — Emergency evacuation payments (page, read 2026-12-25)' },
+    // step 45: when you own a flat in a shared building
+    hkCap344Own: { url: 'https://www.elegislation.gov.hk/hk/cap344', kind: 'official', title: 'Building Management Ordinance (Cap. 344), Hong Kong e-Legislation — ss. 17, 21, 22, 28 and 34 (text read through the Hong Kong Legal Information Institute’s copy, 2026-12-25)' },
+    hkCap344bOwn: { url: 'https://www.elegislation.gov.hk/hk/cap344B', kind: 'official', title: 'Building Management (Third Party Risks Insurance) Regulation (Cap. 344B), Hong Kong e-Legislation — ss. 3, 4 and 5 (text read through the Hong Kong Legal Information Institute’s copy, 2026-12-25)' },
+    hadInsure: { url: 'https://www.buildingmgt.gov.hk/en/Daily_Operation_of_Building_Management/5_3_1.html', kind: 'official', title: 'Home Affairs Department (Hong Kong) — Purpose of building insurance (page, read 2026-12-25)' },
+    lcqNil: { url: 'https://www.info.gov.hk/gia/general/202401/17/P2024011700231.htm', kind: 'official', title: 'Hong Kong Government — LCQ12: support for owners of “three-nil buildings” (17 Jan 2024)' },
+    clicAlbert: { url: 'https://clic.org.hk/en/topics/Maintenance_and_safety_of_property/Owners_Corporations_and_Third_Party_Risks_Insurance/Significance_of_procuring_third_party_risks_insurance', kind: 'reported', title: 'Community Legal Information Centre (Hong Kong) — Significance of procuring third party risks insurance: Albert House (page, read 2026-12-25)' },
+    aigHome: { url: 'https://www.aig.com.hk/content/dam/aig/apac/hong-kong/documents/brochure/a_plus_home_insurance_en_pw_20240426.pdf', kind: 'market', title: 'AIG Insurance Hong Kong — A Plus Home Insurance, the policy wording (Apr 2024, PDF)' },
+    abCondoAct: { url: 'https://kings-printer.alberta.ca/documents/Acts/c22.pdf', kind: 'official', title: 'Condominium Property Act (RSA 2000, c. C-22), Alberta King’s Printer — ss. 39 to 39.1, 47 and 48 (current as of 14 May 2026; read through the Internet Archive’s copy, PDF)' },
+    abCondoNew: { url: 'https://www.alberta.ca/supporting-albertas-condominium-communities', kind: 'official', title: 'Government of Alberta — Supporting Alberta’s condominium communities: the 2026 changes (page, read 2026-12-25)' },
+    abCondoDed: { url: 'https://open.alberta.ca/dataset/d1cfec95-c9ec-4b0f-bba9-8be0a513931b/resource/4dd63982-4d5a-4c58-a7f5-7330a5db9c0e/download/sa-recovery-insurance-deductible-2020-03.pdf', kind: 'official', title: 'Government of Alberta — Recovery of insurance deductible (fact sheet, Feb 2020, PDF)' },
+    abCondoTip: { url: 'https://open.alberta.ca/dataset/2864c336-1232-4813-b52a-2f78b79630ac/resource/79128fe5-c3c8-47bc-b8fb-ce51685e1359/download/sartr-owning-a-condominium-2026-04.pdf', kind: 'official', title: 'Government of Alberta — Owning a condominium (tip sheet, Apr 2026, PDF)' },
+    abCondoUnit: { url: 'https://open.alberta.ca/dataset/b47b53e4-9ff4-4d00-8c68-487b2c8d5e44/resource/c2e9b1e2-84ff-4871-aaa0-ab83c3913bef/download/sa-standard-insurable-unit-description-2020-09.pdf', kind: 'official', title: 'Government of Alberta — Standard insurable unit description (fact sheet, Sep 2020, PDF)' },
+    abCondoLevy: { url: 'https://www.alberta.ca/special-levies', kind: 'official', title: 'Government of Alberta — Special levies (page, read 2026-12-25)' },
+    tdCondo: { url: 'https://www.tdinsurance.com/content/dam/tdinsurance/document/pdf/products-services/condo-en.pdf', kind: 'market', title: 'TD Insurance — Home coverage, condo, principal residence: the policy wording (form dated Feb 2026, PDF)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1467,7 +1481,26 @@
     abDisIns: { src: 'abInsDis', read: '2026-12-25', quotes: { easy: 'readily and reasonably available', sewer: 'Albertans are expected to maintain this type of insurance coverage', flood: 'not considered adequate and available under standard insurance policies' } },
     abDisRule: { src: 'harpIns', read: '2026-12-25', md5: '01072cce10dd4fb2e669c34aed7befc9', quotes: { none: 'no financial assistance is available if an applicant has chosen not to purchase insurance', top: 'does not top-up a shortfall', land: 'Landslides, land shifting, and erosion are not eligible' } },
     abDisEvac: { src: 'abEvac', read: '2026-12-25', adult: 1250, child: 500, days: 7, applyDays: 60, quotes: { plus: 'in addition to any insurance coverage', stay: 'choose not to leave your home community' } },
-    caDisTd: { src: 'tdHome', read: '2026-12-25', md5: '7e5b69c4a830dcae2a376e4b3495aceb', evacDays: 30, quotes: { hail: 'WE DO NOT INSURE loss or damage caused by hail', only: 'only if hail is covered under your policy', flood: 'caused directly or indirectly by flood' } }
+    caDisTd: { src: 'tdHome', read: '2026-12-25', md5: '7e5b69c4a830dcae2a376e4b3495aceb', evacDays: 30, quotes: { hail: 'WE DO NOT INSURE loss or damage caused by hail', only: 'only if hail is covered under your policy', flood: 'caused directly or indirectly by flood' } },
+    // ---- step 45: when you own a flat in a shared building (read 2026-12-25) ----
+    // Who may see the building's policy stays with hkRentLaw, the HK$10 million minimum with hkRentReg (`millions`). The two laws are read through HKLII.
+    hkFlatLaw: { src: 'hkCap344Own', cap: '344', read: '2026-12-25', risePct: 150, quotes: { may: 'to the reinstatement value thereof against fire and other risks', judge: 'against any owner', wind: 'both jointly and severally', share: 'according to their respective shares' } },
+    hkFlatReg: { src: 'hkCap344bOwn', cap: '344B', read: '2026-12-25', quotes: { works: 'carried out in contravention of the Buildings Ordinance', lobby: 'display the notice in a prominent place in the building' } },
+    hkFlatHad: { src: 'hadInsure', read: '2026-12-25', quotes: { own: 'take out insurance policies for their units and personal properties', raise: 'the owners will have to raise money to pay for the loss incurred' } },
+    hkFlatNil: { src: 'lcqNil', read: '2026-12-25', count: 3100, before: 6700, beforeYear: 2011, quotes: { not: 'excluding those single-owned and self-managed' } },
+    // HK$ million, the compensation in the 1994 Albert House case
+    hkFlatCase: { src: 'clicAlbert', read: '2026-12-25', millions: 30, quotes: { each: 'each individual owner becomes personally liable for the compensation', worst: 'may be forced into bankruptcy' } },
+    hkFlatAig: { src: 'aigHome', read: '2026-12-25', md5: '33dadb0686aca2de42e9fe600006b01c', quotes: { where: 'within the common area of the main structural building', share: 'share or part ownership interest' } },
+    hkFlatQbe: { src: 'qbeHome', read: '2026-12-25', md5: 'd304f0b4933065d5f686a08d0df56a3d', quotes: { when: 'When Your Building is covered under Section 2', what: 'The ownership of Your Building' } },
+    abFlatAct: { src: 'abCondoAct', read: '2026-12-25', md5: '00b47af7d7e5cb1b0ddef74723b9a37c', archived: 'https://web.archive.org/web/20261019083805id_/https://kings-printer.alberta.ca/documents/Acts/c22.pdf', noticeDays: 30, quotes: { less: 'other than improvements made to the units by the owners', first: 'first loss insurance', judge: 'to satisfy a judgment against the corporation' } },
+    // `most`: C$, the ceiling on what one owner can be charged towards the corporation's deductible
+    abFlatNew: { src: 'abCondoNew', read: '2026-12-25', most: 50000, tellDays: 90, replyDays: 10, appealDays: 30, quotes: { bylaw: 'if allowed by a corporation’s bylaws', claim: 'regardless of whether an insurance claim is made' } },
+    abFlatDed: { src: 'abCondoDed', read: '2026-12-25', md5: '98e1effc7cc6f2022236445ae0dd96da', year: 2020, quotes: { fault: 'do not have to prove negligence on the part of the owner', hall: 'outside of their unit or exclusive possession area' } },
+    abFlatTip: { src: 'abCondoTip', read: '2026-12-25', md5: 'd3143fc0ba3863515c877c83f83d7384', quotes: { own: 'You will need to purchase your own insurance', extra: 'may also be available to cover deductibles and special assessments' } },
+    abFlatUnit: { src: 'abCondoUnit', read: '2026-12-25', md5: 'a7b2aaeb8e5036e0ac6bcab94acf36c3', year: 2020, quotes: { what: 'a description of what the corporation’s insurance will cover', not: 'are not covered by the corporation’s insurance' } },
+    abFlatLevy: { src: 'abCondoLevy', read: '2026-12-25', quotes: { what: 'a one-time or temporary assessment imposed on owners', why: 'an unexpected insurance deductible', worst: 'commence foreclosure proceedings on the unit' } },
+    // `most`: C$, the policy's limit when the claim comes from the corporation's deductible
+    caFlatTd: { src: 'tdCondo', read: '2026-12-25', md5: 'b52c28eb5eb4ff89e5f9d0d5a400fb85', most: 25000, quotes: { share: 'We will pay your share of any special assessment', peril: 'insured peril under this insurance policy', only: 'has no insurance or if its insurance is inadequate' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -5741,6 +5774,110 @@
           en: 'Alberta: how many homes have overland flood cover, how many policies limit what they pay for a roof hit by hail, and what that cover costs. We found no official count for Alberta. A Statistics Canada article on homes in flood areas refused automated reading. Ask your insurer. Searched 2026-12-25.',
           zh: 'Alberta：有幾多住宅有地面洪水保障，有幾多保單限制冰雹打爛屋頂嘅賠償，同埋呢啲保障要幾多錢。搵唔到 Alberta 嘅官方統計。Statistics Canada 一篇講水浸區住宅嘅文章拒絕自動讀取。要問保險公司。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-you-own-a-flat-in-a-shared-building', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('hkCap344Own'), src('hkCap344bOwn'), src('hadInsure'), src('lcqNil'), src('clicAlbert'), src('aigHome'), src('qbeHome'), src('abCondoAct'), src('abCondoNew'), src('abCondoDed'), src('abCondoTip'), src('abCondoUnit'), src('abCondoLevy'), src('tdCondo')],
+      en: {
+        title: 'When you own a flat in a shared building',
+        q: 'We own our flat, but the roof, the lifts and the outside walls belong to everyone. If something goes wrong there, who is insured, and what can the building ask us to pay?',
+        gist: 'The building’s policy does not replace your own. It looks after what the building must insure, not everything you own, and when it falls short the owners share the bill. So ask for two papers: the building’s policy, and the rule that sets your share. Read what each policy leaves out. Amounts change. Education, never advice.',
+        body: [
+          'Think of three circles. Your things and your decoration. Your flat itself: its walls, floors and pipes. The parts you share: roof, lifts, stairs, outside walls. For each circle ask two questions: whose policy covers it, and who pays if no policy does?',
+          'Hong Kong, what the owners’ corporation must insure: people who are killed or hurt because of the shared parts. That is all the law demands. Insuring the shared parts themselves against fire and other damage is a choice. So a building can obey the law and still have no cover to repair its own lobby or roof.',
+          'Hong Kong, when the insurance is not enough: the owners pay. The corporation collects money from owners by the shares in the building’s deed. If a court orders the corporation to pay and it cannot, the claimant can ask for leave to collect from an owner. If the corporation is wound up, the owners must make up what is missing.',
+          'Hong Kong, no corporation: some older buildings have no owners’ corporation, no residents’ group and no manager. The duty to insure falls on a corporation, so where there is none, there may be no policy at all. Ask your neighbours what exists. If the answer is nothing, your own policy matters more, and so does forming a corporation.',
+          'Alberta, what the condominium corporation must insure: the units and the shared property, but not improvements that owners made. A paper called the standard insurable unit description says what a normal unit contains. Anything better than that, and everything you can carry away, is for your own policy.',
+          'Alberta, two bills that can reach you: a chargeback, when the damage traces back to you or your unit, and a special levy, when all owners share a cost that nobody budgeted for. The large deductible on the building’s policy is behind many of these bills. The law caps what one owner can be charged towards that deductible.',
+          'What this means for you: the building’s policy does not replace your own. This week, ask for the building’s insurance papers, find your share, and ask your insurer one question: if the building sends me a bill, do you pay, and up to how much? Read what the policy leaves out. Amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Why shared buildings are often badly looked after: the economist Mancur Olson argued in 1965 that people tend to leave shared work to others when they enjoy the result either way. We know his book only through the next study, and did not read it ourselves. An insurance policy for the roof is that kind of shared work.',
+          'Who does turn up: Yung Yau surveyed flat owners in Hong Kong for a study published online in 2010. Taking part in running the building went with believing that it works, valuing the result, and what it costs or gives you personally. We read the abstract and the introduction, not the whole paper. It is about taking part, not about insurance.',
+          'What to do with that: one owner who asks to see the policy at the yearly meeting can change more than any home policy. Ask three things. Are the shared parts insured for the cost of rebuilding, or only injuries to people? What part of a claim does the building pay itself? Is there money set aside for that part?',
+          'Illegal building works are a trap for everyone. In Hong Kong the compulsory policy does not have to cover harm that comes from them, even when they belong to one flat. If you see such works on a shared wall or roof, raise it in writing.',
+          'Before you buy a flat: ask about repairs already ordered, court cases, levies already approved, and the building’s insurance. A bill can arrive soon after you move in. In Alberta, ask also whether a chargeback on the unit is pending, because the corporation’s certificate should show one that the owner has been told about.',
+          'If a bill comes: do not ignore it. Ask in writing what it is for, which rule allows it, and how your share was worked out. Tell your own insurer the same week. In Alberta the time to answer and the time to go to court are both short, and an unpaid levy can end with the unit being taken.',
+          'Where to read on: the compulsory policy and who may see it are in “When you rent your home”. What a bank asks for is in “When you take a mortgage”. Storm, flood and landslide are in “When disaster hits your home”. How to check the wording is in “Reading a policy before you sign”. If the insurer says no, see “When a claim is refused”.'
+        ]
+      },
+      zh: {
+        title: '喺多層大廈擁有一個單位',
+        q: '個單位係我哋嘅，但天台、𨋢同外牆係大家嘅。嗰啲地方出事，邊個有保險？大廈可以要我哋俾啲乜？',
+        gist: '大廈嘅保單代替唔到你自己嗰份。佢保嘅係大廈一定要保嘅嘢，唔係你擁有嘅一切；唔夠賠，就由業主夾錢。所以要攞兩份文件：大廈嘅保單，同埋訂明你佔幾多份嘅規則。要睇清楚每份保單唔包啲乜。金額會變。教育，唔係建議。',
+        body: [
+          '諗三個圈。你嘅財物同裝修。個單位本身：牆、地板同喉管。大家共用嘅地方：天台、𨋢、樓梯、外牆。每個圈問兩條問題：邊份保單保佢？冇保單賠，邊個俾錢？',
+          '香港，業主立案法團一定要保啲乜：因為公用部分而死亡或者受傷嘅人。法例要求嘅就係咁多。為公用部分本身買火險同其他損毀保障，係自願嘅。所以一座大廈可以完全守法，但冇保險去維修自己嘅大堂或者天台。',
+          '香港，保險唔夠賠嗰陣：業主俾。法團按大廈公契訂明嘅份數向業主收錢。如果法庭判法團要賠而佢賠唔到，追討嘅人可以申請許可，向個別業主追收。如果法團清盤，差幾多就要由業主補返。',
+          '香港，冇法團：有啲舊樓冇業主立案法團、冇居民組織，亦冇管理公司。買保險嘅責任係落喺法團身上，冇法團，就可能一份保單都冇。要問下鄰居有啲乜。如果乜都冇，你自己嗰份保單就更加重要，成立法團亦一樣重要。',
+          'Alberta，共管公寓法團（condominium corporation）一定要保啲乜：各個單位同公用地方，但唔包業主自己做嘅改善工程。有份文件叫標準可保單位說明（standard insurable unit description），寫明一個普通單位有啲乜。好過嗰個標準嘅部分，同埋所有搬得走嘅嘢，就要靠你自己嘅保單。',
+          'Alberta，兩種可以寄到俾你嘅帳單：一種係追收費用（chargeback），損毀同你或者你嘅單位有關；另一種係特別徵費（special levy），冇人預算過嘅開支由全體業主分擔。好多呢類帳單，背後都係大廈保單嗰筆好大嘅自付額（deductible）。法例為每個業主要分擔嘅自付額定咗上限。',
+          '對你嘅意思：大廈嘅保單代替唔到你自己嗰份。今個星期就問大廈攞保險文件，搵返自己佔幾多份，再問保險公司一條問題：如果大廈寄張帳單俾我，你哋賠唔賠？最多賠幾多？要睇清楚保單唔包啲乜。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解共用嘅大廈成日冇人理：經濟學家 Mancur Olson 喺 1965 年指出，如果做唔做都一樣享受到成果，人就傾向將大家嘅事留俾人哋做。我哋係透過下面嗰份研究認識佢本書，自己冇讀過。為天台買保險，正正就係呢種大家嘅事。',
+          '邊啲人會出嚟做：Yung Yau 訪問過香港嘅單位業主，研究喺 2010 年網上發表。參與管理大廈嘅人，通常相信參與有用、重視個成果，亦睇自己要付出啲乜同得到啲乜。我哋讀咗摘要同引言，冇讀全文。佢講嘅係參與，唔係保險。',
+          '可以點用：一個業主喺周年大會要求睇保單，作用可以大過任何一份家居保險。問三樣嘢。公用部分有冇按重建成本投保，定係淨係保人受傷？每次索償，大廈自己要先俾幾多？有冇預留呢筆錢？',
+          '僭建物係大家嘅陷阱。喺香港，強制嗰份保單唔一定要包僭建物造成嘅傷亡，就算僭建物只屬於其中一個單位都一樣。如果見到公用外牆或者天台有僭建，要用書面提出。',
+          '買樓之前：要問有冇已經下令嘅維修、官司、已經通過嘅徵費，同埋大廈有啲乜保險。搬入去冇幾耐，就可能收到帳單。喺 Alberta，仲要問個單位有冇未處理嘅追收費用，因為業主已經收到通知嘅話，法團發出嘅證明書應該會寫明。',
+          '收到帳單：唔好唔理。用書面問清楚係為咗乜、邊條規則容許、你嗰份點樣計。同一個星期就要通知自己嘅保險公司。喺 Alberta，回覆同上法庭嘅期限都好短，而唔交徵費，最後可能連個單位都冇埋。',
+          '想睇多啲：強制嗰份保單同邊個可以睇，見「租屋住嗰陣」。銀行要求啲乜，見「借錢買樓嗰陣」。風暴、水浸同山泥傾瀉，見「屋企遇上天災」。點樣睇保單條文，見「簽之前點樣睇一份保單」。如果保險公司唔賠，見「索償俾人拒絕」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'hkCap344Own',
+          en: 'Hong Kong, the law on shared cost: the corporation “may” insure the shared parts “to the reinstatement value thereof against fire and other risks”, so that is a choice. A judgment against the corporation can be enforced, if the tribunal gives leave, “against any owner”. If the corporation is wound up, owners must contribute “both jointly and severally” and “according to their respective shares”. Our reading: if a neighbour cannot pay, the others may be asked for more. The yearly sum collected from owners cannot normally go above 150% of the last one unless the owners’ meeting agrees, but a tribunal order is an exception.',
+          zh: '香港，法例點樣講分擔：法團「可以」為公用部分按重建價值買火險同其他風險嘅保險（“to the reinstatement value thereof against fire and other risks”），即係自願。法庭判法團要賠，審裁處批准嘅話，可以向任何業主執行（“against any owner”）。法團清盤，業主要共同及各別分擔（“both jointly and severally”），按各自嘅份數計（“according to their respective shares”）。我哋嘅理解：如果有鄰居俾唔到，其他人可能要俾多啲。每年向業主收嘅總額，通常唔可以高過上一次嘅 150%，除非業主大會同意；但審裁處嘅命令係例外。' },
+        { label: 'official', src: 'hkCap344bOwn',
+          en: 'Hong Kong, what the compulsory policy may leave out: it must cover at least HK$10 million for one event, for death and injury only. It does not have to cover liability from building works “carried out in contravention of the Buildings Ordinance”, or injury to the corporation’s own staff at work, which another law deals with. The corporation must “display the notice in a prominent place in the building”: look in the lobby for the insurer’s name, the amount and the end date.',
+          zh: '香港，強制嗰份保單可以唔包啲乜：每宗事故最少要保 HK$10 million（一千萬港元），但只限死亡同受傷。違反《建築物條例》嘅工程引起嘅責任（“carried out in contravention of the Buildings Ordinance”），佢唔一定要包；法團自己嘅員工返工受傷亦一樣，嗰樣由另一條法例處理。法團一定要將保險通告貼喺大廈嘅當眼位置（“display the notice in a prominent place in the building”）：去大堂睇下保險公司嘅名、保額同到期日。' },
+        { label: 'official', src: 'hadInsure',
+          en: 'Hong Kong, two layers of insurance: the Home Affairs Department says it is common for owners to “take out insurance policies for their units and personal properties”, while insurance for lifts, stairs and other shared parts should be bought by the building’s management body. Without it, “the owners will have to raise money to pay for the loss incurred”, which can delay repairs and cause disputes.',
+          zh: '香港，兩層保險：民政事務總署話，業主通常會為自己嘅單位同個人財物買保險（“take out insurance policies for their units and personal properties”），而𨋢、樓梯同其他公用部分嘅保險，就應該由大廈嘅管理組織買。冇嘅話，業主就要自己籌錢俾嗰筆損失（“the owners will have to raise money to pay for the loss incurred”），可能會拖慢維修，亦會引起爭拗。' },
+        { label: 'official', src: 'lcqNil',
+          en: 'Hong Kong, buildings with nobody in charge: in December 2023 there were about 3,100 “three-nil” buildings, with no owners’ corporation or other residents’ group and no management company, “excluding those single-owned and self-managed”. In 2011 there were about 6,700. We did not find a newer official total.',
+          zh: '香港，冇人管嘅大廈：2023 年 12 月，大約有 3,100 座「三無大廈」，即係冇業主立案法團或者其他居民組織，亦冇管理公司；單一業權同自行管理嘅唔計（“excluding those single-owned and self-managed”）。2011 年大約有 6,700 座。我哋搵唔到更新嘅官方總數。' },
+        { label: 'reported', src: 'clicAlbert',
+          en: 'Hong Kong, how bad it can get: in 1994 a canopy fell at Albert House in Aberdeen, killing a passer-by and injuring others. The court ordered several parties, the owners’ corporation among them, to pay more than HK$30 million. The corporation had no third party insurance, could not pay, and was wound up. The Community Legal Information Centre’s lesson: then “each individual owner becomes personally liable for the compensation”, and owners who cannot pay “may be forced into bankruptcy”. The compulsory insurance came later. This is a legal information site, not the judgment itself.',
+          zh: '香港，可以有幾嚴重：1994 年，香港仔添喜大廈（Albert House）有個簷篷塌下，一名途人死亡，亦有人受傷。法庭判包括業主立案法團在內嘅幾方，要賠超過 HK$30 million（三千萬港元）。法團冇第三者保險，賠唔到，結果清盤。社區法網嘅教訓係：到時每個業主都要個人負責賠償（“each individual owner becomes personally liable for the compensation”），賠唔到就可能要破產（“may be forced into bankruptcy”）。強制保險係之後先有。呢個係法律資訊網站，唔係判詞本身。' },
+        { label: 'market', src: 'aigHome',
+          en: 'Hong Kong, one home policy that mentions the shared parts (AIG, A Plus Home Insurance): when someone is hurt “within the common area of the main structural building” and the law makes the owners liable, it pays only your part of the judgment, worked out from your “share or part ownership interest” in the building. So it can help with your own share, not with a neighbour’s. An example, never a recommendation.',
+          zh: '香港，其中一份有提到公用部分嘅家居保單（AIG，A Plus Home Insurance）：如果有人喺主樓嘅公用地方受傷（“within the common area of the main structural building”），而法律要業主負責，佢只賠判決之中屬於你嗰份，按你喺大廈嘅業權份數計（“share or part ownership interest”）。所以佢可以幫到你自己嗰份，幫唔到鄰居嗰份。只作例子，唔係推介。' },
+        { label: 'market', src: 'qbeHome',
+          en: 'Hong Kong, a second home policy (QBE, Home Plus): its liability part pays for claims that come from “The ownership of Your Building” only “When Your Building is covered under Section 2”. An owner who insures only the contents does not have that part. It says nothing about your share of a bill from the owners’ corporation, so ask. An example, never a recommendation.',
+          zh: '香港，第二份家居保單（昆士蘭聯保，Home Plus）：因為擁有樓宇而引起嘅索償（“The ownership of Your Building”），要買咗樓宇嗰部分先有責任保障（“When Your Building is covered under Section 2”）。淨係保財物嘅業主，就冇呢部分。佢冇提到法團帳單入面你嗰份，所以要問清楚。只作例子，唔係推介。' },
+        { label: 'illustrative',
+          en: 'Teaching example with made-up losses. Hong Kong: a court orders an owners’ corporation to pay HK$16,000,000 to people hurt by falling concrete. Its policy pays the legal minimum, HK$10,000,000, so HK$6,000,000 is left. A family with one share in 200 is asked for HK$30,000. With no policy at all, the same share is HK$80,000. Alberta: a pipe bursts in your unit and repairs cost C$80,000. The corporation’s deductible is C$100,000, so its insurer pays nothing. The most you can be charged is C$50,000. If your own policy accepts the claim and pays up to C$25,000 towards a deductible, you still find C$25,000.',
+          zh: '教學示範，損失係編出嚟。香港：石屎剝落傷人，法庭判法團要賠 HK$16,000,000。佢份保單賠法定最低嘅 HK$10,000,000，仲差 HK$6,000,000。一家人佔 200 份之中嘅 1 份，就要俾 HK$30,000。如果完全冇保單，同一份就係 HK$80,000。Alberta：你單位爆水喉，維修要 C$80,000。法團保單嘅自付額係 C$100,000，所以保險公司一蚊都唔賠。最多可以向你追收 C$50,000。如果你自己份保單接納索償，自付額最多賠 C$25,000，你仲要自己搵 C$25,000。' },
+        { label: 'official', src: 'abCondoAct',
+          en: 'Alberta, the Act: in a building divided into units, the corporation must insure the units, “other than improvements made to the units by the owners”, and the shared property, for full replacement cost. If you and the corporation insure the same thing, the corporation’s policy is “first loss insurance” and yours comes after it. If the deductible changes, each owner must be told in writing within 30 days of the corporation receiving the new certificate. A special levy may also be used “to satisfy a judgment against the corporation”.',
+          zh: 'Alberta，法例：分成多個單位嘅大廈，法團一定要為各單位同公用地方按全數重置成本投保，但唔包業主自己做嘅改善（“other than improvements made to the units by the owners”）。如果你同法團保咗同一樣嘢，法團嗰份先賠（“first loss insurance”），你嗰份排後。自付額有變，法團收到新證明書之後 30 日內，要用書面通知每個業主。特別徵費亦可以用嚟支付法團輸咗官司嘅賠償（“to satisfy a judgment against the corporation”）。' },
+        { label: 'official', src: 'abCondoNew',
+          en: 'Alberta, the rules since February 2026: a chargeback recovers costs caused by an owner, a tenant or a guest, “if allowed by a corporation’s bylaws”. It is the real cost or the corporation’s deductible, whichever is less, and never more than C$50,000, “regardless of whether an insurance claim is made”. The board must write to you within 90 days of learning of the problem and give you at least 10 days, not counting holidays, to answer. If it goes ahead, you have 30 days to appeal to the Court of King’s Bench.',
+          zh: 'Alberta，2026 年 2 月起嘅規則：業主、租客或者客人造成嘅開支，法團可以追收，前提係附例容許（“if allowed by a corporation’s bylaws”）。金額係實際開支或者法團嘅自付額，邊個少計邊個，而且唔會多過 C$50,000，無論有冇向保險公司索償都一樣（“regardless of whether an insurance claim is made”）。董事會知道問題之後 90 日內要書面通知你，並且俾你最少 10 日回覆，假期唔計。如果佢決定追收，你有 30 日向 Court of King’s Bench 上訴。' },
+        { label: 'official', src: 'abCondoDed',
+          en: 'Alberta, it may not matter whose fault it was: the province’s 2020 fact sheet says that when damage starts in your unit, corporations “do not have to prove negligence on the part of the owner” to recover the deductible. It lists exceptions: construction defects, the corporation’s own acts, and normal structural wear. Nor do you pay if the cause was “outside of their unit or exclusive possession area”. The rules were amended in 2026 and we could not open the new regulation, so ask the board which exceptions apply today.',
+          zh: 'Alberta，邊個錯可能唔重要：省政府 2020 年嘅資料單張話，如果損毀由你嘅單位開始，法團唔使證明業主有疏忽，都可以追收自付額（“do not have to prove negligence on the part of the owner”）。佢列出例外：建築缺陷、法團自己造成，同正常嘅結構老化。如果源頭喺你嘅單位或者專用地方以外（“outside of their unit or exclusive possession area”），你亦唔使俾。規則喺 2026 年修訂過，而我哋打唔開新規例，所以要問董事會今日有邊啲例外。' },
+        { label: 'official', src: 'abCondoUnit',
+          en: 'Alberta, the paper to ask for: the standard insurable unit description is “a description of what the corporation’s insurance will cover”. It lists things like floor and wall coverings, lights, pipes, inside walls, cabinets and counter tops. Your belongings, and upgrades beyond that list, “are not covered by the corporation’s insurance” (fact sheet, September 2020). If you put in a better kitchen, tell your own insurer.',
+          zh: 'Alberta，要攞嘅文件：標準可保單位說明，寫明法團嘅保險包啲乜（“a description of what the corporation’s insurance will cover”）。佢會列出地板同牆身飾面、燈、喉管、單位入面嘅牆、櫃同檯面等。你嘅財物，同埋超出呢張清單嘅升級，法團嘅保險唔包（“are not covered by the corporation’s insurance”）（資料單張，2020 年 9 月）。如果你裝咗個好啲嘅廚房，要話俾自己嘅保險公司知。' },
+        { label: 'official', src: 'abCondoTip',
+          en: 'Alberta, the province’s own advice to owners (April 2026): “You will need to purchase your own insurance” for your belongings, your liability to others and improvements to the unit. Cover “may also be available to cover deductibles and special assessments”. The bylaws may even require you to insure the corporation’s deductible, so read them.',
+          zh: 'Alberta，省政府俾業主嘅提示（2026 年 4 月）：自己嘅財物、對人哋嘅責任同單位嘅改善工程，要自己買保險（“You will need to purchase your own insurance”）。亦可能買到包自付額同特別徵費嘅保障（“may also be available to cover deductibles and special assessments”）。附例甚至可以要求你為法團嘅自付額投保，所以要睇清楚。' },
+        { label: 'official', src: 'abCondoLevy',
+          en: 'Alberta, special levies: a special levy is “a one-time or temporary assessment imposed on owners” for a cost outside the budget, such as major repairs or “an unexpected insurance deductible”. The board can approve it without an owners’ vote, unless it pays for a capital improvement. It must tell you the purpose, the total, your share and the date. If a levy stays unpaid, the corporation can register it against your unit and even “commence foreclosure proceedings on the unit”.',
+          zh: 'Alberta，特別徵費：即係為咗預算以外嘅開支，向業主收取嘅一次過或者臨時費用（“a one-time or temporary assessment imposed on owners”），例如大型維修，或者突如其來嘅保險自付額（“an unexpected insurance deductible”）。除非用嚟做資本改善工程，董事會唔使業主投票都可以通過。佢要話你知用途、總額、你嗰份同交錢日期。一直唔交，法團可以喺你單位嘅業權登記呢筆債，甚至展開止贖程序（“commence foreclosure proceedings on the unit”）。' },
+        { label: 'market', src: 'tdCondo',
+          en: 'Canada, one condominium owner’s policy (TD Insurance, form dated February 2026): “We will pay your share of any special assessment” for damage to shared parts, but only when the cause is an “insured peril under this insurance policy” and the corporation “has no insurance or if its insurance is inadequate”. If the bill comes from the corporation’s deductible, it pays up to C$25,000, which is half of the most that Alberta lets a corporation charge one owner. Ordinary repairs and an empty reserve fund are not in that promise. An example, never a recommendation. Ask the insurer what an Alberta policy says.',
+          zh: '加拿大，其中一份共管公寓業主保單（TD Insurance，表格日期 2026 年 2 月）：公用部分損毀嘅特別徵費，佢會賠你嗰份（“We will pay your share of any special assessment”），但原因一定要係保單承保嘅風險（“insured peril under this insurance policy”），而且法團冇保險或者保險唔夠（“has no insurance or if its insurance is inadequate”）。如果張帳單係來自法團嘅自付額，最多賠 C$25,000，即係 Alberta 容許向一個業主追收上限嘅一半。普通維修同儲備金唔夠，唔喺呢個承諾之內。只作例子，唔係推介。要問保險公司 Alberta 嘅保單點寫。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many owners’ corporations have insured the shared parts against fire and other damage, and how many still have no compulsory policy. We found no current official count. Ask your own corporation and look at the notice in the lobby. Searched 2026-12-25.',
+          zh: '香港：有幾多法團為公用部分買咗火險同其他損毀保障，又有幾多法團到而家都冇強制嗰份保單。搵唔到現時嘅官方統計。要問返自己嘅法團，再睇下大堂張通告。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how often owners are charged for a deductible, how large a usual special levy is, and the exact words of the regulation since its 2026 amendment. We found no official count, and the King’s Printer site did not answer; the newest copy of the regulation we could open is from 2024, so we did not quote it. Searched 2026-12-25.',
+          zh: 'Alberta：業主有幾常俾人追收自付額，一般特別徵費有幾大筆，同埋規例喺 2026 年修訂之後嘅確實字眼。搵唔到官方統計，而 King’s Printer 網站冇回應；我哋打得開嘅最新規例版本係 2024 年，所以冇引用。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -5832,8 +5969,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The forty-eight dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '四十八篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The forty-nine dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '四十九篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
