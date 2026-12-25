@@ -42,7 +42,7 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
                'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca']
@@ -292,6 +292,21 @@
     fcacDis: { url: 'https://www.canada.ca/en/financial-consumer-agency/services/insurance/disability.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Disability insurance (page, read 2026-12-25)' },
     paOwn: { url: 'https://www.policyadvisor.com/disability-insurance/disability-insurance-for-self-employed-canadians/', kind: 'market', title: 'PolicyAdvisor (Canadian broker) — Disability insurance for self-employed Canadians (2026 guide, read 2026-12-25)' },
     clOwn: { url: 'https://www.canadalife.com/insurance/disability-insurance/business-disability-insurance/why-you-should-have-disability-insurance-if-youre-self-employed.html', kind: 'market', title: 'Canada Life — Why you should have disability insurance if you’re self-employed (page, read 2026-12-25)' },
+    // step 28: when you take a mortgage
+    lcqOwn: { url: 'https://gia.info.gov.hk/general/202507/09/P2025070900439_501681_1_1752047828111.pdf', kind: 'official', title: 'Hong Kong Government — LCQ10, Annex 1: owner-occupier households with a mortgage or loan, 2016 and 2021 census figures (9 Jul 2025, PDF)' },
+    hkmaMort: { url: 'https://www.hkma.gov.hk/eng/smart-consumers/mortgages/', kind: 'official', title: 'Hong Kong Monetary Authority — Smart Consumers: Mortgages, Mortgage Insurance Programme (page, read 2026-12-25)' },
+    bankCode: { url: 'https://brdr.hkma.gov.hk/chi/doc-ldg/docId/getPdf/20231207-1-EN/20231207-1-EN.pdf', kind: 'official', title: 'Code of Banking Practice (Hong Kong Association of Banks and DTC Association, endorsed by the HKMA, December 2023, PDF) — s. 25, Residential Mortgage Lending' },
+    hkCap10m: { url: 'https://www.elegislation.gov.hk/hk/cap10', kind: 'official', title: 'Probate and Administration Ordinance (Cap. 10), Hong Kong e-Legislation — s. 64: charges to be paid primarily out of the property charged (version of 18 Dec 2025; text read through the Hong Kong Legal Information Institute’s copy)' },
+    hsbcDeath: { url: 'https://www.hsbc.com.hk/help/bereavement/hsbc-accounts/', kind: 'market', title: 'HSBC (Hong Kong) — Bereavement, Sorting out any HSBC accounts: mortgages (page, read 2026-12-25)' },
+    hsbcMpp: { url: 'https://www.hsbc.com.hk/insurance/products/life/mortgage-protection/', kind: 'market', title: 'HSBC Life (Hong Kong) — Mortgage Protection Plan (page, read 2026-12-25)' },
+    scMort: { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810025501', kind: 'official', title: 'Statistics Canada — table 98-10-0255-01, tenure including presence of mortgage payments (Alberta, 2021 Census)' },
+    cmhcMli: { url: 'https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers/what-is-mortgage-loan-insurance', kind: 'official', title: 'Canada Mortgage and Housing Corporation — What is CMHC mortgage loan insurance? (page, read 2026-12-25)' },
+    fcacMort: { url: 'https://www.canada.ca/en/financial-consumer-agency/services/mortgages/optional-insurance-products.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Optional mortgage insurance products (page, 15 Oct 2025)' },
+    fcacCredit: { url: 'https://www.canada.ca/en/financial-consumer-agency/services/insurance/credit-loan.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Credit or loan insurance (page, 16 Oct 2025)' },
+    fcacTied: { url: 'https://www.canada.ca/en/financial-consumer-agency/services/rights-responsibilities/rights-tied-selling.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Prohibited banking conduct: know your rights (page, 23 Oct 2026)' },
+    fcacRelief: { url: 'https://www.canada.ca/en/financial-consumer-agency/services/mortgages/relief-options.html', kind: 'official', title: 'Financial Consumer Agency of Canada — Mortgage relief options (page, read 2026-12-25)' },
+    abDeceased: { url: 'https://www.alberta.ca/deceased-persons-estates', kind: 'official', title: 'Government of Alberta — Deceased persons’ estates (page, read 2026-12-25)' },
+    tdMort: { url: 'https://www.td.com/content/dam/tdct/document/pdf/personal-banking/td-592258-mort-en.pdf', kind: 'market', title: 'TD (Canada) — Protection for your Mortgage: product guide and certificate of insurance, form 592258 (PDF, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -956,7 +971,26 @@
     caOwnDis: { src: 'fcacDis', read: '2026-12-25', lowPct: 60, highPct: 85, quotes: { think: 'you may want to consider getting disability insurance', tax: 'your disability benefits will be tax-free' } },
     // Canada, market. Examples, never a recommendation.
     caOwnPa: { src: 'paOwn', read: '2026-12-25', quotes: { revenue: 'business revenue is not necessarily the same as the amount an insurer will use to determine disability coverage' } },
-    caOwnCl: { src: 'clOwn', read: '2026-12-25', quotes: { wait: 'The waiting period, chosen at the time you apply' } }
+    caOwnCl: { src: 'clOwn', read: '2026-12-25', quotes: { wait: 'The waiting period, chosen at the time you apply' } },
+    // ---- step 28: when you take a mortgage (read 2026-12-25) ----
+    // Hong Kong, official. Households, 2021 census. Owned term cover prices stay in `caPrice` and `btYearly` / `btLevel`.
+    hkMortCount: { src: 'lcqOwn', read: '2026-12-25', md5: 'c7d4139d0874ad85309a54294312613e', year: 2021, withLoan: 440160, owners: 1298222 },
+    hkMortMip: { src: 'hkmaMort', read: '2026-12-25', maxLtvPct: 70, quotes: { bank: 'provides mortgage insurance to banks', risk: 'without incurring additional credit risk' } },
+    hkMortCode: { src: 'bankCode', read: '2026-12-25', md5: 'cba2b9ca74f332554e1a78edaa4509f0', quotes: { choose: 'they may employ insurers not on the approved lists of institutions' } },
+    hkMortLaw: { src: 'hkCap10m', read: '2026-12-25', cap: 10, version: 52018, quotes: { flat: 'be primarily liable for the payment of the charge' } },
+    // Hong Kong, market. Examples, never a recommendation.
+    hkMortBank: { src: 'hsbcDeath', read: '2026-12-25', months: 12, quotes: { runs: 'The mortgage loan will not be frozen and the outstanding balance will continue to accrue interest', full: 'in full (and not just their own share)' } },
+    hkMortPlan: { src: 'hsbcMpp', read: '2026-12-25', assumedPct: 8, from: 19, to: 60, quotes: { gap: 'The sum insured may not match the outstanding mortgage amount' } },
+    // Alberta and Canada, official.
+    abMortCount: { src: 'scMort', read: '2026-12-25', product: 98100255, year: 2021, withLoan: 726935, owners: 1133135, coords: { withLoan: '4125.1.1.1.1.3.0.0.0.0', owners: '4125.1.1.1.1.2.0.0.0.0' } },
+    caMortMli: { src: 'cmhcMli', read: '2026-12-25', downPct: 20, quotes: { lender: 'This protects your lender', pass: 'Your lender will likely pass this cost on to you' } },
+    caMortOpt: { src: 'fcacMort', read: '2026-12-25', quotes: { optional: 'The lender cannot insist that you buy mortgage insurance', who: 'The mortgage lender receives the death benefit, not your family or heir(s)' } },
+    caMortHealth: { src: 'fcacCredit', read: '2026-12-25', quotes: { answers: 'Your insurance won’t be valid if you don’t provide accurate answers to the questionnaire' } },
+    caMortTied: { src: 'fcacTied', read: '2026-12-25', quotes: { tie: 'a bank can’t require you to get another product or service to approve you for a mortgage' } },
+    caMortRelief: { src: 'fcacRelief', read: '2026-12-25', quotes: { early: 'contact your financial institution as soon as you can' } },
+    abMortEstate: { src: 'abDeceased', read: '2026-12-25', quotes: { joint: 'the property automatically falls to the surviving owner', debts: 'must satisfy the debts and obligations of the estate' } },
+    // Canada, market. TD's monthly life rate per C$1,000 by age at application; the part over 150,000 costs 15% less, the part over 500,000 costs 35% less.
+    caMortTd: { src: 'tdMort', read: '2026-12-25', md5: 'd0323486cdc2096da9fbc4cbf0eb5847', max: 1000000, rate: { '31-35': 0.14, '41-45': 0.30 }, bands: [[150000, 1], [500000, 0.85], [1000000, 0.65]], sample: { loan: 700000, age: '31-35', month: 80.85 }, quotes: { ends: 'Your Mortgage is transferred to a different lender', pays: 'we will pay the benefit amount to TD' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -1016,6 +1050,12 @@
   // Percentage change from a to b, rounded to dp decimals. Computed by OpenInsurance from the block.
   function sum(a) { return a.reduce(function (t, x) { return t + x; }, 0); }
   // How much of b is a, per 100 of b, rounded to dp decimals. Computed by OpenInsurance from the block.
+  // A bank's mortgage life price: a rate per 1,000 of loan, cheaper on the slices above each band (REAL_DATA.caMortTd).
+  function bankLoanPrice(loan, rate, bands) {
+    var from = 0, sum = 0;
+    bands.forEach(function (b) { sum += Math.max(0, Math.min(loan, b[0]) - from) * rate * b[1] / 1000; from = b[0]; });
+    return Math.round(sum * 100) / 100;
+  }
   function per100(a, b, dp) { var f = Math.pow(10, dp || 0); return Math.round(a / b * 100 * f) / f; }
   // Step 10: a surrender charge in money for one policy year — deduction base (annual premium x base) x the year's rate, per cent.
   // Computed by OpenInsurance from the brochure's table; cents kept (US$10,237.50 is not rounded away).
@@ -3426,6 +3466,104 @@
           en: 'Alberta: how many self-employed people buy workers’ compensation cover for themselves, and what private disability cover costs them. Searched 2026-12-25: the pages cited here, the Workers’ Compensation Board’s 2025 annual report and a web search. We found no count and no public price list.',
           zh: 'Alberta：有幾多自僱人士幫自己買工傷保障，同埋私人傷殘保險要幾多錢。2026-12-25 查過：本篇引用嘅網頁、Workers’ Compensation Board 2025 年年報，加網上搜尋。搵唔到統計，亦搵唔到公開價目表。' }
       ]
+    },
+
+    {
+      id: 'when-you-take-a-mortgage', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('lcqOwn'), src('hkmaMort'), src('bankCode'), src('hkCap10m'), src('hsbcDeath'), src('hsbcMpp'), src('scMort'), src('cmhcMli'), src('fcacMort'), src('fcacCredit'), src('fcacTied'), src('fcacRelief'), src('abDeceased'), src('tdMort'), src('policyme')],
+      en: {
+        title: 'When you take a mortgage',
+        q: 'You borrow for a home over twenty or thirty years. If the earner dies or cannot work, who pays the loan, and whom does the bank’s own insurance protect?',
+        gist: 'A mortgage does not end when the earner dies or falls ill: the bank still has to be paid. Some insurance sold with a home loan protects the bank, not the family. Check whom the policy pays. Do not cancel old cover before the replacement has started. Amounts change, so check the official page. Education, never advice.',
+        body: [
+          'A mortgage does not end when the earner dies or falls ill. The loan stays, interest keeps running and the home stands behind it. So one question matters more than the price of any policy: if this income stopped, where would the next payments come from?',
+          'Three things are called mortgage insurance, and they protect different people. Insurance on a small down payment protects the bank if you stop paying. Fire insurance protects the building. Only life or illness cover helps if the earner dies or falls ill, and even then, check whom the policy pays: the bank or your family.',
+          'If the earner dies. In both places a home owned jointly with a right of survivorship passes to the surviving owner, and the loan has to be paid all the same. A home in one name goes through the estate. In Hong Kong the law says that whoever inherits a mortgaged flat takes it with the debt, unless the will or another document says otherwise. The bank may ask the new owner to apply again.',
+          'If the earner cannot work. This gap is easily missed, because a plan that pays on death pays nothing while you are ill at home. Some plans add illness or disability cover, each with its own list of what counts. Savings and disability cover of your own carry the payments. Call the bank before you miss one, not after.',
+          'The bank’s plan or your own? A bank’s plan is easy to join. In Canada it usually pays the lender, shrinks with the loan and may end if you move the loan to another bank. Cover you own pays the person you name, stays the same size for its term and moves with you. It may ask more about your health at the start, and that is better than finding out at a claim.',
+          'What this means for you: check whom the policy pays, how the amount falls and what ends it. Do not cancel old cover before the replacement has started, because new cover may ask about health. Count the loan inside what the family needs, not on its own (see “How much cover does a family need?”). Amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'John Campbell and João Cocco showed in 2003 that choosing a mortgage is a decision about risk, not only about the rate. A household with a large loan, unsteady income and little room for error is the one hurt most when payments jump. The same household is hurt most when an income stops. Look at both risks before you borrow the most a bank will lend.',
+          'Menahem Yaari’s 1965 paper explains why life insurance has a buyer at all: people who do not know how long they will live, and who care about those they leave behind. A home loan makes that care concrete. If nobody depends on your income and the home could simply be sold, you may need no cover for the loan.',
+          'Two borrowers, two incomes. Each of you usually owes the whole loan, not half. Ask what happens if either one is gone, not only the higher earner: the one who looks after the children may be costly to replace.',
+          'Clearing the loan is not the only good use of the money. A family that holds the cash can pay the loan down, keep paying monthly, or first cover food and school. Money that goes straight to the bank has made that choice for them.',
+          'When you refinance, move banks or sell, look at the cover again on the same day. For who gets a payout, see “Passing a life on: insurance and legacy”. If you have no payslip, see “When you work for yourself”. If money gets tight, see “Keeping cover when money is tight”. Wills belong to OpenLaw.'
+        ]
+      },
+      zh: {
+        title: '借錢買樓嗰陣',
+        q: '你借錢買樓，一借就二三十年。如果搵錢嗰個過身，或者做唔到嘢，筆數邊個還？銀行嗰份保險，其實保邊個？',
+        gist: '搵錢嗰個過身或者病倒，筆按揭唔會跟住完：銀行一樣要收錢。同按揭一齊賣嘅保險，有啲保銀行，唔係保屋企人。睇清楚份保單賠俾邊個。新保障未開始之前，唔好取消舊保障。金額會變，要睇官方網頁。教育，唔係建議。',
+        body: [
+          '搵錢嗰個過身或者病倒，筆按揭唔會跟住完。筆數仲喺度，利息照計，層樓就係抵押。所以有一條問題，重要過任何保單嘅價錢：如果呢份收入停咗，之後嘅供款邊度嚟？',
+          '有三樣嘢都叫「按揭保險」，保嘅人唔同。首期俾得少要買嗰種，保嘅係銀行，防你供唔到。火險保座樓。只有人壽或者疾病保障，先會喺搵錢嗰個過身或者病倒嗰陣幫到手；就算係咁，都要睇清楚份保單賠俾邊個：銀行，定係你屋企人。',
+          '搵錢嗰個過身。兩地都一樣：聯名而有生存者取得權嘅樓，會歸在生嗰個業主，但筆數照樣要還。得一個人名嘅樓，就要行遺產程序。香港法例講明，邊個承繼一層仲有按揭嘅樓，就連埋筆債一齊接，除非遺囑或者其他文件另有講明。銀行可能要新業主重新申請按揭。',
+          '搵錢嗰個做唔到嘢。呢個窿好易睇漏，因為淨係身故先賠嘅計劃，你病喺屋企嗰陣一蚊都唔會賠。有啲計劃可以加疾病或者傷殘保障，但每份都有自己嘅定義。頂住供款嘅，係積蓄同你自己嘅傷殘入息保障。未脫供之前就要打俾銀行，唔好等到脫咗供先打。',
+          '銀行嗰份，定係自己買？銀行嗰份好易參加。喺加拿大，佢通常賠俾貸款機構，保額跟住筆數一齊縮，轉銀行仲可能會完。自己買嗰份賠俾你指定嘅人，保期內保額不變，亦跟住你走。開頭可能要答多啲健康問題，但好過索償嗰陣先知有問題。',
+          '對你嘅意思：睇清楚份保單賠俾邊個、保額點樣跌、乜嘢情況會完。新保障未開始之前，唔好取消舊保障，因為買新保障可能要答健康問題。計屋企需要幾多嗰陣，將筆按揭計埋入去，唔好分開計（見「一個家庭需要幾多保額？」）。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          'John Campbell 同 João Cocco 喺 2003 年指出，揀按揭係一個關於風險嘅決定，唔淨係睇利率。借得多、收入唔穩、冇乜餘地嘅家庭，供款急升嗰陣最傷。收入停咗嗰陣，最傷嘅又係同一個家庭。向銀行借到盡之前，兩樣風險都要睇。',
+          'Menahem Yaari 1965 年嘅論文解釋咗點解會有人買人壽保險：人唔知自己有幾長命，又著緊留低嘅人。一筆按揭令呢份著緊變得好具體。如果冇人靠你份收入，層樓又可以就咁賣咗佢，你可能唔需要為筆數買保障。',
+          '兩個人借，兩份收入。通常每個人都欠成筆數，唔係一人一半。要問任何一個唔喺度會點，唔好淨係問搵得多嗰個：湊仔女嗰個，要搵人代替可能好貴。',
+          '還清筆數唔係筆錢唯一嘅好用途。現金喺屋企人手，可以還一部分、可以照月供，亦可以先顧住食飯同讀書。直接賠俾銀行嘅錢，已經幫佢哋揀咗。',
+          '轉按、轉銀行或者賣樓，同一日就要睇返份保障。賠償歸邊個，見「保險點樣做傳承？」。冇糧單嘅話，見「自己做老闆嗰陣」。手頭緊嘅話，見「手頭緊」嗰篇。遺囑屬於 OpenLaw。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'lcqOwn',
+          en: 'Hong Kong, how many: 440,160 of the 1,298,222 households living in a home they own had a mortgage or loan to repay in 2021, about 33.9% (share computed by OpenInsurance). It is a census figure, so it is some years old.',
+          zh: '香港，有幾多個家庭：2021 年，1,298,222 個住自己物業嘅家庭入面，有 440,160 個仲要還按揭或者貸款，約 33.9%（比例由 OpenInsurance 計算）。呢個係人口普查數字，已經有幾年。' },
+        { label: 'official', src: 'hkmaMort',
+          en: 'Hong Kong, the Mortgage Insurance Programme: HKMC Insurance Limited “provides mortgage insurance to banks”, so that they can lend a larger share of the price “without incurring additional credit risk”. A bank’s own limit is 70% of the home’s value. The insurance covers the bank’s risk; it is not life cover for the family.',
+          zh: '香港，按揭保險計劃：香港按證保險有限公司係向銀行提供按揭保險（“provides mortgage insurance to banks”），等銀行可以借多啲，又唔使承擔額外信貸風險（“without incurring additional credit risk”）。銀行自己最多借到樓價嘅 70%。呢份保險保銀行嘅風險，唔係屋企人嘅人壽保障。' },
+        { label: 'official', src: 'bankCode',
+          en: 'Hong Kong, what the bank may ask for: the banks’ own Code of Banking Practice (voluntary, endorsed by the HKMA) deals with fire insurance on a mortgaged home. Banks should tell customers that “they may employ insurers not on the approved lists of institutions”, or use the building’s master fire policy where the bank accepts it. Its section on home loans says nothing about life insurance.',
+          zh: '香港，銀行可以要求啲乜：銀行業自己嘅《銀行營運守則》（自願遵守，金管局認可）講到按揭物業嘅火險。銀行應該話俾客人知，可以用唔喺銀行認可名單上面嘅保險公司（“they may employ insurers not on the approved lists of institutions”），或者喺銀行接受嘅情況下用大廈嘅總火險保單。講住宅按揭嗰一節，冇提過人壽保險。' },
+        { label: 'official', src: 'hkCap10m',
+          en: 'Hong Kong, a mortgaged flat in an estate (Cap. 10, s. 64): between the people who inherit, the flat itself shall “be primarily liable for the payment of the charge”, unless the person who died said otherwise in a will, deed or other document. A general wish that “my debts be paid” is not enough. The bank keeps its own right to be paid.',
+          zh: '香港，遺產入面仲有按揭嘅樓（第 10 章第 64 條）：喺承繼人之間，筆按揭首先由層樓自己承擔（“be primarily liable for the payment of the charge”），除非死者喺遺囑、契據或者其他文件另有講明。淨係寫「還清我嘅債」並唔足夠。銀行追數嘅權利不變。' },
+        { label: 'market', src: 'hsbcDeath',
+          en: 'Hong Kong, what one bank does after a death (HSBC): “The mortgage loan will not be frozen and the outstanding balance will continue to accrue interest”, but the dead person’s own account that paid it is frozen. Someone else may be allowed to pay for a time, typically up to 12 months. Surviving joint owners should keep paying “in full (and not just their own share)”. Someone who inherits usually has to apply for a new mortgage. An example, never a recommendation.',
+          zh: '香港，一間銀行喺客人過身之後點做（滙豐）：筆按揭唔會凍結，利息照計（“The mortgage loan will not be frozen and the outstanding balance will continue to accrue interest”），但死者自己用嚟供款嘅戶口會凍結。銀行可能容許其他人暫時代供，通常最多 12 個月。在生嘅聯名業主要繼續供足全數，唔係淨係供自己嗰份（“in full (and not just their own share)”）。承繼人通常要重新申請按揭。只係例子，唔係推介。' },
+        { label: 'market', src: 'hsbcMpp',
+          en: 'Hong Kong, one mortgage life plan (HSBC Life, ages 19 to 60): it pays a lump sum to the family or other beneficiaries, not straight to the bank. The sum falls each year as if the loan charged 8% interest, so “The sum insured may not match the outstanding mortgage amount”. An example, never a recommendation.',
+          zh: '香港，一份按揭人壽計劃（滙豐人壽，19 至 60 歲）：一筆過賠俾屋企人或者其他受益人，唔係直接賠俾銀行。保額每年跌，當筆按揭收 8% 利息咁計，所以保額可能同實際欠款唔夾（“The sum insured may not match the outstanding mortgage amount”）。只係例子，唔係推介。' },
+        { label: 'official', src: 'scMort',
+          en: 'Alberta, how many: 726,935 of 1,133,135 owner households had a mortgage in the 2021 census, about 64.2% (share computed by OpenInsurance). Hong Kong’s figure counts homes in much the same way, but the two censuses are not identical.',
+          zh: 'Alberta，有幾多個家庭：2021 年人口普查，1,133,135 個自置居所家庭入面，有 726,935 個有按揭，約 64.2%（比例由 OpenInsurance 計算）。香港嗰個數計法差唔多，但兩個普查唔係完全一樣。' },
+        { label: 'official', src: 'cmhcMli',
+          en: 'Canada, mortgage loan insurance: with a down payment of less than 20% you need it. “This protects your lender” if you cannot make your payments. The lender pays the premium, and “Your lender will likely pass this cost on to you”. It pays nothing to your family.',
+          zh: '加拿大，按揭貸款保險：首期少過 20% 就一定要有。佢保障嘅係貸款機構（“This protects your lender”），防你供唔到。保費由貸款機構俾，但好可能會轉嫁俾你（“Your lender will likely pass this cost on to you”）。佢唔會賠錢俾你屋企人。' },
+        { label: 'official', src: 'fcacMort',
+          en: 'Canada, the bank’s optional mortgage life insurance: “The lender cannot insist that you buy mortgage insurance” of this kind. “The mortgage lender receives the death benefit, not your family or heir(s)”. The amount falls as you pay the loan down, while the premium generally stays the same. Separate disability or illness cover may make payments if you cannot work; conditions you already have are usually not covered.',
+          zh: '加拿大，銀行嘅自選按揭人壽保險：呢種保險，貸款機構唔可以夾硬要你買（“The lender cannot insist that you buy mortgage insurance”）。身故賠償由貸款機構收，唔係你屋企人或者承繼人收（“The mortgage lender receives the death benefit, not your family or heir(s)”）。筆數越還越少，保額跟住跌，保費就通常不變。另外嘅傷殘或者疾病保障，可以喺你做唔到嘢嗰陣幫手供款；但本身已有嘅病通常唔保。' },
+        { label: 'official', src: 'fcacCredit',
+          en: 'Canada, health questions: loan insurance often starts with a short yes-or-no questionnaire. “Your insurance won’t be valid if you don’t provide accurate answers to the questionnaire”. The agency suggests taking the papers home and asking a medical professional if you need help.',
+          zh: '加拿大，健康問題：貸款保險好多時由一份簡短嘅「是／否」問卷開始。答得唔準確，份保險就無效（“Your insurance won’t be valid if you don’t provide accurate answers to the questionnaire”）。監管機構建議將文件帶返屋企填，有需要就問醫護人員。' },
+        { label: 'official', src: 'fcacTied',
+          en: 'Canada, no forced bundles: “a bank can’t require you to get another product or service to approve you for a mortgage”. It may offer a better price if you take a second product, which is allowed.',
+          zh: '加拿大，唔可以夾硬綑綁：銀行唔可以要你買另一樣產品先批按揭（“a bank can’t require you to get another product or service to approve you for a mortgage”）。但佢可以俾更好嘅價錢，吸引你買多一樣，呢樣係容許嘅。' },
+        { label: 'official', src: 'fcacRelief',
+          en: 'Canada, if payments become hard: “contact your financial institution as soon as you can”. Options can include skipping or deferring payments, but interest usually still runs, so the loan can end up costing more.',
+          zh: '加拿大，供款開始吃力：盡快聯絡你嘅金融機構（“contact your financial institution as soon as you can”）。可能有得暫停或者延遲供款，但利息通常照計，所以最後可能還多咗。' },
+        { label: 'official', src: 'abDeceased',
+          en: 'Alberta, after a death: where a home was owned jointly, “the property automatically falls to the surviving owner”, outside the estate. Otherwise it is part of the estate, and the person who administers it “must satisfy the debts and obligations of the estate” as far as the estate has funds.',
+          zh: 'Alberta，有人過身之後：聯名擁有嘅物業自動歸在生嘅業主（“the property automatically falls to the surviving owner”），唔入遺產。唔係聯名嘅，就屬於遺產，管理遺產嘅人喺遺產有錢嘅範圍內要還清債項（“must satisfy the debts and obligations of the estate”）。' },
+        { label: 'market', src: 'tdMort',
+          en: 'Canada, one bank’s certificate (TD, life cover up to C$1,000,000): when a claim is approved, “we will pay the benefit amount to TD”. It pays what is still owed, less any missed payments. Cover can end before the loan does, for example when “Your Mortgage is transferred to a different lender”. An example, never a recommendation.',
+          zh: '加拿大，一間銀行嘅保險證明書（TD，人壽保額最多 C$1,000,000）：索償獲批，賠償直接俾 TD（“we will pay the benefit amount to TD”）。賠嘅係仲欠嘅數，減去脫供嘅部分。筆數未還清，保障都可以先完，例如將按揭轉去另一間機構（“Your Mortgage is transferred to a different lender”）。只係例子，唔係推介。' },
+        { label: 'market', src: 'policyme',
+          en: 'Canada, bank plan beside owned term, on C$500,000: TD’s printed rates come to C$134.25 a month if you apply at 41 to 45 and C$62.65 at 31 to 35, the same for men and women (computed by OpenInsurance from the TD guide, before any tax). PolicyMe’s average for 20-year term, healthy non-smokers, is C$50.60 for men and C$36.97 for women at 40 to 44, and C$28.14 and C$19.82 at 30 to 34. Not like for like: the bank’s cover shrinks with the loan and pays the bank, the term cover stays the same for 20 years and pays the person you name, and people in poorer health may pay more or be refused. An example, never a recommendation.',
+          zh: '加拿大，銀行計劃同自己買定期並排睇，保額 C$500,000：按 TD 印出嚟嘅費率，41 至 45 歲申請每月 C$134.25，31 至 35 歲 C$62.65，男女一樣（由 OpenInsurance 按 TD 指南計算，未計稅）。PolicyMe 20 年定期嘅平均月費，健康非吸煙人士，40 至 44 歲男 C$50.60、女 C$36.97；30 至 34 歲男 C$28.14、女 C$19.82。兩樣唔係同一種嘢：銀行嗰份保額跟筆數縮、賠俾銀行；定期嗰份 20 年不變、賠俾你指定嘅人；健康差啲嘅人可能要俾多啲，或者買唔到。只係例子，唔係推介。' },
+        { label: 'unverified',
+          en: 'How many families with a mortgage in Hong Kong or Alberta have enough life cover to clear it, and how often a claim on a bank’s mortgage life plan is refused: no official count found. Searched 2026-12-25.',
+          zh: '香港或者 Alberta 有按揭嘅家庭，有幾多有足夠人壽保障還清筆數；銀行按揭人壽計劃嘅索償，有幾多被拒：搵唔到官方統計。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Whether a Hong Kong bank may make life insurance a condition of a home loan: we found no official page that says yes or no. If a bank asks for it, ask for the rule in writing. Searched 2026-12-25.',
+          zh: '香港嘅銀行可唔可以將買人壽保險當成批按揭嘅條件：搵唔到官方網頁講可以定唔可以。如果銀行要求，就叫佢書面講明係邊條規定。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -3517,8 +3655,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The thirty-one dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '三十一篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The thirty-two dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '三十二篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -3584,7 +3722,7 @@
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
     financeCase: financeCase, daysInterest: daysInterest, yearlyGrowth: yearlyGrowth, borrowedPremiums: borrowedPremiums, keepCase: keepCase, taxSaved: taxSaved, policyGain: policyGain,
-    REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves, replaceAt: replaceAt, loanBalance: loanBalance, loanYears: loanYears,
+    REAL_DATA: REAL_DATA, per100k: per100k, bankLoanPrice: bankLoanPrice, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves, replaceAt: replaceAt, loanBalance: loanBalance, loanYears: loanYears,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
