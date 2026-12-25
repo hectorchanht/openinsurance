@@ -42,9 +42,9 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
-               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com'],
+               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca']
   };
 
@@ -317,6 +317,16 @@
     cppElig: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/cpp/eligibility.html', kind: 'official', title: 'Government of Canada — Canada Pension Plan retirement pension: Do you qualify (page, 1 Oct 2026)' },
     oasWhen: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/when-start.html', kind: 'official', title: 'Government of Canada — Old Age Security: When to start your retirement pension (page, 2 Oct 2026)' },
     abNonGroup: { url: 'https://www.alberta.ca/non-group-coverage', kind: 'official', title: 'Government of Alberta — Non-Group Coverage (page, read 2026-12-25)' },
+    // step 30: when you already have an illness
+    chpHbs: { url: 'https://www.chp.gov.hk/files/pdf/dh_hbs_2023_report_eng.pdf', kind: 'official', title: 'Department of Health (Hong Kong) — Report of Health Behaviour Survey 2023, chapter 2: chronic health conditions (PDF)' },
+    legcoVhis: { url: 'https://www.legco.gov.hk/yr16-17/english/panels/hs/papers/hs20170116cb2-554-1-e.pdf', kind: 'official', title: 'Hong Kong Government, paper to the Legislative Council Panel on Health Services — Voluntary Health Insurance Scheme, consultation outcome and the phased approach (16 Jan 2017, PDF)' },
+    ddoIns: { url: 'https://www.elegislation.gov.hk/hk/cap487', kind: 'official', title: 'Hong Kong e-Legislation — Disability Discrimination Ordinance (Cap. 487), s. 52: insurance' },
+    hkfiGene: { url: 'https://www.hkfi.org.hk/media-release/hkfi-issues-best-practice-on-the-use-of-genetic-test-results', kind: 'official', title: 'The Hong Kong Federation of Insurers — Best Practice on the Use of Genetic Test Results (press release, 14 May 2020; the industry stating its own voluntary rules)' },
+    yfGap: { url: 'https://www.yflife.com/sites/default/files/brochure/QI_GAP_E_1.pdf', kind: 'market', title: 'YF Life (Hong Kong) — Guaranteed Acceptance Plan, product factsheet (PDF, read 2026-12-25)' },
+    scIll: { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310090501', kind: 'official', title: 'Statistics Canada — table 13-10-0905-01, Health indicator statistics, annual estimates (Alberta, 18 years and over, 2025)' },
+    abActIll: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 652, 653 (life), 719, 720, 722 (accident and sickness): what must be disclosed, the two years, pre-existing conditions' },
+    gnda: { url: 'https://laws-lois.justice.gc.ca/eng/acts/G-2.5/FullText.html', kind: 'official', title: 'Genetic Non-Discrimination Act (Canada), SC 2017 c 3 — ss. 2 to 7' },
+    pmGi: { url: 'https://www.policyme.com/guaranteed-issue-life-insurance', kind: 'market', title: 'PolicyMe (Canada) — Guaranteed issue life insurance (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1015,7 +1025,25 @@
     caStopWork: { src: 'cppElig', read: '2026-12-25', age: 70, quotes: { work: 'Your CPP retirement pension will not be reduced if you work while receiving it', die: 'it can’t be paid to anyone else' } },
     caStopOas: { src: 'oasWhen', read: '2026-12-25', from: 65, to: 70, upPct: 0.6, upMax: 36, taxOver: 93454, taxYear: 2025, quotes: { gis: 'There is no benefit to wait' } },
     abStopDrug: { src: 'abNonGroup', read: '2026-12-25', under: 65, single: 63.5, family: 118, days: 30, quotes: { health: 'no medical review is required', wait: 'the first day of the fourth month after' } },
-    caStopLife: { src: 'fcacLife', read: '2026-12-25', quotes: { why: 'replace your income to allow your family to maintain their standard of living', end: 'Once the term ends, the coverage ends' } }
+    caStopLife: { src: 'fcacLife', read: '2026-12-25', quotes: { why: 'replace your income to allow your family to maintain their standard of living', end: 'Once the term ends, the coverage ends' } },
+    // ---- step 30: when you already have an illness (read 2026-12-25) ----
+    // Pins with another owner: the VHIS template's in `hkVhisGrace`, the Alberta Act's in `abKeep`. Complaint counts stay in `icb`, public fees in `hkPubFees`,
+    // leaver plans in `hkWorkAiaStep` / `caWorkCl`, the public health plan in `abPubHealth`, Non-Group premiums in `abStopDrug`.
+    hkIllCount: { src: 'chpHbs', read: '2026-12-25', md5: '7cf1d3afabc41af08197536cb9eada48', year: 2023, from: 15, anyPct: 31.4, bpPct: 21.3, dmPct: 9.2 },
+    hkIllRules: { src: 'vhisTpl', read: '2026-12-25', backPct: [0, 25, 50], fullFrom: 4,
+                  quotes: { exclusion: 'the exclusion of a particular Sickness or Disease', later: 'shall not have the right to impose any additional Case-based Exclusion(s)', proof: 'The burden of proving (a) and (b) shall rest with the Company' } },
+    hkIllPool: { src: 'legcoVhis', read: '2026-12-25', md5: '459370294cab9f697c41b1c01b996abc', year: 2017, capPct: 200, quotes: { later: 'will be dealt with at a later stage' } },
+    hkIllLaw: { src: 'ddoIns', read: '2026-12-25', cap: 487, section: 52, version: 50471, quotes: { data: 'by reference to actuarial or other data from a source on which it was reasonable to rely' } },
+    hkIllGene: { src: 'hkfiGene', read: '2026-12-25', year: 2020, lifeOver: 5000000, ciOver: 1000000, quotes: { test: 'not require applicants to undertake genetic testing for underwriting purposes', medical: 'no predictive genetic test results will be asked regardless of the sum insured' } },
+    // YF Life. Death from illness, by policy year: a share of the premiums paid in year 1, then of the sum insured; from year 2 never under 120% of the premiums paid.
+    hkIllYf: { src: 'yfGap', read: '2026-12-25', md5: '040187e5755f8cf2063cf6d69a29d136', from: 18, to: 65, max: 1000000, firstPct: 30, laterPct: [10, 30, 60, 100], floorPct: 120, per: 100000, ages: '56–60', men: 9200, women: 7800,
+               quotes: { ask: 'no need to fill in any health questionnaire', early: 'considerably less than the total premium paid' } },
+    abIllCount: { src: 'scIll', read: '2026-12-25', product: 13100905, year: 2025, from: 18, bp: 695600, bpPct: 18.5, dm: 312300, dmPct: 8.3,
+                  coords: { bp: '10.1.1.10.1.0.0.0.0.0', bpPct: '10.1.1.10.4.0.0.0.0.0', dm: '10.1.1.9.1.0.0.0.0.0', dmPct: '10.1.1.9.4.0.0.0.0.0' } },
+    abIllAct: { src: 'abActIll', read: '2026-12-25', years: 2, quotes: { tell: 'every fact within the applicant’s or person’s knowledge that is material to the insurance', group: 'evidence of insurability specifically requested by the insurer', told: 'if the disease or physical condition was disclosed in the application for the contract' } },
+    caIllGene: { src: 'gnda', read: '2026-12-25', act: 'G-2.5', fine: 1000000, jail: 5, quotes: { ask: 'to disclose the results of a genetic test', refuse: 'has refused to undergo a genetic test' } },
+    abIllDrug: { src: 'abNonGroup', read: '2026-12-25', quotes: { pre: 'cover pre-existing health conditions' } },
+    caIllPm: { src: 'pmGi', read: '2026-12-25', min: 5000, max: 100000, maxOver70: 50000, waitYears: 2, quotes: { ask: 'No health questions or medical exams needed to be approved', early: 'will generally return the premiums paid', price: 'usually more expensive per dollar of coverage' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -3705,6 +3733,119 @@
           en: 'Alberta: how many employers keep health cover going for retired staff, and how many people have no drug cover between the last day of work and 65. No official count found. Searched 2026-12-25.',
           zh: 'Alberta：有幾多僱主會為退休員工保留醫療保障，又有幾多人由停工嗰日到 65 歲之間冇藥物保障。搵唔到官方統計。2026-12-25 查過。' }
       ]
+    },
+
+    {
+      id: 'when-you-already-have-an-illness', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('chpHbs'), src('vhisTpl'), src('icbAr'), src('legcoVhis'), src('ddoIns'), src('hkfiGene'), src('aiaStep'), src('yfGap'), src('haFees'), src('scIll'), src('abActIll'), src('gnda'), src('abNonGroup'), src('ahcip'), src('clConv'), src('pmGi')],
+      en: {
+        title: 'When you already have an illness',
+        q: 'Someone in the family is already ill. What can they still buy, what must they tell the insurer, and what happens if something was left off the form?',
+        gist: 'An illness does not close every door. An insurer may accept you as usual, charge more, leave the illness out of the cover, or refuse. Tell the insurer everything the form asks: an answer left out can undo the policy just when you need it. Do not cancel old cover before the replacement has started. Some cover asks no health questions at all. Amounts change. Education, never advice.',
+        body: [
+          'An illness does not close every door. After you apply, an insurer has four answers: accept you as usual, charge more, leave the illness out of the cover, or refuse. The extra charge is called a loading. Leaving the illness out is called an exclusion. One insurer’s answer does not bind the next, so a refusal from one is not a refusal from all.',
+          'Tell the insurer everything the form asks, even if it seems small: a diagnosis, a symptom you saw a doctor about, a test you are waiting for, a medicine you take. If you are not sure, write it down and keep a copy. An answer left out can undo the policy just when you need it. The seller’s “no need to mention that” will not help you later.',
+          'Keep what you already have. A policy bought while you were well was priced for a well person, and becoming ill later does not by itself undo it. In Hong Kong, a policy under the government’s standard plan must be renewed without a new health loading or exclusion. Replacing old cover means answering the health questions again, as you are today.',
+          'Some cover asks no health questions. Public care in both places does not turn you away for being ill. In Alberta, a public drug plan for people under sixty-five takes everyone, though it starts after a wait. Cover through work often asks little or nothing, and some plans let you carry it out of the job if you act within weeks.',
+          'Life cover sold with no health questions exists in both places. You pay for that in other ways: a higher price for each dollar of cover, a low maximum, and a small payout if you die of an illness in the first years. Ask for ordinary cover first. If that fails, read the table of what is paid in each year before you sign.',
+          'What this means for you: list the illnesses, the dates, the doctors and the medicines on one page, and use it for every form. Tell the insurer everything the form asks. Do not cancel old cover before the replacement has started. If you are offered a loading or an exclusion, get the reason in writing and ask when it can be looked at again. Amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'George Akerlof showed in 1970 how a market can shrink when one side knows more than the other. His example was used cars, but he wrote about health insurance for older people too. If the seller cannot tell who is ill, the price rises for all, the healthy leave, and it rises again. The health questions are the insurer’s answer to that.',
+          'Michael Rothschild and Joseph Stiglitz showed in 1976 how sellers can sort people without asking: offer a full policy at a high price and a thin one at a low price, and see who picks which. Cover with no health questions works in a similar way. The waiting years and the small payout are there because the insurer expects people who are ill to apply.',
+          'Why refuse, and not simply charge more? In 2013 Nathaniel Hendren studied people whom insurers turn down. He found that they tend to know more about their own future health than the insurer can see. At any price high enough to cover the claims, too few of the lower-risk ones would buy. A refusal is about a group. It is not a forecast about you.',
+          'That is also why public cover matters most to those who are ill. It can take everyone because it does not depend on who chooses to join. Hong Kong once planned to make insurers accept everyone under its voluntary scheme, with public money behind the costliest cases. That part was put off, and the scheme started without it.',
+          'Where to read on: for refusals after a claim, see “Why claims are refused”. For what you lose by changing policy, see “Switching policies”. For leaving a job, see “Cover through work”. For hospitals and allowances, see “What public cover already gives”. For how an illness is defined, see “The definition trap in critical illness cover”. If someone may lose the ability to decide, powers of attorney belong to OpenLaw.'
+        ]
+      },
+      zh: {
+        title: '本身已經有病',
+        q: '屋企有人本身已經有病。佢仲買到啲乜？要同保險公司講啲乜？如果張表漏咗嘢，會點？',
+        gist: '有病唔等於每道門都閂咗。保險公司可以照常受保、加保費、唔保嗰個病，或者拒絕。張表問到嘅，全部照講：漏咗一樣，可能喺最需要嗰陣令成份保單冇效。新保障未開始之前，唔好取消舊保障。有啲保障完全唔問健康。金額會變。教育，唔係建議。',
+        body: [
+          '有病唔等於每道門都閂咗。你申請之後，保險公司有四個答案：照常受保、加保費、唔保嗰個病，或者拒絕。加保費叫「附加保費」，唔保某個病叫「不保事項」。一間公司嘅答案唔約束第二間，所以一間拒絕，唔等於間間都拒絕。',
+          '張表問到嘅，全部照講，就算睇落好小事：確診過嘅病、因為唔舒服睇過醫生、等緊報告嘅檢查、食緊嘅藥。唔肯定就寫低，自己留副本。漏咗一樣，可能喺最需要嗰陣令成份保單冇效。賣家講「呢樣唔使寫」，到時幫你唔到。',
+          '保住已經有嘅。健康嗰陣買嘅保單，係用健康嘅人嘅價錢計，之後先病，本身唔會令佢失效。喺香港，政府標準計劃嘅保單一定要俾你續保，而且唔可以因為健康變差而加新嘅附加保費或者不保事項。換走舊保障，即係要用今日嘅健康狀況由頭答過晒啲問題。',
+          '有啲保障唔問健康。兩地嘅公共醫療都唔會因為你有病而拒絕你。喺 Alberta，有份公營藥物計劃俾六十五歲以下嘅人，個個都收，不過要等一段時間先開始。公司提供嘅保障好多時問得好少，甚至唔問；有啲計劃容許你離職嗰陣帶走，但要喺幾個星期內辦。',
+          '唔問健康嘅人壽保險，兩地都有。代價喺第二啲地方：同樣保額要俾多啲錢、最高保額低，頭幾年因病過身就賠得好少。先試普通保障；唔得，先至考慮呢種，簽之前睇清楚每一年賠幾多嗰個表。',
+          '對你嘅意思：用一張紙寫低有過咩病、日期、醫生同藥物，每張表都照住填。張表問到嘅，全部照講。新保障未開始之前，唔好取消舊保障。如果對方要加保費或者唔保某個病，要佢書面講原因，再問幾時可以重新審視。金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          'George Akerlof 喺 1970 年指出，如果一邊知道嘅多過另一邊，成個市場可以愈縮愈細。佢用二手車做例子，但亦有講到長者嘅醫療保險。賣家分唔到邊個有病，就全部加價，健康嘅人走咗，跟住又再加。健康問題就係保險公司對付呢件事嘅方法。',
+          'Michael Rothschild 同 Joseph Stiglitz 喺 1976 年指出，賣家唔問都分得到人：一份保得足但貴，一份保得少但平，睇吓邊個揀邊份。唔問健康嘅保障道理差唔多。要等幾年、頭幾年賠得少，就係因為保險公司預咗有病嘅人會嚟買。',
+          '點解要拒絕，而唔係加價就算？2013 年 Nathaniel Hendren 研究過俾保險公司拒絕嘅人，發現佢哋對自己將來嘅健康，往往知道得多過保險公司睇到嘅。價錢要高到夠賠，風險較低嗰啲人就唔會買。拒絕係針對一類人，唔係預言你會點。',
+          '所以公共保障對有病嘅人最重要。佢可以個個都收，因為唔使靠邊個自願參加。香港曾經打算喺自願醫保入面要保險公司個個都接受，最貴嗰批由公帑支持。呢部分後來押後咗，計劃就喺冇呢部分之下開始。',
+          '想再睇：索償之後俾人拒絕，見「Claim 點解會被拒？」。換保單會冇咗啲乜，見「轉保」。離職，見「公司提供嘅保障」。醫院同津貼，見「公共保障本身已經俾到啲乜」。一個病點樣先算數，見「危疾保險嘅定義陷阱」。如果有人可能會冇能力自己決定，授權書屬於 OpenLaw。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'chpHbs',
+          en: 'Hong Kong, how many people: in the Department of Health’s 2023 survey, 31.4% of people aged 15 or above said a doctor had diagnosed at least one long-term illness that needs ongoing care. High blood pressure: 21.3%. Diabetes: 9.2%. People’s own answers, not medical records.',
+          zh: '香港，有幾多人：衞生署 2023 年嘅調查，15 歲或以上嘅人有 31.4% 話醫生診斷過至少一種要持續睇醫生嘅長期病。高血壓 21.3%，糖尿病 9.2%。係受訪者自己答，唔係醫療紀錄。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, what an insurer may answer, in the government’s standard plan template (VHIS): it can charge a “Premium Loading”, set a “Case-based Exclusion” (“the exclusion of a particular Sickness or Disease”), or reject the application. An illness you told it about, and that it did not exclude, is covered under the normal terms.',
+          zh: '香港，保險公司可以點答，政府標準計劃範本（自願醫保）咁寫：可以收「附加保費」（“Premium Loading”），可以加「個別不保項目」（“Case-based Exclusion”，即係 “the exclusion of a particular Sickness or Disease”），亦可以拒絕申請。你講咗、而佢冇剔走嘅病，就按正常條款保。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, the same template, an illness you did not know about and could not reasonably have known about: nothing is paid in policy year 1, 25% in year 2, 50% in year 3, and full cover from year 4. An illness counts as known if it was diagnosed, showed clear signs, or you had sought advice for it.',
+          zh: '香港，同一份範本，你唔知道、亦冇理由會知道嘅病：第 1 個保單年度唔賠，第 2 年賠 25%，第 3 年賠 50%，第 4 年起全數保障。確診過、有明顯病徵，或者因為佢睇過醫生，就當你知道。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, the same template, once the policy has started: the insurer “shall not have the right to impose any additional Case-based Exclusion(s)” because your health got worse, and at renewal it cannot add a new loading for that reason. You may ask at renewal for a loading or an exclusion to be reviewed; if it says no, your policy still renews. Asking for more benefits lets it look at your health again, for the added part.',
+          zh: '香港，同一份範本，保單開始咗之後：保險公司冇權因為你健康變差而加新嘅不保項目（“shall not have the right to impose any additional Case-based Exclusion(s)”），續保嗰陣亦唔可以因此加新嘅附加保費。你可以喺續保時要求重新審視附加保費或者不保項目；佢唔肯，保單一樣續。如果你要求加保障，佢就可以就加咗嗰部分再睇你嘅健康。' },
+        { label: 'official', src: 'vhisTpl',
+          en: 'Hong Kong, the same template, if something was left out: when a health fact that would have changed the insurer’s decision is missing or wrong, it may cancel the policy from the first day and ask for paid benefits back. It must ask you about what matters to it, and it has to prove its case: “The burden of proving (a) and (b) shall rest with the Company”. Premiums are refunded, less a charge, unless there was fraud. These terms are for VHIS plans; other policies have their own.',
+          zh: '香港，同一份範本，如果漏咗嘢：漏報或者報錯咗會影響保險公司決定嘅健康資料，佢可以由第一日起取消保單，並要求攞返賠咗嘅錢。但重要嘅事佢有責任問你，亦要由佢舉證（“The burden of proving (a) and (b) shall rest with the Company”）。除非係欺詐，保費會扣手續費後退還。呢啲係自願醫保嘅條款；其他保單有自己嗰套。' },
+        { label: 'official', src: 'icbAr',
+          en: 'Hong Kong, how often it ends in a dispute: of 447 claim complaints the Insurance Complaints Bureau closed in 2025, 60 were about something not disclosed. It counts complaints, not policies or refusals.',
+          zh: '香港，有幾常鬧到要投訴：保險投訴局 2025 年完結咗 447 宗索償投訴，其中 60 宗係關於冇披露資料。呢個係投訴數目，唔係保單數目或者拒賠數目。' },
+        { label: 'official', src: 'legcoVhis',
+          en: 'Hong Kong, a promise that was put off: the government had proposed that insurers accept everyone, with the extra charge capped at 200% of the normal premium and a publicly funded pool for high-risk people. In January 2017 it told the Legislative Council that this “will be dealt with at a later stage”. We found no official page saying it has started. Searched 2026-12-25.',
+          zh: '香港，一個押後咗嘅承諾：政府曾經建議保險公司個個都要接受，附加保費上限係正常保費嘅 200%，並用公帑設立高風險池。2017 年 1 月政府向立法會講，呢部分會遲啲先處理（“will be dealt with at a later stage”）。搵唔到官方網頁話已經開始。2026-12-25 查過。' },
+        { label: 'official', src: 'ddoIns',
+          en: 'Hong Kong, the law on disability discrimination (Cap. 487, s. 52): treating someone differently in insurance is not unlawful if it was done “by reference to actuarial or other data from a source on which it was reasonable to rely”, and was reasonable given that data and other relevant factors. So an insurer needs a basis. If you think there was none, the Equal Opportunities Commission handles complaints under this law.',
+          zh: '香港，殘疾歧視嘅法例（第 487 章第 52 條）：保險上差別對待一個人，如果係根據合理可靠嘅精算或者其他數據（“by reference to actuarial or other data from a source on which it was reasonable to rely”），而且按數據同其他相關因素嚟睇係合理，就唔算違法。即係保險公司要有根據。如果你覺得冇，平等機會委員會處理呢條法例嘅投訴。' },
+        { label: 'official', src: 'hkfiGene',
+          en: 'Hong Kong, genetic tests: the insurers’ own voluntary rules since June 2020 say members will “not require applicants to undertake genetic testing for underwriting purposes”. They may ask for some predictive results only above HK$5,000,000 of life cover or HK$1,000,000 of critical illness cover; for medical cover, “no predictive genetic test results will be asked regardless of the sum insured”. We found no Hong Kong law that bans it. An illness already diagnosed is different: if the form asks, tell.',
+          zh: '香港，基因測試：保險業 2020 年 6 月起嘅自願守則話，會員公司唔會要求申請人做基因測試（“not require applicants to undertake genetic testing for underwriting purposes”）。人壽保額超過 HK$5,000,000 或者危疾保額超過 HK$1,000,000，先可以問某啲預測性測試結果；醫療保險就無論保額幾多都唔問（“no predictive genetic test results will be asked regardless of the sum insured”）。搵唔到香港法例禁止。已經確診嘅病就唔同：張表問到就要講。' },
+        { label: 'market', src: 'aiaStep',
+          en: 'Hong Kong, no health check when leaving a job, one insurer’s plan (AIA): a member of its group scheme can apply for a personal plan “Within 30 days prior to or after termination of their coverage”. No health check applies if the room type is “same as or lower than what the insured is entitled to” at work. An example, never a recommendation.',
+          zh: '香港，離職嗰陣唔使驗身，一間保險公司嘅計劃（AIA）：團體計劃成員可以喺保障終止前後 30 日內申請個人計劃（“Within 30 days prior to or after termination of their coverage”）。病房級別同公司嗰份一樣或者低啲（“same as or lower than what the insured is entitled to”），就唔使健康審核。只係例子，唔係推介。' },
+        { label: 'market', src: 'yfGap',
+          en: 'Hong Kong, life cover with no health questions, one insurer’s plan (YF Life), for ages 18 to 65, up to HK$1,000,000: “no need to fill in any health questionnaire”. If death comes from an illness in year 1, it pays 30% of the premiums paid; in years 2, 3 and 4, 10%, 30% and 60% of the sum insured; from year 5, 100%. From year 2 it pays at least 120% of the premiums paid, with a lower amount for HIV or AIDS. For each HK$100,000 of cover, a man aged 56–60 pays HK$9,200 a year and a woman HK$7,800. Ending it early may give back “considerably less than the total premium paid”. An example, never a recommendation.',
+          zh: '香港，唔問健康嘅人壽保險，一間保險公司嘅計劃（萬通保險），18 至 65 歲，最高 HK$1,000,000：唔使填健康問卷（“no need to fill in any health questionnaire”）。第 1 年因病過身，賠已繳保費嘅 30%；第 2、3、4 年賠保額嘅 10%、30%、60%；第 5 年起 100%。第 2 年起最少賠已繳保費嘅 120%，HIV 或者愛滋病就賠少啲。每 HK$100,000 保額，56–60 歲男士每年 HK$9,200，女士 HK$7,800。提早退保，攞返嘅錢可能遠少過已繳保費（“considerably less than the total premium paid”）。只係例子，唔係推介。' },
+        { label: 'official', src: 'haFees',
+          en: 'Hong Kong, public hospitals set fees by service, not by illness: since 1 January 2026, HK$300 a day for an acute general bed, HK$250 for a specialist clinic visit and HK$400 for accident and emergency, for eligible persons. Drugs are extra at clinics. Waivers and the yearly cap are in “What public cover already gives”.',
+          zh: '香港，公立醫院按服務收費，唔係按你有咩病：2026 年 1 月 1 日起，符合資格人士急症普通病床每日 HK$300，專科門診 HK$250，急症室 HK$400。門診藥費另計。減免同每年上限，見「公共保障本身已經俾到啲乜」。' },
+        { label: 'official', src: 'scIll',
+          en: 'Alberta, how many people: in 2025, 695,600 adults (18.5%) said they had high blood pressure and 312,300 (8.3%) said they had diabetes. This table has no single figure for “any long-term illness”. Hong Kong’s survey is from 2023 and starts at age 15, so compare the two with care.',
+          zh: 'Alberta，有幾多人：2025 年，695,600 個成年人（18.5%）話自己有高血壓，312,300 人（8.3%）話有糖尿病。呢個表冇「任何長期病」嘅單一數字。香港嘅調查係 2023 年，由 15 歲計起，所以比較要小心。' },
+        { label: 'official', src: 'abActIll',
+          en: 'Alberta, what you must tell, life or health: “every fact within the applicant’s or person’s knowledge that is material to the insurance” (Insurance Act ss. 652, 719). If you do not, the insurer can undo the contract. After 2 years in force it can do so only for fraud. The 2 years do not protect a misstated age, disability benefits inside a life policy, or a health or disability claim that began before they were up (ss. 653, 720).',
+          zh: 'Alberta，要講啲乜，人壽同健康保險都一樣：你知道而又對份保險重要嘅每件事（“every fact within the applicant’s or person’s knowledge that is material to the insurance”，《保險法》第 652、719 條）。唔講，保險公司可以撤銷合約。生效滿 2 年之後，要有欺詐先撤銷得。有三樣唔受呢 2 年保護：報錯年齡、人壽保單入面嘅傷殘保障，同埋滿 2 年之前已經開始嘅健康或者傷殘索償（第 653、720 條）。' },
+        { label: 'official', src: 'abActIll',
+          en: 'Alberta, an illness you had before (s. 722): a health policy’s general clause against past illnesses cannot be used for a loss that starts after 2 years of continuous cover, or “if the disease or physical condition was disclosed in the application for the contract”, unless there was fraud. An illness the policy excludes by name stays excluded. So telling protects you. In a group plan, only wrong answers to “evidence of insurability specifically requested by the insurer” can undo your cover.',
+          zh: 'Alberta，之前已經有嘅病（第 722 條）：健康保單入面一句籠統嘅「過往疾病不保」，除非有欺詐，唔可以用嚟拒絕連續受保滿 2 年之後先發生嘅損失，亦唔可以用喺申請時已經披露嘅病（“if the disease or physical condition was disclosed in the application for the contract”）。保單寫明病名剔走嘅，就一直唔保。所以講咗係保護你自己。團體計劃入面，只有保險公司特登問你攞嘅健康證明（“evidence of insurability specifically requested by the insurer”）答錯咗，先可以撤銷你嗰份。' },
+        { label: 'official', src: 'gnda',
+          en: 'Canada, genetic tests: the Genetic Non-Discrimination Act makes it a crime to require someone to take a genetic test, or “to disclose the results of a genetic test”, as a condition of a contract, or to turn away a person who “has refused to undergo a genetic test”. The most serious penalty is a fine of up to C$1,000,000, 5 years in prison, or both. It covers tests of DNA, RNA or chromosomes. Other questions about your health are still allowed.',
+          zh: '加拿大，基因測試：《基因不歧視法》訂明，以做基因測試或者披露結果（“to disclose the results of a genetic test”）做簽約條件係刑事罪行，因為對方拒絕做測試（“has refused to undergo a genetic test”）而拒絕佢亦一樣。最高罰款 C$1,000,000、監禁 5 年，或者兩樣一齊。範圍係 DNA、RNA 同染色體測試。其他健康問題仍然可以問。' },
+        { label: 'official', src: 'abNonGroup',
+          en: 'Alberta, drug cover that takes everyone under 65: Non-Group Coverage plans “cover pre-existing health conditions”, and “no medical review is required”. C$63.50 a month for one person, C$118.00 for a family. It normally starts on “the first day of the fourth month after” the application arrives, so apply before you need it.',
+          zh: 'Alberta，65 歲以下個個都收嘅藥物保障：Non-Group Coverage 保已有嘅疾病（“cover pre-existing health conditions”），唔使驗身（“no medical review is required”）。一個人每月 C$63.50，一個家庭 C$118.00。通常要收到申請之後第四個月嘅 1 號先生效（“the first day of the fourth month after”），所以要早啲申請。' },
+        { label: 'official', src: 'ahcip',
+          en: 'Alberta, the public health plan: registered residents get “full coverage for medically necessary physician services”, and standard hospital care, whatever illness they have. It does not pay for “prescription drugs provided in non-hospital settings”, which is the gap most people with a long-term illness feel first.',
+          zh: 'Alberta，公共醫療計劃：登記咗嘅居民，無論有咩病，醫療上必需嘅醫生服務全數受保（“full coverage for medically necessary physician services”），標準住院亦包。唔包醫院以外嘅處方藥（“prescription drugs provided in non-hospital settings”），長期病患者好多時最先感受到嘅就係呢個窿。' },
+        { label: 'market', src: 'clConv',
+          en: 'Canada, keeping life cover from work, one insurer’s page (Canada Life): “You may be able to convert your group life insurance coverage to an individual policy”, in most cases “within the first 31 days after the reduction or loss of your group coverage and before the age of 65”. Ask whether health questions apply; one public employer’s plan that asks none is in “Cover through work”. An example, never a recommendation.',
+          zh: '加拿大，留返公司嗰份人壽保障，一間保險公司嘅網頁（Canada Life）：或者可以將團體人壽轉做個人保單（“You may be able to convert your group life insurance coverage to an individual policy”），大多數情況要喺保障減少或者冇咗之後 31 日內、65 歲之前辦（“within the first 31 days after the reduction or loss of your group coverage and before the age of 65”）。要問清楚使唔使答健康問題；一個公營僱主唔使答嘅計劃，見「公司提供嘅保障」。只係例子，唔係推介。' },
+        { label: 'market', src: 'pmGi',
+          en: 'Canada, life cover with no health questions, one seller (PolicyMe, sold in Alberta too): C$5,000 to C$100,000, or up to C$50,000 over age 70. “No health questions or medical exams needed to be approved”. If you die of natural causes in the first 2 years, the insurer “will generally return the premiums paid” and not the full sum. The seller itself says this kind is “usually more expensive per dollar of coverage”. An example, never a recommendation.',
+          zh: '加拿大，唔問健康嘅人壽保險，一個賣家（PolicyMe，Alberta 都有賣）：C$5,000 至 C$100,000，70 歲以上最多 C$50,000。唔使答健康問題，亦唔使驗身（“No health questions or medical exams needed to be approved”）。頭 2 年內自然原因過身，通常只係退返已繳保費（“will generally return the premiums paid”），唔係賠全數。賣家自己都話，呢類保險同樣保額通常貴啲（“usually more expensive per dollar of coverage”）。只係例子，唔係推介。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many people who apply for medical or life cover are refused, charged more or given an exclusion because of an illness. No official count found. Searched 2026-12-25.',
+          zh: '香港：申請醫療或者人壽保險嘅人，有幾多因為有病俾人拒絕、加保費或者剔走某個病。搵唔到官方統計。2026-12-25 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many people are refused life, disability or health cover because of an illness, and how many policies are undone for something left off the form. No official count found. Searched 2026-12-25.',
+          zh: 'Alberta：有幾多人因為有病買唔到人壽、傷殘或者健康保險，又有幾多保單因為張表漏咗嘢而俾人撤銷。搵唔到官方統計。2026-12-25 查過。' }
+      ]
     }
   ];
 
@@ -3796,8 +3937,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The thirty-three dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '三十三篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The thirty-four dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '三十四篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
