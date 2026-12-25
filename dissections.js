@@ -194,6 +194,18 @@
     aishSum: { url: 'https://open.alberta.ca/publications/financial-benefits-summary-aish-adap', kind: 'official', title: 'Government of Alberta — Financial Benefits Summary, AISH and ADAP (effective 1 January 2027, and the edition of 2 July 2026; PDFs linked on the page)' },
     aishElig: { url: 'https://www.alberta.ca/aish-eligibility', kind: 'official', title: 'Government of Alberta — AISH eligibility (page, read 2026-12-25)' },
     abFuneral: { url: 'https://www.alberta.ca/funeral-benefits', kind: 'official', title: 'Government of Alberta — Funeral benefits (page, read 2026-12-25)' },
+    // step 22: insurance and tax
+    irdPam61: { url: 'https://www.ird.gov.hk/eng/pdf/pam61e.pdf', kind: 'official', title: 'Inland Revenue Department (Hong Kong) — Allowances, Deductions and Tax Rate Table, PAM 61(e) (August 2026, PDF)' },
+    irdVhis: { url: 'https://www.ird.gov.hk/eng/faq/vhis_qp.htm', kind: 'official', title: 'Inland Revenue Department (Hong Kong) — Tax Deduction for Qualifying Premiums Paid under the Voluntary Health Insurance Scheme, questions and answers (page, read 2026-12-25)' },
+    irdAnn: { url: 'https://www.ird.gov.hk/eng/faq/annuity_qp.htm', kind: 'official', title: 'Inland Revenue Department (Hong Kong) — Tax deductions for qualifying annuity premiums and tax deductible MPF voluntary contributions, questions and answers (page, read 2026-12-25)' },
+    mpfaTvc: { url: 'https://www.mpfa.org.hk/en/mpf-system/voluntary-contributions-or-tax-deductible-voluntary-contributions', kind: 'official', title: 'Mandatory Provident Fund Schemes Authority (Hong Kong) — Voluntary Contributions / Tax Deductible Voluntary Contributions (page, read 2026-12-25)' },
+    hkCap112: { url: 'https://www.elegislation.gov.hk/hk/cap112', kind: 'official', title: 'Inland Revenue Ordinance (Cap. 112), Hong Kong e-Legislation — ss. 8, 26I–26M (version of 4 Dec 2026; text read through the Hong Kong Legal Information Institute’s copy)' },
+    craNotTaxed: { url: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/amounts-that-taxed.html', kind: 'official', title: 'Canada Revenue Agency — Amounts that are not reported or taxed (page, read 2026-12-25)' },
+    itaPolicy: { url: 'https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-148.html', kind: 'official', title: 'Income Tax Act (Canada), RSC 1985 c 1 (5th Supp) — s. 148: what a policyholder must add to income when a policy is cashed in or borrowed against, and the adjusted cost basis' },
+    itaAccrual: { url: 'https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-12.2.html', kind: 'official', title: 'Income Tax Act (Canada), RSC 1985 c 1 (5th Supp) — s. 12.2: yearly tax on growth inside a policy that is not an exempt policy' },
+    craT4130: { url: 'https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4130/employers-guide-taxable-benefits-allowances.html', kind: 'official', title: 'Canada Revenue Agency — T4130, Employers’ Guide, Taxable Benefits and Allowances (page, read 2026-12-25)' },
+    craWage: { url: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-10400-other-employment-income.html', kind: 'official', title: 'Canada Revenue Agency — Line 10400, Other employment income: wage-loss replacement plans (page, read 2026-12-25)' },
+    abPremTax: { url: 'https://www.alberta.ca/insurance-premiums-tax', kind: 'official', title: 'Government of Alberta — Insurance premiums tax, under the Alberta Corporate Tax Act s. 87 (page, read 2026-12-25)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -721,7 +733,25 @@
                  pdf: 'https://open.alberta.ca/dataset/0148b6b8-898b-4b30-a628-727695883b26/resource/bb7bacc3-9e5f-4d79-929d-b2a1b4de7c9d/download/alss-financial-benefits-summary-aish-adap-2027-01-01.pdf',
                  pdfWas: 'https://open.alberta.ca/dataset/0148b6b8-898b-4b30-a628-727695883b26/resource/f57ac93a-11b6-4118-b997-9ff67ccfa471/download/alss-financial-benefits-summary-aish-adap-2026-07-02.pdf' },
     abPubAishElig: { src: 'aishElig', read: '2026-12-25', assets: 100000, quotes: { severe: 'a severe disability that permanently prevents employment', others: 'apply for all other income you may be eligible for' } },
-    abPubFuneral: { src: 'abFuneral', read: '2026-12-25', max: 4601, quotes: { payout: 'a life insurance payout to the estate of the deceased individual or a responsible survivor' } }
+    abPubFuneral: { src: 'abFuneral', read: '2026-12-25', max: 4601, quotes: { payout: 'a life insurance payout to the estate of the deceased individual or a responsible survivor' } },
+    // ---- step 22: insurance and tax (read 2026-12-25) ----
+    // Hong Kong, official. HK$. `year` is the year of assessment (1 April to 31 March). The dearest band and the ceilings give the most a deduction can save (`taxSaved`).
+    hkTaxTable: { src: 'irdPam61', read: '2026-12-25', md5: '92eec4dc1501569275e5393494143bc3', year: '2026/27', vhis: 8000, retire: 60000, topPct: 17, stdPct: 15 },
+    hkTaxVhis: { src: 'irdVhis', read: '2026-12-25', cap: 8000, quotes: { cap: 'capped at $8,000 for each insured person', who: 'Only the taxpayer as policy holder or his spouse is eligible to lodge deduction claim' } },
+    hkTaxAnn: { src: 'irdAnn', read: '2026-12-25', cap: 60000, tvc: 40000, annuity: 50000, annuityLeft: 20000, quotes: { refund: 'The deductible amount is net of the refunded premiums' } },
+    hkTaxTvc: { src: 'mpfaTvc', read: '2026-12-25', age: 65, quotes: { lock: 'Withdrawal is allowed upon reaching the age of 65', over: 'Contributions exceeding the tax deduction limit are not allowed to be withdrawn early' } },
+    hkTaxLaw: { src: 'hkCap112', read: '2026-12-25', version: 56412, months: 3, quotes: { job: 'any office or employment of profit', pension: 'any pension', refund: 'must notify the Commissioner in writing of the refund within 3 months after the date of refund' } },
+    // Canada, official. The Act is federal, the same in Alberta; read in Justice Canada's own XML (current to 12 Nov 2026).
+    caTaxDeath: { src: 'craNotTaxed', read: '2026-12-25', quotes: { most: 'most amounts received from a life insurance policy following someone’s death' } },
+    caTaxPolicy: { src: 'itaPolicy', read: '2026-12-25', quotes: { gain: 'exceeds the adjusted cost basis to the policyholder of that interest immediately before the disposition', out: 'a surrender thereof', loan: 'a policy loan made after March 31, 1978', pure: 'net cost of pure insurance' } },
+    caTaxAccrual: { src: 'itaAccrual', read: '2026-12-25', quotes: { exempt: 'an exempt policy', year: 'on any anniversary day of the policy' } },
+    // made-up numbers for the teaching figure; the gains come from `policyGain`
+    caTaxCase: { cash: 45000, acb: 30000, loan: 35000 },
+    caTaxGroup: { src: 'craT4130', read: '2026-12-25', quotes: { life: 'the premiums payable for term insurance on the individual’s life', wage: 'unless it is in respect of a wage-loss replacement benefit payable on a periodic basis' } },
+    caTaxWage: { src: 'craWage', read: '2026-12-25', quotes: { taxed: 'must be reported as income on your return', own: 'If you pay the entire cost of the plan, the amounts you receive are not taxable' } },
+    // Alberta, official. The rate is also in the Alberta Corporate Tax Act, RSA 2000 c A-15, s. 87(1.1) (King's Printer file, read in the Internet Archive's copy: the King's Printer answers 503).
+    abTaxPrem: { src: 'abPremTax', read: '2026-12-25', lifePct: 3, otherPct: 4, md5Act: '7f5dce102e9016107af693ed1be42f02', actArchived: 'https://web.archive.org/web/20261130162445id_/https://kings-printer.alberta.ca/documents/Acts/A15.pdf',
+                 quotes: { life: '3% on premiums receivable on contracts of life, accident and sickness insurance' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -764,6 +794,10 @@
     var cash = b.cv[n - 1], cover = b.paidUp[n - 1];
     return { cash: cash, cover: cover, keptPct: per100(cover, b.sum, 2), perCash: cash ? Math.round(cover / cash * 100) / 100 : null, premiumsSaved: (b.premiums - n) * b.annual };
   }
+  // Step 22: the most a deduction can save, at one tax rate; and the part of a cash-in or policy loan that is over the adjusted
+  // cost basis (never below zero). Both computed by OpenInsurance.
+  function taxSaved(deduction, ratePct) { return Math.round(deduction * ratePct / 100); }
+  function policyGain(received, acb) { return Math.max(0, received - acb); }
   function scaleMoves(r) { var m = { down: 0, up: 0, same: 0 }; for (var i = 1; i < r.length; i++) m[r[i] < r[i - 1] ? 'down' : r[i] > r[i - 1] ? 'up' : 'same']++; return m; }
   // Step 13: what a policyholder keeps under a "full up to X, then a share" rule, both computed by OpenInsurance from the block.
   // Proposed HK scheme (not law): 100% of the first `full`, `pct`% of the rest, never above `limit`.
@@ -2545,6 +2579,95 @@
           en: 'Alberta: how many survivors and children who qualify never claim from the Canada Pension Plan, and what a family gets in total from all of these after a death or an illness. Searched 2026-12-25: the federal and Alberta pages cited here give rules and amounts, not how many people miss out.',
           zh: 'Alberta：幾多合資格嘅配偶同子女從來冇向 CPP 申請，同埋有人過身或者生病之後，一家人由所有計劃合共攞到幾多。2026-12-25 查過：本篇引用嘅聯邦同 Alberta 網頁只講規則同金額，冇講幾多人漏咗。' }
       ]
+    },
+
+    {
+      id: 'insurance-and-tax', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('irdPam61'), src('irdVhis'), src('irdAnn'), src('mpfaTvc'), src('hkCap112'), src('craNotTaxed'), src('itaPolicy'), src('itaAccrual'), src('craT4130'), src('craWage'), src('abPremTax')],
+      en: {
+        title: 'Insurance and tax',
+        q: 'What does the tax office give back, and what does it take, when our family buys a policy, cashes it in or is paid by it?',
+        gist: 'Less than a sales pitch suggests, on both sides. Hong Kong lets you deduct some health and retirement premiums, up to a ceiling. Canada generally does not tax a death benefit, but it can tax the gain when you cash a policy in or borrow against it. Tax rules change each year, so ask the tax office or an accountant. Never buy a policy for the tax alone. Education, never advice.',
+        body: [
+          'Three moments matter: when you pay, when you take money out while alive, and when the policy pays. The two places treat them differently, so advice that is right in one can be wrong in the other.',
+          'Paying, Hong Kong. Three things can lower salaries tax: premiums for a certified plan under the Voluntary Health Insurance Scheme, premiums for a qualifying deferred annuity, and extra contributions into a special MPF account. The last two share one ceiling. An ordinary life, critical illness or savings policy is not on that list. A deduction lowers the income that is taxed; it is not a refund of the premium. A family that pays no salaries tax saves nothing.',
+          'Paying, Alberta. We found no such deduction for a family’s own life insurance in the federal pages we read. What you may not see is what your employer pays: its premiums for your group life or critical illness cover are added to your taxable income. Its premiums for a group plan that replaces your wage are not, but then the monthly benefit is taxed when you draw it.',
+          'Taking money out, Canada. Each policy has a tax cost, called the adjusted cost basis. Roughly, it is the premiums paid, less the cost of the pure insurance and what you have already taken out. Cash the policy in for more than that, and the difference is added to your income for the year. A policy loan counts too: borrow more than the adjusted cost basis and the excess is income, even though you owe it back.',
+          'Being paid. In Canada, most of what a family receives from a life policy after a death is not taxed; interest earned on it afterwards is. In Hong Kong, salaries tax reaches income from a job and pensions, and there is no estate duty (see “Passing a life on: insurance and legacy”). We did not find a page from the Hong Kong tax office that says in so many words that a family’s own policy pays out free of tax.',
+          'What this means for you: before you sign, ask what the policy is worth to you with no tax benefit at all. Before you cash in or borrow in Canada, ask the insurer in writing for the adjusted cost basis and the taxable gain. Tax rules change each year, so ask the tax office or an accountant about your own case. Never buy a policy for the tax alone. Education, never advice.'
+        ],
+        deeper: [
+          'Why a tax break can lead a family to buy too much: in 1977 the economists Martin Feldstein and Bernard Friedman studied how the tax treatment of health insurance in the United States encouraged people to hold more cover than they would otherwise choose. The lesson travels: a discount on the premium does not make cover you do not need worth having.',
+          'What a fair tax on saving would look like: the Mirrlees Review (“Tax by Design”, 2011), a British study, argued that tax should not push people towards one form of saving over another without a good reason. Tax rules that favour money inside a policy do exactly that, so compare a savings policy with plain saving after fees and after tax.',
+          'The price of a Hong Kong retirement deduction is time. Money in the special MPF account is generally locked until retirement age, and so is anything you put in above the ceiling, which earns no deduction. An annuity cancelled early can return less than you paid. If premiums are refunded after you claimed the deduction, you must tell the tax office.',
+          'Exempt policies, Canada. Most of the tax advantage of permanent life insurance rests on one label: “exempt”. In an exempt policy the growth inside is not taxed each year; in a policy that is not exempt, it is. Insurers run the test. If a policy stops being exempt, the law treats it as sold at that moment. Ask the insurer to confirm the status in writing, above all before you pay in extra.',
+          'A tax you never see on the bill: Alberta taxes insurers on the premiums they collect. The law puts it on the insurer, not on you, and the page does not say how much of it ends up in the price. The tax side of borrowing to pay premiums is in “Premium financing”; a policy loan’s other costs are in “Borrowing against a policy”.'
+        ]
+      },
+      zh: {
+        title: '保險同稅',
+        q: '屋企買保單、套現或者收到賠償嗰陣，稅局會俾返啲乜、又會攞走啲乜？',
+        gist: '兩邊都少過銷售講嘅咁多。香港容許部分醫療同退休保費扣稅，但有上限。加拿大一般唔會向身故賠償徵稅，但套現或者用保單借錢，賺咗嗰部分可能要交稅。稅例年年會變，要問稅局或者會計師。唔好淨係為咗慳稅而買保單。教育，唔係建議。',
+        body: [
+          '有三個時刻要留意：俾錢嗰陣、在生時攞錢出嚟嗰陣、保單賠錢嗰陣。兩地嘅處理唔同，所以喺一邊啱嘅講法，喺另一邊可以係錯。',
+          '俾錢，香港。有三樣嘢可以減低薪俸稅：自願醫保認可產品嘅保費、合資格延期年金嘅保費，同埋存入特定強積金戶口嘅額外供款。後面兩樣共用一個上限。普通人壽、危疾或者儲蓄保單唔喺呢張名單。扣稅係減低要計稅嘅入息，唔係退返保費。本身唔使交薪俸稅嘅家庭，一蚊都慳唔到。',
+          '俾錢，Alberta。喺我哋讀過嘅聯邦網頁入面，搵唔到家庭自己嘅人壽保險有呢類扣稅。你未必留意到嘅係僱主幫你俾嘅部分：佢為你俾嘅團體人壽或者危疾保費，會加入你嘅應稅收入。佢為補償工資嘅團體計劃俾嘅保費就唔會加，但你日後每月攞福利嗰陣要交稅。',
+          '攞錢出嚟，加拿大。每份保單都有一個稅務成本，叫調整成本基礎（adjusted cost basis）。大致係已交保費，減去純保險成本同之前攞走咗嘅錢。套現多過呢個數，差額就加入嗰年嘅收入。保單貸款都計：借多過調整成本基礎，超出部分就係收入，就算筆錢遲早要還。',
+          '收到賠償。喺加拿大，有人過身之後家人由人壽保單收到嘅錢，大部分唔使交稅；之後賺到嘅利息就要。喺香港，薪俸稅針對工作入息同退休金，亦冇遺產稅（見「保險點樣做傳承？」）。我哋搵唔到香港稅局有網頁白紙黑字講明，家庭自己保單嘅賠償唔使交稅。',
+          '對你嘅意思：簽名之前，先問自己如果完全冇稅務好處，份保單仲值唔值。喺加拿大套現或者借錢之前，用書面問保險公司調整成本基礎同應稅收益係幾多。稅例年年會變，自己嘅情況要問稅局或者會計師。唔好淨係為咗慳稅而買保單。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解稅務優惠會令人買多咗：1977 年，經濟學家 Martin Feldstein 同 Bernard Friedman 研究美國醫療保險嘅稅務處理，點樣鼓勵人買多過自己本來會揀嘅保障。呢個教訓去到邊都啱：保費有折扣，唔會令你唔需要嘅保障變得值得買。',
+          '公平嘅儲蓄稅應該係點：英國嘅 Mirrlees Review（《Tax by Design》，2011）主張，冇充分理由嘅話，稅制唔應該推人揀某一種儲蓄方式。偏幫保單入面啲錢嘅稅例，做嘅正正就係呢樣嘢，所以要用扣除收費同稅之後嘅數，將儲蓄保單同普通儲蓄比較。',
+          '香港退休扣稅嘅代價係時間。存入特定強積金戶口嘅錢，一般鎖到退休年齡；超出上限、冇得扣稅嗰部分，一樣鎖住。提早取消年金，攞返嘅可能少過已交嘅。如果申報扣稅之後先收到退回保費，就要通知稅局。',
+          '加拿大嘅「豁免保單」。終身人壽嘅稅務好處，大部分靠一個標籤：「exempt」（豁免）。豁免保單入面嘅增長唔使年年交稅；唔係豁免嘅就要。測試由保險公司做。保單一旦唔再豁免，法例當你嗰刻賣咗佢。要保險公司用書面確認狀態，尤其係額外加錢入去之前。',
+          '賬單上見唔到嘅稅：Alberta 向保險公司收到嘅保費徵稅。法例係向保險公司收，唔係向你收；網頁冇講最後有幾多計咗入價錢。借錢交保費嘅稅務問題見「保費融資」；保單貸款嘅其他代價見「用保單借錢」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'irdPam61',
+          en: 'Hong Kong, the ceilings for the 2026/27 year of assessment: HK$8,000 for each insured person under the Voluntary Health Insurance Scheme, and HK$60,000 for qualifying annuity premiums and tax deductible MPF contributions together. The dearest tax band is 17%, so the most a deduction can save is HK$1,360 a year for one insured person and HK$10,200 a year for the retirement pair (computed by OpenInsurance). In a lower band it saves less; people taxed at the standard rate pay 15% on most income.',
+          zh: '香港，2026/27 課稅年度嘅上限：自願醫保每名受保人 HK$8,000；合資格年金保費同可扣稅強積金自願性供款合共 HK$60,000。最高稅階係 17%，所以扣稅最多每年慳到：每名受保人 HK$1,360，退休嗰兩樣合共 HK$10,200（OpenInsurance 計算）。稅階低啲就慳少啲；以標準稅率交稅嘅人，大部分入息按 15% 計。' },
+        { label: 'official', src: 'irdVhis',
+          en: 'Hong Kong, health premiums, who can claim: the deduction is “capped at $8,000 for each insured person”, in Hong Kong dollars, and you can claim for yourself and for specified relatives. Paying is not enough: “Only the taxpayer as policy holder or his spouse is eligible to lodge deduction claim”.',
+          zh: '香港，醫療保費，邊個可以申報：每名受保人上限係 8,000 港元（“capped at $8,000 for each insured person”），可以為自己同指明親屬申報。淨係有份俾錢唔夠：要係保單持有人或者其配偶（“Only the taxpayer as policy holder or his spouse is eligible to lodge deduction claim”）。' },
+        { label: 'official', src: 'irdAnn',
+          en: 'Hong Kong, the shared ceiling, in the tax office’s own example: someone pays HK$50,000 of annuity premiums and HK$40,000 of tax deductible MPF contributions. The MPF part is allowed first, then only HK$20,000 of the annuity, HK$60,000 in all. If you cancel and get money back, “The deductible amount is net of the refunded premiums”.',
+          zh: '香港，共用上限，稅局自己嘅例子：有人交咗 HK$50,000 年金保費同 HK$40,000 可扣稅強積金供款。先扣強積金嗰部分，年金只可以再扣 HK$20,000，合共 HK$60,000。如果取消保單而收返錢，可扣稅金額要減去退回嘅保費（“The deductible amount is net of the refunded premiums”）。' },
+        { label: 'official', src: 'mpfaTvc',
+          en: 'Hong Kong, tax deductible MPF contributions are locked in: “Withdrawal is allowed upon reaching the age of 65”, apart from a few grounds set by law. Paying in too much does not free it: “Contributions exceeding the tax deduction limit are not allowed to be withdrawn early”.',
+          zh: '香港，可扣稅強積金自願性供款會鎖住：到 65 歲先可以提取（“Withdrawal is allowed upon reaching the age of 65”），法例訂明嘅少數情況除外。供多咗都唔會放返出嚟：“Contributions exceeding the tax deduction limit are not allowed to be withdrawn early”。' },
+        { label: 'official', src: 'hkCap112',
+          en: 'Hong Kong, the law: salaries tax is charged on income from “any office or employment of profit” and “any pension” (Inland Revenue Ordinance, s. 8). If a health premium you deducted is later refunded, you “must notify the Commissioner in writing of the refund within 3 months after the date of refund” (s. 26M).',
+          zh: '香港，法例：薪俸稅針對受僱工作（“any office or employment of profit”）同退休金（“any pension”）嘅入息（《稅務條例》第 8 條）。已扣稅嘅醫療保費之後獲退回，要喺退款日期後 3 個月內用書面通知局長（“must notify the Commissioner in writing of the refund within 3 months after the date of refund”，第 26M 條）。' },
+        { label: 'official', src: 'craNotTaxed',
+          en: 'Canada, a death benefit: the Canada Revenue Agency lists “most amounts received from a life insurance policy following someone’s death” among the amounts you do not report. Income earned on that money afterwards, such as interest, is taxable. “Most”, not “all”: ask before you assume. The same rule applies in Alberta.',
+          zh: '加拿大，身故賠償：加拿大稅務局將「有人過身之後由人壽保單收到嘅大部分款項」（“most amounts received from a life insurance policy following someone’s death”）列為唔使申報。之後用筆錢賺到嘅收入，例如利息，就要交稅。係「大部分」，唔係「全部」：唔好當定，問清楚先。Alberta 一樣適用。' },
+        { label: 'official', src: 'itaPolicy',
+          en: 'Canada, cashing in or borrowing (Income Tax Act, s. 148): what you receive is added to income so far as it “exceeds the adjusted cost basis to the policyholder of that interest immediately before the disposition”. A “disposition” includes “a surrender thereof” and “a policy loan made after March 31, 1978”. For policies last acquired after 1 December 1982 the adjusted cost basis is reduced by the “net cost of pure insurance”, so it can be well below the premiums you paid.',
+          zh: '加拿大，套現或者借錢（《所得稅法》第 148 條）：收到嘅錢，超出調整成本基礎嘅部分要加入收入（“exceeds the adjusted cost basis to the policyholder of that interest immediately before the disposition”）。「處置」包括退保（“a surrender thereof”）同保單貸款（“a policy loan made after March 31, 1978”）。1982 年 12 月 1 日之後取得嘅保單，調整成本基礎要減去純保險成本（“net cost of pure insurance”），所以可以遠低過已交保費。' },
+        { label: 'illustrative',
+          en: 'Made-up numbers, Canada: a policy has an adjusted cost basis of C$30,000. Cash it in for C$45,000 and C$15,000 is added to that year’s income. Keep it and borrow C$35,000 from the insurer instead, and C$5,000 is added (computed by OpenInsurance). The tax itself depends on the rest of your income.',
+          zh: '虛構數字，加拿大：一份保單嘅調整成本基礎係 C$30,000。套現攞 C$45,000，嗰年收入就加 C$15,000。改為保留保單、向保險公司借 C$35,000，收入就加 C$5,000（OpenInsurance 計算）。實際交幾多稅，要睇你其他收入。' },
+        { label: 'official', src: 'itaAccrual',
+          en: 'Canada, growth inside a policy (Income Tax Act, s. 12.2): for policies last acquired after 1989, growth above the adjusted cost basis is taxed each year, measured “on any anniversary day of the policy”, unless the policy is “an exempt policy” or one of two kinds of annuity arrangement.',
+          zh: '加拿大，保單入面嘅增長（《所得稅法》第 12.2 條）：1989 年之後取得嘅保單，超出調整成本基礎嘅增長要年年交稅，以保單週年日計（“on any anniversary day of the policy”），除非係豁免保單（“an exempt policy”）或者兩類年金安排之一。' },
+        { label: 'official', src: 'craT4130',
+          en: 'Canada, premiums your employer pays: for group term life, the taxable benefit is in the simple case “the premiums payable for term insurance on the individual’s life”, plus certain taxes, less what you paid yourself. Premiums for group sickness or accident cover, critical illness included, are taxable too, “unless it is in respect of a wage-loss replacement benefit payable on a periodic basis”.',
+          zh: '加拿大，僱主幫你俾嘅保費：團體定期人壽，簡單情況下嘅應稅福利就係你嗰份保費（“the premiums payable for term insurance on the individual’s life”），加某啲稅項，減去你自己俾咗嘅。團體疾病或者意外保險嘅保費，包括危疾，都要計稅，除非係定期發放嘅工資補償福利（“unless it is in respect of a wage-loss replacement benefit payable on a periodic basis”）。' },
+        { label: 'official', src: 'craWage',
+          en: 'Canada, disability income through work: money from a wage-loss replacement plan “must be reported as income on your return”, less contributions you made and have not already deducted. The exception: “If you pay the entire cost of the plan, the amounts you receive are not taxable”. So who pays the premium decides whether a disabled worker’s benefit is taxed.',
+          zh: '加拿大，公司提供嘅傷殘入息：工資補償計劃發放嘅錢要申報為收入（“must be reported as income on your return”），可減去你自己供過而又未扣減過嘅供款。例外：“If you pay the entire cost of the plan, the amounts you receive are not taxable”，即係全部保費自己俾，收到嘅就唔使交稅。所以邊個俾保費，決定咗殘疾員工攞嘅錢使唔使交稅。' },
+        { label: 'official', src: 'abPremTax',
+          en: 'Alberta, the tax inside the price: insurers pay “3% on premiums receivable on contracts of life, accident and sickness insurance” and 4% on other insurance, such as home or car, since 1 April 2016. It is set by the Alberta Corporate Tax Act, s. 87, and charged to the insurer, not billed to you.',
+          zh: 'Alberta，藏喺價錢入面嘅稅：保險公司要為人壽、意外同疾病保險嘅應收保費交 3%（“3% on premiums receivable on contracts of life, accident and sickness insurance”），其他保險，例如家居或者汽車，交 4%，由 2016 年 4 月 1 日起。由《Alberta 公司稅法》第 87 條訂明，向保險公司徵收，唔係直接向你收。' },
+        { label: 'unverified',
+          en: 'Hong Kong: that a payout or a cash-in from a family’s own life policy is free of tax. It is widely said, and it fits the scope of salaries tax quoted here, but we found no Inland Revenue Department page that states it for a family’s own policy. Searched 2026-12-25: the department’s pages cited here, a search of its site, and ss. 8 and 26I to 26M of the Ordinance.',
+          zh: '香港：家庭自己嘅人壽保單，賠償或者套現都唔使交稅。坊間普遍咁講，亦同上面引用嘅薪俸稅範圍吻合，但我哋搵唔到稅務局有網頁就家庭自己嘅保單咁講。2026-12-25 查過：本篇引用嘅稅務局網頁、該局網站搜尋，同埋《稅務條例》第 8 條同第 26I 至 26M 條。' },
+        { label: 'unverified',
+          en: 'Canada and Alberta: how many families are surprised by a tax bill after cashing in a policy or borrowing against it, and how much of Alberta’s premium tax ends up in what a family pays. Searched 2026-12-25: the federal and Alberta pages cited here give rules and rates, no counts and no share.',
+          zh: '加拿大同 Alberta：幾多家庭套現或者用保單借錢之後，先發現要交稅，同埋 Alberta 嘅保費稅有幾多最後計咗入家庭俾嘅價錢。2026-12-25 查過：本篇引用嘅聯邦同 Alberta 網頁只講規則同稅率，冇人數，亦冇比例。' }
+      ]
     }
   ];
 
@@ -2636,8 +2759,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The twenty-five dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '二十五篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The twenty-six dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '二十六篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -2702,7 +2825,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
-    financeCase: financeCase, daysInterest: daysInterest, yearlyGrowth: yearlyGrowth, borrowedPremiums: borrowedPremiums, keepCase: keepCase,
+    financeCase: financeCase, daysInterest: daysInterest, yearlyGrowth: yearlyGrowth, borrowedPremiums: borrowedPremiums, keepCase: keepCase, taxSaved: taxSaved, policyGain: policyGain,
     REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves, replaceAt: replaceAt, loanBalance: loanBalance, loanYears: loanYears,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
