@@ -256,6 +256,24 @@
     caRespPay: { url: 'https://www.canada.ca/en/services/benefits/education/education-savings/paying-education.html', kind: 'official', title: 'Government of Canada — Pay for education using the Registered Education Savings Plan (page, read 2026-12-25)' },
     pmKid: { url: 'https://www.policyme.com/life-insurance/family-life-insurance-plans/life-insurance-for-kids-page', kind: 'market', title: 'PolicyMe (Canada) — Life insurance for kids: what parents need to know (page, updated 3 Dec 2026)' },
     clKid: { url: 'https://www.canadalife.com/blog/starting-a-family/budgeting-for-baby/should-i-buy-life-insurance-for-my-child.html', kind: 'market', title: 'Canada Life — Should I buy life insurance for my child? (page, read 2026-12-25)' },
+    // step 26: when a marriage ends
+    csdDiv: { url: 'https://www.censtatd.gov.hk/en/web_table.html?id=115-92001', kind: 'official', title: 'Census and Statistics Department (Hong Kong) — table 115-92001, Divorce statistics (2025)' },
+    hkCap30: { url: 'https://www.elegislation.gov.hk/hk/cap30', kind: 'official', title: 'Wills Ordinance (Cap. 30), Hong Kong e-Legislation — s. 15: effect of divorce on a will (version of 18 Aug 2024; text read through the Hong Kong Legal Information Institute’s copy)' },
+    hkCap192: { url: 'https://www.elegislation.gov.hk/hk/cap192', kind: 'official', title: 'Matrimonial Proceedings and Property Ordinance (Cap. 192), Hong Kong e-Legislation — ss. 6, 7, 17: orders to transfer property, what the court looks at, dealings meant to defeat a claim (version of 24 Aug 2025; text read through the Hong Kong Legal Information Institute’s copy)' },
+    hkLcqSplit: { url: 'https://www.info.gov.hk/gia/general/202502/19/P2025021900223.htm', kind: 'official', title: 'Hong Kong Government press release — LCQ1: Protecting rights and interests of spouses after marital breakdown (19 Feb 2025)' },
+    hkCap485: { url: 'https://www.elegislation.gov.hk/hk/cap485', kind: 'official', title: 'Mandatory Provident Fund Schemes Ordinance (Cap. 485), Hong Kong e-Legislation — s. 16: protection of accrued benefits (version of 5 Oct 2026; text read through the Hong Kong Legal Information Institute’s copy)' },
+    hsbcSplit: { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/separation/separation-guide-print.pdf', kind: 'market', title: 'HSBC (Hong Kong) — Separation guide: “Helping you through a difficult time” (undated, PDF, read 2026-12-25)' },
+    btBenef: { url: 'https://www.bowtie.com.hk/learn/life-insurance-beneficiary/', kind: 'market', title: 'Bowtie (Hong Kong) — Life Insurance Beneficiary: Who to Name and How (page, read 2026-12-25)' },
+    scDiv: { url: 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3910005101', kind: 'official', title: 'Statistics Canada — table 39-10-0051-01, number of divorces and divorce indicators (Alberta, to 2020; released 14 Nov 2022)' },
+    abActBenef: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 660, 661: designating a beneficiary, irrevocable designation' },
+    abWsa: { url: 'https://kings-printer.alberta.ca/documents/Acts/W12P2.pdf', kind: 'official', title: 'Alberta Wills and Succession Act, SA 2010 c W-12.2 (King’s Printer; read in an archived copy, current as of 15 Dec 2022) — s. 25: gifts to a former spouse; s. 71(17): insurance designations left to the Insurance Act' },
+    abFpa: { url: 'https://kings-printer.alberta.ca/documents/Acts/F04P7.pdf', kind: 'official', title: 'Alberta Family Property Act, RSA 2000 c F-4.7 (King’s Printer; read in an archived copy, current as of 16 Nov 2022) — ss. 5–7: time limits, dissipating property, what is shared and what is exempt' },
+    ahcipSplit: { url: 'https://www.alberta.ca/ahcip-update-status', kind: 'official', title: 'Government of Alberta — Alberta Health Care Insurance Plan, health card updates: separation, divorce and children (page, read 2026-12-25)' },
+    cppSplit: { url: 'https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-split-credits.html', kind: 'official', title: 'Government of Canada — Divorced or separated: Splitting Canada Pension Plan credits (page, read 2026-12-25)' },
+    caDivAct: { url: 'https://laws-lois.justice.gc.ca/eng/acts/D-3.4/FullText.html', kind: 'official', title: 'Divorce Act (Canada), RSC 1985 c 3 (2nd Supp) — s. 15.2: spousal support orders and their conditions' },
+    caCsg: { url: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-97-175/FullText.html', kind: 'official', title: 'Federal Child Support Guidelines (Canada), SOR/97-175 — s. 6: medical and dental insurance' },
+    craMarital: { url: 'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/update-your-marital-status-canada-revenue-agency.html', kind: 'official', title: 'Canada Revenue Agency — Update your marital status (page, read 2026-12-25)' },
+    pmEx: { url: 'https://www.policyme.com/health-insurance/can-i-have-my-ex-husband-on-my-health-insurance', kind: 'market', title: 'PolicyMe (Canada) — Can I have my ex-husband on my health insurance? (page, updated 30 Jul 2025)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -871,7 +889,32 @@
     caKidResp: { src: 'caRespManage', read: '2026-12-25', life: 50000, openYears: 35, quotes: { back: 'a withdrawal of contributions will require a repayment of the CESG' } },
     caKidUnused: { src: 'caRespPay', read: '2026-12-25', extraPct: 20, quotes: { extra: 'plus an additional 20%' } },
     caKidPm: { src: 'pmKid', read: '2026-12-25', free: 10000, quotes: { most: "Life insurance for kids typically isn't necessary for most Canadian families", first: 'Most parents should prioritize their own life insurance' } },
-    caKidCl: { src: 'clKid', read: '2026-12-25', funeral: 10000, quotes: { later: 'potential future health issues may make it harder for them to get life insurance later on' } }
+    caKidCl: { src: 'clKid', read: '2026-12-25', funeral: 10000, quotes: { later: 'potential future health issues may make it harder for them to get life insurance later on' } },
+    // ---- step 26: when a marriage ends (read 2026-12-25) ----
+    // Hong Kong, official. Ordinances are read through HKLII; `version` is its id for the consolidated version. Cap. 182's version stays in `hkClaimLaw`.
+    hkSplitCount: { src: 'csdDiv', read: '2026-12-25', year: 2025, decrees: 19399, wasYear: 2015, was: 20075 },
+    hkSplitTrust: { src: 'hkCap182', read: '2026-12-25', cap: 182, quotes: { who: 'the wife, husband or child of the insured' } },
+    hkSplitWill: { src: 'hkCap30', read: '2026-12-25', cap: 30, version: 50301, quotes: { lapse: 'any devise or bequest to the former spouse shall lapse, except in so far as a contrary intention appears from the will' } },
+    hkSplitCourt: { src: 'hkCap192', read: '2026-12-25', cap: 192, version: 51826, quotes: { all: 'property and other financial resources which each of the parties to the marriage has or is likely to have in the foreseeable future', lose: 'that party will lose the chance of acquiring', defeat: 'with the intention of defeating the claim for financial provision' } },
+    hkSplitReply: { src: 'hkLcqSplit', read: '2026-12-25', quotes: { broad: 'the court has broad discretionary powers' } },
+    hkSplitMpf: { src: 'hkCap485', read: '2026-12-25', cap: 485, version: 56220, quotes: { none: 'be the subject of any charge, pledge, lien, mortgage, transfer, assignment or alienation by or on behalf of the scheme member' } },
+    // Hong Kong, market. Examples, never a recommendation.
+    hkSplitHsbc: { src: 'hsbcSplit', read: '2026-12-25', md5: '31df3ef4618c19bb46996305dae503cc', quotes: { free: 'You do not need consent from the revocable beneficiary to request this change', locked: 'obtain written consent from them', stop: 'we will inform your former partner' } },
+    hkSplitBowtie: { src: 'btBenef', read: '2026-12-25', quotes: { still: 'a former spouse may remain named' } },
+    // Alberta and Canada, official. The Insurance Act's archived copy and md5 stay in `abKeep`, the staff handbook's md5 in `abGov`.
+    abSplitCount: { src: 'scDiv', read: '2026-12-25', vector: 1331258870, year: 2020, divorces: 6801, wasYear: 2019, was: 8673 },
+    abSplitName: { src: 'abActBenef', read: '2026-12-25', quotes: { change: 'may by declaration alter or revoke a designation', locked: 'may not alter or revoke the designation without the consent of the beneficiary' } },
+    abSplitWill: { src: 'abWsa', read: '2026-12-25', md5: 'a95c5d7b3116847164abe13adff8c97c', archived: 'https://web.archive.org/web/20240613003733id_/https://kings-printer.alberta.ca/documents/Acts/W12P2.pdf', quotes: { not: 'This section does not apply to a contract or to a designation of a beneficiary to which the Insurance Act applies' } },
+    abSplitProp: { src: 'abFpa', read: '2026-12-25', md5: '4066b451e7ae60029f3e152c908b2314', archived: 'https://web.archive.org/web/20240128141428id_/https://kings-printer.alberta.ca/documents/Acts/F04P7.pdf', years: 2, quotes: { half: 'distribute that property equally between the spouses unless it appears to the Court that it would not be just and equitable to do so', payout: 'the proceeds of an insurance policy that is not insurance in respect of property' } },
+    abSplitWork: { src: 'abGovPlan', read: '2026-12-25', days: 31, quotes: { ends: 'Once divorced an employee cannot provide coverage for an ex-spouse under the GoA benefit plans', order: 'the employee will need to purchase a private plan' } },
+    abSplitHealth: { src: 'ahcipSplit', read: '2026-12-25', quotes: { apart: 'Divorced spouses must register separately', kids: 'the custodial parent registers the children' } },
+    caSplitCredit: { src: 'cppSplit', read: '2026-12-25', liveMonths: 12, apartMonths: 12, deathMonths: 36, quotes: { even: 'Credits can be divided even if 1 spouse or common-law partner did not make contributions to the CPP', permanent: 'The division of these credits is permanent' } },
+    caSplitSurv: { src: 'cppSurv', read: '2026-12-25', from: 2025, quotes: { married: 'been legally married to the deceased CPP contributor at the time of their death' } },
+    caSplitSupport: { src: 'caDivAct', read: '2026-12-25', quotes: { secure: 'to secure or pay, or to secure and pay, such lump sum or periodic sums', terms: 'terms, conditions or restrictions' } },
+    caSplitChild: { src: 'caCsg', read: '2026-12-25', quotes: { cover: 'the court may order that coverage be acquired or continued' } },
+    caSplitStatus: { src: 'craMarital', read: '2026-12-25', days: 90, quotes: { tell: 'You must tell the CRA that your marital status has changed' } },
+    // Canada, market. An example, never a recommendation.
+    caSplitPm: { src: 'pmEx', read: '2026-12-25', days: 60, quotes: { window: 'Most insurers offer a 60-day window to apply for a new policy after being removed' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -3118,6 +3161,119 @@
           en: 'Alberta: how many children have their own life policy, how often one pays a claim, and how often the right to change to adult cover is used. Searched 2026-12-25: the pages cited here and a web search, which showed only surveys of parents across Canada quoted by sellers.',
           zh: 'Alberta：有幾多細路有自己嘅人壽保單、有幾常賠到，同埋有幾多人真係用到轉做成人保障嘅權利。2026-12-25 查過：本篇引用嘅網頁，加網上搜尋；只見到賣家引用嘅全加拿大父母問卷。' }
       ]
+    },
+
+    {
+      id: 'when-a-marriage-ends', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('csdDiv'), src('hkCap182'), src('hkCap30'), src('hkCap192'), src('hkLcqSplit'), src('hkCap485'), src('hsbcSplit'), src('btBenef'), src('scDiv'), src('abActBenef'), src('abWsa'), src('abFpa'), src('abGovPlan'), src('ahcipSplit'), src('cppSplit'), src('cppSurv'), src('caDivAct'), src('caCsg'), src('craMarital'), src('pmEx')],
+      en: {
+        title: 'When a marriage ends',
+        q: 'A couple separates or divorces. Who owns the policies, who is still named to be paid, and what cover do the children and the lower earner lose?',
+        gist: 'Divorce does not tidy up your insurance. A former partner can stay named on a policy for years, and cover that came through their job can stop. Check every named beneficiary in writing. Do not cancel cover before the replacement has started. Court orders come first, so ask a lawyer before you change anything. Education, never advice.',
+        body: [
+          'Divorce does not tidy up your insurance. In both places, divorce cancels gifts to a former spouse in a will, unless the will shows another wish. The insurance laws we read have no such rule for the name on a policy. If nobody changes it, the insurer may pay the person named years ago.',
+          'Changing the name is easy for some policies and locked for others. A name you are free to change needs only your own request to the insurer. An irrevocable name needs that person’s consent. Hong Kong adds a twist: a policy expressed to benefit a husband, wife or child creates a trust for them (see “Finding and claiming a policy after a death”). Ask a lawyer before touching one of those.',
+          'The owner and the person insured can be different people. The owner can cash in the policy, borrow on it or stop paying. If your former partner owns the policy on your life, or pays for yours, find out now. List each policy with its owner, the life insured, who pays and who is named.',
+          'A policy with a cash value is part of the money picture. In Hong Kong the court looks at all the property and financial resources of both sides. In Alberta, property built up during the marriage is normally shared equally. Ask each insurer for a written cash value on a stated date. Do not cash in a policy to keep it out of the sharing: courts can act against that.',
+          'The lower earner often loses the most. Cover through a partner’s job usually ends for the former spouse, while the children can often stay on. Pension rights may be split, and a survivor’s pension may be lost. A parent who receives support also depends on the payer staying alive and able to work, so ask your lawyer whether life cover should back the support.',
+          'What this means for you: check every named beneficiary in writing, on work plans and pensions too. Do not cancel cover before the replacement has started, because new cover may ask about health. Court orders come first: a court order or signed agreement may say who must keep a policy, so ask a lawyer (OpenLaw has the wills side). Education, never advice.'
+        ],
+        deeper: [
+          'Why does this catch people out? In 1977 Gary Becker, Elisabeth Landes and Robert Michael modelled divorce as the result of uncertainty: people marry on what they expect, and life turns out differently. A policy is signed in the expected world. The names on it stay there until somebody changes them.',
+          'Whose name is on it matters even in a marriage that lasts. Shelly Lundberg and Robert Pollak described in 1993 how husband and wife bargain, and why it can matter which of them controls the money. Read that way, a policy owned by one partner is not simply “the family’s”. Both should know what it says while things are good.',
+          'How much cover does a single parent need? The sum changes on the day the home splits in two: two rents, one income in each, and support that ends if the payer dies. Work it out again for each home (see “How much cover does a family need?”).',
+          'If support rests on one person’s life, three questions help: who owns the policy, who is named, and who hears about it if a premium is missed. An owner can let a policy lapse without the other side knowing. Ask your lawyer whether the order or agreement should cover all three, with proof every year.',
+          'Replace before you leave. A former spouse coming off a work plan may have only a short window to buy cover without health questions (see “Cover through work”). For what children already have from the public side, see “Cover for a child” and “What public cover already gives”. For the cost of stopping an old policy, see “What does a lapse cost?”.'
+        ]
+      },
+      zh: {
+        title: '婚姻完結嗰陣',
+        q: '兩公婆分居或者離婚。啲保單係邊個嘅、仲寫住賠俾邊個，仔女同收入較低嗰個又會失去啲乜保障？',
+        gist: '離婚唔會自動幫你執好啲保單。前度嘅名可以喺保單上面留好多年，而靠佢份工得嚟嘅保障就可能會停。逐份保單書面核對受益人。新保障未開始之前，唔好取消舊保障。法庭命令行先，改任何嘢之前先問律師。教育，唔係建議。',
+        body: [
+          '離婚唔會自動幫你執好啲保單。兩個地方嘅法例，離婚都會令遺囑入面留俾前配偶嘅嘢失效，除非遺囑顯示另有意思。但我哋睇過嘅保險法例，對保單上面個名冇同樣規定。冇人去改，保險公司就可能賠俾好多年前寫低嗰個人。',
+          '改名有啲保單好易，有啲就鎖死咗。可以隨時改嘅受益人，自己向保險公司申請就得。不可撤銷嘅受益人，要嗰個人同意先改得。香港仲有一樣特別：寫明為丈夫、妻子或者仔女利益而設嘅保單，會為佢哋成立信託（見「有人過身之後：點樣搵保單同索償」）。掂呢類保單之前，先問律師。',
+          '保單持有人同受保人可以係兩個人。持有人可以退保、用保單借錢，或者停止供款。如果保你條命嗰份保單係前度持有，或者你份保單係前度供緊，而家就要查清楚。逐份寫低：持有人、受保人、邊個供款、受益人係邊個。',
+          '有現金價值嘅保單，都係財產嘅一部分。香港法庭會睇雙方所有財產同經濟來源。喺 Alberta，婚姻期間累積嘅財產通常平分。問每間保險公司攞書面現金價值，寫明係邊一日計。唔好為咗唔使分而退保：法庭可以對付呢種做法。',
+          '收入較低嗰個往往失去最多。靠對方份工得嚟嘅保障，前配偶通常會冇咗，仔女就好多時可以留低。退休金權益可能要分，遺屬撫恤金亦可能會冇咗。收贍養費嗰個，仲要靠俾錢嗰個在生同做到嘢，所以要問律師：使唔使用人壽保障去托住筆贍養費。',
+          '對你嘅意思：逐份保單書面核對受益人，公司計劃同退休金都要。新保障未開始之前，唔好取消舊保障，因為買新保障可能要答健康問題。法庭命令行先：法庭命令或者簽咗嘅協議，可能寫明邊個要保住邊份保單，所以要問律師（遺囑嗰邊見 OpenLaw）。教育，唔係建議。'
+        ],
+        deeper: [
+          '點解咁多人中招？Gary Becker、Elisabeth Landes 同 Robert Michael 喺 1977 年將離婚理解為不確定嘅結果：結婚嗰陣靠嘅係預期，之後嘅人生可以好唔同。保單係喺預期嘅世界入面簽嘅，上面嘅名，冇人改就一直喺度。',
+          '就算婚姻長久，寫邊個名都有分別。Shelly Lundberg 同 Robert Pollak 喺 1993 年描述過夫妻之間點樣議價，同埋點解由邊個掌握啲錢可以有分別。咁樣睇，一個人持有嘅保單，唔可以簡單當係「屋企嘅」。趁大家關係好，兩個人都應該知道份保單寫咩。',
+          '單親要幾多保額？一頭家變兩頭家嗰日，條數就唔同咗：兩份租，每邊得一份收入，而俾贍養費嗰個過身，筆錢可能就停。兩頭家要分開重新計（見「一個家庭需要幾多保額？」）。',
+          '如果贍養費全靠一個人條命，有三條問題好有用：保單係邊個持有、受益人係邊個、漏供嗰陣邊個會收到通知。持有人可以任由保單斷供，而另一邊完全唔知。問律師，命令或者協議應唔應該寫晒呢三樣，同埋每年要有證明。',
+          '未走之前先搵好新保障。前配偶離開公司計劃之後，可能只有好短時間可以免答健康問題買保障（見「公司提供嘅保障」）。仔女本身有啲乜公共保障，見「仔女嘅保障」同「公共保障本身已經俾到啲乜」。停一份舊保單嘅代價，見「斷供要蝕幾多？」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'csdDiv',
+          en: 'Hong Kong, how common it is: 19,399 divorce decrees in 2025, against 20,075 in 2015.',
+          zh: '香港，有幾常見：2025 年有 19,399 宗離婚判令，2015 年係 20,075 宗。' },
+        { label: 'official', src: 'hkCap182',
+          en: 'Hong Kong, the policies that are not simply yours to change: the law on married persons sets up a trust when a policy is expressed to benefit “the wife, husband or child of the insured”. The section does not say what a later divorce does to that trust. Ask a lawyer.',
+          zh: '香港，唔係你一個人話改就改嘅保單：已婚者地位嘅法例規定，寫明為受保人嘅妻子、丈夫或者仔女利益而設嘅保單（“the wife, husband or child of the insured”）會成立信託。嗰條冇講之後離婚對信託有咩影響。要問律師。' },
+        { label: 'official', src: 'hkCap30',
+          en: 'Hong Kong, a will: after a divorce “any devise or bequest to the former spouse shall lapse, except in so far as a contrary intention appears from the will”. This is a rule about wills. It does not mention insurance policies.',
+          zh: '香港，遺囑：離婚之後，留俾前配偶嘅遺贈會失效，除非遺囑顯示有相反意思（“any devise or bequest to the former spouse shall lapse, except in so far as a contrary intention appears from the will”）。呢條係講遺囑，冇提保單。' },
+        { label: 'official', src: 'hkCap192',
+          en: 'Hong Kong, money in a divorce: the court looks at the “property and other financial resources which each of the parties to the marriage has or is likely to have in the foreseeable future”, and at any benefit, such as a pension, that “that party will lose the chance of acquiring”. It can order property to be transferred, and can stop or undo a dealing made “with the intention of defeating the claim for financial provision”. The Ordinance does not name insurance. That a policy’s cash value counts as property or a financial resource is OpenInsurance’s reading, so ask a lawyer.',
+          zh: '香港，離婚點樣計錢：法庭會睇雙方而家同可見將來嘅財產同經濟來源（“property and other financial resources which each of the parties to the marriage has or is likely to have in the foreseeable future”），亦會睇因為離婚而失去機會得到嘅利益，例如退休金（“that party will lose the chance of acquiring”）。法庭可以命令轉讓財產；有人為咗令對方攞唔到錢而處置財產（“with the intention of defeating the claim for financial provision”），法庭可以制止或者撤銷。條例冇提保險。保單現金價值當係財產或者經濟來源，係 OpenInsurance 嘅理解，要問律師。' },
+        { label: 'official', src: 'hkLcqSplit',
+          en: 'Hong Kong, no fixed formula: the government told the Legislative Council on 19 February 2025 that “the court has broad discretionary powers” to divide property according to each case.',
+          zh: '香港，冇固定公式：政府 2025 年 2 月 19 日答覆立法會，話法庭有廣泛酌情權（“the court has broad discretionary powers”），按每宗個案處理財產分配。' },
+        { label: 'official', src: 'hkCap485',
+          en: 'Hong Kong, MPF: benefits inside a scheme cannot “be the subject of any charge, pledge, lien, mortgage, transfer, assignment or alienation by or on behalf of the scheme member”. So a member cannot simply sign part of the account over to a former spouse. The court can still take its value into account as a financial resource (OpenInsurance’s reading of this rule beside Cap. 192).',
+          zh: '香港，強積金：計劃入面嘅權益，成員唔可以抵押、轉讓或者讓與（“be the subject of any charge, pledge, lien, mortgage, transfer, assignment or alienation by or on behalf of the scheme member”）。即係話，唔可以簡單簽一部分戶口俾前配偶。法庭仍然可以將佢嘅價值當係經濟來源去考慮（OpenInsurance 將呢條同第 192 章一齊睇嘅理解）。' },
+        { label: 'market', src: 'hsbcSplit',
+          en: 'Hong Kong, one insurer’s rules in its bank’s separation guide, HSBC Life. A revocable beneficiary, if the policy allows changes: “You do not need consent from the revocable beneficiary to request this change”. An irrevocable one: you must “obtain written consent from them” before changing the owner or assigning the policy. If you pay for your former partner’s policy and ask to stop, “we will inform your former partner”. An example, never a recommendation.',
+          zh: '香港，其中一間保險公司嘅做法，出自滙豐嘅分居指南，滙豐人壽。可撤銷受益人，如果保單容許更改：唔使對方同意（“You do not need consent from the revocable beneficiary to request this change”）。不可撤銷受益人：轉持有人或者轉讓保單之前，要攞到對方書面同意（“obtain written consent from them”）。如果你幫前度供緊保單而要求停供，公司會通知對方（“we will inform your former partner”）。只作例子，唔係推介。' },
+        { label: 'market', src: 'btBenef',
+          en: 'Hong Kong, a mistake one insurer warns about, Bowtie: if nobody reviews the policy after a divorce, “a former spouse may remain named”. An example, never a recommendation.',
+          zh: '香港，有保險公司提醒嘅常見錯誤，Bowtie：離婚之後冇人覆核保單，前配偶可能仍然係受益人（“a former spouse may remain named”）。只作例子，唔係推介。' },
+        { label: 'official', src: 'scDiv',
+          en: 'Alberta, how common it is: 6,801 divorces in 2020, down from 8,673 in 2019. 2020 is the latest year Statistics Canada has published, and it was a pandemic year.',
+          zh: 'Alberta，有幾常見：2020 年有 6,801 宗離婚，2019 年係 8,673 宗。2020 年係加拿大統計局已公布嘅最新一年，亦係疫情嗰年。' },
+        { label: 'official', src: 'abActBenef',
+          en: 'Alberta, the name on a life policy: the insured “may by declaration alter or revoke a designation”. If the name was made irrevocable and filed with the insurer, the insured “may not alter or revoke the designation without the consent of the beneficiary” while that person is alive. The Act never uses the word divorce.',
+          zh: 'Alberta，人壽保單上面個名：受保人可以用聲明更改或者撤銷受益人（“may by declaration alter or revoke a designation”）。如果指定咗係不可撤銷，並且已經交咗俾保險公司，嗰個人在生期間，冇佢同意就改唔到（“may not alter or revoke the designation without the consent of the beneficiary”）。成條法例冇出現過「離婚」呢個字。' },
+        { label: 'official', src: 'abWsa',
+          en: 'Alberta, a will: a divorce cancels gifts to a former spouse in a will, unless the court finds another intention. The Act’s part on naming people for pensions and savings plans leaves insurance out: “This section does not apply to a contract or to a designation of a beneficiary to which the Insurance Act applies”. Read in an archived copy, current to 15 December 2022, because the official site was not answering.',
+          zh: 'Alberta，遺囑：離婚會令遺囑入面留俾前配偶嘅嘢失效，除非法庭認為另有意思。同一條法例講退休金同儲蓄計劃受益人嗰部分，亦唔包保險（“This section does not apply to a contract or to a designation of a beneficiary to which the Insurance Act applies”）。官方網站當時開唔到，所以係睇截至 2022 年 12 月 15 日嘅存檔版本。' },
+        { label: 'official', src: 'abFpa',
+          en: 'Alberta, sharing property: for property a spouse acquired during the marriage, the court shall “distribute that property equally between the spouses unless it appears to the Court that it would not be just and equitable to do so”. Exempt from sharing: “the proceeds of an insurance policy that is not insurance in respect of property”, unless paid for a loss to both. The Act does not mention cash value, so ask a lawyer how yours counts. A claim must generally start within 2 years of the divorce judgment, and some claims run from the separation. Read in an archived copy, current to 16 November 2022.',
+          zh: 'Alberta，分財產：婚姻期間得到嘅財產，法庭要平分，除非咁做唔公道（“distribute that property equally between the spouses unless it appears to the Court that it would not be just and equitable to do so”）。唔使分嘅有：非財物保險嘅賠償（“the proceeds of an insurance policy that is not insurance in respect of property”），除非係賠償雙方共同嘅損失。法例冇提現金價值，所以要問律師你嗰份點計。一般要喺離婚判決之後 2 年內提出，有啲申請就由分居嗰日起計。睇嘅係截至 2022 年 11 月 16 日嘅存檔版本。' },
+        { label: 'official', src: 'abGovPlan',
+          en: 'Alberta, one employer’s plan, the provincial government’s for managers and non-union staff: “Once divorced an employee cannot provide coverage for an ex-spouse under the GoA benefit plans”. If a court orders cover to continue, “the employee will need to purchase a private plan”. Changes must be made within 31 days. Other employers’ plans differ, so read yours.',
+          zh: 'Alberta，其中一個僱主嘅計劃，省政府俾管理層同非工會員工嘅：離婚之後，員工唔可以再幫前配偶保（“Once divorced an employee cannot provide coverage for an ex-spouse under the GoA benefit plans”）。如果法庭命令要繼續保，員工要自己買私人計劃（“the employee will need to purchase a private plan”）。更改要喺 31 日內做。其他僱主嘅計劃可以唔同，要睇返自己嗰份。' },
+        { label: 'official', src: 'ahcipSplit',
+          en: 'Alberta, public health cover goes on, but the account changes: “Divorced spouses must register separately”. For the children, “the custodial parent registers the children”; with joint custody, they go on one parent’s account, not both.',
+          zh: 'Alberta，公共醫療保障會繼續，但戶口要改：離婚嘅配偶要分開登記（“Divorced spouses must register separately”）。仔女由有監護權嘅一方登記（“the custodial parent registers the children”）；共同監護就放喺其中一方嘅戶口，唔可以兩邊都有。' },
+        { label: 'official', src: 'cppSplit',
+          en: 'Canada Pension Plan credits earned while living together can be divided equally: “Credits can be divided even if 1 spouse or common-law partner did not make contributions to the CPP”. It needs at least 12 months lived together and, for a couple who are separated and not divorced, 12 months apart. If a separated spouse dies, apply within 36 months. “The division of these credits is permanent”. Alberta lets couples agree in writing not to split, so read what you sign.',
+          zh: '加拿大退休金計劃（CPP），一齊住嗰段時間嘅供款紀錄可以平分，就算其中一方冇供過都得（“Credits can be divided even if 1 spouse or common-law partner did not make contributions to the CPP”）。要一齊住滿 12 個月；分居而未離婚嘅，仲要分開住滿 12 個月。分居嘅配偶過身，要喺 36 個月內申請。分咗就係永久（“The division of these credits is permanent”）。Alberta 容許雙方書面協議唔分，所以簽名之前要睇清楚。' },
+        { label: 'official', src: 'cppSurv',
+          en: 'Canada, the survivor’s pension: to get it as a spouse you must have “been legally married to the deceased CPP contributor at the time of their death”, so a divorce ends that claim. A trap for couples who only separate: if a credit split was approved in January 2025 or later, the separated spouse does not qualify either, unless the two later lived together again. Amounts are in “What public cover already gives”.',
+          zh: '加拿大，遺屬撫恤金：以配偶身分申請，對方過身嗰陣要仲係合法夫妻（“been legally married to the deceased CPP contributor at the time of their death”），所以離婚就冇咗。只係分居都有陷阱：如果 2025 年 1 月或之後批咗分供款紀錄，分居嘅配偶一樣冇資格，除非之後再一齊住。金額見「公共保障本身已經俾到啲乜」。' },
+        { label: 'official', src: 'caDivAct',
+          en: 'Canada, support for a former spouse: the court may order a spouse “to secure or pay, or to secure and pay, such lump sum or periodic sums”, and may add “terms, conditions or restrictions”. The Act does not mention life insurance. Whether a policy should back the support is a question for your lawyer.',
+          zh: '加拿大，前配偶嘅贍養費：法庭可以命令一方提供擔保或者付款（“to secure or pay, or to secure and pay, such lump sum or periodic sums”），亦可以加條件（“terms, conditions or restrictions”）。法例冇提人壽保險。應唔應該用保單去托住贍養費，要問律師。' },
+        { label: 'official', src: 'caCsg',
+          en: 'Canada, the children’s medical and dental cover: when it is available through a parent’s job or at a reasonable rate, “the court may order that coverage be acquired or continued”.',
+          zh: '加拿大，仔女嘅醫療同牙科保障：如果父母其中一方份工有得保，或者價錢合理，法庭可以命令去買或者繼續保（“the court may order that coverage be acquired or continued”）。' },
+        { label: 'official', src: 'craMarital',
+          en: 'Canada, benefits follow the new household: “You must tell the CRA that your marital status has changed” once you are divorced, or separated for more than 90 days. Child benefits are then worked out again on the new family income.',
+          zh: '加拿大，福利跟新家庭計：離婚，或者分居超過 90 日，就要通知稅局婚姻狀況有變（“You must tell the CRA that your marital status has changed”）。之後兒童福利金會按新嘅家庭收入重新計。' },
+        { label: 'market', src: 'pmEx',
+          en: 'Canada, buying your own cover after leaving a partner’s health plan, PolicyMe: “Most insurers offer a 60-day window to apply for a new policy after being removed”. A seller’s summary, not a rule: ask the old insurer for its own deadline in writing. An example, never a recommendation.',
+          zh: '加拿大，離開對方嘅醫療計劃之後自己買，PolicyMe：大部分保險公司俾 60 日時間申請新保單（“Most insurers offer a 60-day window to apply for a new policy after being removed”）。係賣家嘅概括講法，唔係規定：要問舊保險公司攞書面限期。只作例子，唔係推介。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many policies still name a former spouse, how the courts have treated a policy’s cash value, and official guidance on MPF in a divorce. Searched 2026-12-25: the pages cited here, a search of government and MPFA sites, and a web search. We found law firms’ articles, but no official count or guide.',
+          zh: '香港：有幾多保單仲寫住前配偶做受益人、法庭以往點樣處理保單現金價值，同埋強積金喺離婚時點處理嘅官方指引。2026-12-25 查過：本篇引用嘅網頁、政府同積金局網站，加網上搜尋。搵到律師行文章，但搵唔到官方統計或者指引。' },
+        { label: 'unverified',
+          en: 'Alberta: how many life policies pay a former spouse, and how often support orders or agreements require a life policy. Searched 2026-12-25: the pages cited here and a web search. We found no official count.',
+          zh: 'Alberta：有幾多人壽保單賠咗俾前配偶，同埋有幾多贍養令或者協議要求有人壽保單。2026-12-25 查過：本篇引用嘅網頁，加網上搜尋。搵唔到官方統計。' }
+      ]
     }
   ];
 
@@ -3209,8 +3365,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The twenty-nine dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '二十九篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The thirty dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '三十篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
