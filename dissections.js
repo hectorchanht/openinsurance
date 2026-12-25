@@ -1,4 +1,4 @@
-/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) one on where the rest goes (step 12) one on what happens if the insurer fails (step 13) and one on bonuses promised and paid (step 14) and one on switching policies (step 15) and one on borrowing against a policy (step 16).
+/* OpenInsurance content pack — the eight seed dissections (step 1), two real-data dissections (step 5), one (step 6), one money-flows dissection (step 7; extended in step 8 with what commission costs in total) one on how often policies lapse (step 9) and one on what a lapse costs (step 10), one on what comes back as claims (step 11) one on where the rest goes (step 12) one on what happens if the insurer fails (step 13) and one on bonuses promised and paid (step 14) and one on switching policies (step 15) and one on borrowing against a policy (step 16) and one on premium financing (step 17).
  * One file: the data (single public source of the published dissections), the rules, the renderer.
  * Rules (test.js fails if any breaks):
  *  - Education, never advice, never sales: no product links with tracking/affiliate params, no "buy now".
@@ -43,8 +43,9 @@
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
                'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk'],
-    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk'],
-    reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com']
+    market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
+               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca'],
+    reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net']
   };
 
   var S = {
@@ -127,6 +128,20 @@
     sunHkLoan: { url: 'https://www.sunlife.com.hk/en/client-support/policy-loan-rates/', kind: 'market', title: 'Sun Life Hong Kong — Policy loan rates (page, undated, read 2026-12-10): the insurer’s own loan interest rates for automatic premium loans and policy loans' },
     hklLoan:  { url: 'https://www.hklife.com.hk/filemanager/en/25/Policy%20Loan%20Application%20Form%20PA-PLLV%20062020.pdf', kind: 'market', title: 'Hong Kong Life Insurance Limited — Policy Loan Application Form PA-PLLV (06/2020 edition, PDF): its loan terms and the rates printed as current' },
     eqLoanQa: { url: 'https://cdn.equitable.ca/forms/unsecured/insurance/Policy-loan-QA.pdf', kind: 'market', title: 'Equitable Life of Canada — Equimax participating whole life: Policy loans, Advisor Educational Series (January 2020, PDF): how its policy loans charge and add interest, and when the policy lapses' },
+    iaPf26:   { url: 'https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20260818-2-EN/20260818-2-EN.pdf', kind: 'official', title: 'Insurance Authority — Observations on insurance business carried on with the use of premium financing facilities (circular, 20 August 2026, PDF on the Hong Kong Monetary Authority’s site)' },
+    iaIfsPf:  { url: 'https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20220401-7-EN/20220401-7-EN.pdf', kind: 'official', title: 'Insurance Authority — Important Facts Statement – Premium Financing (IFS-PF), annex to its circular of 1 April 2022 (PDF, English and Chinese, on the Hong Kong Monetary Authority’s site)' },
+    hkmaPf25: { url: 'https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20251117-1-EN/20251117-1-EN.pdf', kind: 'official', title: 'Hong Kong Monetary Authority — Observations from Review on Premium Financing Activities for Insurance Policies (circular, 19 November 2025, PDF)' },
+    hkmaPfIns: { url: 'https://www.hkma.gov.hk/eng/news-and-media/insight/2024/01/20240122/', kind: 'official', title: 'Hong Kong Monetary Authority — inSight: Understand Premium Financing Before Taking Out The Loan (22 January 2024)' },
+    hkmaHibor: { url: 'https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/hk-interbank-ir-endperiod?segment=hibor.fixing&offset=0&pagesize=100&sortby=end_of_month&sortorder=desc', kind: 'official', title: 'Hong Kong Monetary Authority — Monthly Statistical Bulletin, Hong Kong interbank interest rates, end of month (HIBOR fixing, open data)' },
+    gpbPf:    { url: 'https://globalprivatebanker.net/hong-kongs-insurance-regulator-flags-premium-financing-risks/', kind: 'reported', title: 'Global Private Banker — Hong Kong’s insurance regulator flags premium financing risks (August 2026)' },
+    hsbcPf:   { url: 'https://www.hsbc.com.hk/wealth-financing/products/premium-financing/', kind: 'market', title: 'HSBC Hong Kong — Insurance Premium Financing (product page with its own worked example, read 2026-12-25)' },
+    hsbcPfKfs: { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/wealth-financing/premium-financing/key-facts-statement.pdf', kind: 'market', title: 'HSBC Hong Kong — Key Facts Statement for Insurance Premium Financing, floating rate (November 2026 edition, PDF)' },
+    ccbPfKfs: { url: 'https://www.asia.ccb.com/hongkong/doc/aboutus/terms_fees/key_facts_statement_insurance_financing.pdf', kind: 'market', title: 'China Construction Bank (Asia) — Key Facts Statement for Insurance Financing Facility (May 2026 edition, PDF)' },
+    itaIns:   { url: 'https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-20.html', kind: 'official', title: 'Income Tax Act (Canada), RSC 1985 c 1 (5th Supp) — s. 20(1)(e.2): premiums on life insurance used as collateral; s. 20(1)(c): interest; s. 20(2.01): 10/8 policies' },
+    fcacLev:  { url: 'https://www.canada.ca/content/dam/fcac-acfc/documents/services/your-financial-toolkit/post-secondary-students/en/module-credit-debt-management-post-secondary-students.pdf', kind: 'official', title: 'Financial Consumer Agency of Canada — Your Financial Toolkit, Credit and Debt Management module (PDF)' },
+    clIfa:    { url: 'https://www.canadalife.com/campaigns/large-case-support/the-immediate-financing-arrangement.html', kind: 'market', title: 'Canada Life — The immediate financing arrangement (article for advisors, undated, read 2026-12-25)' },
+    tdIfa:    { url: 'https://advisors.td.com/ken.wu/mediahandler/media/313789/IFAs_EN1.pdf', kind: 'market', title: 'TD Wealth — Immediate Financing Arrangements (October 2019, PDF)' },
+    eqbCsv:   { url: 'https://www.equitablebank.ca/insurance-lending-solutions', kind: 'market', title: 'Equitable Bank (Canada) — Insurance Lending Solutions: its CSV Prime Rate and notice on new applications (page, read 2026-12-25)' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
   };
@@ -250,7 +265,9 @@
                                   20: [17.50, 15.75, 14.00, 12.25, 10.50, 8.75, 7.00, 5.25, 3.50, 1.75] } },
     // Hong Kong Life's Wealth Prestige (single premium, participating): "Guaranteed Cash Value that starts from 83% of the premium
     // paid, which increases over time"; non-guaranteed annual dividend from the end of policy year 3 (p. 4).
-    hkGcvStart: { src: 'hklWp', read: '2026-12-09', md5: 'ff10f83b640046f871553ad1cf94d016', startPct: 83, dividendFromYear: 3 },
+    hkGcvStart: { src: 'hklWp', read: '2026-12-09', md5: 'ff10f83b640046f871553ad1cf94d016', startPct: 83, dividendFromYear: 3,
+                  // the same brochure's Case 1 (p. 6): single premium, projected total surrender value (guaranteed and not, not split) at the end of year 55
+                  projection: { currency: 'US$', premium: 500000, value: 7630739, year: 55 } }, // step 17
     // Canada, market example: Empire Life's published sample contract (C$500,000 joint second-death permanent life, two smokers,
     // insurance age 28, C$3,340 a year including the policy fee, payable to 2095). Guaranteed cash value at policy years 1–20,
     // C$, as printed in its table of guaranteed values (p. 3). Premiums paid by year n = n x annual (annual mode), computed.
@@ -480,7 +497,51 @@
     // reinstatement repays the loans too (s. 658(3)(b)). It sets no loan interest rate or limit.
     abLoanLaw: { src: 'abActLoan', read: '2026-12-10',
                  quotes: { s643: 'of obtaining a loan or an advance payment of the insurance money',
-                           s658: 'all overdue premiums and other indebtedness under the contract together with interest' } }
+                           s658: 'all overdue premiums and other indebtedness under the contract together with interest' } },
+    // ---- step 17: premium financing (read 2026-12-25) ----
+    // Hong Kong, official: the IA's own circular and form and the HKMA's circular, all served by the HKMA's document repository
+    // (md5 pinned); complaint counts as the HKMA's deputy chief executive gave them.
+    hkPf: { src: 'iaPf26', read: '2026-12-25', md5: '333685a9d0cf573d419ec3051dd947fd', dated: '20 August 2026', times: 9, ownPct: 10, productPct: 80,
+            quotes: { lapse: 'more likely to surrender their policies once the targeted return has been achieved or the loan tenor has expired',
+                      amplify: 'The use of leveraging amplifies risks embedded in these insurance policies for policyholders' } },
+    hkIfsPf: { src: 'iaIfsPf', read: '2026-12-25', md5: 'fca198fc0b5b71e00772f0b82373de02',
+               quotes: { alone: 'Premium financing is a stand-alone arrangement between you and the lender',
+                         topUp: 'The lender may request you to provide additional collateral, or partially or fully repay the outstanding loan',
+                         sell: 'The lender may surrender the policy and recover the defaulted payment, causing you significant financial losses and loss of insurance coverage',
+                         shortfall: 'You shall remain liable for any shortfall between the amounts of the proceeds of the policy and the outstanding amount of the loan facility' } },
+    hkmaPf: { src: 'hkmaPf25', read: '2026-12-25', md5: 'd1572349116e76af03d75f07f2a99a52', dated: '19 November 2025',
+              quotes: { option: 'Premium financing must be clearly presented as a payment option and a separate arrangement from the insurance policy',
+                        enhance: 'AIs should not promote premium financing as a strategy to enhance returns' },
+              complaintsSrc: 'hkmaPfIns', complaints: { 2021: 4, 2022: 34, 2023: 48 }, complaintsQuote: 'with 4 cases in 2021, 34 in 2022 and 48 in 2023 respectively' },
+    // 1-month HIBOR at month end, % a year: the lowest, the highest and the latest of the 100 months the file held (Aug 2018 – Nov 2026).
+    hkHibor: { src: 'hkmaHibor', read: '2026-12-25', field: 'ir_1m', from: '2018-08', to: '2026-11', low: ['2021-09', 0.06339], high: ['2023-11', 5.51673], latest: ['2026-11', 3.27441], example: 1000000 },
+    // Press, second-hand: the IA's circular says "marked increase" and gives no market share.
+    hkPfShare: { src: 'gpbPf', read: '2026-12-25', pct: 36, before: 21 },
+    // Hong Kong, market: HSBC's own worked example (page) and its Key Facts Statement (November 2026 edition; the bank reissues it often,
+    // so --live reports a new edition instead of failing); CCB (Asia)'s statement (May 2026). Examples, never a recommendation.
+    hkPfHsbc: { src: 'hsbcPf', kfsSrc: 'hsbcPfKfs', read: '2026-12-25', kfsMd5: 'e13a3075534d6a01da118c899ac552fd', edition: 'November 2026', currency: 'US$',
+                premium: 744000, gcv: 622500, ltv: 80, loan: 498000, own: 246000, blr: 6.25, less: 1.5, peakBlr: 7.25,
+                hibor: 2.63863, margin: [0.75, 2], peakHibor: 5.65946, monthly: { principal: 100000, days: 30, basis: 365, low: 278.52, high: 381.26 }, overdueDays: 90,
+                quotes: { ltv: 'USD498,000 (USD622,500 × 80% LTV ratio)', own: 'USD246,000 (USD744,000-USD498,000)', hkd: '1-month HIBOR 4 + 0.75% to 1-month HIBOR + 2%, minimum 0.75%', usd: 'best lending rate 6 − 1.5%, minimum 0.75%' },
+                kfsQuotes: { cap: 'The interest rate for the loan is not subject to a cap', surrender: 'the policy will be surrendered to repay the outstanding loan balance' } },
+    hkPfCcb: { src: 'ccbPfKfs', read: '2026-12-25', md5: '7cc6dd24ebaa6c2dd595efb94289a858', edition: 'May 2026', margin: [1, 2], feePct: 0.25, feeMin: 1000, overPct: 10, peakHibor: 5.6595,
+               quotes: { renewal: 'subject to annual renewal' } },
+    // Canada, official: the Income Tax Act lets a borrower deduct part of the premium only when a lender requires the policy as
+    // collateral and the loan's interest is itself deductible (words re-read from Justice Canada's XML); FCAC on borrowing to invest.
+    caPfTax: { src: 'itaIns', read: '2026-12-25',
+               quotes: { assigned: 'an interest in the policy is assigned to a restricted financial institution in the course of a borrowing from the institution',
+                         required: 'is required by the institution as collateral for the borrowing',
+                         ncpi: 'the net cost of pure insurance in respect of the year' } },
+    caPfFcac: { src: 'fcacLev', read: '2026-12-25', md5: '2a6ae67d5d831d60cd0d859c568afd49', quote: 'Increases risk as well as return' },
+    // Canada, market: an insurer's and two lenders' own words. Equitable Bank's CSV Prime Rate is its reference rate, before any margin.
+    caPfCl: { src: 'clIfa', read: '2026-12-25',
+              quotes: { exceed: 'the borrower may unintentionally exceed the loan margins',
+                        sell: 'the lender can exercise their rights under the collateral assignment agreement and cause a partial or full surrender of the policy' } },
+    caPfTd: { src: 'tdIfa', read: '2026-12-25', md5: 'eb3ad64d984ac537ea8137dd85c71c35', dated: 'October 2019', csvPct: [90, 100],
+              quotes: { choice: 'must either post additional collateral, partially repay the line of credit, or surrender the policy',
+                        rule: 'a client should not consider an IFA unless they have the necessary assets required to support the annual premium, without borrowing' } },
+    caPfEqb: { src: 'eqbCsv', read: '2026-12-25', rate: 4.95, asOf: '2026-12-10', up: 2, years: 10,
+               quotes: { closed: 'will no longer be accepting any new applications for insurance lending needs', change: 'Rates are subject to change at any time without notice' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -503,6 +564,19 @@
   // and how many years until it reaches `ratio` times itself. Computed by OpenInsurance; nothing repaid, rate unchanged.
   function loanBalance(p, ratePct, years, perYear) { return Math.round(p * Math.pow(1 + ratePct / 100 / perYear, perYear * years) * 100) / 100; }
   function loanYears(ratio, ratePct, perYear) { return Math.round(Math.log(ratio) / (perYear * Math.log(1 + ratePct / 100 / perYear)) * 10) / 10; }
+  // Step 17: one financed single premium — the bank lends ltvPct% of the guaranteed cash value, the family pays the rest. interest = one
+  // year at ratePct; left / lost = what a surrender on the starting value leaves of the family's own money, before any interest; gear =
+  // loan per 1 of own money. Computed by OpenInsurance from the block.
+  function financeCase(premium, gcv, ltvPct, ratePct) {
+    var loan = Math.round(gcv * ltvPct / 100), own = premium - loan;
+    return { loan: loan, own: own, interest: Math.round(loan * ratePct / 100), left: gcv - loan, lost: own - (gcv - loan), gear: Math.round(loan / own * 100) / 100 };
+  }
+  // Interest for a number of days on a simple day count, to the cent.
+  function daysInterest(p, ratePct, days, basis) { return Math.round(p * ratePct / 100 * days / basis * 100) / 100; }
+  // The even yearly growth that turns a into b over `years`, per cent, 2 decimals.
+  function yearlyGrowth(a, b, years) { return Math.round((Math.pow(b / a, 1 / years) - 1) * 10000) / 100; }
+  // Borrowing the same amount at the start of every year, interest added once a year, nothing repaid: the balance after `years`.
+  function borrowedPremiums(annual, ratePct, years) { var t = 0; for (var i = 0; i < years; i++) t = (t + annual) * (1 + ratePct / 100); return Math.round(t); }
   function scaleMoves(r) { var m = { down: 0, up: 0, same: 0 }; for (var i = 1; i < r.length; i++) m[r[i] < r[i - 1] ? 'down' : r[i] > r[i - 1] ? 'up' : 'same']++; return m; }
   // Step 13: what a policyholder keeps under a "full up to X, then a share" rule, both computed by OpenInsurance from the block.
   // Proposed HK scheme (not law): 100% of the first `full`, `pct`% of the rest, never above `limit`.
@@ -1798,6 +1872,104 @@
           en: 'How many Canadian or Alberta policies carry a loan, how much is owed since 2022, and how many policies lapse because a loan outgrew them. Searched 2026-12-10: OSFI’s returns LF1, LF2 and LF3 (fiscal 2023 on) and their data dictionary have no policy-loan line; the old 10Q return stops with fiscal 2022 and never split Alberta out; the Alberta Insurance Act sets no loan rate and requires no count; no regulator read publishes lapses by cause.',
           zh: '加拿大或者 Alberta 有幾多保單有貸款、2022 年之後欠幾多、幾多保單因為貸款追上價值而斷。2026-12-10 查過：OSFI 嘅 LF1、LF2、LF3 報表（2023 財政年度起）同佢哋嘅數據字典冇保單貸款一行；舊 10Q 報表去到 2022 財政年度為止，從來冇分拆 Alberta；Alberta《保險法》冇定貸款利率，亦冇要求點數；讀過嘅監管機構都冇按原因公布斷供數字。' }
       ]
+    },
+    {
+      id: 'premium-financing', jur: ['hk', 'ab'], checked: '2026-12-25',
+      sources: [src('iaIfsPf'), src('iaPf26'), src('hkmaPf25'), src('hkmaPfIns'), src('hkmaHibor'), src('gpbPf'), src('hsbcPf'), src('hsbcPfKfs'), src('ccbPfKfs'), src('hklWp'), src('itaIns'), src('fcacLev'), src('clIfa'), src('tdIfa'), src('eqbCsv'), src('empireSol100')],
+      en: {
+        title: 'Premium financing: borrowing from a bank to buy a policy',
+        q: 'The bank says it can lend us most of the premium for a big savings policy, and the policy will earn more than the loan costs. What does that really cost, and what can go wrong?',
+        gist: 'Premium financing is a loan on top of a policy: two separate contracts, one with a bank and one with an insurer. The policy is handed to the bank as security. It pays only while the policy grows faster than the loan charges, and much of that growth is usually not guaranteed, while the interest is owed whatever happens. Loan rates move. The bank can ask for more security, ask for its money back, or sell the policy back to the insurer. An early surrender loses money, and because the family put in only part of the premium, the whole loss lands on that smaller part. Education, never advice.',
+        body: [
+          'How it works: the family pays part of a large, often single, premium and a bank lends the rest. The policy is assigned to the bank. Interest is paid every month or added to the loan, and the loan is repaid at the end of its term, from a surrender, or from the death benefit. In Canada the same idea is called an immediate financing arrangement: pay the premium, then borrow against the policy straight away.',
+          'What has to be true for it to pay: the policy’s real growth must beat the loan’s real cost, year after year, after fees. Borrowing multiplies the gap in both directions. If the policy falls short of the loan rate, the family loses more than it would have with no loan at all (see figures).',
+          'What can go wrong: the loan rate rises; the bonuses come in below the illustration; the value of the policy is less than the lender requires, so it asks for more security or part of its money back; the loan is not renewed; the loan and the policy are in different currencies. If the family cannot pay, the lender can surrender the policy. The cover ends, new cover may be refused if health has changed, and any shortfall is still owed.',
+          'Hong Kong: since the start of 2023 the seller must go through an Important Facts Statement on premium financing with the buyer, and must check that the family could repay if the bank called the loan early. The banking regulator says the loan is a payment option, separate from the policy, and must not be promoted as a way to raise returns. The insurance regulator has warned about sales material that showed the gain from borrowing and not the loss.',
+          'Alberta and the rest of Canada: this is mostly sold to business owners and wealthy families. The income tax law allows a deduction for part of the premium only when a lender requires the policy as security and the interest itself is deductible, which means the borrowed money is used to earn income. A family borrowing for its own spending should not count on it.',
+          'What this means for you: price the policy as if there were no loan first. If you would not buy it with your own money, a loan does not make it better. Then ask for the loan rate and how it is set, whether it is capped, what triggers a call for more security, how often the loan is renewed, and what you would get back if you ended both contracts in the early years. It is a loan on top of a policy, rates move, the bank can call for more or sell the policy, and leaving early loses money. Education, never advice.'
+        ],
+        deeper: [
+          'The arithmetic is old and general: the return on your own money equals the policy’s return, plus the gap between that return and the loan rate multiplied by how much is borrowed for each unit of your own. A positive gap is multiplied; so is a negative one.',
+          'The two sides are not equally certain. Interest is owed whatever happens. The guaranteed part of a savings policy usually starts below the premium paid, and the rest of the illustration depends on bonuses the insurer can cut.',
+          'Why regulators worry about everyone else in the fund: families who borrowed tend to leave together when rates rise or the loan ends. The Insurance Authority says cutting bonuses to absorb that could also hurt policyholders who never borrowed.',
+          'How this differs from a policy loan: a policy loan is money the insurer lends against value already built up. Premium financing is a bank’s loan taken on the first day, before the policy has built any value beyond what was paid in.'
+        ]
+      },
+      zh: {
+        title: '保費融資：向銀行借錢買保單',
+        q: '銀行話可以借大部分保費畀我哋買張大額儲蓄保單，仲話保單賺得多過貸款利息。真正代價係咩？有咩可以出事？',
+        gist: '保費融資係保單上面再加一筆貸款：兩份獨立合約，一份同銀行，一份同保險公司。保單會押畀銀行做抵押。只有保單增長快過貸款利息先會着數，而嗰啲增長通常有好大一部分唔保證，利息就一定要畀。貸款利率會變。銀行可以要求加抵押、要求還錢，或者將保單退保套現。提早退保會蝕錢，而因為家庭只係出咗一部分保費，成筆損失都落喺嗰一細份度。教育，唔係建議。',
+        body: [
+          '點運作：家庭付一筆大額（通常係一次過）保費嘅一部分，其餘由銀行借出。保單轉讓畀銀行做抵押。利息每月付，或者加落貸款；貸款到期就要還，用退保嘅錢或者身故賠償還都得。加拿大叫即時融資安排，道理一樣：交咗保費，即刻用保單做抵押借返錢。',
+          '要乜嘢成立先會着數：保單實際增長要年年高過貸款實際成本，仲要計埋收費。借錢會將差距放大，兩個方向都係。如果保單追唔上貸款利率，家庭會蝕得比冇借錢更多（見下面數據）。',
+          '有咩可以出事：貸款利率上升；紅利低過預期說明；保單價值低過銀行要求，要加抵押或者還一部分；貸款唔獲續期；貸款同保單用唔同貨幣。家庭畀唔到錢，貸款方可以將保單退保。保障會終止，健康變差就未必買得返，而唔夠還嘅差額仍然要還。',
+          '香港：由 2023 年初起，賣單嘅人要同買家逐項過一份保費融資《重要資料聲明書》，仲要評估萬一銀行提早追數，家庭還唔還得起。銀行監管機構話，貸款只係一個付款選擇，同保單分開，唔可以當成提高回報嘅方法嚟推銷。保險業監管局亦警告過，有銷售資料只講借錢賺得多，冇講清楚會蝕。',
+          'Alberta 同加拿大其他地方：主要賣畀生意人同富裕家庭。所得稅法只喺貸款方要求用保單做抵押、而利息本身又可以扣稅嘅時候，先准扣一部分保費，即係借嚟嘅錢要用嚟賺取收入。借錢自己使嘅家庭，唔好當有得扣。',
+          '對你嘅意思：先當冇貸款咁睇張保單。如果用自己嘅錢都唔會買，借錢唔會令佢變好。之後問清楚：利率幾多、點樣定、有冇上限；咩情況會要求加抵押；貸款幾耐續期一次；頭幾年同時結束兩份合約，攞得返幾多。呢個係保單上面再加一筆貸款，利率會變，銀行可以要求加抵押或者將保單退保，提早離開會蝕錢。教育，唔係建議。'
+        ],
+        deeper: [
+          '條數好舊亦好通用：你自己筆錢嘅回報，等於保單回報，加上（保單回報減貸款利率）乘以每一份自己嘅錢借咗幾多。差距係正數會放大，負數一樣會放大。',
+          '兩邊嘅確定程度唔同。利息無論點都要畀。儲蓄保單嘅保證部分，開頭通常低過已付保費，其餘嘅預期就要靠保險公司可以減嘅紅利。',
+          '點解監管機構會擔心基金入面其他人：借錢買嘅家庭，加息或者貸款到期嗰陣往往一齊走。保險業監管局話，用減紅利嚟吸收呢個影響，亦可能傷害從來冇借錢嘅保單持有人。',
+          '同保單貸款有咩分別：保單貸款係保險公司用已經累積咗嘅價值做抵押借畀你；保費融資係第一日就向銀行借，嗰時保單仲未累積到任何多過已付保費嘅價值。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'iaIfsPf',
+          en: 'Hong Kong, the Insurance Authority’s Important Facts Statement – Premium Financing (IFS-PF; in force for applications from 1 January 2023; read on the Hong Kong Monetary Authority’s site). Item 2: “Premium financing is a stand-alone arrangement between you and the lender”. Item 6: “The lender may request you to provide additional collateral, or partially or fully repay the outstanding loan”. Item 7: “The lender may surrender the policy and recover the defaulted payment, causing you significant financial losses and loss of insurance coverage”, and “You shall remain liable for any shortfall between the amounts of the proceeds of the policy and the outstanding amount of the loan facility”. Cancelling within the cooling-off period may need the lender’s consent (item 15).',
+          zh: '香港，保險業監管局《重要資料聲明書——保費融資》（IFS-PF；2023 年 1 月 1 日起嘅投保申請適用；喺金管局網站讀取）。第 2 項：保費融資係你同貸款方之間嘅獨立安排（原文：“Premium financing is a stand-alone arrangement between you and the lender”）。第 6 項：貸款方可以要求你加抵押品，或者還部分或全部欠款（“The lender may request you to provide additional collateral, or partially or fully repay the outstanding loan”）。第 7 項：貸款方可以將保單退保追回欠款，令你蒙受重大損失兼失去保障（“The lender may surrender the policy and recover the defaulted payment, causing you significant financial losses and loss of insurance coverage”），差額仍然由你負責（“You shall remain liable for any shortfall between the amounts of the proceeds of the policy and the outstanding amount of the loan facility”）。冷靜期內取消保單，可能要貸款方同意（第 15 項）。' },
+        { label: 'official', src: 'iaPf26',
+          en: 'Hong Kong, Insurance Authority circular to life insurers, 20 August 2026: a “marked increase” in the first half of 2026; for some insurers premium financing is now the major source of new sales, and for some products it is over 80% of policies or premiums. “The use of leveraging amplifies risks embedded in these insurance policies for policyholders”. Some sales materials suggested leverage of up to 9 times on 10% of the premium, without properly disclosing the downside. Families who borrowed are “more likely to surrender their policies once the targeted return has been achieved or the loan tenor has expired”. Another joint inspection with the HKMA was scheduled for the second half of 2026.',
+          zh: '香港，保險業監管局致人壽保險公司通函，2026 年 8 月 20 日：2026 年上半年保費融資明顯增加（“marked increase”）；有啲保險公司嘅新單主要靠佢，有啲產品超過 80% 嘅保單或者保費係咁買。借錢會放大保單本身嘅風險（原文：“The use of leveraging amplifies risks embedded in these insurance policies for policyholders”）。有銷售資料話出 10% 保費就可以有高達 9 倍槓桿，但冇好好披露會蝕幾多。借錢買嘅人，賺到目標回報或者貸款到期之後更大機會退保（“more likely to surrender their policies once the targeted return has been achieved or the loan tenor has expired”）。2026 年下半年會同金管局再做聯合視察。' },
+        { label: 'official', src: 'hkmaPf25',
+          en: 'Hong Kong Monetary Authority, circular to banks, 19 November 2025: some staff bundled the loan with the policy application or promoted it for higher returns, and some deals used overdrafts or other short-term loans for a long-term policy. The standard: “Premium financing must be clearly presented as a payment option and a separate arrangement from the insurance policy”; “AIs should not promote premium financing as a strategy to enhance returns” (AIs are banks and other authorized institutions). It applies to loans from 1 January 2026.',
+          zh: '香港金融管理局致銀行通函，2025 年 11 月 19 日：有職員將貸款同投保綑綁，或者話借錢可以提高回報；有啲交易用透支或者其他短期貸款去供長期保單。標準係：保費融資要清楚講明係付款選擇，同保單分開（原文：“Premium financing must be clearly presented as a payment option and a separate arrangement from the insurance policy”）；銀行唔應該將佢當成提高回報嘅策略嚟推銷（“AIs should not promote premium financing as a strategy to enhance returns”）。適用於 2026 年 1 月 1 日起嘅貸款。' },
+        { label: 'official', src: 'hkmaPfIns',
+          en: 'Complaints to the HKMA about premium financing: 4 in 2021, 34 in 2022 and 48 in 2023 (HKMA, 22 January 2024, which calls the absolute numbers relatively small). Some customers said they had not known they had taken a loan and thought the monthly interest was the premium.',
+          zh: '金管局收到嘅保費融資投訴：2021 年 4 宗、2022 年 34 宗、2023 年 48 宗（金管局，2024 年 1 月 22 日；佢話絕對數字相對唔多）。有客戶話唔知道自己借咗錢，以為每月嘅利息係保費。' },
+        { label: 'reported', src: 'gpbPf',
+          en: 'Premium financing was around 36% of Hong Kong’s new business premiums in the first half of 2026, against 21% a year earlier, as the trade press reports it (Global Private Banker). The Insurance Authority’s circular itself gives no market share.',
+          zh: '2026 年上半年，保費融資佔香港新造保費大約 36%，一年前係 21%，係業界傳媒報道（Global Private Banker）。保險業監管局份通函本身冇提市場佔比。' },
+        { label: 'official', src: 'hkmaHibor',
+          en: 'How far the rate under many of these loans moves: 1-month HIBOR at month end was 0.06339% in September 2021, 5.51673% in November 2023 and 3.27441% in November 2026 — the lowest, the highest and the latest in the HKMA’s monthly figures from August 2018 to November 2026. At HIBOR plus 2 points, a year’s interest on HK$1,000,000 would be HK$20,634, HK$75,167 and HK$52,744 at those three rates (computed by OpenInsurance, each rate held for a whole year).',
+          zh: '好多呢類貸款跟嘅利率可以變幾多：1 個月 HIBOR 月底數字，2021 年 9 月 0.06339%，2023 年 11 月 5.51673%，2026 年 11 月 3.27441%——係金管局 2018 年 8 月至 2026 年 11 月每月數字入面嘅最低、最高同最新。按 HIBOR 加 2 個百分點，借 HK$1,000,000 一年利息分別係 HK$20,634、HK$75,167 同 HK$52,744（OpenInsurance 計算，假設成年都係嗰個利率）。' },
+        { label: 'market', src: 'hsbcPf',
+          en: 'Hong Kong, HSBC’s own worked example: a policy with a premium of US$744,000 and a guaranteed cash value of US$622,500. The bank lends 80% of that value, US$498,000 in US dollars; the family pays US$246,000. At the November 2026 rate (its US dollar best lending rate of 6.25% less 1.5 points, so 4.75%) a year’s interest is US$23,655, which is 9.62 for every 100 of the family’s own money; the guaranteed value would have to grow 3.8% that year just to match it. At the highest best lending rate of the past three years, 7.25%, the interest is US$28,635. If both contracts ended while the guaranteed value was still US$622,500, the family would get back US$124,500 and lose US$121,500 — 49.39 of every 100 it put in, before any interest. With no loan the same loss is 16.33 of every 100. For each 1 of its own money it has borrowed 2.02 (all computed by OpenInsurance, any bonus left out). One bank’s illustration; an example, not a recommendation.',
+          zh: '香港，滙豐自己嘅示例：一張保費 US$744,000、保證現金價值 US$622,500 嘅保單。銀行借價值嘅 80%，即美元貸款 US$498,000；家庭自己出 US$246,000。按 2026 年 11 月嘅利率（美元最優惠利率 6.25% 減 1.5 個百分點，即 4.75%），一年利息 US$23,655，即家庭自己每出 100 就要畀 9.62；保證價值嗰年要增長 3.8% 先啱啱抵銷。按過去三年最高嘅最優惠利率 7.25% 計，利息係 US$28,635。如果喺保證價值仲係 US$622,500 嗰陣兩份合約一齊結束，家庭攞返 US$124,500，蝕 US$121,500——每出 100 蝕 49.39，仲未計利息。冇借錢嘅話，同一筆損失係每 100 蝕 16.33。自己每出 1，就借咗 2.02（全部由 OpenInsurance 計算，冇計紅利）。一間銀行嘅示例；係例子，唔係建議。' },
+        { label: 'market', src: 'hsbcPfKfs',
+          en: 'Hong Kong, HSBC’s Key Facts Statement (November 2026 edition): Hong Kong dollar loans at 1-month HIBOR + 0.75% to + 2%; “The interest rate for the loan is not subject to a cap”. On HK$100,000 a month’s interest is HK$278.52 to HK$381.26 with HIBOR at 2.63863%. At the three-year high it prints, 5.65946%, the same loan costs HK$526.80 to HK$629.54 a month (computed by OpenInsurance with the statement’s own 30-day month and 365-day year). If monthly interest is overdue for 90 days, “the policy will be surrendered to repay the outstanding loan balance”. One bank.',
+          zh: '香港，滙豐產品資料概要（2026 年 11 月版）：港元貸款係 1 個月 HIBOR + 0.75% 至 + 2%；利率冇上限（原文：“The interest rate for the loan is not subject to a cap”）。HIBOR 係 2.63863% 嗰陣，借 HK$100,000 每月利息 HK$278.52 至 HK$381.26。按佢印嘅三年最高位 5.65946%，同一筆貸款每月要 HK$526.80 至 HK$629.54（OpenInsurance 計算，用概要自己嘅每月 30 日、每年 365 日）。每月利息逾期 90 日，保單會被退保還貸款（“the policy will be surrendered to repay the outstanding loan balance”）。一間銀行。' },
+        { label: 'market', src: 'ccbPfKfs',
+          en: 'Hong Kong, China Construction Bank (Asia)’s Key Facts Statement (May 2026): an overdraft at 1-month HIBOR + 1% to 2% (or a prime-based rate, whichever is lower, if applicable), “subject to annual renewal”; a yearly fee of 0.25% of the credit limit, at least HK$1,000; and prime + 10% on any amount over the limit. The highest 1-month HIBOR of the past three years is printed as 5.6595%. A loan renewed yearly can sit under a policy meant to be held for decades. One bank.',
+          zh: '香港，中國建設銀行（亞洲）產品資料概要（2026 年 5 月）：透支形式，1 個月 HIBOR + 1% 至 2%（或者按最優惠利率計，如適用，以較低者為準），每年續期（原文：“subject to annual renewal”）；年費係信用額 0.25%，最少 HK$1,000；超出限額嘅部分收最優惠利率 + 10%。過去三年 1 個月 HIBOR 最高印明係 5.6595%。每年續期嘅貸款，可以壓喺一張打算揸幾十年嘅保單下面。一間銀行。' },
+        { label: 'market', src: 'hklWp',
+          en: 'The policy side, step 10’s Hong Kong Life brochure (same pinned copy): the guaranteed cash value starts from 83% of the premium. Its own example projects US$500,000 growing to US$7,630,739 at the end of policy year 55, guaranteed value and non-guaranteed bonuses together, not split out: 5.08% a year (computed by OpenInsurance). Put beside HSBC’s Hong Kong dollar loan, that is above the November 2026 range of 3.39% to 4.64% and below the 6.41% to 7.66% the same margins give at the three-year-high HIBOR. Two companies’ examples side by side, in different currencies, not a real deal: the point is that the gap can change sign.',
+          zh: '保單嗰邊，第十步嘅香港人壽小冊子（同一份固定副本）：保證現金價值由保費嘅 83% 開始。佢自己嘅例子預期 US$500,000 到第 55 個保單年度完結時變成 US$7,630,739，保證價值同唔保證嘅紅利合埋計，冇分拆：即每年 5.08%（OpenInsurance 計算）。同滙豐港元貸款擺埋一齊睇，高過 2026 年 11 月嘅 3.39% 至 4.64%，但低過同一息差喺三年最高 HIBOR 之下嘅 6.41% 至 7.66%。兩間公司嘅例子並排，貨幣唔同，唔係真實交易：重點係個差距可以由正變負。' },
+        { label: 'unverified',
+          en: 'How many Hong Kong families have premium-financed policies, how much they owe, how many had to add security or were surrendered by a lender, and what they lost. Searched 2026-12-25: the Insurance Authority’s 2022 and 2026 circulars and the HKMA’s 2025 circular give no market totals; the Authority’s own site refuses automated reading (HTTP 403); the bank statements read give terms, not outcomes.',
+          zh: '香港有幾多家庭用保費融資、總共欠幾多、幾多要加抵押或者俾貸款方退保，同埋蝕咗幾多。2026-12-25 查過：保險業監管局 2022 年同 2026 年嘅通函、金管局 2025 年嘅通函都冇市場總數；監管局自己嘅網站拒絕自動讀取（HTTP 403）；讀過嘅銀行概要只有條款，冇結果。' },
+        { label: 'official', src: 'itaIns',
+          en: 'Canada, Income Tax Act s. 20(1)(e.2): part of a life insurance premium can be deducted only if “an interest in the policy is assigned to a restricted financial institution in the course of a borrowing from the institution”, the assignment “is required by the institution as collateral for the borrowing”, and the loan’s interest is itself deductible. The deduction is the least of the premium, “the net cost of pure insurance in respect of the year”, and the share that relates to the loan. It is not the whole premium.',
+          zh: '加拿大《所得稅法》第 20(1)(e.2) 條：要符合以下條件先可以扣一部分人壽保費：保單權益因借貸而轉讓畀受限制金融機構（原文：“an interest in the policy is assigned to a restricted financial institution in the course of a borrowing from the institution”）、轉讓係機構要求嘅抵押（“is required by the institution as collateral for the borrowing”），而且貸款利息本身可以扣稅。扣除額係三者之中最細：保費、該年嘅純保險淨成本（“the net cost of pure insurance in respect of the year”）、同貸款相關嘅部分。唔係成筆保費。' },
+        { label: 'official', src: 'fcacLev',
+          en: 'Canada, the Financial Consumer Agency’s own teaching module on borrowing to invest, in one line: “Increases risk as well as return”.',
+          zh: '加拿大金融消費者管理局自己嘅教材，一句講借錢投資：風險同回報一齊增加（原文：“Increases risk as well as return”）。' },
+        { label: 'market', src: 'clIfa',
+          en: 'Canada, an insurer’s own words to advisors (Canada Life): if loan rates are higher or cash values lower than projected, “the borrower may unintentionally exceed the loan margins” and must add security or repay part. Otherwise “the lender can exercise their rights under the collateral assignment agreement and cause a partial or full surrender of the policy”, which can reduce or end the cover and may bring a tax bill. One company.',
+          zh: '加拿大，一間保險公司對顧問嘅講法（Canada Life）：如果貸款利率高過預期，或者現金價值低過預期，借款人可能無意中超出貸款限額（原文：“the borrower may unintentionally exceed the loan margins”），要加抵押或者還一部分。唔係嘅話，貸款方可以行使權利，令保單部分或者全數退保（“the lender can exercise their rights under the collateral assignment agreement and cause a partial or full surrender of the policy”），保障會減少或者終止，仲可能要交稅。一間公司。' },
+        { label: 'market', src: 'tdIfa',
+          en: 'Canada, a lender’s own guide (TD Wealth, October 2019): lenders typically advance 90% to 100% of the cash surrender value on whole life. If the policy’s dividend rate falls while the floating loan rate rises, the borrower “must either post additional collateral, partially repay the line of credit, or surrender the policy”. Its rule of thumb: “a client should not consider an IFA unless they have the necessary assets required to support the annual premium, without borrowing”, or to repay the loan. One bank; the guide is dated.',
+          zh: '加拿大，一間貸款方自己嘅指南（TD Wealth，2019 年 10 月）：終身壽險通常借到退保現金價值嘅 90% 至 100%。如果保單分紅率跌，而浮動貸款利率升，借款人要加抵押、還一部分，或者退保（原文：“must either post additional collateral, partially repay the line of credit, or surrender the policy”）。佢嘅經驗法則：客戶如果唔借錢就冇足夠資產供每年保費或者還貸款，就唔應該考慮（“a client should not consider an IFA unless they have the necessary assets required to support the annual premium, without borrowing”）。一間銀行；指南有日期。' },
+        { label: 'market', src: 'eqbCsv',
+          en: 'Canada, Equitable Bank’s reference rate for these loans, its CSV Prime Rate, was 4.95% as of 10 December 2026, before any margin; “Rates are subject to change at any time without notice”. The bank also says it “will no longer be accepting any new applications for insurance lending needs” (existing clients are still served), so a lender can leave this business while the policy runs on. One bank.',
+          zh: '加拿大，Equitable Bank 呢類貸款嘅參考利率（CSV Prime Rate），2026 年 12 月 10 日係 4.95%，未計息差；利率可以隨時更改，唔使通知（原文：“Rates are subject to change at any time without notice”）。間銀行亦講明唔再接受新嘅保險貸款申請（“will no longer be accepting any new applications for insurance lending needs”），現有客戶照服務；即係保單仲行緊，貸款方可以退出呢門生意。一間銀行。' },
+        { label: 'market', src: 'empireSol100',
+          en: 'The arithmetic on step 10’s Empire Life sample contract (same pinned copy): borrowing every C$3,340 yearly premium at 4.95%, with interest added once a year and nothing repaid, leaves a loan of C$43,987 after 10 years; at 2 points more it is C$49,238. The guaranteed cash value then is C$10,550, and it is C$0 in years 1 to 9, so C$33,437 of the loan would need other security (computed by OpenInsurance). This sample is not built for financing: policies sold for it carry more early cash value. It shows why lenders ask for more than the policy. One company, one product.',
+          zh: '用第十步嘅 Empire Life 樣本合約計（同一份固定副本）：每年借 C$3,340 保費，利率 4.95%，利息每年加一次，乜都唔還，10 年後欠 C$43,987；利率高 2 個百分點就係 C$49,238。嗰時保證現金價值係 C$10,550，第 1 至 9 年仲係 C$0，所以貸款入面 C$33,437 要靠其他抵押（OpenInsurance 計算）。呢個樣本唔係為融資而設：專為融資賣嘅保單，早期現金價值會高啲。佢顯示到點解貸款方唔會淨係收保單做抵押。一間公司、一個產品。' },
+        { label: 'unverified',
+          en: 'How many Canadian or Alberta families have an immediate financing arrangement, how much is owed, and how often a lender asks for more security or ends the policy. Searched 2026-12-25: no count was found from a regulator; the insurer’s and lenders’ pages read give terms and warnings, not outcomes. No Alberta guidance written for premium financing was found.',
+          zh: '加拿大或者 Alberta 有幾多家庭做咗即時融資安排、總共欠幾多、貸款方幾常要求加抵押或者終止保單。2026-12-25 查過：搵唔到監管機構公布嘅數字；讀過嘅保險公司同貸款方網頁只有條款同警告，冇結果。亦搵唔到 Alberta 專為保費融資而寫嘅指引。' }
+      ]
     }
   ];
 
@@ -1889,8 +2061,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The twenty dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '二十篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The twenty-one dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '二十一篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
@@ -1955,6 +2127,7 @@
   var api = {
     DISSECTIONS: DISSECTIONS, LABELS: LABELS, JURS: JURS, SOURCE_HOSTS: SOURCE_HOSTS, REVIEW_DAYS: REVIEW_DAYS,
     METHOD_INPUTS: METHOD_INPUTS, WORKED_FAMILY: WORKED_FAMILY, coverGap: coverGap,
+    financeCase: financeCase, daysInterest: daysInterest, yearlyGrowth: yearlyGrowth, borrowedPremiums: borrowedPremiums,
     REAL_DATA: REAL_DATA, per100k: per100k, per100: per100, surrenderCharge: surrenderCharge, breakevenYear: breakevenYear, millions: millions, times: times, perPolicy: perPolicy, sum: sum, sumRows: sumRows, dieBefore65: dieBefore65, pctChange: pctChange, ppsPays: ppsPays, assurisKeeps: assurisKeeps, fulfilTally: fulfilTally, scaleMoves: scaleMoves, replaceAt: replaceAt, loanBalance: loanBalance, loanYears: loanYears,
     dissectionProblems: dissectionProblems, hostAllowed: hostAllowed, live: live, unverifiedList: unverifiedList, renderHTML: renderHTML
   };
