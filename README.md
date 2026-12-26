@@ -474,6 +474,7 @@ No licensed professional has reviewed the pack yet.
 - Every copy says the time limit starts running early, so ask early; ask what share they keep before you sign; amounts change; education, never advice.
 - Giants: Hensler, MacCoun and others 1991 (every source of money after an accidental injury, seen together); Helland and Tabarrok 2003 (hourly fees, not shares, went with weaker cases and longer waits). Abstracts read, not the full works. The page says so.
 - `node test.js --live48` runs the offline suite plus this step’s reads.
+- Before a step ships, `python3 scripts/mutation-check.py edits.json` puts wrong values on scratch copies and proves the tests turn red (run it under the suite lock; the format is in the script).
 
 ## When a child studies away from home (roadmap step 49; test.js fails if any breaks)
 - This dissection owns a child who leaves to study: which public cover follows them, what the place or the school makes them buy, and whether the travel, home or study policy counts. What Alberta pays abroad stays with `when-you-travel` (`abTripOut`), a whole family’s move with `moving-with-a-policy`, a child at home with `cover-for-a-child`, a rented room with `when-you-rent-your-home`, two plans and one bill with `when-two-policies-cover-the-same-bill`: it points there.
