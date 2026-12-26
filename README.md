@@ -474,6 +474,7 @@ No licensed professional has reviewed the pack yet.
 - Every copy says the time limit starts running early, so ask early; ask what share they keep before you sign; amounts change; education, never advice.
 - Giants: Hensler, MacCoun and others 1991 (every source of money after an accidental injury, seen together); Helland and Tabarrok 2003 (hourly fees, not shares, went with weaker cases and longer waits). Abstracts read, not the full works. The page says so.
 - `node test.js --live48` runs the offline suite plus this step’s reads.
+- Before a step ships, `python3 scripts/mutation-check.py edits.json` puts wrong values on scratch copies and proves the tests turn red (run it under the suite lock; the format is in the script).
 
 ## Space rules (test.js fails if any breaks)
 - One source: `space.js` holds no dissection id or text; rows come from `OpenInsuranceDissections.live()`.
