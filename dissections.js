@@ -42,7 +42,7 @@
                'censtatd.gov.hk', 'statcan.gc.ca', 'ha.org.hk', 'olhi-oap.ca',
                'healthbureau.gov.hk', 'cihi.ca', 'alberta.ca', 'ccir-ccrra.org', 'data.gov.hk',
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
-               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk', 'td.gov.hk', 'mibhk.com.hk', 'immd.gov.hk', 'travel.gc.ca', 'landsd.gov.hk', 'had.gov.hk', 'buildingmgt.gov.hk', 'gov.hk', 'lad.gov.hk'],
+               'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk', 'td.gov.hk', 'mibhk.com.hk', 'immd.gov.hk', 'travel.gc.ca', 'landsd.gov.hk', 'had.gov.hk', 'buildingmgt.gov.hk', 'gov.hk', 'lad.gov.hk', 'studyinhongkong.edu.hk', 'hku.hk', 'gov.uk', 'studyaustralia.gov.au', 'ucalgary.ca'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
                'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk', 'tdinsurance.com', 'qbe.com', 'aig.com.hk', 'intactinsurance.com', 'ibc.ca'],
     reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk']
@@ -554,6 +554,18 @@
     abCrownPage: { url: 'https://www.alberta.ca/crowns-right-recovery-health-service-costs', kind: 'official', title: 'Government of Alberta — Crown’s right of recovery for health service costs (page, read 2026-12-26)' },
     abCrownAct: { url: 'https://kings-printer.alberta.ca/documents/Acts/c35.pdf', kind: 'official', title: 'Alberta Crown’s Right of Recovery Act, SA 2009 c C-35 (King’s Printer, current as of 16 Nov 2022; read in the Internet Archive’s copy of 13 May 2024) — ss. 2, 10, 12 and 14' },
     abRulesFee: { url: 'https://kings-printer.alberta.ca/documents/Regs/2010_124.pdf', kind: 'official', title: 'Alberta Rules of Court, AR 124/2010 (King’s Printer, current as of 1 Jun 2026; read in the Internet Archive’s copy of 31 Oct 2026) — rules 10.7 to 10.9: contingency fee agreements' },
+    // step 49: when a child studies away from home
+    edbStudyIns: { url: 'https://www.studyinhongkong.edu.hk/en/live-in-hong-kong/insurance.php', kind: 'official', title: 'Education Bureau (Hong Kong) — Study in Hong Kong: insurance (page, read 2026-12-26)' },
+    hkuHealth: { url: 'https://www.uhs.hku.hk/eligibility-student/', kind: 'official', title: 'The University of Hong Kong, University Health Service — Eligibility (for students) (page, read 2026-12-26)' },
+    ccStudy: { url: 'https://www.consumer.org.hk/en/press-release/523-overseas-study-insurance', kind: 'official', title: 'Consumer Council (Hong Kong) — Review of 12 overseas study insurance plans (May 2020; page read 2026-12-26)' },
+    ukIhsPay: { url: 'https://www.gov.uk/healthcare-immigration-application/how-much-pay', kind: 'official', title: 'Government of the United Kingdom — Pay for UK healthcare as part of your immigration application: how much you have to pay (page, read 2026-12-26)' },
+    ukIhs: { url: 'https://www.gov.uk/healthcare-immigration-application', kind: 'official', title: 'Government of the United Kingdom — Pay for UK healthcare as part of your immigration application: overview (page, read 2026-12-26)' },
+    auOshc: { url: 'https://www.studyaustralia.gov.au/en/plan-your-move/overseas-student-health-cover-oshc', kind: 'official', title: 'Australian Trade and Investment Commission, Study Australia — Overseas Student Health Cover (page, read 2026-12-26)' },
+    axaStudy: { url: 'https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/insurance/travel/overseas-studysurance/policy-wording.pdf', kind: 'market', title: 'AXA General Insurance Hong Kong, sold by HSBC — Overseas StudySurance, the policy (PDF, read 2026-12-26)' },
+    ahcipStudents: { url: 'https://www.alberta.ca/ahcip-students', kind: 'official', title: 'Government of Alberta — Health care coverage for students and international students (page, read 2026-12-26)' },
+    abStudyCare: { url: 'https://study.alberta.ca/plan-your-stay/health-care/', kind: 'official', title: 'Government of Alberta, Study in Alberta — Health care for international students (page, read 2026-12-26)' },
+    ucPlan: { url: 'https://www.ucalgary.ca/student-services/iss/settling-calgary/health-and-medical/health-and-dental-plan', kind: 'official', title: 'University of Calgary, International Student Services — Health and dental plan (page, read 2026-12-26)' },
+    ucVisit: { url: 'https://www.ucalgary.ca/student-services/iss/settling-calgary/health-and-medical/medical-insurance', kind: 'official', title: 'University of Calgary, International Student Services — Medical insurance (page, read 2026-12-26)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1613,7 +1625,32 @@
     abHurtCrown: { src: 'abCrownPage', read: '2026-12-26', quotes: { can: 'The government can recover its cost of health services', months: 'an additional 6 months' } },
     abHurtAct: { src: 'abCrownAct', read: '2026-12-26', md5: '388120569e0e83ac09949b002f9a3ee2', archived: 'https://web.archive.org/web/20240513054940id_/https://kings-printer.alberta.ca/documents/Acts/c35.pdf', quotes: { first: 'have priority over payments to the Crown', help: 'shall co-operate fully with the Minister and the Director' } },
     abHurtFee: { src: 'abRulesFee', read: '2026-12-26', md5: '7f0778aed7366dd2d1467bc24261f621', archived: 'https://web.archive.org/web/20261031032212id_/https://kings-printer.alberta.ca/documents/Regs/2010_124.pdf', serveDays: 10, leaveDays: 5, quotes: { most: 'the maximum fee payable, or the maximum rate calculated', review: 'a review officer may review' } },
-    caHurtTd: { src: 'tdHome', read: '2026-12-26', md5: '7e5b69c4a830dcae2a376e4b3495aceb', quotes: { pay: 'because of unintentional bodily injury or property damage', not: 'claims arising out of any intentional or criminal act by an Insured' } }
+    caHurtTd: { src: 'tdHome', read: '2026-12-26', md5: '7e5b69c4a830dcae2a376e4b3495aceb', quotes: { pay: 'because of unintentional bodily injury or property damage', not: 'claims arising out of any intentional or criminal act by an Insured' } },
+    // ---- step 49: when a child studies away from home (read 2026-12-26) ----
+    // The small amounts Alberta pays abroad stay with abTripOut. The UK and Australia are here as the rules a child from Hong Kong or Alberta may meet.
+    // HK$ a day in a general ward: with and without a valid Hong Kong identity card
+    hkStudyHa: { src: 'haElig', read: '2026-12-26', day: 300, nepDay: 7400, quotes: { card: 'holders of Hong Kong Identity Card issued under the Registration of Persons Ordinance', lapsed: 'such permission has expired or ceased to be valid' } },
+    hkStudyEdb: { src: 'edbStudyIns', read: '2026-12-26', quotes: { not: 'health insurance is not mandatory for students', own: 'throughout the entire period of your studies in Hong Kong' } },
+    hkStudyHku: { src: 'hkuHealth', read: '2026-12-26', cardDays: 180, quotes: { full: 'Non-local students without an HKID card are required to pay full fees', month: 'to cover their first month of stay' } },
+    // one year, worldwide: the cheapest plan is priced in HK$, the dearest in US$
+    hkStudyCc: { src: 'ccStudy', read: '2026-12-26', year: 2020, plans: 12, insurers: 10, low: 1800, highUsd: 1109, quotes: { school: 'may require foreign students to come with certain protections' } },
+    // pounds a year for a student; nothing for a visa of up to freeMonths asked for from abroad
+    hkStudyUkPay: { src: 'ukIhsPay', read: '2026-12-26', gbp: 776, freeMonths: 6, quotes: { long: 'A visa may last longer than your course of study' } },
+    hkStudyUk: { src: 'ukIhs', read: '2026-12-26', quotes: { start: 'from the date your visa starts', extra: 'prescriptions, dental treatment, eye tests' } },
+    hkStudyAu: { src: 'auOshc', read: '2026-12-26', quotes: { all: 'for the entire duration of your study in Australia', no: 'treatments such as dental, optical or physiotherapy' } },
+    // HK$, the most in one period of insurance
+    hkStudyAxa: { src: 'axaStudy', read: '2026-12-26', md5: 'c47bd4e5385d03f4f2c4ff2622568c97', ages: [10, 40], medical: 2500000, visits: 25, home: 250000, homeDays: 90, fees: 300000, feesDays: 30, quotes: { mind: 'Mental or nervous disorders', other: 'only be liable for amounts not recoverable from such other insurance' } },
+    hkStudyTrip: { src: 'axaTrip', read: '2026-12-26', md5: 'ba0ec06c57b84cc8f327c7724d14b79f', single: 366, multi: 100, quotes: { trip: 'A holiday or journey for leisure or business purposes' } },
+    hkStudyHome: { src: 'axaHome', read: '2026-12-26', md5: 'bb452f948d4290860ed9bcfe8206ec19', quotes: { live: 'permanently living with You in the Home' } },
+    // ages: a single dependent child on the parents’ account, and one in full-time study; months: an international student’s permit and stay
+    abStudyRule: { src: 'ahcipStudents', read: '2026-12-26', age: 21, studentAge: 25, by: 'November 30', months: 12, shortMonths: 6, quotes: { keep: 'you should maintain your AHCIP coverage during your absence', proof: 'Confirmation of enrolment is required annually' } },
+    abStudyLong: { src: 'abAway', read: '2026-12-26', months: 6, quotes: { student: 'the time you are a full-time student at an accredited educational institution' } },
+    abStudyIn: { src: 'abStudyCare', read: '2026-12-26', applyMonths: 3, buyDays: 5, quotes: { all: 'all students require health coverage', buy: 'must purchase a private plan through an insurance company or agent' } },
+    abStudyPlan: { src: 'ucPlan', read: '2026-12-26', applyDays: 90, quotes: { auto: 'automatically enrolled in a health and dental plan', out: 'provides comparable coverage to the SU plan', end: 'this coverage ends when your study permit expires' } },
+    abStudyVisit: { src: 'ucVisit', read: '2026-12-26', quotes: { must: 'must arrange adequate medical insurance', pay: 'responsible for paying all costs for medical treatment themselves' } },
+    caStudyTd: { src: 'tdHome', read: '2026-12-26', md5: '7e5b69c4a830dcae2a376e4b3495aceb', quotes: { who: 'A student who is dependent on the Insured or his or her spouse', full: 'on a full-time basis' } },
+    // days: the longest trip each option covers, up to age 79
+    caStudyTrip: { src: 'tdTrip', read: '2026-12-26', md5: '379fc57990257947736c7891f77dbaae', days: [4, 9, 16, 30], quotes: { plan: 'be covered by the government health insurance plan' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -6333,6 +6370,122 @@
           en: 'Alberta: the highest amounts victims of crime can receive, what share lawyers usually take in injury cases, and whether the two older laws quoted above have changed since. We found no official count, and the King’s Printer site did not answer. Ask the program or a lawyer. Searched 2026-12-26.',
           zh: 'Alberta：罪案受害人最多可以攞幾多、律師喺受傷案件通常抽幾多成，同埋上面兩條較舊版本嘅法例之後有冇改過。搵唔到官方統計，而 King’s Printer 網站冇回應。要問援助計劃或者律師。2026-12-26 查過。' }
       ]
+    },
+
+    {
+      id: 'when-a-child-studies-away-from-home', jur: ['hk', 'ab'], checked: '2026-12-26',
+      sources: [src('haElig'), src('ccStudy'), src('ukIhsPay'), src('ukIhs'), src('auOshc'), src('axaStudy'), src('axaTrip'), src('axaHome'), src('edbStudyIns'), src('hkuHealth'), src('ahcipStudents'), src('abAway'), src('abStudyCare'), src('ucPlan'), src('ucVisit'), src('tdHome'), src('tdTrip')],
+      en: {
+        title: 'When a child studies away from home',
+        q: 'Our child is leaving to study in another place. Does our health cover go with them, what will the school make us buy, and do our policies at home still count?',
+        gist: 'Three kinds of cover meet here: public care from home, the rules of the place they go to, and the policies your family already has. Each one has gaps. Check before your child leaves, and do not assume that a policy at home still counts. Rules and amounts change. Education, never advice.',
+        body: [
+          'Start with the place your child is going to. Some countries sell health cover together with the student visa, and some make every student buy a set plan. Others leave it to the school, or to you. Ask the school in writing what it requires, from which day, and what that cover leaves out.',
+          'Hong Kong, a child who leaves: with a valid Hong Kong identity card, your child can still use public hospitals here at the low price when they come home. That is a price at a hospital in Hong Kong. It is not cover that travels with them, so it does not pay a doctor abroad.',
+          'Hong Kong, the policies at home: a travel policy may be written for holidays and business trips, not for years of study. A home policy may count only family who live with you permanently. An overseas study policy is written for this, but it has its own list of things it leaves out.',
+          'Hong Kong, a student who comes here: the low hospital price needs a valid Hong Kong identity card, and that takes time to get. Without it, a public hospital costs many times more. The government says health insurance is not required, but strongly advises students to arrange their own for the whole stay.',
+          'Alberta, a student who leaves: someone in full-time study who plans to come back can keep the provincial health plan, but has to send proof of enrolment every autumn. Outside Canada the plan pays only small fixed amounts. So your child still needs medical cover for the place they live in.',
+          'Alberta, a student who arrives: someone who will stay a year or more may be able to join the provincial plan, but must apply. A student on a shorter stay usually has to buy a private plan. A university may also add a plan for medicines and teeth to the bill. If your child already has similar cover, ask how to leave it.',
+          'What this means for you: check before your child leaves, and do not assume that a policy at home still counts. Ask each insurer in writing whether a child who lives away for study is still covered. Carry the emergency number and the policy number. Rules and amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'Having cover is not the same as knowing how to use it. Echu Liu and colleagues asked international students at one university in the American Midwest about their health insurance, in a study published in 2023. Most could not work out what they would have to pay in two examples, and more than half often felt confused. We read the abstract, not the whole paper.',
+          'It is not only students from abroad. Chidimma Azubuike, Seun Ajoseh and Monika Ardelt interviewed thirty graduate students at an American university, half of them from abroad, in a study published in 2025. Both groups knew too little, and the main difficulty was unclear websites. We read the abstract, not the whole paper. Neither study is about Hong Kong or Alberta.',
+          'What to do with that: before your child leaves, sit down together and work through one made-up hospital bill. Who do you call first? Who pays the hospital? What share is yours? Where does the claim form go? If you cannot answer from the papers, ask the insurer now.',
+          'Look hard at care for the mind. The Hong Kong study policy we read leaves out mental and nervous disorders, though it pays for some counselling after a frightening event. Living alone in a new place is hard. So ask the school what counselling it offers, and ask the insurer what it would pay for.',
+          'Watch the gaps in time. Cover may start later than the flight, stop on the day a visa or a course ends, or pause when your child comes home for the holidays. Write the start and end dates of each cover on one page and look for days that nothing covers.',
+          'Part-time work can matter. The study policy we read leaves out manual jobs such as delivery and cooking, but not waiting at tables. Ask before your child takes a job, and ask what the employer’s own insurance covers.',
+          'Where to read on: for what a home plan pays on a trip, see “When you travel”. If the whole family moves, see “Moving with a policy”. For a child at home, see “Cover for a child”. For belongings in a rented room, see “When you rent your home”. If a school plan and your own both pay, see “When two policies cover the same bill”. If an insurer says no, see “When a claim is refused”.'
+        ]
+      },
+      zh: {
+        title: '仔女去外地讀書',
+        q: '仔女要去另一個地方讀書。屋企嘅醫療保障會唔會跟住佢？學校會要我哋買啲乜？屋企嘅保單仲算唔算數？',
+        gist: '呢度有三種保障撞埋一齊：屋企嗰邊嘅公共醫療、目的地嘅規則，同埋你屋企已經有嘅保單。每一種都有窿。仔女出發之前就要查清楚，唔好當屋企嘅保單一定仲算數。規則同金額會變。教育，唔係建議。',
+        body: [
+          '先睇仔女要去嘅地方。有啲國家將醫療保障同學生簽證一齊收費，有啲要每個學生買指定計劃，亦有啲留俾學校或者你自己決定。要書面問學校：要有啲乜保障、由邊日開始，同埋嗰份保障唔包啲乜。',
+          '香港，離開嘅仔女：只要有有效嘅香港身份證，返到嚟仍然可以用平價嘅公立醫院。但嗰個係香港醫院嘅收費，唔係會跟住佢走嘅保障，所以唔會幫你俾外地醫生嘅錢。',
+          '香港，屋企嘅保單：旅遊保單可能係為度假同公幹而寫，唔係為讀幾年書。家居保單可能只計長期同你一齊住嘅家人。海外升學保單係為呢件事而寫，但佢自己都有一張不保清單。',
+          '香港，嚟讀書嘅學生：醫院平價要有有效嘅香港身份證，而攞證需要時間。冇身份證，公立醫院會貴好多倍。政府話醫療保險唔係必須，但強烈建議學生成段時間都要自己安排保險。',
+          'Alberta，離開嘅學生：全日制讀書而又打算返嚟嘅人，可以保留省嘅醫療計劃，但每年秋天都要交在學證明。喺加拿大以外，計劃只賠細額定額。所以仔女仍然需要一份喺當地用得嘅醫療保障。',
+          'Alberta，嚟讀書嘅學生：會住一年或者以上嘅人，可能可以加入省嘅計劃，但要自己申請。逗留較短嘅學生，通常要買私人計劃。大學亦可能喺學費單加一份藥物同牙科計劃。如果仔女已經有差唔多嘅保障，就要問點樣退出。',
+          '對你嘅意思：仔女出發之前就要查清楚，唔好當屋企嘅保單一定仲算數。逐間保險公司書面問：為咗讀書而搬走嘅仔女，仲有冇保障？隨身帶住緊急電話同保單號碼。規則同金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '有保障，唔等於識得用。Echu Liu 同其他研究員問過美國中西部一間大學嘅國際學生點睇自己嘅醫療保險，研究喺 2023 年發表。喺兩個例子入面，大部分人都計唔到自己要俾幾多，超過一半人成日覺得混亂。我哋讀咗摘要，冇讀全文。',
+          '唔止外地學生係咁。Chidimma Azubuike、Seun Ajoseh 同 Monika Ardelt 訪問過一間美國大學嘅三十個研究生，一半嚟自外地，研究喺 2025 年發表。兩組人都知得太少，而最大困難係網站寫得唔清楚。我哋讀咗摘要，冇讀全文。兩份研究都唔係講香港或者 Alberta。',
+          '可以點用：仔女出發之前，一齊坐低，用一張編出嚟嘅醫院單行一次。第一個電話打俾邊個？邊個俾錢醫院？你要俾幾多？索償表交去邊？如果睇文件都答唔到，而家就問保險公司。',
+          '要特別留意精神健康。我哋讀過嘅香港升學保單唔包精神或者神經問題，不過受驚嚇事件之後嘅部分輔導會賠。一個人喺新地方生活唔容易。所以要問學校有咩輔導服務，亦要問保險公司會賠啲乜。',
+          '小心時間上嘅窿。保障可能遲過飛機先開始，可能喺簽證或者課程完結嗰日就停，亦可能喺仔女放假返屋企嗰陣暫停。將每份保障嘅開始同完結日期寫喺同一張紙，睇下有冇邊日冇嘢保。',
+          '兼職都有影響。我哋讀過嘅升學保單唔包送貨、煮食呢類體力工作，但做侍應就唔算。仔女返工之前要問清楚，亦要問僱主自己嘅保險包啲乜。',
+          '想睇多啲：屋企嘅計劃喺旅途上賠幾多，見「去旅行嗰陣」。如果全家搬走，見「帶住保單搬屋：香港同 Alberta 之間」。仔女喺屋企嘅保障，見「仔女嘅保障」。租房入面嘅財物，見「租屋住嗰陣」。學校計劃同自己嗰份都會賠，見「兩份保單保同一張單」。如果保險公司唔賠，見「索償俾人拒絕」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'haElig',
+          en: 'Hong Kong, who gets the low hospital price: “holders of Hong Kong Identity Card issued under the Registration of Persons Ordinance”. The exception is a card that came from a permission to stay, once “such permission has expired or ceased to be valid”. A day in a general ward costs HK$300 with that right and HK$7,400 without it. Our reading is that going abroad to study does not by itself take the right away from a child who keeps a valid card. The rule is about public hospitals in Hong Kong only.',
+          zh: '香港，邊個有平價醫院收費：持有根據《人事登記條例》發出嘅香港身份證嘅人（“holders of Hong Kong Identity Card issued under the Registration of Persons Ordinance”）。例外係，因為獲准逗留而攞到嘅身份證，而嗰個批准已經過期或者失效（“such permission has expired or ceased to be valid”）。普通病房一日，有資格收 HK$300，冇資格收 HK$7,400。我哋嘅理解係，仔女只要保住有效身份證，去外地讀書本身唔會令佢失去資格。呢條規則只關香港公立醫院事。' },
+        { label: 'official', src: 'ccStudy',
+          en: 'Hong Kong, how far study policies differ: in 2020 the Consumer Council reviewed 12 overseas study plans from 10 insurers. For one year of worldwide cover, prices ran from HK$1,800 to US$1,109. One insurer sold medical cover only as an extra. The Council also warns that countries and colleges “may require foreign students to come with certain protections”, so ask the school first. The prices are some years old. Use them only to see how far plans differ.',
+          zh: '香港，升學保單可以差幾遠：消費者委員會喺 2020 年檢視過 10 間保險公司嘅 12 個海外升學計劃。一年全球保障，保費由 HK$1,800 至 US$1,109。有一間嘅醫療保障要另外加錢。消委會亦提醒，國家同院校可能要求外地學生有指定保障（“may require foreign students to come with certain protections”），所以要先問學校。價錢係幾年前嘅，只可以用嚟睇計劃之間差幾遠。' },
+        { label: 'official', src: 'ukIhsPay',
+          en: 'If the place is the United Kingdom, what the visa costs in health cover: a student pays £776 for each year of the visa. “A visa may last longer than your course of study”, so count the visa, not the course. An extra part of a year is charged as half a year or a full year. Nothing is due for a visa of 6 months or less if you apply from outside the UK. The application is turned down if the full amount is not paid in time.',
+          zh: '如果去英國，簽證入面嘅醫療收費：學生簽證每一年收 £776。簽證可能長過課程（“A visa may last longer than your course of study”），所以要計簽證，唔係計課程。多出嚟唔夠一年嘅部分，會收半年或者全年。如果喺英國以外申請 6 個月或以下嘅簽證，就唔使俾。如果冇準時俾足，申請會被拒絕。' },
+        { label: 'official', src: 'ukIhs',
+          en: 'United Kingdom, what that buys: use of the public health service free of charge “from the date your visa starts”. Some things still cost money, such as “prescriptions, dental treatment, eye tests”. You may have to pay for care if the visa has not been decided yet. So look at the days before the visa starts, too.',
+          zh: '英國，嗰筆錢買到啲乜：由簽證開始嗰日起（“from the date your visa starts”），可以免費用公共醫療服務。有啲嘢仍然要俾錢，例如處方藥、牙科同驗眼（“prescriptions, dental treatment, eye tests”）。如果簽證未批，睇醫生可能要俾錢。所以簽證開始之前嗰幾日都要留意。' },
+        { label: 'official', src: 'auOshc',
+          en: 'If the place is Australia: a student must hold Overseas Student Health Cover “for the entire duration of your study in Australia”, bought from one of a few registered insurers. The basic plan usually covers visits to a doctor, some hospital treatment, ambulance and a limited range of medicines. It does not cover “treatments such as dental, optical or physiotherapy”. Prices differ, so compare. We did not find a price on the official page.',
+          zh: '如果去澳洲：學生要由頭到尾都有海外學生醫療保險（“for the entire duration of your study in Australia”），向少數註冊保險公司買。基本計劃通常包睇醫生、部分住院治療、救護車同有限嘅藥物。唔包牙科、眼科或者物理治療（“treatments such as dental, optical or physiotherapy”）。價錢各有不同，要比較。官方網頁冇寫價錢。' },
+        { label: 'market', src: 'axaStudy',
+          en: 'Hong Kong, one overseas study policy (AXA’s Overseas StudySurance, sold by HSBC): for a Hong Kong resident aged 10 to 40 in full-time study abroad. Medical costs are covered up to HK$2,500,000, with at most 25 outpatient visits. Treatment that goes on in Hong Kong is covered up to HK$250,000, within 90 days of coming home. School fees already paid are covered up to HK$300,000 if, for example, the student is in hospital for more than 30 days. It leaves out “Mental or nervous disorders”, illnesses from before the policy, and manual jobs. If another policy also pays, it will “only be liable for amounts not recoverable from such other insurance”. The journey it covers ends when the student comes home, so ask about the holidays. An example, never a recommendation.',
+          zh: '香港，一份海外升學保單（AXA 嘅 Overseas StudySurance，經滙豐銷售）：俾 10 至 40 歲、喺外地全日制讀書嘅香港居民。醫療費最多賠 HK$2,500,000，門診最多 25 次。返香港之後 90 日內嘅跟進治療，最多賠 HK$250,000。已經俾咗嘅學費最多賠 HK$300,000，例如學生住院超過 30 日。佢唔包精神或者神經問題（“Mental or nervous disorders”）、保單之前已經有嘅病，同埋體力工作。如果另一份保單都會賠，佢只賠嗰邊攞唔返嘅部分（“only be liable for amounts not recoverable from such other insurance”）。佢保嘅旅程喺學生返到屋企就完結，所以要問放假嗰陣點計。只作例子，唔係推介。' },
+        { label: 'market', src: 'axaTrip',
+          en: 'Hong Kong, why a travel policy may not fit (AXA’s TravelSurance, sold by HSBC): it defines a trip as “A holiday or journey for leisure or business purposes” that starts and ends in Hong Kong. A single trip can last at most 366 days, and each trip on the yearly plan at most 100 days. Study is not named in that definition. Our reading is that you should not rely on it for a course. Ask the insurer in writing. An example, never a recommendation.',
+          zh: '香港，點解旅遊保單未必啱（AXA 嘅 TravelSurance，經滙豐銷售）：佢將旅程定義為度假、消閒或者公幹嘅行程（“A holiday or journey for leisure or business purposes”），由香港出發，最後返到香港。單次旅程最多 366 日，全年計劃每次最多 100 日。定義入面冇提讀書。我哋嘅理解係，唔好靠佢嚟保一個課程。要書面問保險公司。只作例子，唔係推介。' },
+        { label: 'market', src: 'axaHome',
+          en: 'Hong Kong, whether a home policy still counts your child (AXA’s ResidenceSurance, sold by HSBC): the family members it covers are your partner, children, parents and other relatives “permanently living with You in the Home”. The wording does not say what happens when a child lives in a school residence for most of the year. So ask in writing, for belongings and for harm your child causes to others. An example, never a recommendation.',
+          zh: '香港，家居保單仲計唔計你個仔女（AXA 嘅 ResidenceSurance，經滙豐銷售）：佢保嘅家人，係長期同你一齊住喺屋企（“permanently living with You in the Home”）嘅伴侶、仔女、父母同其他親屬。條文冇講明，仔女一年大部分時間住宿舍會點計。所以要書面問清楚，財物同仔女整親人或者整壞嘢嘅責任都要問。只作例子，唔係推介。' },
+        { label: 'official', src: 'edbStudyIns',
+          en: 'Hong Kong, for a student who comes here: the Education Bureau’s site says “health insurance is not mandatory for students”, but some schools may ask for accident, hospital, medical and evacuation cover before the course starts. Group plans at schools are usually basic. It strongly advises students to make their own arrangements “throughout the entire period of your studies in Hong Kong”.',
+          zh: '香港，嚟讀書嘅學生：教育局網站話，學生唔一定要有醫療保險（“health insurance is not mandatory for students”），但部分院校可能要求開學之前有意外、住院、醫療同撤離保障。院校嘅團體計劃通常好基本。佢強烈建議學生成段留港讀書時間都自己安排保險（“throughout the entire period of your studies in Hong Kong”）。' },
+        { label: 'official', src: 'hkuHealth',
+          en: 'Hong Kong, how one university puts it (HKU): “Non-local students without an HKID card are required to pay full fees” in public hospitals. A student who will spend more than 180 days in Hong Kong may be able to apply for a card, but it takes time. So the university strongly advises students to get their own medical insurance “to cover their first month of stay”, and those on a shorter visit to be insured for all of it.',
+          zh: '香港，一間大學點講（港大）：冇香港身份證嘅非本地學生，喺公立醫院要俾全費（“Non-local students without an HKID card are required to pay full fees”）。會留港超過 180 日嘅學生，可能可以申請身份證，但需要時間。所以大學強烈建議學生自己買醫療保險，保住第一個月（“to cover their first month of stay”）；短期嚟嘅，就要保足成段時間。' },
+        { label: 'illustrative',
+          en: 'Teaching example with made-up bills. United Kingdom: a visa of exactly 3 years costs a student 3 times £776, which is £2,328, before the course starts. A study policy: a student sees a doctor 32 times in a year at HK$700 a visit, HK$22,400 in all. The policy above stops at 25 visits, so it looks at HK$17,500 and HK$4,900 is left. Hong Kong: a student falls ill before getting an identity card and is charged for 3 days in a general ward. That is HK$22,200, against HK$900 with a card. Alberta: a student in the United States spends 4 nights in hospital, and the bill is C$48,000. The provincial plan pays C$100 a day, so C$400, and C$47,600 is left.',
+          zh: '教學示範，帳單係編出嚟。英國：啱啱好 3 年嘅簽證，學生要俾 3 次 £776，即係 £2,328，開學之前就要俾。升學保單：學生一年睇 32 次醫生，每次 HK$700，總共 HK$22,400。上面嗰份保單去到 25 次就停，所以只會計 HK$17,500，剩返 HK$4,900。香港：學生未攞到身份證就病咗，普通病房收 3 日錢，即係 HK$22,200；有身份證就係 HK$900。Alberta：學生喺美國住院 4 晚，帳單係 C$48,000。省嘅計劃每日賠 C$100，即係 C$400，剩返 C$47,600。' },
+        { label: 'official', src: 'ahcipStudents',
+          en: 'Alberta, a student who leaves: if you study full-time at an accredited school outside Alberta and mean to return, “you should maintain your AHCIP coverage during your absence”. “Confirmation of enrolment is required annually”, by November 30. If it comes late, cover can be put back once you are found eligible. A single dependent child can stay on the parents’ account until 21, or until 25 in full-time study.',
+          zh: 'Alberta，離開嘅學生：如果你喺 Alberta 以外嘅認可學校全日制讀書，而又打算返嚟，就應該保留省嘅醫療計劃（“you should maintain your AHCIP coverage during your absence”）。每年都要交在學證明（“Confirmation of enrolment is required annually”），限期係 11 月 30 日。如果遲交，查明仍然合資格之後可以恢復。單身受養子女可以留喺父母戶口到 21 歲，全日制讀書就到 25 歲。' },
+        { label: 'official', src: 'abAway',
+          en: 'Alberta, how long that lasts: most people keep the plan for less than 6 months in a row outside Canada. A student can ask for longer: “the time you are a full-time student at an accredited educational institution”. The page says you “might” be eligible and asks you to contact the plan, so do it before leaving. What the plan pays abroad is in “When you travel”. We found no page that gives students more.',
+          zh: 'Alberta，可以保留幾耐：大部分人喺加拿大以外連續少過 6 個月，先可以保留計劃。學生可以申請長啲：全日制讀書嘅整段時間（“the time you are a full-time student at an accredited educational institution”）。網頁只係話「可能」合資格，並且叫你聯絡計劃，所以出發之前就要做。計劃喺外地賠幾多，見「去旅行嗰陣」。我哋搵唔到有網頁話學生會多啲。' },
+        { label: 'official', src: 'ahcipStudents',
+          en: 'Alberta, a student who arrives from abroad: you may be eligible for the provincial plan with a 12-month study permit for an Alberta school if you will live in the province for 12 months or more. With a permit of more than 6 but less than 12 months, you also need a letter from the school and must confirm that you mean to stay for at least 12 months. If you move to a school in another province, the cover has to be cancelled.',
+          zh: 'Alberta，由外地嚟嘅學生：如果有 Alberta 院校嘅 12 個月學習許可，而且會喺省內住 12 個月或以上，可能合資格加入省嘅計劃。如果許可多過 6 個月但少過 12 個月，仲要有學校信，並且確認打算住最少 12 個月。如果轉去其他省份嘅學校，就要取消保障。' },
+        { label: 'official', src: 'abStudyCare',
+          en: 'Alberta, everyone needs something: the province’s site for students says “all students require health coverage”. Apply for the provincial plan within 3 months of arriving, and cover can go back to the first day. Those who cannot join “must purchase a private plan through an insurance company or agent”. If you land with nothing, insurers can still sell to you if you apply within 5 days of arriving in Canada.',
+          zh: 'Alberta，每個人都要有保障：省政府嘅學生網站話，所有學生都需要醫療保障（“all students require health coverage”）。到埗後 3 個月內申請省嘅計劃，保障可以由第一日計起。加入唔到嘅人，一定要向保險公司或者代理買私人計劃（“must purchase a private plan through an insurance company or agent”）。如果落機嗰陣乜都冇，喺到達加拿大 5 日內申請，保險公司仍然可以賣俾你。' },
+        { label: 'official', src: 'ucPlan',
+          en: 'Alberta, what one university adds to the bill (University of Calgary): a full-time undergraduate is “automatically enrolled in a health and dental plan” run through the Students’ Union, on top of the provincial plan. You may opt out before the deadline, usually about a month after courses start, if a parent’s, an employer’s or a private plan “provides comparable coverage to the SU plan”. New arrivals must apply for the provincial plan within 90 days, and “this coverage ends when your study permit expires”.',
+          zh: 'Alberta，一間大學喺學費單加咗啲乜（卡加利大學）：全日制本科生會自動加入學生會嘅醫療同牙科計劃（“automatically enrolled in a health and dental plan”），喺省嘅計劃以外。如果父母、僱主或者私人計劃有差唔多嘅保障（“provides comparable coverage to the SU plan”），可以喺限期前退出，通常係開學後大約一個月。新到埗嘅人要喺 90 日內申請省嘅計劃，而學習許可一到期，保障就完結（“this coverage ends when your study permit expires”）。' },
+        { label: 'official', src: 'ucVisit',
+          en: 'Alberta, an exchange or visiting student at the same university: they “must arrange adequate medical insurance” themselves. Because they stay for less than a year, the provincial plan is not open to them. Without insurance they are “responsible for paying all costs for medical treatment themselves”. The university suggests buying a plan in the home country. Other schools do it differently, so ask yours.',
+          zh: 'Alberta，同一間大學嘅交換生或者訪問生：要自己安排足夠嘅醫療保險（“must arrange adequate medical insurance”）。因為留唔夠一年，佢哋入唔到省嘅計劃。冇保險嘅話，所有醫療費都要自己俾（“responsible for paying all costs for medical treatment themselves”）。大學建議喺自己國家買定計劃。其他院校嘅做法唔同，所以要問自己嗰間。' },
+        { label: 'market', src: 'tdHome',
+          en: 'Canada, a home policy that does name students (TD Insurance): it covers “A student who is dependent on the Insured or his or her spouse”, as long as the insured home is the family’s main residence. A student is someone enrolled in and attending a school, college or university “on a full-time basis”. It covers the student’s ordinary belongings at the place where they live, and harm the student causes to others by accident. A child who drops to part-time study may fall outside it. An example, never a recommendation. The wording is for Canada, so ask what an Alberta policy says.',
+          zh: '加拿大，一份有寫明學生嘅家居保單（TD Insurance）：佢保受保人或者配偶供養嘅學生（“A student who is dependent on the Insured or his or her spouse”），前提係受保嘅屋係家庭嘅主要居所。學生係指全日制（“on a full-time basis”）就讀並且有上學嘅人。佢保學生住處入面嘅日常財物，亦保學生無心整親人或者整壞嘢嘅責任。如果仔女轉做兼讀，可能就唔計。只作例子，唔係推介。條文係為全加拿大而寫，所以要問 Alberta 嘅保單點寫。' },
+        { label: 'market', src: 'tdTrip',
+          en: 'Canada, why a yearly travel plan does not fit a school year (TD Insurance, Multi-Trip Medical Plan): up to age 79 you choose a longest trip of 4, 9, 16 or 30 days. A term is longer than any of them. You must also “be covered by the government health insurance plan” of your province for the whole trip. So a student who lets the provincial plan lapse could lose this cover too. An example, never a recommendation.',
+          zh: '加拿大，點解全年旅遊計劃唔啱一個學年（TD Insurance，Multi-Trip Medical Plan）：79 歲或以下，你揀每次最長 4、9、16 或者 30 日。一個學期長過任何一個選擇。成個旅程仲要有自己省份嘅公共醫療計劃（“be covered by the government health insurance plan”）。所以學生如果俾省嘅計劃失效，可能連呢份保障都冇埋。只作例子，唔係推介。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many students abroad have no medical cover beyond what their school requires, how often a study claim is refused, and whether every university here makes students from outside buy insurance. We found no official count, and we read one university’s page, not all of them. Ask the school. Searched 2026-12-26.',
+          zh: '香港：有幾多喺外地讀書嘅學生，除咗學校要求之外冇其他醫療保障；升學保單嘅索償有幾常被拒；同埋係咪每間本地大學都要外來學生買保險。搵唔到官方統計，而我哋只讀咗一間大學嘅網頁，唔係全部。要問學校。2026-12-26 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: how many students lose the provincial plan because the yearly proof was not sent, and what the student plan above costs this year. We found no official count, and the page we read gives no price. The University of Alberta’s site refuses automated reading, so its rules are not quoted here. Ask the school. Searched 2026-12-26.',
+          zh: 'Alberta：有幾多學生因為冇交每年嘅證明而失去省嘅計劃，同埋上面嘅學生計劃今年收幾多錢。搵唔到官方統計，而我哋讀嘅網頁冇寫價錢。University of Alberta 嘅網站拒絕自動讀取，所以冇引用佢嘅規則。要問學校。2026-12-26 查過。' }
+      ]
     }
   ];
 
@@ -6424,8 +6577,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The fifty-two dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '五十二篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The fifty-three dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '五十三篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
