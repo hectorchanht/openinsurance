@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/",
+    "/404",
+    "/GRILLING.md",
+    "/apple-touch-icon.png",
+    "/calc.js",
+    "/dawn-chrome.json",
+    "/dissections.js",
+    "/favicon-32.png",
+    "/favicon.ico",
+    "/favicon.svg",
+    "/icon-192.png",
+    "/icon-512.png",
+    "/icon-maskable-512.png",
+    "/og.png",
+    "/site.webmanifest",
+    "/space.js"
+  ]
+}
