@@ -44,8 +44,8 @@
                'elegislation.gov.hk', 'fstb.gov.hk', 'policyaddress.gov.hk', 'osfi-bsif.gc.ca',
                'assuris.ca', 'justice.gc.ca', 'hkma.gov.hk', 'info.gov.hk', 'labour.gov.hk', 'swd.gov.hk', 'mpfa.org.hk', 'hcv.gov.hk', 'fhs.gov.hk', 'dh.gov.hk', 'wcb.ab.ca', 'cmhc-schl.gc.ca', 'ifec.org.hk', 'chp.gov.hk', 'legco.gov.hk', 'hkfi.org.hk', 'judiciary.hk', 'albertacourts.ca', 'abcouncil.ab.ca', 'pcpd.org.hk', 'priv.gc.ca', 'consumer.org.hk', 'cso.gov.hk', 'albertahealthservices.ca', 'eoc.org.hk', 'hkreform.gov.hk', 'adultguardianship.org.hk', 'td.gov.hk', 'mibhk.com.hk', 'immd.gov.hk', 'travel.gc.ca', 'landsd.gov.hk', 'had.gov.hk', 'buildingmgt.gov.hk', 'gov.hk', 'lad.gov.hk', 'studyinhongkong.edu.hk', 'hku.hk', 'gov.uk', 'studyaustralia.gov.au', 'ucalgary.ca'],
     market:   ['bowtie.com.hk', 'policygenius.com', 'policyme.com', 'hangseng.com', 'soa.org', 'chubb.com', 'chbank.com', 'empire.ca', 'aia.com.hk', 'equitable.ca', 'canadalife.com', 'sunlife.com.hk', 'hklife.com.hk',
-               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk', 'tdinsurance.com', 'qbe.com', 'aig.com.hk', 'intactinsurance.com', 'ibc.ca'],
-    reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk']
+               'hsbc.com.hk', 'asia.ccb.com', 'td.com', 'equitablebank.ca', 'cigna.com.hk', 'clhia.ca', 'msig.com.hk', 'policyadvisor.com', 'yflife.com', 'mib.com', 'fwd.com.hk', 'cigna.com', '10life.com', 'prudential.com.hk', 'tdinsurance.com', 'qbe.com', 'aig.com.hk', 'intactinsurance.com', 'ibc.ca', 'bluecross.com.hk', 'gms.ca'],
+    reported: ['alea.care', 'dlapiper.com', 'hsbc.com.hk', 'milliman.com', 'globalprivatebanker.net', 'insurance-portal.ca', 'clic.org.hk', 'albertadoctors.org']
   };
 
   var S = {
@@ -566,6 +566,18 @@
     abStudyCare: { url: 'https://study.alberta.ca/plan-your-stay/health-care/', kind: 'official', title: 'Government of Alberta, Study in Alberta — Health care for international students (page, read 2026-12-26)' },
     ucPlan: { url: 'https://www.ucalgary.ca/student-services/iss/settling-calgary/health-and-medical/health-and-dental-plan', kind: 'official', title: 'University of Calgary, International Student Services — Health and dental plan (page, read 2026-12-26)' },
     ucVisit: { url: 'https://www.ucalgary.ca/student-services/iss/settling-calgary/health-and-medical/medical-insurance', kind: 'official', title: 'University of Calgary, International Student Services — Medical insurance (page, read 2026-12-26)' },
+    // step 50: when relatives come to visit
+    immdVisit: { url: 'https://www.immd.gov.hk/pdforms/ID(E)1004.pdf', kind: 'official', title: 'Immigration Department (Hong Kong) — Guidebook for Entry for Visit/Transit in Hong Kong, ID(E) 1004 (Dec 2025; PDF, read 2026-12-26)' },
+    immdDep: { url: 'https://www.immd.gov.hk/eng/services/visas/residence_as_dependant.html', kind: 'official', title: 'Immigration Department (Hong Kong) — Residence as dependants (page, read 2026-12-26)' },
+    bcVisit: { url: 'https://ap.bluecross.com.hk/shared/tncs/Inbound_Travel_Permier_Plan_TnC.pdf', kind: 'market', title: 'Blue Cross (Asia-Pacific) — Inbound Travel Insurance (Premier Plan), terms and conditions (Jan 2024; PDF, read 2026-12-26)' },
+    bcVisitLeaf: { url: 'https://ap.bluecross.com.hk/shared/leaflets/Inbound_Travel_Premier_Plan_Leaflet.pdf', kind: 'market', title: 'Blue Cross (Asia-Pacific) — Inbound Travel Insurance (Premier Plan), leaflet (Feb 2024; PDF, read 2026-12-26)' },
+    abEms: { url: 'https://www.alberta.ca/ambulance-and-emergency-health-services', kind: 'official', title: 'Government of Alberta — Ambulance and emergency health services (page, read 2026-12-26)' },
+    amaVisit: { url: 'https://www.albertadoctors.org/news/publications/billing-tips/billing-for-out-of-country-patients/', kind: 'reported', title: 'Alberta Medical Association — Billing for out-of-country patients, quoting its members-only guidelines (page, read 2026-12-26)' },
+    irccSuper: { url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/parent-grandparent-super-visa/get-documents.html', kind: 'official', title: 'Immigration, Refugees and Citizenship Canada — Super visa: forms and documents (page, read 2026-12-26)' },
+    irccSuperIns: { url: 'https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/change-health-insurance-requirement-makes-super-visa-more-accessible.html', kind: 'official', title: 'Immigration, Refugees and Citizenship Canada — Change to health insurance requirement makes the super visa more accessible (28 Jan 2025; page, read 2026-12-26)' },
+    irccSuperStay: { url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/parent-grandparent-super-visa/length-stay-canada.html', kind: 'official', title: 'Immigration, Refugees and Citizenship Canada — Super visa: how long you can stay in Canada (page, read 2026-12-26)' },
+    irccVisitor: { url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eligibility.html', kind: 'official', title: 'Immigration, Refugees and Citizenship Canada — Visitor visa: who can apply (page, read 2026-12-26)' },
+    gmsVisit: { url: 'https://gms.ca/sites/default/files/2024-08/GMS_Immigrants_Visitors_Policy_Wording.pdf', kind: 'market', title: 'Group Medical Services (Canada) — Immigrants & Visitors to Canada, policy wording (effective 25 Oct 2024; PDF, read 2026-12-26)' },
     abActKeep: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — ss. 643(2)(f), 651(3)–(4), 658(2)–(4): options a policy must set out, cover during the period of grace, reinstatement' },
     abActLoan: { url: 'https://kings-printer.alberta.ca/documents/Acts/I03.pdf', kind: 'official', title: 'Alberta Insurance Act, RSA 2000 c I-3 (King’s Printer, current as of 14 May 2026) — s. 643(2)(f): what a life policy must set out, including any loan option; s. 658(3)–(4): reinstatement repays premiums and other indebtedness with interest' },
     osfi10q:  { url: 'https://open.canada.ca/data/en/dataset/1358284b-26e7-4c69-abd8-398d3da2c270', kind: 'official', title: 'Office of the Superintendent of Financial Institutions (Canada), Open Government — Life insurance companies, return 10Q (Life Quarterly, inactive since fiscal 2023), Total Canadian Life Companies: policy / certificate loans and total assets; and the data dictionary of the returns that replaced it (LF1–LF3)' }
@@ -1650,7 +1662,29 @@
     abStudyVisit: { src: 'ucVisit', read: '2026-12-26', quotes: { must: 'must arrange adequate medical insurance', pay: 'responsible for paying all costs for medical treatment themselves' } },
     caStudyTd: { src: 'tdHome', read: '2026-12-26', md5: '7e5b69c4a830dcae2a376e4b3495aceb', quotes: { who: 'A student who is dependent on the Insured or his or her spouse', full: 'on a full-time basis' } },
     // days: the longest trip each option covers, up to age 79
-    caStudyTrip: { src: 'tdTrip', read: '2026-12-26', md5: '379fc57990257947736c7891f77dbaae', days: [4, 9, 16, 30], quotes: { plan: 'be covered by the government health insurance plan' } }
+    caStudyTrip: { src: 'tdTrip', read: '2026-12-26', md5: '379fc57990257947736c7891f77dbaae', days: [4, 9, 16, 30], quotes: { plan: 'be covered by the government health insurance plan' } },
+    // ---- step 50: when relatives come to visit (read 2026-12-26) ----
+    // HK$ for someone who is not an Eligible Person: a day in a general ward, one A&E visit, a day in intensive care
+    hkVisitHa: { src: 'haElig', read: '2026-12-26', day: 7400, ae: 2100, icu: 35600, quotes: { who: 'Persons who are not Eligible Persons are classified as Non-eligible Persons' } },
+    hkVisitVisa: { src: 'immdVisit', read: '2026-12-26', md5: '8a297a5c8dfed970b776c4081cc2ce0f', quotes: { funds: 'adequate funds to cover the duration of his/her stay', kin: 'proof of relationship with the local sponsor' } },
+    hkVisitStay: { src: 'immdDep', read: '2026-12-26', age: 60, quotes: { who: 'his/her parents aged 60 or above', keep: 'at a standard well above the subsistence level' } },
+    // HK$: what the visitor pays of each claim; the most a day for room and board, and for a hospital day without a breakdown of the bill
+    hkVisitPlan: { src: 'bcVisit', read: '2026-12-26', md5: '056386b7c9bc93264b2ee63bb2ff758b', oldest: 75, days: 90, first: 150, room: 5000, dayNoList: 20000, home: 200000, deposit: 40000, quotes: { before: 'was aware or should reasonably have been aware', trip: 'for the purpose of receiving medical or surgical treatment' } },
+    hkVisitLeaf: { src: 'bcVisitLeaf', read: '2026-12-26', md5: '41b972e70934365289725bdade278e81', medical: 200000, buyHours: 72, quotes: { not: 'The plan is not available to residents of Hong Kong' } },
+    hkVisitHome: { src: 'axaHome', read: '2026-12-26', md5: 'bb452f948d4290860ed9bcfe8206ec19', liability: [10000000, 20000000], quotes: { who: 'accidental injury to any person other than a Family Member or Domestic Helper' } },
+    hkVisitQbe: { src: 'qbeHome', read: '2026-12-26', md5: 'd304f0b4933065d5f686a08d0df56a3d', quotes: { other: 'if such property is otherwise insured' } },
+    abVisitOut: { src: 'abElig', read: '2026-12-26', quotes: { not: 'not including a tourist, transient or visitor to Alberta' } },
+    // C$: ground ambulance with and without the ride, and what is added for someone who does not live in Alberta
+    abVisitCar: { src: 'abEms', read: '2026-12-26', ride: 385, look: 250, more: 200, quotes: { small: 'Only a small portion of the actual cost' } },
+    abVisitDoc: { src: 'amaVisit', read: '2026-12-26', times: [2, 5], quotes: { bill: 'Patients from out of country need to be billed directly', only: 'does not include hospital or facility fee' } },
+    // C$ the least cover, years the least time
+    caVisitSuper: { src: 'irccSuper', read: '2026-12-26', least: 100000, years: 1, quotes: { quote: 'quotes aren’t accepted', what: 'cover health care, hospitalization and repatriation' } },
+    caVisitFirm: { src: 'irccSuperIns', read: '2026-12-26', quotes: { plan: 'they are not eligible for provincial or territorial health care plans', all: 'for the duration of their stay in Canada' } },
+    caVisitStay: { src: 'irccSuperStay', read: '2026-12-26', years: 5, more: 2, quotes: { from: 'If you applied on or after June 22, 2023' } },
+    caVisitPlain: { src: 'irccVisitor', read: '2026-12-26', quotes: { money: 'have enough money for your stay' } },
+    // stable: days without change before the start; wait: days before illness is covered, if bought within / after the first `early` days in Canada
+    caVisitGms: { src: 'gmsVisit', read: '2026-12-26', md5: '72cc247829f327d6e5abfb9901c5227f', from: 80, stable: 180, early: 30, wait: [2, 7], callHours: 24, latePct: 70, lateMost: 50000, quotes: { care: 'expenses resulting from the regular care of a chronic condition', doctor: 'regardless of the opinion of your physician' } },
+    caVisitTd: { src: 'tdHome', read: '2026-12-26', md5: '7e5b69c4a830dcae2a376e4b3495aceb', months: 12, quotes: { live: 'any person living with you in your household', kind: 'even if you are not legally liable' } }
   };
   // Step 14: an insurer's fulfilment-ratio file (AIA's JSON layout) counted the same way every time — each printed ratio once,
   // every product and currency, unweighted; `upTo` keeps policies issued in that year or earlier ("Before 2015" counts as early).
@@ -6486,6 +6520,116 @@
           en: 'Alberta: how many students lose the provincial plan because the yearly proof was not sent, and what the student plan above costs this year. We found no official count, and the page we read gives no price. The University of Alberta’s site refuses automated reading, so its rules are not quoted here. Ask the school. Searched 2026-12-26.',
           zh: 'Alberta：有幾多學生因為冇交每年嘅證明而失去省嘅計劃，同埋上面嘅學生計劃今年收幾多錢。搵唔到官方統計，而我哋讀嘅網頁冇寫價錢。University of Alberta 嘅網站拒絕自動讀取，所以冇引用佢嘅規則。要問學校。2026-12-26 查過。' }
       ]
+    },
+
+    {
+      id: 'when-relatives-come-to-visit', jur: ['hk', 'ab'], checked: '2026-12-26',
+      sources: [src('haElig'), src('immdVisit'), src('immdDep'), src('bcVisit'), src('bcVisitLeaf'), src('axaHome'), src('qbeHome'), src('irccSuper'), src('irccSuperIns'), src('irccSuperStay'), src('irccVisitor'), src('abElig'), src('abEms'), src('amaVisit'), src('gmsVisit'), src('tdHome')],
+      en: {
+        title: 'When relatives come to visit',
+        q: 'My parents are coming to stay with us. If one of them falls ill, who pays? Do they need insurance for the visa, and what will a visitor policy leave out?',
+        gist: 'A visitor normally pays the full price of care, and the bill often lands on the family they stay with. Some visas require cover, and others say nothing about it. A visitor policy may leave out an illness they already had. Check before they book, and tell the insurer the whole health history. Rules and amounts change. Education, never advice.',
+        body: [
+          'Start with one question: if your visitor lands in hospital tomorrow, who pays? The public cover you have as a resident does not stretch to a guest, even when the guest is your mother. So the choice is between a policy, savings, or a bill the family shares. Settle it before the flight is booked.',
+          'Hong Kong, the hospital: a visitor without a valid Hong Kong identity card can use a public hospital, but at the full visitor price. A day in a normal ward costs many times what a resident pays, and intensive care costs several times more again.',
+          'Hong Kong, the visa: the Immigration Department’s guidebook for visitors asks for proof of money and of the family link. Its checklist does not mention insurance. That does not mean cover is not needed. It means nobody will remind you.',
+          'Alberta, the hospital and the doctor: the provincial plan leaves out visitors. A doctor may charge a visitor several times the usual fee, and an ambulance costs a visitor more. We found no published price for a hospital day. Ask the hospital’s billing office.',
+          'Canada, the visa: a parent or grandparent who applies for a super visa must show medical insurance that is already paid for, at least in part. An ordinary visitor visa has no such rule on the page we read. In both cases the visitor is outside the provincial plan.',
+          'What visitor policies often leave out: illnesses from before the trip, routine care for a long-term illness, and trips made to get treatment. Many have an oldest age. Some start late if you buy after landing. Your home policy is a different thing: it may pay if you are to blame for a guest’s injury, but it does not pay because a guest falls ill.',
+          'What this means for you: check before they book, and tell the insurer the whole health history, even the parts that seem small. Ask in writing which illnesses are left out. Keep the policy and the emergency number where everyone in the home can find them. If someone is seriously ill, get help first and sort out the money after. Rules and amounts change, so check the official page. Education, never advice.'
+        ],
+        deeper: [
+          'What families say. Ivy Li, Sepali Guruge and Charlotte Lee interviewed Chinese immigrants in Toronto and their parents about the super visa, in a study published in 2023. All agreed that private medical insurance was needed, but felt that the required amount was too high and one year too long. Even with a policy, they still worried about a bill they could not pay. We read the abstract and the parts on insurance, not the whole paper.',
+          'What hospitals see. Soichiro Saeki and colleagues looked at visitors from abroad who were admitted to one hospital in Tokyo, in a study published in 2025. Those with help from outside the family, mostly travel insurance, were less likely to leave a bill unpaid. Only nine bills were unpaid, so the result is a hint, not proof. We read the abstract and the main results, not the whole paper. Neither study is about Hong Kong or Alberta.',
+          'The word to look for is “stable”. A policy may cover an old illness only if nothing about it has changed for some months: no new medicine, no new dose, no new tests, no worse symptoms. A doctor who adjusts a pill just before the trip can undo that. Ask the insurer what counts, and ask again if anything changes before the flight.',
+          'Do the form together. Parents may play down an illness because they do not want to worry you, or because they have lived with it for years. An insurer can check the records when a claim comes in. Sit with them, list every illness, medicine and hospital visit, and keep a copy of what you sent.',
+          'A long visit can blur who is a guest. A home policy may treat a relative who lives with you as part of the household, and leave out harm to people in the household. So for a stay of months, ask your home insurer in writing whether your parent counts as a guest or as family.',
+          'Watch the dates. Cover may have a longest stay, and it can end on the day the visitor leaves, even for a short trip in the middle. If the visit is made longer, make the cover longer first. A new policy may treat an illness from the first months as an old one.',
+          'Where to read on: for your own trips, see “When you travel”. If your parents move here for good, see “Moving with a policy”. For cover as they age, see “When parents grow old”. For illness and new policies, see “When you already have an illness”. If their policy from home may also pay, see “When two policies cover the same bill”. If an insurer says no, see “When a claim is refused”.'
+        ]
+      },
+      zh: {
+        title: '親戚嚟探你嗰陣',
+        q: '爸爸媽媽嚟我哋度住一排。如果其中一個病咗，邊個俾錢？簽證要唔要買保險？訪客保單又唔包啲乜？',
+        gist: '訪客睇病通常要俾全費，而張單好多時落喺接待佢嘅家人度。有啲簽證規定要有保險，有啲就提都冇提。訪客保單可能唔包本身已經有嘅病。佢哋訂機票之前就要查清楚，並且將成個病歷話俾保險公司知。規則同金額會變。教育，唔係建議。',
+        body: [
+          '先問一條問題：如果訪客聽日入醫院，邊個俾錢？你作為居民有嘅公共保障，唔會伸延到客人身上，就算客人係你媽媽都一樣。所以只有三條路：保單、積蓄，或者全家夾錢俾。訂機票之前就要傾好。',
+          '香港，醫院：冇有效香港身份證嘅訪客可以用公立醫院，但要俾訪客全費。普通病房一日，貴過居民好多倍，深切治療再貴幾倍。',
+          '香港，簽證：入境事務處嘅訪客指南要求證明有足夠錢，同埋證明親屬關係。清單冇提保險。咁唔代表唔需要保障，只係代表冇人會提你。',
+          'Alberta，醫院同醫生：省嘅計劃唔包訪客。醫生可以向訪客收平時幾倍嘅價錢，救護車亦會收貴啲。住院一日幾錢，我哋搵唔到公開價目。要問醫院嘅收費部門。',
+          '加拿大，簽證：父母或者祖父母申請超級簽證，要證明醫療保險已經俾咗錢，最少俾咗一部分。普通訪客簽證，我哋讀嘅網頁冇呢條規定。兩種情況下，訪客都唔入省嘅計劃。',
+          '訪客保單成日唔包啲乜：出發之前已經有嘅病、長期病嘅日常護理，同埋專登嚟求醫嘅行程。好多有年齡上限。有啲落機之後先買，就要等幾日先生效。你嘅家居保單係另一回事：客人受傷而責任喺你，佢可能會賠；但客人自己病，佢唔會賠。',
+          '對你嘅意思：佢哋訂機票之前就要查清楚，並且將成個病歷話俾保險公司知，睇落好細嘅事都要講。書面問清楚邊啲病唔包。保單同緊急電話要放喺全家都搵到嘅地方。如果有人病得好重，先求救，錢之後先算。規則同金額會變，要睇官方網頁。教育，唔係建議。'
+        ],
+        deeper: [
+          '家庭點講。Ivy Li、Sepali Guruge 同 Charlotte Lee 訪問過多倫多嘅華人移民同佢哋父母對超級簽證嘅經驗，研究喺 2023 年發表。大家都同意需要私人醫療保險，但覺得規定嘅金額太高，一年期又太長。就算有保單，佢哋仍然擔心會有俾唔起嘅單。我哋讀咗摘要同講保險嘅部分，冇讀全文。',
+          '醫院見到啲乜。Soichiro Saeki 同其他研究員睇過東京一間醫院入面嘅外地訪客病人，研究喺 2025 年發表。有家人以外嘅資助（主要係旅遊保險）嘅人，較少留低未俾嘅單。未俾嘅單只有九張，所以只係一個提示，唔係證明。我哋讀咗摘要同主要結果，冇讀全文。兩份研究都唔係講香港或者 Alberta。',
+          '要搵嘅字係「穩定」（stable）。保單可能只包過去幾個月完全冇變過嘅舊病：冇新藥、冇改份量、冇新檢查、病徵冇差咗。出發之前醫生調一調藥，就可能唔算穩定。要問保險公司點樣先算，出發之前有任何改變都要再問。',
+          '一齊填表。父母可能唔想你擔心，或者個病已經跟咗佢好多年，所以會輕輕帶過。有索償嗰陣，保險公司可以翻查病歷。坐低同佢哋一齊寫低每個病、每隻藥同每次入院，並且留返一份副本。',
+          '住得耐，就未必仲算客人。家居保單可能將同你一齊住嘅親戚當成住戶一員，而住戶之間嘅受傷可能唔包。所以如果住幾個月，要書面問家居保險公司：我爸爸媽媽算客人定係家人？',
+          '小心日期。保障可能有最長日數，亦可能喺訪客離境嗰日就完結，中途短暫離開都一樣。如果要住耐啲，先延長保障。新保單可能會將頭幾個月出現嘅病當成舊病。',
+          '想睇多啲：你自己出門，見「去旅行嗰陣」。如果父母搬過嚟長住，見「帶住保單搬屋：香港同 Alberta 之間」。佢哋年紀大咗嘅保障，見「父母年紀大」。有病再買保險，見「本身已經有病」。如果佢哋屋企嗰邊嘅保單都可能賠，見「兩份保單保同一張單」。如果保險公司唔賠，見「索償俾人拒絕」。'
+        ]
+      },
+      figures: [
+        { label: 'official', src: 'haElig',
+          en: 'Hong Kong, what a visitor pays in a public hospital: HK$2,100 for one visit to accident and emergency, HK$7,400 a day in a general ward and HK$35,600 a day in intensive care. The low price needs a valid Hong Kong identity card, with a few other groups. “Persons who are not Eligible Persons are classified as Non-eligible Persons”, so being the parent of a resident does not by itself bring the low price.',
+          zh: '香港，訪客喺公立醫院要俾幾多：急症一次 HK$2,100，普通病房一日 HK$7,400，深切治療一日 HK$35,600。平價要有有效嘅香港身份證，另外只有少數組別。唔屬於符合資格人士嘅，就係非符合資格人士（“Persons who are not Eligible Persons are classified as Non-eligible Persons”）。所以就算係居民嘅父母，本身都唔會因此有平價。' },
+        { label: 'official', src: 'immdVisit',
+          en: 'Hong Kong, whether the visa asks for cover: the visitor must have “adequate funds to cover the duration of his/her stay”, and a family visit needs “proof of relationship with the local sponsor”. The checklist in the guidebook (December 2025) does not list insurance, though the department can ask for more papers. Many visitors need no visa at all. The guidebook is not for residents of the Mainland, and has its own limits for Taiwan.',
+          zh: '香港，簽證有冇要求保險：訪客要有足夠錢應付逗留期間嘅開支（“adequate funds to cover the duration of his/her stay”），而探親要證明同本地保證人嘅關係（“proof of relationship with the local sponsor”）。指南（2025 年 12 月）嘅清單冇列出保險，不過入境處可以要求更多文件。好多訪客根本唔使簽證。呢份指南唔適用於內地居民，對台灣亦有自己嘅限制。' },
+        { label: 'official', src: 'immdDep',
+          en: 'Hong Kong, when it is more than a visit: a permanent resident, or someone with no limit on their stay, can apply for “his/her parents aged 60 or above” to live here as dependants. The sponsor must be able to support them “at a standard well above the subsistence level” and give them a suitable place to live. That is a different permission from a visit. We did not find insurance among the conditions on this page.',
+          zh: '香港，唔止係探訪嗰陣：永久居民，或者逗留冇期限嘅人，可以為 60 歲或以上嘅父母（“his/her parents aged 60 or above”）申請以受養人身份嚟住。保證人要有能力令佢哋嘅生活遠高於基本水平（“at a standard well above the subsistence level”），並且提供合適住處。呢個同探訪係兩種批准。喺呢頁嘅條件入面，我哋見唔到保險。' },
+        { label: 'market', src: 'bcVisit',
+          en: 'Hong Kong, one policy made for visitors (Blue Cross, Inbound Travel Insurance, Premier Plan): for people up to 75, for at most 90 days in a row, and only for care in Hong Kong. The visitor pays the first HK$150 of each claim. Room and board is covered up to HK$5,000 a day, and a hospital day up to HK$20,000 if the bill has no detailed breakdown, so ask for one. It leaves out an illness the visitor “was aware or should reasonably have been aware” of, and any trip “for the purpose of receiving medical or surgical treatment”. It can pay up to HK$200,000 to take a patient home and up to HK$40,000 towards a hospital deposit. An example, never a recommendation.',
+          zh: '香港，一份專為訪客而設嘅保單（藍十字，Inbound Travel Insurance，Premier Plan）：最大到 75 歲，最長連續 90 日，只包喺香港嘅治療。每次索償，訪客自己俾頭 HK$150。房租同膳食每日最多 HK$5,000；如果張單冇詳細分項，住院每日最多 HK$20,000，所以要攞分項單。佢唔包訪客已經知道或者應該知道嘅病（“was aware or should reasonably have been aware”），亦唔包專登嚟求醫嘅行程（“for the purpose of receiving medical or surgical treatment”）。送病人返原居地最多賠 HK$200,000，入院按金最多 HK$40,000。只作例子，唔係推介。' },
+        { label: 'market', src: 'bcVisitLeaf',
+          en: 'Hong Kong, the same plan’s leaflet: medical costs are covered up to HK$200,000 for the whole visit. You must apply before the visitor arrives or within 72 hours after. “The plan is not available to residents of Hong Kong”. Compare that limit with the intensive care price above before you decide that it is enough. An example, never a recommendation.',
+          zh: '香港，同一個計劃嘅單張：成次探訪嘅醫療費最多賠 HK$200,000。要喺訪客到埗之前，或者到埗後 72 小時內申請。香港居民唔可以買（“The plan is not available to residents of Hong Kong”）。決定夠唔夠之前，先同上面深切治療嘅收費比一比。只作例子，唔係推介。' },
+        { label: 'market', src: 'axaHome',
+          en: 'Hong Kong, if a guest is hurt in your home (AXA’s ResidenceSurance, sold by HSBC): it covers your legal liability for “accidental injury to any person other than a Family Member or Domestic Helper”, up to HK$10,000,000 or HK$20,000,000 depending on the plan. It pays when you are legally to blame, not each time a guest falls or gets ill. Family members are left out, and the policy counts parents who live with you permanently as family. Our reading is that a parent on a short visit is a guest, but ask in writing. An example, never a recommendation.',
+          zh: '香港，客人喺你屋企受傷（AXA 嘅 ResidenceSurance，經滙豐銷售）：佢保你嘅法律責任，範圍係家人同家傭以外嘅人意外受傷（“accidental injury to any person other than a Family Member or Domestic Helper”），最多 HK$10,000,000 或者 HK$20,000,000，睇邊個計劃。要法律上責任喺你先會賠，唔係客人每次跌親或者病都賠。家人唔包，而長期同你一齊住嘅父母，保單會當家人。我哋嘅理解係，短期探訪嘅父母算客人，但要書面問清楚。只作例子，唔係推介。' },
+        { label: 'market', src: 'qbeHome',
+          en: 'Hong Kong, a guest’s belongings (QBE’s Home Plus): the policy can pay for loss of or damage to a guest’s things in your home, up to the amount on your schedule. It does not pay for money, or “if such property is otherwise insured”. This is about belongings, not health. An example, never a recommendation.',
+          zh: '香港，客人嘅財物（QBE 嘅 Home Plus）：客人放喺你屋企嘅嘢遺失或者損壞，保單可以賠，上限睇你份承保表。現金唔包，已經有其他保險嘅財物都唔包（“if such property is otherwise insured”）。呢項係講財物，唔係講健康。只作例子，唔係推介。' },
+        { label: 'illustrative',
+          en: 'Teaching example with made-up stays and bills. Hong Kong: a visiting father goes to accident and emergency, then spends 3 days in a general ward and 2 days in intensive care. That is HK$2,100 plus HK$22,200 plus HK$71,200, so HK$95,500. If he needs 6 days in intensive care, those days alone cost HK$213,600, which is HK$13,600 more than the HK$200,000 limit above. Alberta: an ambulance ride costs a visitor C$385 plus C$200, so C$585. A doctor’s service with a usual fee of C$100 may be charged at C$200 to C$500. If a hospital bill is C$90,000 and nobody calls the insurer below in time, it may pay only C$50,000, and C$40,000 is left.',
+          zh: '教學示範，住院日數同帳單係編出嚟。香港：嚟探訪嘅爸爸去急症，之後喺普通病房住 3 日，深切治療 2 日。即係 HK$2,100 加 HK$22,200 加 HK$71,200，總共 HK$95,500。如果要喺深切治療 6 日，單係嗰幾日已經 HK$213,600，多過上面 HK$200,000 上限 HK$13,600。Alberta：訪客坐一次救護車係 C$385 加 C$200，即係 C$585。平時收 C$100 嘅醫生服務，可能會收 C$200 至 C$500。如果醫院單係 C$90,000，而冇人準時通知下面嗰間保險公司，佢可能只賠 C$50,000，剩返 C$40,000。' },
+        { label: 'official', src: 'irccSuper',
+          en: 'Canada, the cover a super visa needs: a parent or grandparent must prove payment for medical insurance of at least C$100,000, valid for at least 1 year from the date of entry. It must “cover health care, hospitalization and repatriation”. It can be paid in full or in instalments with a deposit, but “quotes aren’t accepted”. It must be valid each time they enter Canada, and a border officer can ask to see it.',
+          zh: '加拿大，超級簽證要啲乜保障：父母或者祖父母要證明已經俾錢買醫療保險，保額最少 C$100,000，由入境日起最少有效 1 年。要包醫療、住院同送返原居地（“cover health care, hospitalization and repatriation”）。可以一次過俾，或者俾咗訂金再分期，但淨係報價唔得（“quotes aren’t accepted”）。每次入境都要有效，而邊境人員可以要求查看。' },
+        { label: 'official', src: 'irccSuperIns',
+          en: 'Canada, who can sell that policy: since January 2025 it can also come from an insurer outside Canada, if the federal regulator (OSFI) has authorized that insurer and the policy is issued through its business in Canada. Check the name on OSFI’s list. The notice says of these parents that “they are not eligible for provincial or territorial health care plans”, and that they should stay insured “for the duration of their stay in Canada”, not only for the first year.',
+          zh: '加拿大，邊個可以賣嗰份保單：由 2025 年 1 月起，加拿大以外嘅保險公司都可以，但要得到聯邦監管機構（OSFI）授權，而保單要經佢喺加拿大嘅業務發出。要喺 OSFI 名單查清楚個名。通告講明，呢啲父母唔合資格加入省或者地區嘅醫療計劃（“they are not eligible for provincial or territorial health care plans”），而且成段逗留期間都應該有保險（“for the duration of their stay in Canada”），唔係淨係第一年。' },
+        { label: 'official', src: 'irccSuperStay',
+          en: 'Canada, how long the stay can be: “If you applied on or after June 22, 2023”, a super visa allows up to 5 years at a time, and you can ask for up to 2 years more. The proof of insurance covers 1 year. So put the renewal date in the family calendar, and expect the insurer to ask about health again.',
+          zh: '加拿大，可以住幾耐：如果喺 2023 年 6 月 22 日或之後申請（“If you applied on or after June 22, 2023”），超級簽證每次最多住 5 年，仲可以申請延長最多 2 年。但保險證明只係 1 年。所以要將續保日期寫喺家庭日曆，亦要預咗保險公司會再問健康狀況。' },
+        { label: 'official', src: 'irccVisitor',
+          en: 'Canada, an ordinary visitor visa: the page of basic requirements asks visitors to be in good health and to “have enough money for your stay”. It does not mention insurance. Our reading is that cover is then the family’s own decision. Some nationalities need no visa.',
+          zh: '加拿大，普通訪客簽證：基本要求嗰頁要訪客身體健康，並且有足夠錢應付逗留（“have enough money for your stay”）。冇提保險。我哋嘅理解係，買唔買保障就由家庭自己決定。有啲國籍唔使簽證。' },
+        { label: 'official', src: 'abElig',
+          en: 'Alberta, who is outside the provincial plan: the people who can join are residents and some temporary residents, “not including a tourist, transient or visitor to Alberta”. Staying with a son or daughter who has a health card does not change that.',
+          zh: 'Alberta，邊個唔入省嘅計劃：可以加入嘅係居民同部分臨時居民，唔包括遊客、過境人士或者訪客（“not including a tourist, transient or visitor to Alberta”）。住喺有醫療卡嘅仔女屋企，都唔會改變呢點。' },
+        { label: 'official', src: 'abEms',
+          en: 'Alberta, the ambulance: C$385 with a ride to hospital or C$250 without one, and C$200 more for someone who does not live in Alberta. The page says that “Only a small portion of the actual cost” is charged. This is for a road ambulance. We found no price here for one by air.',
+          zh: 'Alberta，救護車：送去醫院收 C$385，唔使送收 C$250，唔係住喺 Alberta 嘅人再加 C$200。網頁話只係收實際成本嘅一小部分（“Only a small portion of the actual cost”）。呢個係陸路救護車。空中救護幾錢，呢頁搵唔到。' },
+        { label: 'reported', src: 'amaVisit',
+          en: 'Alberta, the doctor: “Patients from out of country need to be billed directly”. The doctors’ association says they may be charged 2 to 5 times the fee the province pays, and must be told of the charge before the service. That is for the doctor only; it “does not include hospital or facility fee”. The full guidelines are for members only, so we read the association’s own summary.',
+          zh: 'Alberta，醫生：外地病人要直接收費（“Patients from out of country need to be billed directly”）。醫生協會話，可以收省政府所付費用嘅 2 至 5 倍，而且服務之前要講明會收費。嗰個只係醫生費，唔包醫院或者設施收費（“does not include hospital or facility fee”）。完整指引只俾會員睇，所以我哋讀嘅係協會自己嘅撮要。' },
+        { label: 'market', src: 'gmsVisit',
+          en: 'Canada, one policy for visitors (GMS, Immigrants & Visitors to Canada, wording of October 2024): it is not open to anyone aged 80 or older, or to people with certain heart, lung and other illnesses. An illness must have been stable for 180 days before the start, “regardless of the opinion of your physician”. It leaves out “expenses resulting from the regular care of a chronic condition”. If you buy after landing, illness is covered only after 2 days, or after 7 days if you waited more than 30 days. Call within 24 hours of treatment. If not, it may pay only 70% of the usual cost or C$50,000, whichever is less. An example, never a recommendation. We did not check whether it meets the super visa rules.',
+          zh: '加拿大，一份訪客保單（GMS，Immigrants & Visitors to Canada，2024 年 10 月條文）：80 歲或以上唔可以買，有某啲心臟、肺部同其他疾病嘅人都唔可以。舊病要喺開始之前穩定咗 180 日，醫生點睇都唔計（“regardless of the opinion of your physician”）。長期病嘅日常護理唔包（“expenses resulting from the regular care of a chronic condition”）。如果落機之後先買，疾病要等 2 日先有保障；遲過 30 日先買，就要等 7 日。治療後 24 小時內要打電話通知。如果冇，可能只賠一般費用嘅 70% 或者 C$50,000，以較低者為準。只作例子，唔係推介。佢符唔符合超級簽證規定，我哋冇查過。' },
+        { label: 'market', src: 'tdHome',
+          en: 'Canada, if a guest is hurt in your home (TD Insurance): the policy can pay a guest’s medical costs after an accident at your home “even if you are not legally liable”, within 12 months and up to the amount on your policy. But it leaves out “any person living with you in your household”. The wording does not say when a long visit becomes living with you. So for a stay of months, ask in writing. It is about accidents, not illness. An example, never a recommendation. The wording is for Canada, so ask what an Alberta policy says.',
+          zh: '加拿大，客人喺你屋企受傷（TD Insurance）：客人喺你屋企出意外，就算法律上責任唔喺你（“even if you are not legally liable”），保單都可以賠 12 個月內嘅醫療費，上限睇你份保單。但同你住埋一齊嘅人唔包（“any person living with you in your household”）。條文冇講明，探訪幾耐先算同你一齊住。所以住幾個月嘅話，要書面問清楚。呢項係講意外，唔係講病。只作例子，唔係推介。條文係為全加拿大而寫，所以要問 Alberta 嘅保單點寫。' },
+        { label: 'unverified',
+          en: 'Hong Kong: how many visitors arrive without medical cover, how many leave a hospital bill unpaid, and how often a visitor’s claim is refused. We found no official count for visiting relatives. Ask the insurer what it refuses most often. Searched 2026-12-26.',
+          zh: '香港：有幾多訪客嚟到冇醫療保障、有幾多留低未俾嘅醫院單，同埋訪客索償有幾常被拒。搵唔到有關探親訪客嘅官方統計。可以問保險公司最常拒絕邊類索償。2026-12-26 查過。' },
+        { label: 'unverified',
+          en: 'Alberta: what a hospital charges a visitor from abroad for one day. We found no official price. Prices on private websites do not agree with each other, so none is quoted here. The province’s site for laws did not answer when we tried it, so we could not read its newest hospital regulation. Ask the hospital’s billing office. Searched 2026-12-26.',
+          zh: 'Alberta：醫院向外地訪客收幾多錢一日。搵唔到官方價錢。私人網站嘅數字互相唔啱，所以呢度一個都冇引用。省政府嘅法例網站喺我哋試嗰陣冇回應，所以最新嘅醫院規例未讀到。要問醫院嘅收費部門。2026-12-26 查過。' }
+      ]
     }
   ];
 
@@ -6577,8 +6721,8 @@
   // ---------------------------------------------------------------- render
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var UI = {
-    en: { contents: 'The fifty-three dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
-    zh: { contents: '五十三篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
+    en: { contents: 'The fifty-four dissections', question: 'The question', gist: 'In one line', figures: 'The numbers, labelled', deeper: 'Go deeper', sources: 'Sources', checked: 'Checked', legend: 'Truth labels', notVerified: 'Not verified — declared honestly', notVerifiedLead: 'Every unverified claim in the pack, in one place. Do not quote these as fact.', top: 'Back to the list', cite: 'source', more: 'Read the whole dissection', allNv: 'Show all {n}' },
+    zh: { contents: '五十四篇拆解', question: '問題', gist: '一句講晒', figures: '數字，逐個貼標籤', deeper: '再深入啲', sources: '來源', checked: '核實日期', legend: '真理標籤', notVerified: '未核實——老實申報', notVerifiedLead: '成個內容包入面所有未核實講法，集中喺呢度。唔好當事實引用。', top: '返回目錄', cite: '來源', more: '睇晒成篇拆解', allNv: '睇晒全部 {n} 項' }
   };
   function pill(label, l) { var L = LABELS[label]; return '<span class="tl ' + L.cls + '" title="' + esc(L.hint[l]) + '">' + esc(L[l]) + '</span>'; }
 
