@@ -3869,7 +3869,9 @@ async function live51() {
     caPairCredit: ['at least ' + C.live + ' consecutive months', 'living apart for at least ' + C.apart + ' consecutive months'], caPairTax: ['separated for more than ' + R.caPairTax.apartDays + ' days']
   };
   ok(pins.length === 9 && caps.length === 5 && ks.length === 8 && Object.keys(amounts).every(k => caps.concat(ks).includes(k)), 'live step 51 reads nine PDFs, five ordinances and eight pages');
-  const [pdfs, laws, bodies, sc] = await Promise.all([Promise.all(pins.map(k => curl51(R[k].archived || S51(R[k].src)))), Promise.all(caps.map(k => law(R[k].cap))), Promise.all(ks.map(k => curl51(S51(R[k].src)))),
+  // the Internet Archive refuses several reads at once, so its four copies are read one after another
+  const pdf51 = async () => { const got = {}; const old = pins.filter(k => R[k].archived); await Promise.all([Promise.all(pins.filter(k => !R[k].archived).map(async k => { got[k] = await curl51(S51(R[k].src)); })), (async () => { for (const k of old) got[k] = await curl51(R[k].archived, ['--retry-all-errors']); })()]); return pins.map(k => got[k]); };
+  const [pdfs, laws, bodies, sc] = await Promise.all([pdf51(), Promise.all(caps.map(k => law(R[k].cap))), Promise.all(ks.map(k => curl51(S51(R[k].src)))),
     curl51('https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods', ['-H', 'Content-Type: application/json', '-d', JSON.stringify([N.vector, N.marriedVector].map(v => ({ vectorId: v, latestN: 3 })))])]);
   const read = (k, b, what) => {
     const miss = Object.values(R[k].quotes).filter(q => !b.includes(flat(q))), old = (amounts[k] || []).filter(q => !b.includes(q));
