@@ -4,5 +4,6 @@
   "private": [],
   "public": {
     "GRILLING.md": "linked from index.html"
-  }
+  },
+  "offline": true
 }

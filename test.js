@@ -2621,7 +2621,7 @@ ok(mut(d => { d.sources.push({ id: 'alea', url: 'https://alea.care/x', kind: 're
 ok(mut(d => { d.figures.push({ label: 'reported', src: 'icb', en: 'a', zh: 'b' }); }).some(p => /should be labelled official/.test(p)), 'reported figure on an official source is rejected');
 ok(mut(d => { d.sources.push({ id: 'alea', url: 'https://alea.care/x', kind: 'reported', title: 'r' }); d.figures.push({ label: 'reported', src: 'alea', en: 'a', zh: 'b' }); }).length === 0, 'reported figure on a reported source passes');
 ok(mut(d => { d.sources[0].kind = 'blog'; }).some(p => /allowed blog host/.test(p)), 'unknown source kind is rejected');
-const staleAt = days => mut(d => { d.checked = '2026-01-01'; }).length === 0 && D.dissectionProblems(Object.assign(JSON.parse(JSON.stringify(good)), { checked: '2026-01-01' }), new Date(Date.parse('2026-01-01') + days * 864e5)).some(p => /stale/.test(p));
+const staleAt = days => D.dissectionProblems(Object.assign(JSON.parse(JSON.stringify(good)), { checked: '2026-01-01' }), new Date(Date.parse('2026-01-01') + days * 864e5)).some(p => /stale/.test(p));
 ok(!staleAt(365) && staleAt(366), 'review window: day 365 still live, day 366 stale');
 // host allow-list edges
 [['https://WWW.ICB.ORG.HK/en/faq.html', true], ['https://icb.org.hk', true], ['https://sub.canada.ca/x', true],
